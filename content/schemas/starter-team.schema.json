@@ -1,0 +1,155 @@
+{
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "integer"
+    },
+    "units": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "element": {
+            "enum": [
+              "fire",
+              "water",
+              "earth",
+              "light",
+              "dark"
+            ]
+          },
+          "stats": {
+            "type": "object",
+            "properties": {
+              "maxHealth": {
+                "type": "integer"
+              },
+              "attack": {
+                "type": "integer"
+              },
+              "defense": {
+                "type": "integer"
+              },
+              "speed": {
+                "type": "integer"
+              },
+              "critRate": {
+                "type": "integer"
+              },
+              "critDamage": {
+                "type": "integer"
+              },
+              "hit": {
+                "type": "integer"
+              },
+              "resistance": {
+                "type": "integer"
+              }
+            },
+            "additionalProperties": false
+          },
+          "visual": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "assetId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "displayId": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "sourceEra": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "appearance": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "race": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "sex": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "skinId": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "faceId": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "hairStyleId": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "hairColorId": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "facialHairId": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              },
+              "defaultAnimation": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "displayName"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scrolls-and-slots.local/schemas/starter-team.schema.json",
+  "title": "starter-team",
+  "$comment": "Generated from the serialization contract by Game.Sim --export-schemas. GameContentLoader and profile validators additionally enforce cross-reference, gameplay range and migration constraints."
+}

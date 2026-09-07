@@ -1,0 +1,368 @@
+{
+  "schemaVersion": 1,
+  "revision": "alpha-gear-1",
+  "setReferenceUrl": "https://sw.com2us.com/en/skyarena/game",
+  "innateChancePercent": 10,
+  "buybackCapacity": 50,
+  "transferGoldCost": 0,
+  "gemGoldCost": 1000,
+  "grindGoldCost": 1000,
+  "craftGoldCost": 5000,
+  "craftDustCost": 30,
+  "grindMax": {
+    "attackPower": 30,
+    "hitPoints": 450,
+    "defense": 30,
+    "attackPowerPercent": 10,
+    "hitPointsPercent": 10,
+    "defensePercent": 10,
+    "speed": 5
+  },
+  "sets": [
+    {
+      "id": "vitality",
+      "displayName": "Vitality",
+      "referenceSet": "Energy",
+      "pieces": 4,
+      "stat": "hitPointsPercent",
+      "value": 15,
+      "team": false,
+      "baseSpeedPercent": false
+    },
+    {
+      "id": "fury",
+      "displayName": "Fury",
+      "referenceSet": "Fatal",
+      "pieces": 8,
+      "stat": "attackPowerPercent",
+      "value": 35,
+      "team": false,
+      "baseSpeedPercent": false
+    },
+    {
+      "id": "precision",
+      "displayName": "Precision",
+      "referenceSet": "Blade",
+      "pieces": 4,
+      "stat": "critRate",
+      "value": 12,
+      "team": false,
+      "baseSpeedPercent": false
+    },
+    {
+      "id": "celerity",
+      "displayName": "Celerity",
+      "referenceSet": "Swift",
+      "pieces": 8,
+      "stat": "speed",
+      "value": 25,
+      "team": false,
+      "baseSpeedPercent": true
+    },
+    {
+      "id": "focus",
+      "displayName": "Focus",
+      "referenceSet": "Focus",
+      "pieces": 4,
+      "stat": "hit",
+      "value": 20,
+      "team": false,
+      "baseSpeedPercent": false
+    },
+    {
+      "id": "bulwark",
+      "displayName": "Bulwark",
+      "referenceSet": "Guard",
+      "pieces": 4,
+      "stat": "defensePercent",
+      "value": 15,
+      "team": false,
+      "baseSpeedPercent": false
+    },
+    {
+      "id": "resolve",
+      "displayName": "Resolve",
+      "referenceSet": "Endure",
+      "pieces": 4,
+      "stat": "resistance",
+      "value": 20,
+      "team": false,
+      "baseSpeedPercent": false
+    },
+    {
+      "id": "devastation",
+      "displayName": "Devastation",
+      "referenceSet": "Rage",
+      "pieces": 8,
+      "stat": "critDamage",
+      "value": 40,
+      "team": false,
+      "baseSpeedPercent": false
+    },
+    {
+      "id": "warband",
+      "displayName": "Warband",
+      "referenceSet": "Fight",
+      "pieces": 4,
+      "stat": "attackPowerPercent",
+      "value": 8,
+      "team": true,
+      "baseSpeedPercent": false
+    },
+    {
+      "id": "fortitude",
+      "displayName": "Fortitude",
+      "referenceSet": "Enhance",
+      "pieces": 4,
+      "stat": "hitPointsPercent",
+      "value": 8,
+      "team": true,
+      "baseSpeedPercent": false
+    },
+    {
+      "id": "vigilance",
+      "displayName": "Vigilance",
+      "referenceSet": "Determination",
+      "pieces": 4,
+      "stat": "defensePercent",
+      "value": 8,
+      "team": true,
+      "baseSpeedPercent": false
+    },
+    {
+      "id": "insight",
+      "displayName": "Insight",
+      "referenceSet": "Accuracy",
+      "pieces": 4,
+      "stat": "hit",
+      "value": 10,
+      "team": true,
+      "baseSpeedPercent": false
+    },
+    {
+      "id": "solidarity",
+      "displayName": "Solidarity",
+      "referenceSet": "Tolerance",
+      "pieces": 4,
+      "stat": "resistance",
+      "value": 10,
+      "team": true,
+      "baseSpeedPercent": false
+    },
+    {
+      "id": "freedom",
+      "displayName": "Freedom",
+      "referenceSet": "Will",
+      "pieces": 4,
+      "value": 1,
+      "behavior": "will",
+      "maxActivations": 1,
+      "stat": null,
+      "team": false,
+      "baseSpeedPercent": false
+    },
+    {
+      "id": "aegis",
+      "displayName": "Aegis",
+      "referenceSet": "Shield",
+      "pieces": 4,
+      "value": 15,
+      "behavior": "shield",
+      "maxActivations": 4,
+      "stat": null,
+      "team": false,
+      "baseSpeedPercent": false
+    },
+    {
+      "id": "leech",
+      "displayName": "Leech",
+      "referenceSet": "Vampire",
+      "pieces": 8,
+      "value": 35,
+      "behavior": "vampire",
+      "maxActivations": 1,
+      "stat": null,
+      "team": false,
+      "baseSpeedPercent": false
+    },
+    {
+      "id": "onslaught",
+      "displayName": "Onslaught",
+      "referenceSet": "Violent",
+      "pieces": 8,
+      "value": 22,
+      "behavior": "violent",
+      "maxActivations": 1,
+      "stat": null,
+      "team": false,
+      "baseSpeedPercent": false
+    },
+    {
+      "id": "dread",
+      "displayName": "Dread",
+      "referenceSet": "Despair",
+      "pieces": 8,
+      "value": 25,
+      "behavior": "despair",
+      "maxActivations": 1,
+      "stat": null,
+      "team": false,
+      "baseSpeedPercent": false
+    },
+    {
+      "id": "reprisal",
+      "displayName": "Reprisal",
+      "referenceSet": "Revenge",
+      "pieces": 4,
+      "value": 15,
+      "behavior": "revenge",
+      "maxActivations": 4,
+      "stat": null,
+      "team": false,
+      "baseSpeedPercent": false
+    },
+    {
+      "id": "retribution",
+      "displayName": "Retribution",
+      "referenceSet": "Nemesis",
+      "pieces": 4,
+      "value": 4,
+      "behavior": "nemesis",
+      "maxActivations": 4,
+      "stat": null,
+      "team": false,
+      "baseSpeedPercent": false
+    },
+    {
+      "id": "ruin",
+      "displayName": "Ruin",
+      "referenceSet": "Destroy",
+      "pieces": 4,
+      "value": 30,
+      "behavior": "destroy",
+      "maxActivations": 4,
+      "stat": null,
+      "team": false,
+      "baseSpeedPercent": false
+    }
+  ],
+  "weaponProficiencies": {
+    "Warrior": [
+      "Sword1H",
+      "Sword2H",
+      "Axe1H",
+      "Axe2H",
+      "Mace1H",
+      "Mace2H",
+      "Staff",
+      "Dagger",
+      "Fist",
+      "Bow",
+      "FishingPole",
+      "Tool",
+      "Gun",
+      "Crossbow",
+      "Thrown",
+      "Polearm"
+    ],
+    "Paladin": [
+      "Sword1H",
+      "Sword2H",
+      "Axe1H",
+      "Axe2H",
+      "Mace1H",
+      "Mace2H",
+      "Focus",
+      "FishingPole",
+      "Tool",
+      "Polearm"
+    ],
+    "Hunter": [
+      "Sword1H",
+      "Sword2H",
+      "Axe1H",
+      "Axe2H",
+      "Staff",
+      "Dagger",
+      "Fist",
+      "Bow",
+      "FishingPole",
+      "Tool",
+      "Gun",
+      "Crossbow",
+      "Thrown",
+      "Polearm"
+    ],
+    "Shaman": [
+      "Axe1H",
+      "Axe2H",
+      "Mace1H",
+      "Mace2H",
+      "Staff",
+      "Dagger",
+      "Fist",
+      "Focus",
+      "FishingPole",
+      "Tool"
+    ],
+    "Rogue": [
+      "Sword1H",
+      "Mace1H",
+      "Dagger",
+      "Fist",
+      "Bow",
+      "FishingPole",
+      "Tool",
+      "Gun",
+      "Crossbow",
+      "Thrown"
+    ],
+    "Druid": [
+      "Mace1H",
+      "Mace2H",
+      "Staff",
+      "Dagger",
+      "Fist",
+      "Focus",
+      "FishingPole",
+      "Tool"
+    ],
+    "Priest": [
+      "Mace1H",
+      "Staff",
+      "Dagger",
+      "Wand",
+      "Focus",
+      "FishingPole",
+      "Tool"
+    ],
+    "Mage": [
+      "Sword1H",
+      "Staff",
+      "Dagger",
+      "Wand",
+      "Focus",
+      "FishingPole",
+      "Tool"
+    ],
+    "Warlock": [
+      "Sword1H",
+      "Staff",
+      "Dagger",
+      "Wand",
+      "Focus",
+      "FishingPole",
+      "Tool"
+    ]
+  },
+  "shieldClasses": [
+    "Warrior",
+    "Paladin",
+    "Shaman"
+  ],
+  "dualWieldClasses": [
+    "Warrior",
+    "Hunter",
+    "Rogue"
+  ]
+}

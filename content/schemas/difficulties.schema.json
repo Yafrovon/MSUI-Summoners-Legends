@@ -1,0 +1,76 @@
+{
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "integer"
+    },
+    "difficulties": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "enemyPowerMultiplier": {
+            "type": "number"
+          },
+          "regularDrops": {
+            "type": "object",
+            "properties": {
+              "minStars": {
+                "type": "integer"
+              },
+              "maxStars": {
+                "type": "integer"
+              },
+              "qualities": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "quality": {
+                      "enum": [
+                        "common",
+                        "uncommon",
+                        "rare",
+                        "epic",
+                        "legendary"
+                      ]
+                    },
+                    "weight": {
+                      "type": "integer"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          "bossDrops": {
+            "type": "object",
+            "properties": {
+              "minStars": {
+                "type": "integer"
+              },
+              "maxStars": {
+                "type": "integer"
+              },
+              "qualities": {
+                "$ref": "#/properties/difficulties/additionalProperties/properties/regularDrops/properties/qualities"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scrolls-and-slots.local/schemas/difficulties.schema.json",
+  "title": "difficulties",
+  "$comment": "Generated from the serialization contract by Game.Sim --export-schemas. GameContentLoader and profile validators additionally enforce cross-reference, gameplay range and migration constraints."
+}

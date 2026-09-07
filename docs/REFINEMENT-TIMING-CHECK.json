@@ -1,0 +1,8 @@
+{
+  "measuredSeconds": 17.35899999999947,
+  "estimatedCombatSeconds": 14.181229088306427,
+  "estimatedWithResultAllowance": 16.181229088306427,
+  "ratioWithResultAllowance": 1.0727862454245933,
+  "CalibratedSkills": 571,
+  "note": "Measured time includes UI input, render scheduling, result transition and polling. Estimate excludes those overheads."
+}

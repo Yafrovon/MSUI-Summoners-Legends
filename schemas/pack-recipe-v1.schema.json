@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scrolls-and-slots.local/schemas/pack-recipe-v1.json",
+  "title": "Scrolls & Slots PackBuilder recipe",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "packVersion", "source"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "packVersion": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["client", "era", "build"],
+      "properties": {
+        "client": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "era": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "build": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "locale": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "fingerprint": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/asset" }
+    },
+    "recolorSets": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/recolorSet" }
+    }
+  },
+  "anyOf": [
+    { "required": ["assets"], "properties": { "assets": { "minItems": 1 } } },
+    { "required": ["recolorSets"], "properties": { "recolorSets": { "minItems": 1 } } }
+  ],
+  "$defs": {
+    "logicalId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*(/[a-z0-9][a-z0-9._-]*)*$"
+    },
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "source", "mediaType"],
+      "properties": {
+        "id": { "$ref": "#/$defs/logicalId" },
+        "kind": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "source": { "type": "string", "minLength": 1 },
+        "mediaType": {
+          "enum": ["model/gltf-binary", "image/png", "application/json"]
+        },
+        "dependsOn": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/logicalId" }
+        },
+        "metadata": { "type": "object" }
+      }
+    },
+    "recolorSet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["idPrefix", "source"],
+      "properties": {
+        "idPrefix": { "$ref": "#/$defs/logicalId" },
+        "source": { "type": "string", "pattern": "\\.[pP][nN][gG]$" },
+        "metadata": { "type": "object" },
+        "palette": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["fire", "water", "earth", "light", "dark"],
+          "properties": {
+            "fire": { "$ref": "#/$defs/rgb" },
+            "water": { "$ref": "#/$defs/rgb" },
+            "earth": { "$ref": "#/$defs/rgb" },
+            "light": { "$ref": "#/$defs/rgb" },
+            "dark": { "$ref": "#/$defs/rgb" }
+          }
+        }
+      }
+    },
+    "rgb": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    }
+  }
+}

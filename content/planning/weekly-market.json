@@ -1,0 +1,100 @@
+{
+  "offers": [
+    {
+      "id": "weekly-mystical",
+      "name": "Mystical Scroll Bundle",
+      "vendor": "Weekly Curios",
+      "currency": "aether-shard",
+      "cost": 30,
+      "material": "mystical-scroll",
+      "quantity": 3,
+      "stock": 3,
+      "rotating": false,
+      "weekly": true
+    },
+    {
+      "id": "weekly-fire",
+      "name": "Fire Scroll",
+      "vendor": "Weekly Curios",
+      "currency": "aether-shard",
+      "cost": 18,
+      "material": "fire-scroll",
+      "quantity": 1,
+      "stock": 3,
+      "rotating": false,
+      "weekly": true
+    },
+    {
+      "id": "weekly-water",
+      "name": "Water Scroll",
+      "vendor": "Weekly Curios",
+      "currency": "aether-shard",
+      "cost": 18,
+      "material": "water-scroll",
+      "quantity": 1,
+      "stock": 3,
+      "rotating": false,
+      "weekly": true
+    },
+    {
+      "id": "weekly-earth",
+      "name": "Earth Scroll",
+      "vendor": "Weekly Curios",
+      "currency": "aether-shard",
+      "cost": 18,
+      "material": "earth-scroll",
+      "quantity": 1,
+      "stock": 3,
+      "rotating": false,
+      "weekly": true
+    },
+    {
+      "id": "weekly-legendary",
+      "name": "Legendary Scroll",
+      "vendor": "Weekly Curios",
+      "currency": "aether-shard",
+      "cost": 150,
+      "material": "legendary-scroll",
+      "quantity": 1,
+      "stock": 1,
+      "rotating": false,
+      "weekly": true
+    },
+    {
+      "id": "weekly-light-dark",
+      "name": "Light & Dark Scroll",
+      "vendor": "Weekly Curios",
+      "currency": "aether-shard",
+      "cost": 120,
+      "material": "light-dark-scroll",
+      "quantity": 1,
+      "stock": 1,
+      "rotating": false,
+      "weekly": true
+    },
+    {
+      "id": "weekly-tome",
+      "name": "Training Tome",
+      "vendor": "Weekly Curios",
+      "currency": "aether-shard",
+      "cost": 80,
+      "material": "training-tome",
+      "quantity": 1,
+      "stock": 1,
+      "rotating": false,
+      "weekly": true
+    },
+    {
+      "id": "weekly-gold-scrolls",
+      "name": "Weekly Mystical Bundle",
+      "vendor": "Weekly Curios",
+      "currency": "gold",
+      "cost": 60000,
+      "material": "mystical-scroll",
+      "quantity": 3,
+      "stock": 1,
+      "rotating": false,
+      "weekly": true
+    }
+  ]
+}

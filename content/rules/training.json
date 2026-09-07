@@ -1,0 +1,7911 @@
+{
+  "schemaVersion": 1,
+  "revision": "alpha-training-3-effective-recovery",
+  "tuningNote": "Archived source growth tracks plus explicit Azeroth adaptations. Every step is validated for a combat effect. Elemental variants of recovery skills retain healing alongside the elemental rider; recovery bonuses round only at final HP calculation.",
+  "feedGoldPerGrade": 100,
+  "feedExperienceByGrade": [
+    200,
+    600,
+    2000,
+    6000,
+    18000,
+    54000
+  ],
+  "piecesByNaturalGrade": [
+    10,
+    20,
+    40,
+    50,
+    100
+  ],
+  "skills": {
+    "skill-human-warrior-fire-heroic-strike": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-human-warrior-fire-rend": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-warrior-fire-thunder-clap": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-warrior-fire-mortal-strike": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-warrior-water-heroic-strike": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-human-warrior-water-rend": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-warrior-water-thunder-clap": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-warrior-water-mortal-strike": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-warrior-earth-heroic-strike": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-human-warrior-earth-rend": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-warrior-earth-thunder-clap": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-warrior-earth-mortal-strike": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-warrior-light-heroic-strike": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-human-warrior-light-rend": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-warrior-light-retaliation": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-warrior-light-mortal-strike": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-warrior-dark-heroic-strike": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-human-warrior-dark-rend": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-warrior-dark-sweeping-strikes": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-warrior-dark-mortal-strike": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-kobold-fire-head-butt": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-kobold-fire-pierce-armor": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-kobold-fire-throw-rock": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-kobold-fire-mining": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-kobold-water-head-butt": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-kobold-water-pierce-armor": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-kobold-water-throw-rock": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-kobold-water-mining": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-kobold-earth-head-butt": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-kobold-earth-pierce-armor": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-kobold-earth-throw-rock": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-kobold-earth-mining": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-kobold-light-head-butt": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-kobold-light-pierce-armor": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-kobold-light-throw-rock": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-kobold-light-mining": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-kobold-dark-head-butt": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-kobold-dark-pierce-armor": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-kobold-dark-throw-rock": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-kobold-dark-mining": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-wolf-fire-rend-flesh": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-wolf-fire-pounce": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-wolf-fire-terrifying-howl": [
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-wolf-fire-infected-bite": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-wolf-water-rend-flesh": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-wolf-water-pounce": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-wolf-water-terrifying-howl": [
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-wolf-water-infected-bite": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-wolf-earth-rend-flesh": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-wolf-earth-pounce": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-wolf-earth-terrifying-howl": [
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-wolf-earth-infected-bite": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-wolf-light-rend-flesh": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-wolf-light-pounce": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-wolf-light-terrifying-howl": [
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-wolf-light-infected-bite": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-wolf-dark-rend-flesh": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-wolf-dark-pounce": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-wolf-dark-terrifying-howl": [
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-wolf-dark-infected-bite": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-defias-bandit-fire-sinister-strike": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-defias-bandit-fire-expose-armor": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-defias-bandit-fire-blinding-powder": [
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-defias-bandit-fire-eviscerate": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-defias-bandit-water-sinister-strike": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-defias-bandit-water-expose-armor": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-defias-bandit-water-blinding-powder": [
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-defias-bandit-water-eviscerate": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-defias-bandit-earth-sinister-strike": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-defias-bandit-earth-expose-armor": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-defias-bandit-earth-blinding-powder": [
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-defias-bandit-earth-eviscerate": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-defias-bandit-light-sinister-strike": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-defias-bandit-light-expose-armor": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-defias-bandit-light-blinding-powder": [
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-defias-bandit-light-eviscerate": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-defias-bandit-dark-sinister-strike": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-defias-bandit-dark-expose-armor": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-defias-bandit-dark-blinding-powder": [
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-defias-bandit-dark-eviscerate": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-defias-wizard-fire-arcane-missiles": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-defias-wizard-fire-frostbolt": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-defias-wizard-fire-frost-nova": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-defias-wizard-fire-pyroblast": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-defias-wizard-water-arcane-missiles": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-defias-wizard-water-frostbolt": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-defias-wizard-water-frost-nova": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-defias-wizard-water-pyroblast": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-defias-wizard-earth-arcane-missiles": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-defias-wizard-earth-frostbolt": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-defias-wizard-earth-frost-nova": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-defias-wizard-earth-pyroblast": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-defias-wizard-light-arcane-missiles": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-defias-wizard-light-frostbolt": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-defias-wizard-light-ice-barrier": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-defias-wizard-light-pyroblast": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-defias-wizard-dark-arcane-missiles": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-defias-wizard-dark-frostbolt": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-defias-wizard-dark-counterspell": [
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-defias-wizard-dark-pyroblast": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-defias-outlaw-fire-ambush": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-defias-outlaw-fire-garrote": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-defias-outlaw-fire-blade-flurry": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-defias-outlaw-fire-kidney-shot": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-defias-outlaw-water-ambush": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-defias-outlaw-water-garrote": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-defias-outlaw-water-blade-flurry": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-defias-outlaw-water-kidney-shot": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-defias-outlaw-earth-ambush": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-defias-outlaw-earth-garrote": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-defias-outlaw-earth-blade-flurry": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-defias-outlaw-earth-kidney-shot": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-defias-outlaw-light-ambush": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-defias-outlaw-light-garrote": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-defias-outlaw-light-sprint": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-defias-outlaw-light-kidney-shot": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-defias-outlaw-dark-ambush": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-defias-outlaw-dark-garrote": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-defias-outlaw-dark-pick-pocket": [
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-defias-outlaw-dark-kidney-shot": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-northshire-guard-fire-seal-of-righteousness": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-northshire-guard-fire-judgement": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-northshire-guard-fire-consecration": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-northshire-guard-fire-hammer-of-justice": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-northshire-guard-water-seal-of-righteousness": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-northshire-guard-water-judgement": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-northshire-guard-water-consecration": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-northshire-guard-water-hammer-of-justice": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-northshire-guard-earth-seal-of-righteousness": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-northshire-guard-earth-judgement": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-northshire-guard-earth-consecration": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-northshire-guard-earth-hammer-of-justice": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-northshire-guard-light-seal-of-righteousness": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-northshire-guard-light-judgement": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-northshire-guard-light-redemption": [
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-northshire-guard-light-hammer-of-justice": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-northshire-guard-dark-seal-of-righteousness": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-northshire-guard-dark-judgement": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-northshire-guard-dark-holy-wrath": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-northshire-guard-dark-hammer-of-justice": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-stray-cat-fire-claw": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-stray-cat-fire-rake": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-stray-cat-fire-swipe": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-stray-cat-fire-ferocious-bite": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-stray-cat-water-claw": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-stray-cat-water-rake": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-stray-cat-water-swipe": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-stray-cat-water-ferocious-bite": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-stray-cat-earth-claw": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-stray-cat-earth-rake": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-stray-cat-earth-swipe": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-stray-cat-earth-ferocious-bite": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-stray-cat-light-claw": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-stray-cat-light-rake": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-stray-cat-light-tigers-fury": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-stray-cat-light-ferocious-bite": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-stray-cat-dark-claw": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-stray-cat-dark-rake": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-stray-cat-dark-demoralizing-roar": [
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-stray-cat-dark-ferocious-bite": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-woodland-critter-fire-trample": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-woodland-critter-fire-gore": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-woodland-critter-fire-dust-cloud": [
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-woodland-critter-fire-toughen-hide": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-woodland-critter-water-trample": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-woodland-critter-water-gore": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-woodland-critter-water-dust-cloud": [
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-woodland-critter-water-toughen-hide": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-woodland-critter-earth-trample": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-woodland-critter-earth-gore": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-woodland-critter-earth-dust-cloud": [
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-woodland-critter-earth-toughen-hide": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-woodland-critter-light-trample": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-woodland-critter-light-gore": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-woodland-critter-light-dust-cloud": [
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-woodland-critter-light-toughen-hide": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-woodland-critter-dark-trample": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-woodland-critter-dark-gore": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-woodland-critter-dark-dust-cloud": [
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-woodland-critter-dark-toughen-hide": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-female-warrior-fire-1": [
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 15
+      }
+    ],
+    "skill-human-female-warrior-fire-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-female-warrior-fire-3": [
+      {
+        "cooldownReduction": 1
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-female-warrior-fire-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-female-warrior-water-1": [
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 15
+      }
+    ],
+    "skill-human-female-warrior-water-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-female-warrior-water-3": [
+      {
+        "cooldownReduction": 1
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-female-warrior-water-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-female-warrior-earth-1": [
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 15
+      }
+    ],
+    "skill-human-female-warrior-earth-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-female-warrior-earth-3": [
+      {
+        "cooldownReduction": 1
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-female-warrior-earth-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-female-warrior-light-1": [
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 15
+      }
+    ],
+    "skill-human-female-warrior-light-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-female-warrior-light-3": [
+      {
+        "cooldownReduction": 1
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-female-warrior-light-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-female-warrior-dark-1": [
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 15
+      }
+    ],
+    "skill-human-female-warrior-dark-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-female-warrior-dark-3": [
+      {
+        "cooldownReduction": 1
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-female-warrior-dark-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-male-paladin-fire-1": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      }
+    ],
+    "skill-human-male-paladin-fire-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-male-paladin-fire-3": [
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-male-paladin-fire-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-male-paladin-water-1": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      }
+    ],
+    "skill-human-male-paladin-water-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-male-paladin-water-3": [
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-male-paladin-water-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-male-paladin-earth-1": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      }
+    ],
+    "skill-human-male-paladin-earth-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-male-paladin-earth-3": [
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-male-paladin-earth-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-male-paladin-light-1": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      }
+    ],
+    "skill-human-male-paladin-light-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-male-paladin-light-3": [
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-male-paladin-light-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-male-paladin-dark-1": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      }
+    ],
+    "skill-human-male-paladin-dark-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-male-paladin-dark-3": [
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-male-paladin-dark-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-female-paladin-fire-1": [
+      {
+        "damagePercent": 5
+      },
+      {
+        "effectChance": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "effectChance": 5
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 20
+      }
+    ],
+    "skill-human-female-paladin-fire-2": [
+      {
+        "cooldownReduction": 1
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-female-paladin-fire-3": [
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-female-paladin-fire-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-female-paladin-water-1": [
+      {
+        "damagePercent": 5
+      },
+      {
+        "effectChance": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "effectChance": 5
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 20
+      }
+    ],
+    "skill-human-female-paladin-water-2": [
+      {
+        "cooldownReduction": 1
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-female-paladin-water-3": [
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-female-paladin-water-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-female-paladin-earth-1": [
+      {
+        "damagePercent": 5
+      },
+      {
+        "effectChance": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "effectChance": 5
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 20
+      }
+    ],
+    "skill-human-female-paladin-earth-2": [
+      {
+        "cooldownReduction": 1
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-female-paladin-earth-3": [
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-female-paladin-earth-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-female-paladin-light-1": [
+      {
+        "damagePercent": 5
+      },
+      {
+        "effectChance": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "effectChance": 5
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 20
+      }
+    ],
+    "skill-human-female-paladin-light-2": [
+      {
+        "cooldownReduction": 1
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-female-paladin-light-3": [
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-female-paladin-light-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-female-paladin-dark-1": [
+      {
+        "damagePercent": 5
+      },
+      {
+        "effectChance": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "effectChance": 5
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 20
+      }
+    ],
+    "skill-human-female-paladin-dark-2": [
+      {
+        "cooldownReduction": 1
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-female-paladin-dark-3": [
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-human-female-paladin-dark-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-dwarf-male-priest-fire-1": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      }
+    ],
+    "skill-dwarf-male-priest-fire-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-dwarf-male-priest-fire-3": [
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-dwarf-male-priest-fire-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-dwarf-male-priest-water-1": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      }
+    ],
+    "skill-dwarf-male-priest-water-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-dwarf-male-priest-water-3": [
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-dwarf-male-priest-water-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-dwarf-male-priest-earth-1": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      }
+    ],
+    "skill-dwarf-male-priest-earth-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-dwarf-male-priest-earth-3": [
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-dwarf-male-priest-earth-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-dwarf-male-priest-light-1": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      }
+    ],
+    "skill-dwarf-male-priest-light-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-dwarf-male-priest-light-3": [
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-dwarf-male-priest-light-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-dwarf-male-priest-dark-1": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      }
+    ],
+    "skill-dwarf-male-priest-dark-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-dwarf-male-priest-dark-3": [
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-dwarf-male-priest-dark-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-dwarf-female-priest-fire-1": [
+      {
+        "damagePercent": 5
+      },
+      {
+        "effectChance": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "effectChance": 5
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 20
+      }
+    ],
+    "skill-dwarf-female-priest-fire-2": [
+      {
+        "cooldownReduction": 1
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-dwarf-female-priest-fire-3": [
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-dwarf-female-priest-fire-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-dwarf-female-priest-water-1": [
+      {
+        "damagePercent": 5
+      },
+      {
+        "effectChance": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "effectChance": 5
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 20
+      }
+    ],
+    "skill-dwarf-female-priest-water-2": [
+      {
+        "cooldownReduction": 1
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-dwarf-female-priest-water-3": [
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-dwarf-female-priest-water-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-dwarf-female-priest-earth-1": [
+      {
+        "damagePercent": 5
+      },
+      {
+        "effectChance": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "effectChance": 5
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 20
+      }
+    ],
+    "skill-dwarf-female-priest-earth-2": [
+      {
+        "cooldownReduction": 1
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-dwarf-female-priest-earth-3": [
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-dwarf-female-priest-earth-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-dwarf-female-priest-light-1": [
+      {
+        "damagePercent": 5
+      },
+      {
+        "effectChance": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "effectChance": 5
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 20
+      }
+    ],
+    "skill-dwarf-female-priest-light-2": [
+      {
+        "cooldownReduction": 1
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-dwarf-female-priest-light-3": [
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-dwarf-female-priest-light-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-dwarf-female-priest-dark-1": [
+      {
+        "damagePercent": 5
+      },
+      {
+        "effectChance": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "effectChance": 5
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 20
+      }
+    ],
+    "skill-dwarf-female-priest-dark-2": [
+      {
+        "cooldownReduction": 1
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-dwarf-female-priest-dark-3": [
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-dwarf-female-priest-dark-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-gnome-male-mage-fire-1": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-gnome-male-mage-fire-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-gnome-male-mage-fire-3": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-gnome-male-mage-fire-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-gnome-male-mage-water-1": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-gnome-male-mage-water-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-gnome-male-mage-water-3": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-gnome-male-mage-water-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-gnome-male-mage-earth-1": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-gnome-male-mage-earth-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-gnome-male-mage-earth-3": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-gnome-male-mage-earth-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-gnome-male-mage-light-1": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-gnome-male-mage-light-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-gnome-male-mage-light-3": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-gnome-male-mage-light-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-gnome-male-mage-dark-1": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-gnome-male-mage-dark-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-gnome-male-mage-dark-3": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-gnome-male-mage-dark-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-gnome-female-mage-fire-1": [
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 15
+      }
+    ],
+    "skill-gnome-female-mage-fire-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 15
+      }
+    ],
+    "skill-gnome-female-mage-fire-3": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 15
+      }
+    ],
+    "skill-gnome-female-mage-fire-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-gnome-female-mage-water-1": [
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 15
+      }
+    ],
+    "skill-gnome-female-mage-water-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 15
+      }
+    ],
+    "skill-gnome-female-mage-water-3": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 15
+      }
+    ],
+    "skill-gnome-female-mage-water-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-gnome-female-mage-earth-1": [
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 15
+      }
+    ],
+    "skill-gnome-female-mage-earth-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 15
+      }
+    ],
+    "skill-gnome-female-mage-earth-3": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 15
+      }
+    ],
+    "skill-gnome-female-mage-earth-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-gnome-female-mage-light-1": [
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 15
+      }
+    ],
+    "skill-gnome-female-mage-light-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 15
+      }
+    ],
+    "skill-gnome-female-mage-light-3": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 15
+      }
+    ],
+    "skill-gnome-female-mage-light-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-gnome-female-mage-dark-1": [
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 15
+      }
+    ],
+    "skill-gnome-female-mage-dark-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 15
+      }
+    ],
+    "skill-gnome-female-mage-dark-3": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 15
+      }
+    ],
+    "skill-gnome-female-mage-dark-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-night-elf-male-druid-fire-1": [
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "effectChance": 5
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-night-elf-male-druid-fire-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-night-elf-male-druid-fire-3": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-night-elf-male-druid-fire-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-night-elf-male-druid-water-1": [
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "effectChance": 5
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-night-elf-male-druid-water-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-night-elf-male-druid-water-3": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-night-elf-male-druid-water-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-night-elf-male-druid-earth-1": [
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "effectChance": 5
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-night-elf-male-druid-earth-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-night-elf-male-druid-earth-3": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-night-elf-male-druid-earth-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-night-elf-male-druid-light-1": [
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "effectChance": 5
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-night-elf-male-druid-light-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-night-elf-male-druid-light-3": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-night-elf-male-druid-light-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-night-elf-male-druid-dark-1": [
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "effectChance": 5
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-night-elf-male-druid-dark-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-night-elf-male-druid-dark-3": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-night-elf-male-druid-dark-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-night-elf-female-druid-fire-1": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      }
+    ],
+    "skill-night-elf-female-druid-fire-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-night-elf-female-druid-fire-3": [
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-night-elf-female-druid-fire-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-night-elf-female-druid-water-1": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      }
+    ],
+    "skill-night-elf-female-druid-water-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-night-elf-female-druid-water-3": [
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-night-elf-female-druid-water-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-night-elf-female-druid-earth-1": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      }
+    ],
+    "skill-night-elf-female-druid-earth-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-night-elf-female-druid-earth-3": [
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-night-elf-female-druid-earth-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-night-elf-female-druid-light-1": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      }
+    ],
+    "skill-night-elf-female-druid-light-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-night-elf-female-druid-light-3": [
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-night-elf-female-druid-light-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-night-elf-female-druid-dark-1": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      }
+    ],
+    "skill-night-elf-female-druid-dark-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-night-elf-female-druid-dark-3": [
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-night-elf-female-druid-dark-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-orc-male-warrior-fire-1": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-orc-male-warrior-fire-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-orc-male-warrior-fire-3": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-orc-male-warrior-fire-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-orc-male-warrior-water-1": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-orc-male-warrior-water-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-orc-male-warrior-water-3": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-orc-male-warrior-water-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-orc-male-warrior-earth-1": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-orc-male-warrior-earth-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-orc-male-warrior-earth-3": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-orc-male-warrior-earth-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-orc-male-warrior-light-1": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-orc-male-warrior-light-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-orc-male-warrior-light-3": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-orc-male-warrior-light-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-orc-male-warrior-dark-1": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-orc-male-warrior-dark-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-orc-male-warrior-dark-3": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-orc-male-warrior-dark-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-orc-female-warrior-fire-1": [
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 15
+      }
+    ],
+    "skill-orc-female-warrior-fire-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-orc-female-warrior-fire-3": [
+      {
+        "cooldownReduction": 1
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-orc-female-warrior-fire-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-orc-female-warrior-water-1": [
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 15
+      }
+    ],
+    "skill-orc-female-warrior-water-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-orc-female-warrior-water-3": [
+      {
+        "cooldownReduction": 1
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-orc-female-warrior-water-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-orc-female-warrior-earth-1": [
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 15
+      }
+    ],
+    "skill-orc-female-warrior-earth-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-orc-female-warrior-earth-3": [
+      {
+        "cooldownReduction": 1
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-orc-female-warrior-earth-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-orc-female-warrior-light-1": [
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 15
+      }
+    ],
+    "skill-orc-female-warrior-light-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-orc-female-warrior-light-3": [
+      {
+        "cooldownReduction": 1
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-orc-female-warrior-light-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-orc-female-warrior-dark-1": [
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 15
+      }
+    ],
+    "skill-orc-female-warrior-dark-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-orc-female-warrior-dark-3": [
+      {
+        "cooldownReduction": 1
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-orc-female-warrior-dark-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-troll-male-hunter-fire-1": [
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 15
+      }
+    ],
+    "skill-troll-male-hunter-fire-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-troll-male-hunter-fire-3": [
+      {
+        "cooldownReduction": 1
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-troll-male-hunter-fire-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-troll-male-hunter-water-1": [
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 15
+      }
+    ],
+    "skill-troll-male-hunter-water-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-troll-male-hunter-water-3": [
+      {
+        "cooldownReduction": 1
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-troll-male-hunter-water-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-troll-male-hunter-earth-1": [
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 15
+      }
+    ],
+    "skill-troll-male-hunter-earth-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-troll-male-hunter-earth-3": [
+      {
+        "cooldownReduction": 1
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-troll-male-hunter-earth-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-troll-male-hunter-light-1": [
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 15
+      }
+    ],
+    "skill-troll-male-hunter-light-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-troll-male-hunter-light-3": [
+      {
+        "cooldownReduction": 1
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-troll-male-hunter-light-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-troll-male-hunter-dark-1": [
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 15
+      }
+    ],
+    "skill-troll-male-hunter-dark-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-troll-male-hunter-dark-3": [
+      {
+        "cooldownReduction": 1
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-troll-male-hunter-dark-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-troll-female-hunter-fire-1": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-troll-female-hunter-fire-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-troll-female-hunter-fire-3": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-troll-female-hunter-fire-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-troll-female-hunter-water-1": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-troll-female-hunter-water-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-troll-female-hunter-water-3": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-troll-female-hunter-water-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-troll-female-hunter-earth-1": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-troll-female-hunter-earth-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-troll-female-hunter-earth-3": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-troll-female-hunter-earth-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-troll-female-hunter-light-1": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-troll-female-hunter-light-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-troll-female-hunter-light-3": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-troll-female-hunter-light-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-troll-female-hunter-dark-1": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-troll-female-hunter-dark-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-troll-female-hunter-dark-3": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-troll-female-hunter-dark-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-tauren-male-shaman-fire-1": [
+      {
+        "damagePercent": 5
+      },
+      {
+        "effectChance": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "effectChance": 5
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 20
+      }
+    ],
+    "skill-tauren-male-shaman-fire-2": [
+      {
+        "cooldownReduction": 1
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-tauren-male-shaman-fire-3": [
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-tauren-male-shaman-fire-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-tauren-male-shaman-water-1": [
+      {
+        "damagePercent": 5
+      },
+      {
+        "effectChance": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "effectChance": 5
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 20
+      }
+    ],
+    "skill-tauren-male-shaman-water-2": [
+      {
+        "cooldownReduction": 1
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-tauren-male-shaman-water-3": [
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-tauren-male-shaman-water-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-tauren-male-shaman-earth-1": [
+      {
+        "damagePercent": 5
+      },
+      {
+        "effectChance": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "effectChance": 5
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 20
+      }
+    ],
+    "skill-tauren-male-shaman-earth-2": [
+      {
+        "cooldownReduction": 1
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-tauren-male-shaman-earth-3": [
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-tauren-male-shaman-earth-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-tauren-male-shaman-light-1": [
+      {
+        "damagePercent": 5
+      },
+      {
+        "effectChance": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "effectChance": 5
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 20
+      }
+    ],
+    "skill-tauren-male-shaman-light-2": [
+      {
+        "cooldownReduction": 1
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-tauren-male-shaman-light-3": [
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-tauren-male-shaman-light-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-tauren-male-shaman-dark-1": [
+      {
+        "damagePercent": 5
+      },
+      {
+        "effectChance": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "effectChance": 5
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 20
+      }
+    ],
+    "skill-tauren-male-shaman-dark-2": [
+      {
+        "cooldownReduction": 1
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-tauren-male-shaman-dark-3": [
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-tauren-male-shaman-dark-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-tauren-female-shaman-fire-1": [
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "effectChance": 5
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-tauren-female-shaman-fire-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-tauren-female-shaman-fire-3": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-tauren-female-shaman-fire-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-tauren-female-shaman-water-1": [
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "effectChance": 5
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-tauren-female-shaman-water-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-tauren-female-shaman-water-3": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-tauren-female-shaman-water-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-tauren-female-shaman-earth-1": [
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "effectChance": 5
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-tauren-female-shaman-earth-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-tauren-female-shaman-earth-3": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-tauren-female-shaman-earth-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-tauren-female-shaman-light-1": [
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "effectChance": 5
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-tauren-female-shaman-light-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-tauren-female-shaman-light-3": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-tauren-female-shaman-light-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-tauren-female-shaman-dark-1": [
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "effectChance": 5
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-tauren-female-shaman-dark-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-tauren-female-shaman-dark-3": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-tauren-female-shaman-dark-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-male-rogue-fire-1": [
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 15
+      }
+    ],
+    "skill-undead-male-rogue-fire-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-male-rogue-fire-3": [
+      {
+        "cooldownReduction": 1
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-male-rogue-fire-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-male-rogue-water-1": [
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 15
+      }
+    ],
+    "skill-undead-male-rogue-water-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-male-rogue-water-3": [
+      {
+        "cooldownReduction": 1
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-male-rogue-water-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-male-rogue-earth-1": [
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 15
+      }
+    ],
+    "skill-undead-male-rogue-earth-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-male-rogue-earth-3": [
+      {
+        "cooldownReduction": 1
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-male-rogue-earth-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-male-rogue-light-1": [
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 15
+      }
+    ],
+    "skill-undead-male-rogue-light-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-male-rogue-light-3": [
+      {
+        "cooldownReduction": 1
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-male-rogue-light-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-male-rogue-dark-1": [
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 5
+      },
+      {
+        "damagePercent": 15
+      }
+    ],
+    "skill-undead-male-rogue-dark-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-male-rogue-dark-3": [
+      {
+        "cooldownReduction": 1
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-male-rogue-dark-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-female-rogue-fire-1": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-undead-female-rogue-fire-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-female-rogue-fire-3": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-female-rogue-fire-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-female-rogue-water-1": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-undead-female-rogue-water-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-female-rogue-water-3": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-female-rogue-water-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-female-rogue-earth-1": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-undead-female-rogue-earth-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-female-rogue-earth-3": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-female-rogue-earth-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-female-rogue-light-1": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-undead-female-rogue-light-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-female-rogue-light-3": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-female-rogue-light-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-female-rogue-dark-1": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-undead-female-rogue-dark-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-female-rogue-dark-3": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-female-rogue-dark-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-male-warlock-fire-1": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-undead-male-warlock-fire-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-male-warlock-fire-3": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-male-warlock-fire-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-male-warlock-water-1": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-undead-male-warlock-water-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-male-warlock-water-3": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-male-warlock-water-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-male-warlock-earth-1": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-undead-male-warlock-earth-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-male-warlock-earth-3": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-male-warlock-earth-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-male-warlock-light-1": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-undead-male-warlock-light-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-male-warlock-light-3": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-male-warlock-light-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-male-warlock-dark-1": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "effectChance": 10
+      }
+    ],
+    "skill-undead-male-warlock-dark-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-male-warlock-dark-3": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-male-warlock-dark-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-female-warlock-fire-1": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      }
+    ],
+    "skill-undead-female-warlock-fire-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-female-warlock-fire-3": [
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-female-warlock-fire-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-female-warlock-water-1": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      }
+    ],
+    "skill-undead-female-warlock-water-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-female-warlock-water-3": [
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-female-warlock-water-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-female-warlock-earth-1": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      }
+    ],
+    "skill-undead-female-warlock-earth-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-female-warlock-earth-3": [
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-female-warlock-earth-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-female-warlock-light-1": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      }
+    ],
+    "skill-undead-female-warlock-light-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-female-warlock-light-3": [
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-female-warlock-light-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-female-warlock-dark-1": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      }
+    ],
+    "skill-undead-female-warlock-dark-2": [
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "damagePercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-female-warlock-dark-3": [
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "recoveryPercent": 10
+      },
+      {
+        "cooldownReduction": 1
+      }
+    ],
+    "skill-undead-female-warlock-dark-4": [
+      {
+        "cooldownReduction": 1
+      }
+    ]
+  },
+  "awakenings": {
+    "warrior-fire": {
+      "critRate": 0,
+      "healthPercent": 10,
+      "attackPercent": 10,
+      "accuracy": 0,
+      "defensePercent": 10,
+      "speed": 5,
+      "resistance": 0
+    },
+    "warrior-water": {
+      "critRate": 0,
+      "healthPercent": 10,
+      "attackPercent": 10,
+      "accuracy": 0,
+      "defensePercent": 10,
+      "speed": 5,
+      "resistance": 0
+    },
+    "warrior-earth": {
+      "critRate": 0,
+      "healthPercent": 10,
+      "attackPercent": 10,
+      "accuracy": 0,
+      "defensePercent": 10,
+      "speed": 5,
+      "resistance": 0
+    },
+    "warrior-light": {
+      "critRate": 0,
+      "healthPercent": 10,
+      "attackPercent": 10,
+      "accuracy": 0,
+      "defensePercent": 10,
+      "speed": 5,
+      "resistance": 0
+    },
+    "warrior-dark": {
+      "critRate": 0,
+      "healthPercent": 10,
+      "attackPercent": 10,
+      "accuracy": 0,
+      "defensePercent": 10,
+      "speed": 5,
+      "resistance": 0
+    },
+    "kobold-fire": {
+      "critRate": 0,
+      "healthPercent": 10,
+      "attackPercent": 10,
+      "accuracy": 0,
+      "defensePercent": 10,
+      "speed": 5,
+      "resistance": 0
+    },
+    "kobold-water": {
+      "critRate": 0,
+      "healthPercent": 10,
+      "attackPercent": 10,
+      "accuracy": 0,
+      "defensePercent": 10,
+      "speed": 5,
+      "resistance": 0
+    },
+    "kobold-earth": {
+      "critRate": 0,
+      "healthPercent": 10,
+      "attackPercent": 10,
+      "accuracy": 0,
+      "defensePercent": 10,
+      "speed": 5,
+      "resistance": 0
+    },
+    "kobold-light": {
+      "critRate": 0,
+      "healthPercent": 10,
+      "attackPercent": 10,
+      "accuracy": 0,
+      "defensePercent": 10,
+      "speed": 5,
+      "resistance": 0
+    },
+    "kobold-dark": {
+      "critRate": 0,
+      "healthPercent": 10,
+      "attackPercent": 10,
+      "accuracy": 0,
+      "defensePercent": 10,
+      "speed": 5,
+      "resistance": 0
+    },
+    "wolf-fire": {
+      "critRate": 0,
+      "healthPercent": 10,
+      "attackPercent": 10,
+      "accuracy": 0,
+      "defensePercent": 10,
+      "speed": 5,
+      "resistance": 0
+    },
+    "wolf-water": {
+      "critRate": 0,
+      "healthPercent": 10,
+      "attackPercent": 10,
+      "accuracy": 0,
+      "defensePercent": 10,
+      "speed": 5,
+      "resistance": 0
+    },
+    "wolf-earth": {
+      "critRate": 0,
+      "healthPercent": 10,
+      "attackPercent": 10,
+      "accuracy": 0,
+      "defensePercent": 10,
+      "speed": 5,
+      "resistance": 0
+    },
+    "wolf-light": {
+      "critRate": 0,
+      "healthPercent": 10,
+      "attackPercent": 10,
+      "accuracy": 0,
+      "defensePercent": 10,
+      "speed": 5,
+      "resistance": 0
+    },
+    "wolf-dark": {
+      "critRate": 0,
+      "healthPercent": 10,
+      "attackPercent": 10,
+      "accuracy": 0,
+      "defensePercent": 10,
+      "speed": 5,
+      "resistance": 0
+    },
+    "defias-fire": {
+      "critRate": 0,
+      "healthPercent": 10,
+      "attackPercent": 10,
+      "accuracy": 0,
+      "defensePercent": 10,
+      "speed": 5,
+      "resistance": 0
+    },
+    "defias-water": {
+      "critRate": 0,
+      "healthPercent": 10,
+      "attackPercent": 10,
+      "accuracy": 0,
+      "defensePercent": 10,
+      "speed": 5,
+      "resistance": 0
+    },
+    "defias-earth": {
+      "critRate": 0,
+      "healthPercent": 10,
+      "attackPercent": 10,
+      "accuracy": 0,
+      "defensePercent": 10,
+      "speed": 5,
+      "resistance": 0
+    },
+    "defias-light": {
+      "critRate": 0,
+      "healthPercent": 10,
+      "attackPercent": 10,
+      "accuracy": 0,
+      "defensePercent": 10,
+      "speed": 5,
+      "resistance": 0
+    },
+    "defias-dark": {
+      "critRate": 0,
+      "healthPercent": 10,
+      "attackPercent": 10,
+      "accuracy": 0,
+      "defensePercent": 10,
+      "speed": 5,
+      "resistance": 0
+    },
+    "defias-wizard-fire": {
+      "critRate": 0,
+      "healthPercent": 10,
+      "attackPercent": 10,
+      "accuracy": 0,
+      "defensePercent": 10,
+      "speed": 5,
+      "resistance": 0
+    },
+    "defias-wizard-water": {
+      "critRate": 0,
+      "healthPercent": 10,
+      "attackPercent": 10,
+      "accuracy": 0,
+      "defensePercent": 10,
+      "speed": 5,
+      "resistance": 0
+    },
+    "defias-wizard-earth": {
+      "critRate": 0,
+      "healthPercent": 10,
+      "attackPercent": 10,
+      "accuracy": 0,
+      "defensePercent": 10,
+      "speed": 5,
+      "resistance": 0
+    },
+    "defias-wizard-light": {
+      "critRate": 0,
+      "healthPercent": 10,
+      "attackPercent": 10,
+      "accuracy": 0,
+      "defensePercent": 10,
+      "speed": 5,
+      "resistance": 0
+    },
+    "defias-wizard-dark": {
+      "critRate": 0,
+      "healthPercent": 10,
+      "attackPercent": 10,
+      "accuracy": 0,
+      "defensePercent": 10,
+      "speed": 5,
+      "resistance": 0
+    },
+    "defias-outlaw-fire": {
+      "critRate": 0,
+      "healthPercent": 10,
+      "attackPercent": 10,
+      "accuracy": 0,
+      "defensePercent": 10,
+      "speed": 5,
+      "resistance": 0
+    },
+    "defias-outlaw-water": {
+      "critRate": 0,
+      "healthPercent": 10,
+      "attackPercent": 10,
+      "accuracy": 0,
+      "defensePercent": 10,
+      "speed": 5,
+      "resistance": 0
+    },
+    "defias-outlaw-earth": {
+      "critRate": 0,
+      "healthPercent": 10,
+      "attackPercent": 10,
+      "accuracy": 0,
+      "defensePercent": 10,
+      "speed": 5,
+      "resistance": 0
+    },
+    "defias-outlaw-light": {
+      "critRate": 0,
+      "healthPercent": 10,
+      "attackPercent": 10,
+      "accuracy": 0,
+      "defensePercent": 10,
+      "speed": 5,
+      "resistance": 0
+    },
+    "defias-outlaw-dark": {
+      "critRate": 0,
+      "healthPercent": 10,
+      "attackPercent": 10,
+      "accuracy": 0,
+      "defensePercent": 10,
+      "speed": 5,
+      "resistance": 0
+    },
+    "stray-cat-fire": {
+      "critRate": 0,
+      "healthPercent": 10,
+      "attackPercent": 10,
+      "accuracy": 0,
+      "defensePercent": 10,
+      "speed": 5,
+      "resistance": 0
+    },
+    "stray-cat-water": {
+      "critRate": 0,
+      "healthPercent": 10,
+      "attackPercent": 10,
+      "accuracy": 0,
+      "defensePercent": 10,
+      "speed": 5,
+      "resistance": 0
+    },
+    "stray-cat-earth": {
+      "critRate": 0,
+      "healthPercent": 10,
+      "attackPercent": 10,
+      "accuracy": 0,
+      "defensePercent": 10,
+      "speed": 5,
+      "resistance": 0
+    },
+    "stray-cat-light": {
+      "critRate": 0,
+      "healthPercent": 10,
+      "attackPercent": 10,
+      "accuracy": 0,
+      "defensePercent": 10,
+      "speed": 5,
+      "resistance": 0
+    },
+    "stray-cat-dark": {
+      "critRate": 0,
+      "healthPercent": 10,
+      "attackPercent": 10,
+      "accuracy": 0,
+      "defensePercent": 10,
+      "speed": 5,
+      "resistance": 0
+    },
+    "northshire-guard-fire": {
+      "critRate": 0,
+      "healthPercent": 10,
+      "attackPercent": 10,
+      "accuracy": 0,
+      "defensePercent": 10,
+      "speed": 5,
+      "resistance": 0
+    },
+    "northshire-guard-water": {
+      "critRate": 0,
+      "healthPercent": 10,
+      "attackPercent": 10,
+      "accuracy": 0,
+      "defensePercent": 10,
+      "speed": 5,
+      "resistance": 0
+    },
+    "northshire-guard-earth": {
+      "critRate": 0,
+      "healthPercent": 10,
+      "attackPercent": 10,
+      "accuracy": 0,
+      "defensePercent": 10,
+      "speed": 5,
+      "resistance": 0
+    },
+    "northshire-guard-light": {
+      "critRate": 0,
+      "healthPercent": 10,
+      "attackPercent": 10,
+      "accuracy": 0,
+      "defensePercent": 10,
+      "speed": 5,
+      "resistance": 0
+    },
+    "northshire-guard-dark": {
+      "critRate": 0,
+      "healthPercent": 10,
+      "attackPercent": 10,
+      "accuracy": 0,
+      "defensePercent": 10,
+      "speed": 5,
+      "resistance": 0
+    },
+    "human-female-warrior-fire": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "human-female-warrior-water": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "human-female-warrior-earth": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "human-female-warrior-light": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "human-female-warrior-dark": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "human-male-paladin-fire": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "human-male-paladin-water": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "human-male-paladin-earth": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "human-male-paladin-light": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "human-male-paladin-dark": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "human-female-paladin-fire": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "human-female-paladin-water": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "human-female-paladin-earth": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "human-female-paladin-light": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "human-female-paladin-dark": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "dwarf-male-priest-fire": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "dwarf-male-priest-water": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "dwarf-male-priest-earth": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "dwarf-male-priest-light": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "dwarf-male-priest-dark": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "dwarf-female-priest-fire": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "dwarf-female-priest-water": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "dwarf-female-priest-earth": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "dwarf-female-priest-light": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "dwarf-female-priest-dark": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "gnome-male-mage-fire": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "gnome-male-mage-water": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "gnome-male-mage-earth": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "gnome-male-mage-light": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "gnome-male-mage-dark": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "gnome-female-mage-fire": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "gnome-female-mage-water": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "gnome-female-mage-earth": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "gnome-female-mage-light": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "gnome-female-mage-dark": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "orc-male-warrior-fire": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "orc-male-warrior-water": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "orc-male-warrior-earth": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "orc-male-warrior-light": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "orc-male-warrior-dark": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "orc-female-warrior-fire": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "orc-female-warrior-water": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "orc-female-warrior-earth": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "orc-female-warrior-light": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "orc-female-warrior-dark": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "troll-male-hunter-fire": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "troll-male-hunter-water": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "troll-male-hunter-earth": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "troll-male-hunter-light": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "troll-male-hunter-dark": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "troll-female-hunter-fire": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "troll-female-hunter-water": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "troll-female-hunter-earth": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "troll-female-hunter-light": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "troll-female-hunter-dark": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "tauren-male-shaman-fire": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "tauren-male-shaman-water": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "tauren-male-shaman-earth": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "tauren-male-shaman-light": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "tauren-male-shaman-dark": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "tauren-female-shaman-fire": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "tauren-female-shaman-water": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "tauren-female-shaman-earth": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "tauren-female-shaman-light": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "tauren-female-shaman-dark": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "undead-male-rogue-fire": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "undead-male-rogue-water": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "undead-male-rogue-earth": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "undead-male-rogue-light": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "undead-male-rogue-dark": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "undead-female-rogue-fire": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "undead-female-rogue-water": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "undead-female-rogue-earth": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "undead-female-rogue-light": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "undead-female-rogue-dark": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "undead-male-warlock-fire": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "undead-male-warlock-water": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "undead-male-warlock-earth": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "undead-male-warlock-light": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "undead-male-warlock-dark": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "undead-female-warlock-fire": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "undead-female-warlock-water": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "undead-female-warlock-earth": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "undead-female-warlock-light": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "undead-female-warlock-dark": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "night-elf-male-druid-fire": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "night-elf-male-druid-water": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "night-elf-male-druid-earth": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "night-elf-male-druid-light": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "night-elf-male-druid-dark": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "night-elf-female-druid-fire": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "night-elf-female-druid-water": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "night-elf-female-druid-earth": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "night-elf-female-druid-light": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    },
+    "night-elf-female-druid-dark": {
+      "healthPercent": 0,
+      "attackPercent": 0,
+      "defensePercent": 0,
+      "speed": 0,
+      "accuracy": 0,
+      "resistance": 0,
+      "critRate": 0
+    }
+  },
+  "fusions": [
+    {
+      "resultMemberId": "warrior-light",
+      "ingredients": [
+        {
+          "grade": 2,
+          "level": 20,
+          "memberId": "woodland-critter-fire",
+          "awakened": false
+        },
+        {
+          "grade": 2,
+          "level": 20,
+          "memberId": "woodland-critter-water",
+          "awakened": false
+        },
+        {
+          "grade": 2,
+          "level": 20,
+          "memberId": "woodland-critter-earth",
+          "awakened": false
+        }
+      ],
+      "goldCost": 10000,
+      "displayName": "Pact of the Lionguard",
+      "id": "lionguard-pact"
+    }
+  ]
+}

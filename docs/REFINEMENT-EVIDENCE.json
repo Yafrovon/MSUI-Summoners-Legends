@@ -1,0 +1,109 @@
+{
+  "date": "2026-09-05",
+  "spells": {
+    "path": "_work\\live-qa\\20260905-spell-audit\\control-152454908\\spells-14\\audit.json",
+    "cases": 571,
+    "passed": 571,
+    "failed": []
+  },
+  "equipment": {
+    "path": "_work\\live-qa\\20260905-spell-audit\\control-151602474\\equipment-audit-3\\audit.json",
+    "cases": 330,
+    "passed": 330,
+    "failed": []
+  },
+  "summonFraming": {
+    "path": "_work\\live-qa\\20260905-spell-audit\\control-152454908\\framing-audit-13\\audit.json",
+    "cases": 140,
+    "passed": 140,
+    "failed": []
+  },
+  "normalSpeed": {
+    "path": "_work\\live-qa\\20260905-spell-audit\\control-154217314\\spells-15\\audit.json",
+    "cases": 39,
+    "passed": 39,
+    "failed": []
+  },
+  "status": {
+    "units": 10,
+    "overlaps": false,
+    "passed": true
+  },
+  "proceduralGestures": {
+    "cases": 18,
+    "passed": 18,
+    "minimumMotion": 0.33434355
+  },
+  "sourceEffects": {
+    "spells": 78,
+    "models": 110,
+    "ribbons": 61,
+    "emitters": 334,
+    "bones": 1097,
+    "animatedMeshes": 81
+  },
+  "realBattle": {
+    "measuredSeconds": 17.35899999999947,
+    "estimatedCombatSeconds": 14.181229088306427,
+    "estimatedWithResultAllowance": 16.181229088306427,
+    "ratioWithResultAllowance": 1.0727862454245933,
+    "CalibratedSkills": 571,
+    "note": "Measured time includes UI input, render scheduling, result transition and polling. Estimate excludes those overheads."
+  },
+  "tests": {
+    "core": 204,
+    "packBuilder": 31,
+    "formats": 22,
+    "total": 257
+  },
+  "repeatChecks": {
+    "twoPieceSummons": true,
+    "zeroPiecesDisablesRepeat": true,
+    "remainingCurrencyAndReason": true,
+    "twoFusions": true,
+    "freshIngredientSelection": true,
+    "missingIngredientsDisablesRepeat": true
+  },
+  "android": {
+    "version": "0.5.0",
+    "versionCode": 5,
+    "assetsVerified": 8564,
+    "initialUpdateInstalled": true,
+    "finalCorrectionInstalled": false,
+    "visualAndTouchVerified": false,
+    "blocker": "Pixel remained locked, then wireless debugging disconnected. Final APK installation and clearing the isolated QA enable marker require reconnection.",
+    "normalSaveBackup": "_work/live-qa/pixel-pre-refinement.json",
+    "normalSaveBeforeSha256": "3ff44ae14680c3f6dbf8a6b46140a623b7e09a38e097ea41b5c61b9ab766b7d7",
+    "finalApk": "builds\\android\\superui-summoners-legends-debug.apk",
+    "finalApkSha256": "804afba9aa8c9d29ead1b1a1a9a0e70da2450f55bbc77c42f9264b15de5dcb9f",
+    "finalApkBytes": 104012013,
+    "qaMarkerMayRemain": true
+  },
+  "billboardRegression": {
+    "path": "C:\\Users\\nico\\Desktop\\SuperUI-War\\_work\\live-qa\\20260905-spell-audit\\control-160120218\\game.log",
+    "victory": true,
+    "errors": []
+  },
+  "runtimeErrorsFoundAndFixed": {
+    "_work\\live-qa\\20260905-spell-audit\\control-152454908\\game.log": [],
+    "_work\\live-qa\\20260905-spell-audit\\control-154217314\\game.log": [],
+    "_work\\live-qa\\20260905-spell-audit\\control-155435314\\game.log": [
+      "ERROR: System.InvalidOperationException: Quaternion is not normalized.",
+      "ERROR: System.InvalidOperationException: Quaternion is not normalized.",
+      "ERROR: System.InvalidOperationException: Quaternion is not normalized.",
+      "ERROR: System.InvalidOperationException: Quaternion is not normalized.",
+      "ERROR: System.InvalidOperationException: Quaternion is not normalized.",
+      "ERROR: System.InvalidOperationException: Quaternion is not normalized.",
+      "ERROR: System.InvalidOperationException: Quaternion is not normalized.",
+      "ERROR: System.InvalidOperationException: Quaternion is not normalized.",
+      "ERROR: System.InvalidOperationException: Quaternion is not normalized.",
+      "ERROR: System.InvalidOperationException: Quaternion is not normalized.",
+      "ERROR: System.InvalidOperationException: Quaternion is not normalized.",
+      "ERROR: System.InvalidOperationException: Quaternion is not normalized.",
+      "ERROR: System.InvalidOperationException: Quaternion is not normalized.",
+      "ERROR: System.InvalidOperationException: Quaternion is not normalized.",
+      "ERROR: System.InvalidOperationException: Quaternion is not normalized.",
+      "ERROR: System.InvalidOperationException: Quaternion is not normalized."
+    ]
+  }
+}

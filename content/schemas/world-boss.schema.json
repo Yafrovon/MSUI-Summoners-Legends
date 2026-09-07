@@ -1,0 +1,89 @@
+{
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "integer"
+    },
+    "revision": {
+      "type": "string"
+    },
+    "formulaStatus": {
+      "type": "string"
+    },
+    "minimumLevel": {
+      "type": "integer"
+    },
+    "expeditionSeconds": {
+      "type": "integer"
+    },
+    "healthWeight": {
+      "type": "number"
+    },
+    "attackWeight": {
+      "type": "number"
+    },
+    "defenseWeight": {
+      "type": "number"
+    },
+    "speedWeight": {
+      "type": "number"
+    },
+    "secondaryStatWeight": {
+      "type": "number"
+    },
+    "skillUpPercent": {
+      "type": "number"
+    },
+    "awakeningPercent": {
+      "type": "number"
+    },
+    "variancePercent": {
+      "type": "number"
+    },
+    "elementMultipliers": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number"
+      }
+    },
+    "ranks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "minimumScore": {
+            "type": "integer"
+          },
+          "gold": {
+            "type": "integer"
+          },
+          "materials": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "minimumScore",
+          "gold",
+          "materials"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "revision",
+    "formulaStatus"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scrolls-and-slots.local/schemas/world-boss.schema.json",
+  "title": "world-boss",
+  "$comment": "Generated from the serialization contract by Game.Sim --export-schemas. GameContentLoader and profile validators additionally enforce cross-reference, gameplay range and migration constraints."
+}

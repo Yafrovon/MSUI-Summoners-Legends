@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "source": "Local vanilla 1.12 Spell.dbc; identifier/name/icon-path bindings only, no client art.",
+  "spells": [
+    {
+      "id": "17",
+      "name": "Power Word: Shield",
+      "icon": "Interface\\Icons\\Spell_Holy_PowerWordShield"
+    },
+    {
+      "id": "53",
+      "name": "Backstab",
+      "icon": "Interface\\Icons\\Ability_BackStab"
+    },
+    {
+      "id": "75",
+      "name": "Auto Shot",
+      "icon": "Interface\\Icons\\Ability_Whirlwind"
+    },
+    {
+      "id": "78",
+      "name": "Heroic Strike",
+      "icon": "Interface\\Icons\\Ability_Rogue_Ambush"
+    },
+    {
+      "id": "116",
+      "name": "Frostbolt",
+      "icon": "Interface\\Icons\\Spell_Frost_FrostBolt02"
+    },
+    {
+      "id": "133",
+      "name": "Fireball",
+      "icon": "Interface\\Icons\\Spell_Fire_FlameBolt"
+    },
+    {
+      "id": "172",
+      "name": "Corruption",
+      "icon": "Interface\\Icons\\Spell_Shadow_AbominationExplosion"
+    },
+    {
+      "id": "403",
+      "name": "Lightning Bolt",
+      "icon": "Interface\\Icons\\Spell_Nature_Lightning"
+    },
+    {
+      "id": "527",
+      "name": "Dispel Magic",
+      "icon": "Interface\\Icons\\Spell_Holy_DispelMagic"
+    },
+    {
+      "id": "585",
+      "name": "Smite",
+      "icon": "Interface\\Icons\\Spell_Holy_HolySmite"
+    },
+    {
+      "id": "596",
+      "name": "Prayer of Healing",
+      "icon": "Interface\\Icons\\Spell_Holy_PrayerOfHealing02"
+    },
+    {
+      "id": "635",
+      "name": "Holy Light",
+      "icon": "Interface\\Icons\\Spell_Holy_HolyBolt"
+    },
+    {
+      "id": "686",
+      "name": "Shadow Bolt",
+      "icon": "Interface\\Icons\\Spell_Shadow_ShadowBolt"
+    },
+    {
+      "id": "740",
+      "name": "Tranquility",
+      "icon": "Interface\\Icons\\Spell_Nature_Tranquility"
+    },
+    {
+      "id": "770",
+      "name": "Faerie Fire",
+      "icon": "Interface\\Icons\\Spell_Nature_FaerieFire"
+    },
+    {
+      "id": "853",
+      "name": "Hammer of Justice",
+      "icon": "Interface\\Icons\\Spell_Holy_SealOfMight"
+    },
+    {
+      "id": "871",
+      "name": "Shield Wall",
+      "icon": "Interface\\Icons\\Ability_Warrior_ShieldWall"
+    },
+    {
+      "id": "974",
+      "name": "zzDONOTREUSE",
+      "icon": "Interface\\Icons\\Spell_Fire_SealOfFire"
+    },
+    {
+      "id": "1022",
+      "name": "Blessing of Protection",
+      "icon": "Interface\\Icons\\Spell_Holy_SealOfProtection"
+    },
+    {
+      "id": "1064",
+      "name": "Chain Heal",
+      "icon": "Interface\\Icons\\Spell_Nature_HealingWaveGreater"
+    },
+    {
+      "id": "1449",
+      "name": "Arcane Explosion",
+      "icon": "Interface\\Icons\\Spell_Nature_WispSplode"
+    },
+    {
+      "id": "1463",
+      "name": "Mana Shield",
+      "icon": "Interface\\Icons\\Spell_Shadow_DetectLesserInvisibility"
+    },
+    {
+      "id": "1752",
+      "name": "Sinister Strike",
+      "icon": "Interface\\Icons\\Spell_Shadow_RitualOfSacrifice"
+    },
+    {
+      "id": "1978",
+      "name": "Serpent Sting",
+      "icon": "Interface\\Icons\\Ability_Hunter_Quickshot"
+    },
+    {
+      "id": "5118",
+      "name": "Aspect of the Cheetah",
+      "icon": "Interface\\Icons\\Ability_Mount_JungleTiger"
+    },
+    {
+      "id": "5171",
+      "name": "Slice and Dice",
+      "icon": "Interface\\Icons\\Ability_Rogue_SliceDice"
+    },
+    {
+      "id": "5176",
+      "name": "Wrath",
+      "icon": "Interface\\Icons\\Spell_Nature_AbolishMagic"
+    },
+    {
+      "id": "5277",
+      "name": "Evasion",
+      "icon": "Interface\\Icons\\Spell_Shadow_ShadowWard"
+    },
+    {
+      "id": "5740",
+      "name": "Rain of Fire",
+      "icon": "Interface\\Icons\\Spell_Shadow_RainOfFire"
+    },
+    {
+      "id": "6673",
+      "name": "Battle Shout",
+      "icon": "Interface\\Icons\\Ability_Warrior_BattleShout"
+    },
+    {
+      "id": "6789",
+      "name": "Death Coil",
+      "icon": "Interface\\Icons\\Spell_Shadow_DeathCoil"
+    },
+    {
+      "id": "7386",
+      "name": "Sunder Armor",
+      "icon": "Interface\\Icons\\Ability_Warrior_Sunder"
+    },
+    {
+      "id": "8042",
+      "name": "Earth Shock",
+      "icon": "Interface\\Icons\\Spell_Nature_EarthShock"
+    },
+    {
+      "id": "19263",
+      "name": "Deterrence",
+      "icon": "Interface\\Icons\\Ability_Whirlwind"
+    },
+    {
+      "id": "20271",
+      "name": "Judgement",
+      "icon": "Interface\\Icons\\Spell_Holy_RighteousFury"
+    },
+    {
+      "id": "22812",
+      "name": "Barkskin",
+      "icon": "Interface\\Icons\\Spell_Nature_StoneClawTotem"
+    }
+  ]
+}

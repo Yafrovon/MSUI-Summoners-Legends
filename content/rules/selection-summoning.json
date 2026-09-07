@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "revision": "alpha-selection-1-provisional-divination-and-shared-exclusive-pity",
+  "choiceCount": 10,
+  "choiceMaterial": "divination-scroll",
+  "choiceGoldCost": 10000,
+  "sourcePool": "mystical",
+  "exclusiveMaterial": "summoning-stone",
+  "exclusiveStoneCost": 50,
+  "exclusiveGoldCost": 10000,
+  "rotationAlternatives": 3,
+  "exclusiveMembersByGrade": { "3": 8, "4": 5, "5": 3 }
+}

@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "revision": "alpha-world-boss-1",
+  "formulaStatus": "Provisional project formula. Twenty-unit roster semantics inspired by Summoners War; its exact proprietary scoring formula is not verified. No daily entry cap in this alpha.",
+  "minimumLevel": 15,
+  "healthWeight": 0.08,
+  "attackWeight": 1,
+  "defenseWeight": 1,
+  "speedWeight": 3,
+  "secondaryStatWeight": 2,
+  "skillUpPercent": 1,
+  "awakeningPercent": 10,
+  "variancePercent": 3,
+  "elementMultipliers": {
+    "fire": 1,
+    "water": 1.1,
+    "earth": 1,
+    "light": 1.05,
+    "dark": 1.05
+  },
+  "ranks": [
+    {
+      "id": "F",
+      "minimumScore": 0,
+      "gold": 150,
+      "materials": {}
+    },
+    {
+      "id": "D",
+      "minimumScore": 5000,
+      "gold": 300,
+      "materials": {
+        "arcane-dust": 1
+      }
+    },
+    {
+      "id": "C",
+      "minimumScore": 12000,
+      "gold": 600,
+      "materials": {
+        "arcane-dust": 2
+      }
+    },
+    {
+      "id": "B",
+      "minimumScore": 25000,
+      "gold": 1000,
+      "materials": {
+        "arcane-dust": 3
+      }
+    },
+    {
+      "id": "A",
+      "minimumScore": 40000,
+      "gold": 1500,
+      "materials": {
+        "arcane-dust": 4
+      }
+    },
+    {
+      "id": "S",
+      "minimumScore": 60000,
+      "gold": 2200,
+      "materials": {
+        "arcane-dust": 5
+      }
+    },
+    {
+      "id": "SS",
+      "minimumScore": 85000,
+      "gold": 3000,
+      "materials": {
+        "arcane-dust": 6
+      }
+    },
+    {
+      "id": "SSS",
+      "minimumScore": 110000,
+      "gold": 4000,
+      "materials": {
+        "arcane-dust": 8,
+        "enchanting-gem": 1
+      }
+    }
+  ],
+  "expeditionSeconds": 30
+}

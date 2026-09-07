@@ -1,0 +1,140 @@
+{
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "integer"
+    },
+    "revision": {
+      "type": "string"
+    },
+    "patchVersion": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "benchmarks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "activityId": {
+            "type": "string"
+          },
+          "floor": {
+            "type": "integer"
+          },
+          "referenceLevelId": {
+            "type": "integer"
+          },
+          "referenceMonsterId": {
+            "type": "integer"
+          },
+          "sourceUrl": {
+            "type": "string"
+          },
+          "sourceElement": {
+            "type": "string"
+          },
+          "sourceStats": {
+            "type": "object",
+            "properties": {
+              "maxHealth": {
+                "type": "integer"
+              },
+              "attack": {
+                "type": "integer"
+              },
+              "defense": {
+                "type": "integer"
+              },
+              "speed": {
+                "type": "integer"
+              },
+              "critRate": {
+                "type": "integer"
+              },
+              "critDamage": {
+                "type": "integer"
+              },
+              "hit": {
+                "type": "integer"
+              },
+              "resistance": {
+                "type": "integer"
+              }
+            },
+            "additionalProperties": false
+          },
+          "healthScale": {
+            "type": "number"
+          },
+          "attackScale": {
+            "type": "number"
+          },
+          "defenseScale": {
+            "type": "number"
+          },
+          "speedScale": {
+            "type": "number"
+          },
+          "mappingStatus": {
+            "type": "string"
+          },
+          "mappedStats": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "maxHealth": {
+                "type": "integer"
+              },
+              "attack": {
+                "type": "integer"
+              },
+              "defense": {
+                "type": "integer"
+              },
+              "speed": {
+                "type": "integer"
+              },
+              "critRate": {
+                "type": "integer"
+              },
+              "critDamage": {
+                "type": "integer"
+              },
+              "hit": {
+                "type": "integer"
+              },
+              "resistance": {
+                "type": "integer"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "activityId",
+          "sourceUrl",
+          "sourceElement",
+          "mappingStatus"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "revision"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scrolls-and-slots.local/schemas/dungeon-benchmarks.schema.json",
+  "title": "dungeon-benchmarks",
+  "$comment": "Generated from the serialization contract by Game.Sim --export-schemas. GameContentLoader and profile validators additionally enforce cross-reference, gameplay range and migration constraints."
+}

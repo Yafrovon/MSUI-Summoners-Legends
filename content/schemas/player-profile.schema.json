@@ -1,0 +1,1180 @@
+{
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "integer"
+    },
+    "profileId": {
+      "type": "string"
+    },
+    "nextSeed": {
+      "type": "integer"
+    },
+    "gold": {
+      "type": "integer"
+    },
+    "materials": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer"
+      }
+    },
+    "pityCounters": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer"
+      }
+    },
+    "summons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "memberId": {
+            "type": "string"
+          },
+          "currentGrade": {
+            "type": "integer"
+          },
+          "level": {
+            "type": "integer"
+          },
+          "experience": {
+            "type": "integer"
+          },
+          "awakened": {
+            "type": "boolean"
+          },
+          "locked": {
+            "type": "boolean"
+          },
+          "favorite": {
+            "type": "boolean"
+          },
+          "appearance": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "race": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sex": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "skinId": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "faceId": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "hairStyleId": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "hairColorId": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "facialHairId": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "location": {
+            "enum": [
+              "active",
+              "storage",
+              "shrine"
+            ]
+          },
+          "skillLevels": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "memberId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "team": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "teamPresets": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "inventory": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "definitionId": {
+            "type": "string"
+          },
+          "slot": {
+            "enum": [
+              "head",
+              "shoulder",
+              "chest",
+              "wrist",
+              "hands",
+              "waist",
+              "legs",
+              "feet",
+              "back",
+              "tabard",
+              "neck",
+              "ring1",
+              "ring2",
+              "trinket1",
+              "trinket2",
+              "mainHand",
+              "offHand"
+            ]
+          },
+          "occupiesBothHands": {
+            "type": "boolean"
+          },
+          "stars": {
+            "type": "integer"
+          },
+          "quality": {
+            "enum": [
+              "common",
+              "uncommon",
+              "rare",
+              "epic",
+              "legendary"
+            ]
+          },
+          "mainStat": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "attackPower",
+                  "attackPowerPercent",
+                  "hitPoints",
+                  "hitPointsPercent",
+                  "defense",
+                  "defensePercent",
+                  "speed",
+                  "critRate",
+                  "critDamage",
+                  "hit",
+                  "resistance"
+                ]
+              },
+              "value": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "kind",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          "substats": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "attackPower",
+                    "attackPowerPercent",
+                    "hitPoints",
+                    "hitPointsPercent",
+                    "defense",
+                    "defensePercent",
+                    "speed",
+                    "critRate",
+                    "critDamage",
+                    "hit",
+                    "resistance"
+                  ]
+                },
+                "value": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "kind",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "setId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "locked": {
+            "type": "boolean"
+          },
+          "innate": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "attackPower",
+                  "attackPowerPercent",
+                  "hitPoints",
+                  "hitPointsPercent",
+                  "defense",
+                  "defensePercent",
+                  "speed",
+                  "critRate",
+                  "critDamage",
+                  "hit",
+                  "resistance"
+                ]
+              },
+              "value": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "kind",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          "enchantedSlot": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "grinds": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            }
+          },
+          "upgradeLevel": {
+            "type": "integer"
+          },
+          "rollSeed": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "definitionId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "buyback": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "definitionId": {
+                "type": "string"
+              },
+              "slot": {
+                "enum": [
+                  "head",
+                  "shoulder",
+                  "chest",
+                  "wrist",
+                  "hands",
+                  "waist",
+                  "legs",
+                  "feet",
+                  "back",
+                  "tabard",
+                  "neck",
+                  "ring1",
+                  "ring2",
+                  "trinket1",
+                  "trinket2",
+                  "mainHand",
+                  "offHand"
+                ]
+              },
+              "occupiesBothHands": {
+                "type": "boolean"
+              },
+              "stars": {
+                "type": "integer"
+              },
+              "quality": {
+                "enum": [
+                  "common",
+                  "uncommon",
+                  "rare",
+                  "epic",
+                  "legendary"
+                ]
+              },
+              "mainStat": {
+                "$ref": "#/properties/inventory/items/properties/mainStat"
+              },
+              "substats": {
+                "$ref": "#/properties/inventory/items/properties/substats"
+              },
+              "setId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "locked": {
+                "type": "boolean"
+              },
+              "innate": {
+                "$ref": "#/properties/inventory/items/properties/innate"
+              },
+              "enchantedSlot": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "grinds": {
+                "$ref": "#/properties/inventory/items/properties/grinds"
+              },
+              "upgradeLevel": {
+                "type": "integer"
+              },
+              "rollSeed": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "id",
+              "definitionId"
+            ],
+            "additionalProperties": false
+          },
+          "price": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "item",
+          "price"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "equipmentBySummon": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      }
+    },
+    "equipmentRevision": {
+      "type": "integer"
+    },
+    "startingEquipmentRevision": {
+      "type": "integer"
+    },
+    "campaignRevision": {
+      "type": "integer"
+    },
+    "homeZoneId": {
+      "type": "string"
+    },
+    "clearedStages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "zoneId": {
+            "type": "string"
+          },
+          "difficulty": {
+            "enum": [
+              "normal",
+              "hard",
+              "heroic"
+            ]
+          },
+          "stageNumber": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "zoneId",
+          "difficulty",
+          "stageNumber"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "activityProgress": {
+      "type": "object",
+      "properties": {
+        "highestFloors": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "claimedRewards": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "arenaRating": {
+          "type": "integer"
+        },
+        "arenaWins": {
+          "type": "integer"
+        },
+        "arenaLosses": {
+          "type": "integer"
+        },
+        "arenaWeek": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "weeklyPeakRating": {
+          "type": "integer"
+        },
+        "completedArenaWeeks": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "bestScores": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "account": {
+      "type": "object",
+      "properties": {
+        "upgradeLevels": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "claimedMilestones": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "merchantPeriod": {
+          "type": "integer"
+        },
+        "hourlyMerchantPeriod": {
+          "type": "integer"
+        },
+        "hourlyPurchases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "weeklyMerchantPeriod": {
+          "type": "integer"
+        },
+        "weeklyPurchases": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "purchases": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "pendingSummonChoice": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "seed": {
+          "type": "integer"
+        },
+        "contentFingerprint": {
+          "type": "string"
+        },
+        "members": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "seed",
+        "contentFingerprint",
+        "members"
+      ],
+      "additionalProperties": false
+    },
+    "activeEncounter": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "contentFingerprint": {
+          "type": "string"
+        },
+        "profileFingerprint": {
+          "type": "string"
+        },
+        "zoneId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "activityId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "difficulty": {
+          "enum": [
+            "normal",
+            "hard",
+            "heroic"
+          ]
+        },
+        "floor": {
+          "type": "integer"
+        },
+        "seed": {
+          "type": "integer"
+        },
+        "startedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "commands": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "auto": {
+                "type": "boolean"
+              },
+              "actorId": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "default": null
+              },
+              "skillId": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "default": null
+              },
+              "targetId": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "default": null
+              },
+              "priority": {
+                "enum": [
+                  "lowestHealth",
+                  "boss",
+                  "support"
+                ],
+                "default": "lowestHealth"
+              }
+            },
+            "required": [
+              "auto"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "coop": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "roomId": {
+              "type": "string"
+            },
+            "sharedSeed": {
+              "type": "integer"
+            },
+            "localSeat": {
+              "type": "integer"
+            },
+            "offlinePartners": {
+              "type": "boolean"
+            },
+            "parties": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "seat": {
+                    "type": "integer"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "profile": {
+                    "type": "object",
+                    "properties": {
+                      "schemaVersion": {
+                        "type": "integer"
+                      },
+                      "profileId": {
+                        "type": "string"
+                      },
+                      "nextSeed": {
+                        "type": "integer"
+                      },
+                      "gold": {
+                        "type": "integer"
+                      },
+                      "materials": {
+                        "$ref": "#/properties/materials"
+                      },
+                      "pityCounters": {
+                        "$ref": "#/properties/pityCounters"
+                      },
+                      "summons": {
+                        "$ref": "#/properties/summons"
+                      },
+                      "team": {
+                        "$ref": "#/properties/team"
+                      },
+                      "teamPresets": {
+                        "$ref": "#/properties/teamPresets"
+                      },
+                      "inventory": {
+                        "$ref": "#/properties/inventory"
+                      },
+                      "buyback": {
+                        "$ref": "#/properties/buyback"
+                      },
+                      "equipmentBySummon": {
+                        "$ref": "#/properties/equipmentBySummon"
+                      },
+                      "equipmentRevision": {
+                        "type": "integer"
+                      },
+                      "startingEquipmentRevision": {
+                        "type": "integer"
+                      },
+                      "campaignRevision": {
+                        "type": "integer"
+                      },
+                      "homeZoneId": {
+                        "type": "string"
+                      },
+                      "clearedStages": {
+                        "$ref": "#/properties/clearedStages"
+                      },
+                      "activityProgress": {
+                        "$ref": "#/properties/activityProgress"
+                      },
+                      "account": {
+                        "$ref": "#/properties/account"
+                      },
+                      "pendingSummonChoice": {
+                        "$ref": "#/properties/pendingSummonChoice"
+                      },
+                      "activeEncounter": {
+                        "$ref": "#/properties/activeEncounter"
+                      },
+                      "lastEncounter": {
+                        "type": [
+                          "object",
+                          "null"
+                        ],
+                        "properties": {
+                          "encounterId": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "battle": {
+                            "type": "object",
+                            "properties": {
+                              "victory": {
+                                "type": "boolean"
+                              },
+                              "wavesCleared": {
+                                "type": "integer"
+                              },
+                              "turns": {
+                                "type": "integer"
+                              },
+                              "seed": {
+                                "type": "integer"
+                              },
+                              "events": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "wave": {
+                                      "type": "integer"
+                                    },
+                                    "turn": {
+                                      "type": "integer"
+                                    },
+                                    "actorId": {
+                                      "type": "string"
+                                    },
+                                    "targetId": {
+                                      "type": "string"
+                                    },
+                                    "damage": {
+                                      "type": "integer"
+                                    },
+                                    "targetHealth": {
+                                      "type": "integer"
+                                    },
+                                    "critical": {
+                                      "type": "boolean"
+                                    },
+                                    "glancing": {
+                                      "type": "boolean"
+                                    },
+                                    "crushing": {
+                                      "type": "boolean"
+                                    },
+                                    "actorSide": {
+                                      "type": "integer",
+                                      "default": 0
+                                    },
+                                    "actorOrder": {
+                                      "type": "integer",
+                                      "default": 0
+                                    },
+                                    "targetSide": {
+                                      "type": "integer",
+                                      "default": 0
+                                    },
+                                    "targetOrder": {
+                                      "type": "integer",
+                                      "default": 0
+                                    },
+                                    "skillId": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ],
+                                      "default": null
+                                    },
+                                    "targetState": {
+                                      "type": [
+                                        "object",
+                                        "null"
+                                      ],
+                                      "properties": {
+                                        "id": {
+                                          "type": "string"
+                                        },
+                                        "name": {
+                                          "type": "string"
+                                        },
+                                        "side": {
+                                          "type": "integer"
+                                        },
+                                        "order": {
+                                          "type": "integer"
+                                        },
+                                        "health": {
+                                          "type": "integer"
+                                        },
+                                        "maxHealth": {
+                                          "type": "integer"
+                                        },
+                                        "attackBar": {
+                                          "type": "number"
+                                        },
+                                        "cooldowns": {
+                                          "type": "object",
+                                          "additionalProperties": {
+                                            "type": "integer"
+                                          }
+                                        },
+                                        "statuses": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "object",
+                                            "properties": {
+                                              "effectId": {
+                                                "type": "string"
+                                              },
+                                              "turns": {
+                                                "type": "integer"
+                                              },
+                                              "magnitude": {
+                                                "type": "integer"
+                                              },
+                                              "sourceId": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "effectId",
+                                              "turns",
+                                              "magnitude",
+                                              "sourceId"
+                                            ],
+                                            "additionalProperties": false
+                                          }
+                                        },
+                                        "captured": {
+                                          "type": "boolean",
+                                          "default": false
+                                        },
+                                        "barrierHits": {
+                                          "type": "integer",
+                                          "default": 0
+                                        }
+                                      },
+                                      "required": [
+                                        "id",
+                                        "name",
+                                        "side",
+                                        "order",
+                                        "health",
+                                        "maxHealth",
+                                        "attackBar",
+                                        "cooldowns",
+                                        "statuses"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    "isStatusChange": {
+                                      "type": "boolean"
+                                    }
+                                  },
+                                  "required": [
+                                    "wave",
+                                    "turn",
+                                    "actorId",
+                                    "targetId",
+                                    "damage",
+                                    "targetHealth",
+                                    "critical",
+                                    "glancing",
+                                    "crushing"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "totalEventCount": {
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "victory",
+                              "wavesCleared",
+                              "turns",
+                              "seed",
+                              "events"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "gold": {
+                            "type": "integer"
+                          },
+                          "experiencePerParticipant": {
+                            "type": "integer"
+                          },
+                          "item": {
+                            "type": [
+                              "object",
+                              "null"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "definitionId": {
+                                "type": "string"
+                              },
+                              "slot": {
+                                "enum": [
+                                  "head",
+                                  "shoulder",
+                                  "chest",
+                                  "wrist",
+                                  "hands",
+                                  "waist",
+                                  "legs",
+                                  "feet",
+                                  "back",
+                                  "tabard",
+                                  "neck",
+                                  "ring1",
+                                  "ring2",
+                                  "trinket1",
+                                  "trinket2",
+                                  "mainHand",
+                                  "offHand"
+                                ]
+                              },
+                              "occupiesBothHands": {
+                                "type": "boolean"
+                              },
+                              "stars": {
+                                "type": "integer"
+                              },
+                              "quality": {
+                                "enum": [
+                                  "common",
+                                  "uncommon",
+                                  "rare",
+                                  "epic",
+                                  "legendary"
+                                ]
+                              },
+                              "mainStat": {
+                                "$ref": "#/properties/inventory/items/properties/mainStat"
+                              },
+                              "substats": {
+                                "$ref": "#/properties/inventory/items/properties/substats"
+                              },
+                              "setId": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "locked": {
+                                "type": "boolean"
+                              },
+                              "innate": {
+                                "$ref": "#/properties/inventory/items/properties/innate"
+                              },
+                              "enchantedSlot": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ]
+                              },
+                              "grinds": {
+                                "$ref": "#/properties/inventory/items/properties/grinds"
+                              },
+                              "upgradeLevel": {
+                                "type": "integer"
+                              },
+                              "rollSeed": {
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "definitionId"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "materials": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "integer"
+                            }
+                          },
+                          "score": {
+                            "type": "integer"
+                          },
+                          "worldBoss": {
+                            "type": [
+                              "object",
+                              "null"
+                            ],
+                            "properties": {
+                              "activityId": {
+                                "type": "string"
+                              },
+                              "rank": {
+                                "type": "string"
+                              },
+                              "score": {
+                                "type": "integer"
+                              },
+                              "contributions": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "summonId": {
+                                      "type": "string"
+                                    },
+                                    "name": {
+                                      "type": "string"
+                                    },
+                                    "score": {
+                                      "type": "integer"
+                                    }
+                                  },
+                                  "required": [
+                                    "summonId",
+                                    "name",
+                                    "score"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              }
+                            },
+                            "required": [
+                              "activityId",
+                              "rank",
+                              "score",
+                              "contributions"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "required": [
+                          "encounterId",
+                          "name",
+                          "battle",
+                          "gold",
+                          "experiencePerParticipant",
+                          "item",
+                          "materials",
+                          "score"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "profileId"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "helper": {
+                    "type": "boolean",
+                    "default": false
+                  }
+                },
+                "required": [
+                  "seat",
+                  "name",
+                  "profile"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "roomId"
+          ],
+          "additionalProperties": false
+        },
+        "worldBossRoster": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "contentFingerprint",
+        "profileFingerprint"
+      ],
+      "additionalProperties": false
+    },
+    "lastEncounter": {
+      "$ref": "#/properties/activeEncounter/properties/coop/properties/parties/items/properties/profile/properties/lastEncounter"
+    }
+  },
+  "required": [
+    "profileId"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scrolls-and-slots.local/schemas/player-profile.schema.json",
+  "title": "player-profile",
+  "$comment": "Generated from the serialization contract by Game.Sim --export-schemas. GameContentLoader and profile validators additionally enforce cross-reference, gameplay range and migration constraints."
+}

@@ -1,0 +1,68 @@
+{
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "integer"
+    },
+    "id": {
+      "type": "string"
+    },
+    "stages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "number": {
+            "type": "integer"
+          },
+          "kind": {
+            "enum": [
+              "regular",
+              "boss"
+            ]
+          },
+          "targetSlot": {
+            "enum": [
+              "head",
+              "shoulder",
+              "chest",
+              "wrist",
+              "hands",
+              "waist",
+              "legs",
+              "feet",
+              "back",
+              "tabard",
+              "neck",
+              "ring1",
+              "ring2",
+              "trinket1",
+              "trinket2",
+              "mainHand",
+              "offHand",
+              null
+            ]
+          },
+          "waveCount": {
+            "type": "integer"
+          },
+          "enemyCountPerWave": {
+            "type": "integer"
+          },
+          "powerOffset": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "id"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scrolls-and-slots.local/schemas/stage-layout.schema.json",
+  "title": "stage-layout",
+  "$comment": "Generated from the serialization contract by Game.Sim --export-schemas. GameContentLoader and profile validators additionally enforce cross-reference, gameplay range and migration constraints."
+}

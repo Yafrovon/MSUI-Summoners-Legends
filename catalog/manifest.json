@@ -1,0 +1,1595 @@
+{
+  "assets": {
+    "included": false,
+    "output": "_work/packs",
+    "plans": "content/planning",
+    "rebuild": "tools/build-alpha.ps1"
+  },
+  "counts": {
+    "activity": 13,
+    "campaign-stage": 343,
+    "effect": 35,
+    "family": 28,
+    "item": 11498,
+    "milestone": 25,
+    "record": 916,
+    "set": 21,
+    "shop-offer": 38,
+    "skill": 560,
+    "skill-kit": 140,
+    "summon": 140,
+    "summoning-pool": 9,
+    "zone": 24
+  },
+  "features": {
+    "quests": "Narrative quests are not implemented. Campaign progression and milestones are implemented."
+  },
+  "schemaVersion": 1,
+  "sourceFingerprint": "f26fe149588bda4051a824b4da84aa276e88fd4f54925a6014a01db2631cfcea",
+  "sources": {
+    "content/families/families.json": {
+      "role": "game-definition",
+      "sha256": "7b83cc5a2b90923fc4b5347642d04f7d0882e041e49d9a5890f102ca915e1864"
+    },
+    "content/items/elwynn-northshire-items.json": {
+      "role": "game-definition",
+      "sha256": "17012834f29dc5d5dd838317e7e1cfcaa30623cca7796d86e49c59d5024212d5"
+    },
+    "content/planning/activity-regions.json": {
+      "role": "authoring-input",
+      "sha256": "0ee921a60670fe154632abef68672cac5e6e9ed986023895e3dd0e43b6dc07c7"
+    },
+    "content/planning/authoring/activity-interiors.json": {
+      "role": "authoring-input",
+      "sha256": "abfbd177472b06d09dd485ffe85909934c2f0d21e352113f44e596f20fd44b6a"
+    },
+    "content/planning/authoring/armor-displays.json": {
+      "role": "authoring-input",
+      "sha256": "ccaa328d0581cc244148547e5d55a356c6e5417d0750b3bd1c5f732c92a81fa0"
+    },
+    "content/planning/authoring/equipment-source.json": {
+      "role": "authoring-input",
+      "sha256": "ace19a1d838022ba1cd57fcdc7d009042e820454b2bec2837d54a70fe36d4f11"
+    },
+    "content/planning/authoring/northshire-seed.json": {
+      "role": "authoring-input",
+      "sha256": "1d465b31fba34ae38d49b02fd5e6aedc3cb3a6b5a9612b87918f99fe8462726f"
+    },
+    "content/planning/authoring/skill-icon-overrides.json": {
+      "role": "authoring-input",
+      "sha256": "e91aa5c6f8550990193e392dd524e5a141c7b1f5004fc64b43acd84ea53417a5"
+    },
+    "content/planning/authoring/spell-bindings.json": {
+      "role": "authoring-input",
+      "sha256": "a18f1371d92c7c65236b382760c6f193ccc5ee6fdfb01ee518ace4fc56decff5"
+    },
+    "content/planning/authoring/world-anchors.json": {
+      "role": "authoring-input",
+      "sha256": "2475f12efcd2481ed264fda203fca22966f1cdf23a00ee5664a799a5079562d4"
+    },
+    "content/planning/boss-appearances.json": {
+      "role": "authoring-input",
+      "sha256": "c088f8ba9290e6bf32b47ee6caf8d708649149235547c1def13d7f26f8629a60"
+    },
+    "content/planning/campaign-regions.json": {
+      "role": "authoring-input",
+      "sha256": "b2fab9465a047b08eecd214da3d03c655576762556802c863bfe45300c2280e4"
+    },
+    "content/planning/creature-packs.json": {
+      "role": "authoring-input",
+      "sha256": "368b071c6bfa7cbb47ade715bbd7bc7f34f13b211470c6128cdab537b07d73b3"
+    },
+    "content/planning/equipment-intent-map.json": {
+      "role": "authoring-input",
+      "sha256": "7dec174f5b7cea64114ed2fae3fb9ee098f59aafc706755a1d3dcdb1e2fc4d10"
+    },
+    "content/planning/equipment-source-exclusions.json": {
+      "role": "authoring-input",
+      "sha256": "dbf71feac73fa69a10341e4908880a3f14aee0706b21d44f262e4c0a965197b3"
+    },
+    "content/planning/family-plan.json": {
+      "role": "authoring-input",
+      "sha256": "37b41c86e1f7830414ea1f3ee4ff44afdc32a6747ffa5c1c9259d80c823a7baf"
+    },
+    "content/planning/hub-market.json": {
+      "role": "authoring-input",
+      "sha256": "d212544b1de5a1755c4638dc5c1f6cbca4b884817d44318ac6583d6aff3d2122"
+    },
+    "content/planning/semantic-kit-map.json": {
+      "role": "authoring-input",
+      "sha256": "351216262790baeb62e58f9b28177530d5b8539582d4c22aa16034c46e0b955b"
+    },
+    "content/planning/weekly-market.json": {
+      "role": "authoring-input",
+      "sha256": "4513e078bd927985365492bc262f973ddc204faf2e9ab2a54d245a0154031cea"
+    },
+    "content/references/swarfarm/2026-09-04/boss-skills/skill-1783.json": {
+      "role": "reference",
+      "sha256": "d6674821fcd73f6ad8ae9fc7f739574ae5d9b4adcacc932e46c18faec5572bc9"
+    },
+    "content/references/swarfarm/2026-09-04/boss-skills/skill-1788.json": {
+      "role": "reference",
+      "sha256": "feaa13b9df9e46b021a8861693f0758af5b2cc890873ecd538b0f03ec5bc0e71"
+    },
+    "content/references/swarfarm/2026-09-04/boss-skills/skill-1793.json": {
+      "role": "reference",
+      "sha256": "9888c247733554388b0bb9e4b65492dd49eed8b5b3d8cfb1f964e7dda7b77eda"
+    },
+    "content/references/swarfarm/2026-09-04/boss-skills/skill-1795.json": {
+      "role": "reference",
+      "sha256": "79e76ccdda5228c3003cc5519ac1ac68053ba7d7791bb05b53c5a19de91a3702"
+    },
+    "content/references/swarfarm/2026-09-04/boss-skills/skill-1800.json": {
+      "role": "reference",
+      "sha256": "f0460e75de31f2af3b000c89192f43598a1fa55b582d3aa9fe241f027da4158a"
+    },
+    "content/references/swarfarm/2026-09-04/boss-skills/skill-1804.json": {
+      "role": "reference",
+      "sha256": "19008cd35bf9b34a29ef952fce7b60452f8c9b1831c805c72e921d923df4deba"
+    },
+    "content/references/swarfarm/2026-09-04/boss-skills/skill-1862.json": {
+      "role": "reference",
+      "sha256": "bacc1fcb28af6a5dd24c37e84fb42fbc03bf5e9840bfbaa7217287118d5c9622"
+    },
+    "content/references/swarfarm/2026-09-04/boss-skills/skill-1867.json": {
+      "role": "reference",
+      "sha256": "ef7f2b0d8f5481622f8496711f5e2ab67b955b6f2de92e35d42778da9fe5fc91"
+    },
+    "content/references/swarfarm/2026-09-04/boss-skills/skill-1868.json": {
+      "role": "reference",
+      "sha256": "f360fac16835a1d10f962df1a1abc692ff6294a7a45dd27b6f413de0f604b52e"
+    },
+    "content/references/swarfarm/2026-09-04/boss-skills/skill-1904.json": {
+      "role": "reference",
+      "sha256": "f9a8c018bad747feb18e7ab033b986f38d6f6cd2c722be1ce49b788373319da4"
+    },
+    "content/references/swarfarm/2026-09-04/boss-skills/skill-1906.json": {
+      "role": "reference",
+      "sha256": "8c91a2da30b71286de6ca8c5d4f182f9eca26ef70541bfb8a8d8b6f1b587ee51"
+    },
+    "content/references/swarfarm/2026-09-04/boss-skills/skill-1910.json": {
+      "role": "reference",
+      "sha256": "04da3eb99cd941d359cc47f6f708714c89359690bff2751bfa594ba54dedb904"
+    },
+    "content/references/swarfarm/2026-09-04/boss-skills/skill-1913.json": {
+      "role": "reference",
+      "sha256": "b0c8635b46aeae9e67405b98322a2f7ec1d70c94ff10db7bca174d83dc06fa7d"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-295.json": {
+      "role": "reference",
+      "sha256": "42b7a6bbf5ef606af5c48c61f1389e3a2ab181e058009d6e47d2288a1432ae30"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-296.json": {
+      "role": "reference",
+      "sha256": "d9cfebfd931f61d4680bfca59b4d8cb74d8cd86f65b85cb178f6cd3c02716047"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-297.json": {
+      "role": "reference",
+      "sha256": "9e92d940fab8d29299e1a1b53eea60d7a0978ce242c53c00e1b0e9ba4a7f00a7"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-298.json": {
+      "role": "reference",
+      "sha256": "5386ae717524068f0895725a02bba18f1860400b6fca6c5f095f8c30c283bbf5"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-299.json": {
+      "role": "reference",
+      "sha256": "4d957462e088f2bfb1f8b78fb6140f951ccb0e9494829c5bd12a60cb70f09863"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-300.json": {
+      "role": "reference",
+      "sha256": "5bcd6591117a26f4d421c574a4fb080576ef112b0f393bbe8215a42eb84c27f2"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-301.json": {
+      "role": "reference",
+      "sha256": "fae9595d39f0e351bf86bc3c36134e0295ed01f57d785922e98b596c591adb57"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-302.json": {
+      "role": "reference",
+      "sha256": "124db966a20d06af23ad32aec2991b6cdcc6bc70931888669e14667d6ddf265e"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-303.json": {
+      "role": "reference",
+      "sha256": "50b52a5e4ad64a451fe6c878c79587eded0932d881b823253a117761c9b7b4bc"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-304.json": {
+      "role": "reference",
+      "sha256": "c23670272fa449ed37e527d7c58961dacd853b78ffc1d8bea3a9366d50049f23"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-305.json": {
+      "role": "reference",
+      "sha256": "2cdf1473b5e603edbc4ac8493bfabccc0466bd78ef94a44f6a9a0c175040b1cb"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-306.json": {
+      "role": "reference",
+      "sha256": "661c116e3d8d54f1438280c541af8e30159ff668dd70fbf03f86ba84a81fbdd4"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-307.json": {
+      "role": "reference",
+      "sha256": "071df3dee43783e9cc267393adc9315219ae6c11c94e5395aff04549d24bff03"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-308.json": {
+      "role": "reference",
+      "sha256": "0ce725b163948c68b1370393e55d3654d4bf5f043b6fd9806f3a2aad475d9d47"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-309.json": {
+      "role": "reference",
+      "sha256": "346a04984e7b58169fdac0169300eed224e6938430623e753d7999f377fef2b4"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-310.json": {
+      "role": "reference",
+      "sha256": "2e510be892221fa68f0b5c537b44737ce6ff3217a610de3ab97d3688484ddaab"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-311.json": {
+      "role": "reference",
+      "sha256": "564bf5a1b1b8904a8e524dbebbcdf36ccd5c37f6f31730b1dc4a6d8631ac5920"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-312.json": {
+      "role": "reference",
+      "sha256": "412d5586904ff43191e0bc7d9cf2ecf7260f62f2e7d36d501bf44eb4a20709e3"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-313.json": {
+      "role": "reference",
+      "sha256": "be97b16872a76da8b2fcd43dd7acf32b7dfee8f81e51c901bafb72337d0bc38a"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-314.json": {
+      "role": "reference",
+      "sha256": "cfc805c4b97b0df458f70b694af2ded7af49d903798c3b57b894d467d62a9e7d"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-315.json": {
+      "role": "reference",
+      "sha256": "33a401f0e4bffccf987dfcad8b184e2596748536ea637418287d08e46ef20fa7"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-316.json": {
+      "role": "reference",
+      "sha256": "f69a0f774178048e61306b91499067720e1c273b085796fa14cfa3a9a693b1b2"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-317.json": {
+      "role": "reference",
+      "sha256": "4ca678dd2a257a1a0e22e5c25849d3d7a202a2873e22e003e13e5026cd8fddc4"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-318.json": {
+      "role": "reference",
+      "sha256": "3126892015f23eaf30df305799f3b3c6db21a243b3cf18f24910d2a2a397972b"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-319.json": {
+      "role": "reference",
+      "sha256": "ece19e5e41e893e11b428ac471768dccc70b84779b7ea710c0abba3d639d5a41"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-320.json": {
+      "role": "reference",
+      "sha256": "ef1a140d98384a10137a0ed8158d79902a450414578f4582a9f612cf87e33fa0"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-321.json": {
+      "role": "reference",
+      "sha256": "748f60ef823ad876c2e73b4bb180b538839cbee74b2fb8eb58f18608f98a4c05"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-322.json": {
+      "role": "reference",
+      "sha256": "1a62e88d4b88ed79a4f80240d96269984b77320deb393ac3689f995eb4aa8204"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-323.json": {
+      "role": "reference",
+      "sha256": "cb2663abe2bea1573d59dc5d20ff8d197bd8571cb9cedeb5eeb04e4f6ab08ab0"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-324.json": {
+      "role": "reference",
+      "sha256": "0e55fa85764c5dd1f5769fd42c83f3d27cdf1c3c21a0083121a0468dd002c650"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-325.json": {
+      "role": "reference",
+      "sha256": "c94dbd2e136a61b38809feeaae1e2f74fbae397df9d392b93fdb9fda06595ddf"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-326.json": {
+      "role": "reference",
+      "sha256": "403cd8d62bff6748dd9af4385e065f45af91bebdaeacfef271fde009dadb4a6a"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-327.json": {
+      "role": "reference",
+      "sha256": "dfa321841582c0ce375eb91dc1b508fe2af4f2d2e2afc90f887da6cbfa12c9c4"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-328.json": {
+      "role": "reference",
+      "sha256": "ed038f3b6c52142525cab39700255fa5fe6eee4fc2826150239f00c383850a98"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-329.json": {
+      "role": "reference",
+      "sha256": "44c4aca99bf525631eaa85b1087013741112830870d586cd23122b4dea4c8e60"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-330.json": {
+      "role": "reference",
+      "sha256": "99a0e41f99aca63633a7f85b215f3f8665be0290f8789f67ec8d4e5b17e29cce"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-331.json": {
+      "role": "reference",
+      "sha256": "d9878e30c6df7875a7926f1b5ec210037a59c74eed0c24ab0707c8a435baf679"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-332.json": {
+      "role": "reference",
+      "sha256": "22fd2a820936c38a9d41ef66934955e1abda559ae4d1a11e3cf36795f7c2a9df"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-333.json": {
+      "role": "reference",
+      "sha256": "b83df7333c2c0d6045c54543009fa17318e065e123836ae96c9f03e62487de4e"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-334.json": {
+      "role": "reference",
+      "sha256": "7e4053fc42219196b2aaabea564963581234aefcf4cea5b41663e536dc067c61"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-335.json": {
+      "role": "reference",
+      "sha256": "3171b632fb23836256baea0afd17de1c044213a834a99187aae2a0bc6a978690"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-336.json": {
+      "role": "reference",
+      "sha256": "897e20963b8a3eabb25e0cf787e0afcf48e1ce4505f83b579f8d95a4c474e45a"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-337.json": {
+      "role": "reference",
+      "sha256": "c4b4b1fa03823ad3b866636c2cdd0020f6bc3d65663fa4e1fbd471433102f456"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-338.json": {
+      "role": "reference",
+      "sha256": "a9f8a64e019a3d9f36301ba2938b88ee40c03d825acc5743918cb86c634c1fbb"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-339.json": {
+      "role": "reference",
+      "sha256": "a331f77993cea044ed4107cb546aeeaed9292f5076dbe37d7c2e5116d5f22c28"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-340.json": {
+      "role": "reference",
+      "sha256": "0127f2d3f42722b4a4de7e8b2f7a33788a578eb162dcc5e98547069f0b04d73d"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-341.json": {
+      "role": "reference",
+      "sha256": "94a995b1f670a43059516af2497dd30a9e51821bc30e0afd99912a1641bd9b20"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-342.json": {
+      "role": "reference",
+      "sha256": "fbd9ab7bed44bc087bb569fc110bc9a8390e1685009e034bdd8819683292cf11"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-343.json": {
+      "role": "reference",
+      "sha256": "a41098a2ce36798cb03c9d5f1f63687e1840d207225be796de2ee178e298d378"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-344.json": {
+      "role": "reference",
+      "sha256": "967a844645c3b78cedba05a815f8493aaedbeaa9adf9efeb116ce47717754dfd"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-345.json": {
+      "role": "reference",
+      "sha256": "7c486b75975e3a556f5ba4a7e6fb1e6624ff0cddfa437310238e5ee5a091632d"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-346.json": {
+      "role": "reference",
+      "sha256": "96bf3788d5bc37eb460dc61fd0b107b1df4115cc06e47ca7a8c8f3f9bad0260e"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-347.json": {
+      "role": "reference",
+      "sha256": "e1fbd898cb246f27f81f0bcc2de3091aa2b39c14e8db8e679a8eda1c9a54d455"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-348.json": {
+      "role": "reference",
+      "sha256": "3354827f88a9dc4bf2db0ed7ea34c7a218f5665e2b420e137d91d15009073651"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-349.json": {
+      "role": "reference",
+      "sha256": "0f3dcb09c44ff083d8fd901286b58dade654277153284ddc163a364ee6f727e0"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-350.json": {
+      "role": "reference",
+      "sha256": "5dfb5668fb11934a876b280f898463054117081f752eb0cef62d6a02f67f7bad"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-351.json": {
+      "role": "reference",
+      "sha256": "3733a31522717ac701b43ad185189a90527c5e25a0c500ed19574c62fc2ae785"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-352.json": {
+      "role": "reference",
+      "sha256": "fece90668ead230b41e897f5f233942153c29bc5cdacdb50e56f97495f2e2869"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-353.json": {
+      "role": "reference",
+      "sha256": "98d5f3f1214ad3e5b98b5e05c255be0bab489970ff4d830bcd495f9492eb78ae"
+    },
+    "content/references/swarfarm/2026-09-04/essences/levels-354.json": {
+      "role": "reference",
+      "sha256": "5cda1717486cea2db28ce74c3375d19a605d25cd2847717d08104857634b5119"
+    },
+    "content/references/swarfarm/2026-09-04/essences/manifest.json": {
+      "role": "reference",
+      "sha256": "05033da37ea7d1737b347311e3ed72a8e029c9a90b7c58009a290f9f95f1005d"
+    },
+    "content/references/swarfarm/2026-09-04/essences/monsters-1096.json": {
+      "role": "reference",
+      "sha256": "acb7b53abb599bbcd832247e0408277f72c4c71f79ce04f0c318c2c03dce80de"
+    },
+    "content/references/swarfarm/2026-09-04/essences/monsters-1097.json": {
+      "role": "reference",
+      "sha256": "a47c2a3af599207c0c07d07fe959aa9a7fb2a36327c34654368908b12aecb57a"
+    },
+    "content/references/swarfarm/2026-09-04/essences/monsters-1098.json": {
+      "role": "reference",
+      "sha256": "dd4475783e7056155e70fca077974a69396ea8b42bb2dd7bd26ba2c2db97d256"
+    },
+    "content/references/swarfarm/2026-09-04/essences/monsters-1099.json": {
+      "role": "reference",
+      "sha256": "7e8f7ebde6baa97419efcd0abd0c303b147adababfe076ba1335c772a0dce577"
+    },
+    "content/references/swarfarm/2026-09-04/essences/monsters-1100.json": {
+      "role": "reference",
+      "sha256": "84e90fb3bd5c9a1e7147322a88237772ef343e3a526e740cd4de2023cc6a6628"
+    },
+    "content/references/swarfarm/2026-09-04/essences/monsters-1139.json": {
+      "role": "reference",
+      "sha256": "8199a24f0e31ec2646d2648e0d08abef3adf5d3232d97c210a02b387ba479687"
+    },
+    "content/references/swarfarm/2026-09-04/essences/monsters-1413.json": {
+      "role": "reference",
+      "sha256": "bf81e33797c0b639d89ac03dc5e35d098b1e97ba6df06ef07ce283492dc345b3"
+    },
+    "content/references/swarfarm/2026-09-04/essences/monsters-1424.json": {
+      "role": "reference",
+      "sha256": "9f53caccd9057905ecf574008ee24b82c6dc8554d17981460cc836f5017308a9"
+    },
+    "content/references/swarfarm/2026-09-04/essences/monsters-1431.json": {
+      "role": "reference",
+      "sha256": "4bb4f0d9bba697611600d318bb3544e1d28af4c0df48adf3d4c5800c3ca04e65"
+    },
+    "content/references/swarfarm/2026-09-04/essences/monsters-1438.json": {
+      "role": "reference",
+      "sha256": "455457be2b48316892f7c04b076518498efeb2d7b6c4f1411932f626d6e093c0"
+    },
+    "content/references/swarfarm/2026-09-04/essences/monsters-1452.json": {
+      "role": "reference",
+      "sha256": "8ada624f5edae9dba9133441c3240824e426e607366aa411a67ce3163cb3733b"
+    },
+    "content/references/swarfarm/2026-09-04/essences/monsters-1453.json": {
+      "role": "reference",
+      "sha256": "50ce132efd6427b041be5fe637ecf8efddf72641cf622a479ab8295ad4e8dc51"
+    },
+    "content/references/swarfarm/2026-09-04/essences/monsters-1462.json": {
+      "role": "reference",
+      "sha256": "0ece09bdeaf7053d347dad48b1250f29ed378791218df4a88f8391e68b9110a5"
+    },
+    "content/references/swarfarm/2026-09-04/essences/monsters-1463.json": {
+      "role": "reference",
+      "sha256": "f68435ce658d0ba0332bb9d6d75538b62b701a057987920102dda1e805ceab7a"
+    },
+    "content/references/swarfarm/2026-09-04/essences/monsters-1464.json": {
+      "role": "reference",
+      "sha256": "6e1761de3b424c1be381160eb79935c7c244c6c00fa1b4249e51d76737ce22c9"
+    },
+    "content/references/swarfarm/2026-09-04/essences/monsters-1466.json": {
+      "role": "reference",
+      "sha256": "d9ffefd8fd1c0cdb6795fc7fffabba0e80e869f22eee92b2c7597dfa918b9b38"
+    },
+    "content/references/swarfarm/2026-09-04/essences/monsters-1491.json": {
+      "role": "reference",
+      "sha256": "d0b3db28fadc0f8e4cb73c34a2cbf075439175814d229311097a2b420bd71783"
+    },
+    "content/references/swarfarm/2026-09-04/essences/monsters-1557.json": {
+      "role": "reference",
+      "sha256": "01e69e0c4f705c6824b660e333700c798e7f7389ce6e31a7f4639070923f3e68"
+    },
+    "content/references/swarfarm/2026-09-04/essences/monsters-1558.json": {
+      "role": "reference",
+      "sha256": "3503153200839e36b7ca6c41e050e589ac140479521f3ac4de453163632b8574"
+    },
+    "content/references/swarfarm/2026-09-04/essences/monsters-1559.json": {
+      "role": "reference",
+      "sha256": "5780266547b3c6dd033c2b3de2a27a7b788ef76c87d11a81d98e9f13eb0bffa1"
+    },
+    "content/references/swarfarm/2026-09-04/essences/monsters-1560.json": {
+      "role": "reference",
+      "sha256": "698511f5cdf081d8bde3aa9bc6e0716e89340439165527e2c37e193a2bcc8ab6"
+    },
+    "content/references/swarfarm/2026-09-04/essences/monsters-1561.json": {
+      "role": "reference",
+      "sha256": "9ee9d7558d9f4e7315dff8f9ff557aca05c67ce7029646da1365a2f7ace88f06"
+    },
+    "content/references/swarfarm/2026-09-04/essences/monsters-1562.json": {
+      "role": "reference",
+      "sha256": "2f2d85c36115bb64a9a3f20e1e9d7bfca11fa34c8161badce9c2f0046a732ff8"
+    },
+    "content/references/swarfarm/2026-09-04/essences/monsters-1563.json": {
+      "role": "reference",
+      "sha256": "3995761e4c43cbf41360ae00a0a251ac44da76c38c23dc5d1f6df53453f1ac87"
+    },
+    "content/references/swarfarm/2026-09-04/essences/monsters-1564.json": {
+      "role": "reference",
+      "sha256": "638e8a6a8b46e6441618a3f46fd71966733a320f36059a08418f64b2a19a6b16"
+    },
+    "content/references/swarfarm/2026-09-04/essences/monsters-1565.json": {
+      "role": "reference",
+      "sha256": "3a78b72674b5542397f51532d9f8ddb66358031ff53eb5af805a8753a62c72d8"
+    },
+    "content/references/swarfarm/2026-09-04/essences/monsters-1566.json": {
+      "role": "reference",
+      "sha256": "0244f756b09bcc99e3a82dfd8028ab32bc852e7ac5e8dad2c1e3172cccfc8c08"
+    },
+    "content/references/swarfarm/2026-09-04/essences/monsters-185.json": {
+      "role": "reference",
+      "sha256": "5c445f50279c6916396887a5ef96d7fe325bc3b95e47e8c365acc8bbee0dfeaa"
+    },
+    "content/references/swarfarm/2026-09-04/essences/monsters-313.json": {
+      "role": "reference",
+      "sha256": "4b4443c4164c35487780415207ace5499624d25e4a798759d254a4d88f95ae37"
+    },
+    "content/references/swarfarm/2026-09-04/essences/monsters-365.json": {
+      "role": "reference",
+      "sha256": "fdd74000e14dbe8343ebbaa1a146a6ef9aa4de32f423fbdc694f7be024d774d1"
+    },
+    "content/references/swarfarm/2026-09-04/essences/monsters-421.json": {
+      "role": "reference",
+      "sha256": "38520e6eb34c7cdf970bc1fade770a036ac87fb6cb9d0d13473cc9f007b69862"
+    },
+    "content/references/swarfarm/2026-09-04/essences/monsters-477.json": {
+      "role": "reference",
+      "sha256": "9acc322095c2ecd1f0d4b11ac380468655d62a619626ce85f2ec10547b359617"
+    },
+    "content/references/swarfarm/2026-09-04/essences/skills-1478.json": {
+      "role": "reference",
+      "sha256": "c5ddb181213ab9abe3186c29739c631f4309ca4c90fb4efc24811d5a3815de12"
+    },
+    "content/references/swarfarm/2026-09-04/essences/skills-1479.json": {
+      "role": "reference",
+      "sha256": "aa1fdf109506bb0fdd66d20585a24dcccf6a5388d571a86275b4adc7b86bcf39"
+    },
+    "content/references/swarfarm/2026-09-04/essences/skills-1772.json": {
+      "role": "reference",
+      "sha256": "8512e9bf0268501285074ff8b3efda48097ca8b46ae2e5a3208e059ff887c787"
+    },
+    "content/references/swarfarm/2026-09-04/essences/skills-1773.json": {
+      "role": "reference",
+      "sha256": "56bdf0b16cf0e1fa7ef845aeb70b1e0c6e7971856b4f5ba365d73071ffdd418e"
+    },
+    "content/references/swarfarm/2026-09-04/essences/skills-1774.json": {
+      "role": "reference",
+      "sha256": "86acafc59349c16f74445657e7b0e0fd3abf1026315cf0c8a555a072416953c8"
+    },
+    "content/references/swarfarm/2026-09-04/essences/skills-1775.json": {
+      "role": "reference",
+      "sha256": "cc197ce636dce13569f2beab04d46bbb6873010d8299288561d6e1aedb438cac"
+    },
+    "content/references/swarfarm/2026-09-04/essences/skills-1776.json": {
+      "role": "reference",
+      "sha256": "1c8d721f6bf7b2e8adb79717a830a78795f9e85975df43e1675ad6af00b0383e"
+    },
+    "content/references/swarfarm/2026-09-04/essences/skills-1777.json": {
+      "role": "reference",
+      "sha256": "41908067ac788425cb3872f4f19510df57e715b675f9351b727d516ca831d2e5"
+    },
+    "content/references/swarfarm/2026-09-04/essences/skills-1778.json": {
+      "role": "reference",
+      "sha256": "a00e33fcc40edf9efb8536e8f43395e0980a41aabc18695cc6b7ce4b29ca9c86"
+    },
+    "content/references/swarfarm/2026-09-04/essences/skills-1779.json": {
+      "role": "reference",
+      "sha256": "5ae2de5d841b7f930024a29121dc741f379d05e3f17d39cfd01aaa16af22783c"
+    },
+    "content/references/swarfarm/2026-09-04/essences/skills-1780.json": {
+      "role": "reference",
+      "sha256": "ee9cf027b10719977309f7bd6caa82e6d4be334e81c4bff22bb8dca00858224f"
+    },
+    "content/references/swarfarm/2026-09-04/essences/skills-1781.json": {
+      "role": "reference",
+      "sha256": "b42c2d6976a37beabb96842778e144ab1e40c69e2d5dfeca7a1d75ee9eab0688"
+    },
+    "content/references/swarfarm/2026-09-04/essences/skills-1782.json": {
+      "role": "reference",
+      "sha256": "2347ba8d5d72fd42f436050ee90100f0eb99326686fe6e86b42a159c9bd46777"
+    },
+    "content/references/swarfarm/2026-09-04/essences/skills-1899.json": {
+      "role": "reference",
+      "sha256": "40d7927c4e52042a4b3effc122cc37bf32214e8e52f96c39d37a4b243266d6ae"
+    },
+    "content/references/swarfarm/2026-09-04/essences/skills-1901.json": {
+      "role": "reference",
+      "sha256": "9b7c24626f10f1a5da966d2e89410cca6745b6370b12a9abacf71cab8ae577b6"
+    },
+    "content/references/swarfarm/2026-09-04/essences/skills-1903.json": {
+      "role": "reference",
+      "sha256": "95cf506dc2805b9b28893310f70a0ca243af7ac48efede406cbe9f9afbde81f8"
+    },
+    "content/references/swarfarm/2026-09-04/essences/skills-1905.json": {
+      "role": "reference",
+      "sha256": "0deb3da070b1c0ee15ff89633c17cd8fc03acff1c11f7e3a60436d12f150a96a"
+    },
+    "content/references/swarfarm/2026-09-04/essences/skills-1908.json": {
+      "role": "reference",
+      "sha256": "81ff8c2bd25b476e420f9cf56faa10ceafc0160026dc57f7bdb9ffe82b9cf37e"
+    },
+    "content/references/swarfarm/2026-09-04/essences/skills-1909.json": {
+      "role": "reference",
+      "sha256": "d53076c49cc84785ad12af6ffccbd5e203f46ae6799461b6cc4ed0ab6b8f7268"
+    },
+    "content/references/swarfarm/2026-09-04/essences/skills-1910.json": {
+      "role": "reference",
+      "sha256": "04da3eb99cd941d359cc47f6f708714c89359690bff2751bfa594ba54dedb904"
+    },
+    "content/references/swarfarm/2026-09-04/essences/skills-1911.json": {
+      "role": "reference",
+      "sha256": "bc4b90124626c4815b0c57721f9931f1a54ffca321de7c19f750fa8b02470cff"
+    },
+    "content/references/swarfarm/2026-09-04/essences/skills-1912.json": {
+      "role": "reference",
+      "sha256": "77fcdc465b7be30bfc473dfdf59bea508352c0e494c75fb493de3a9b39a5136b"
+    },
+    "content/references/swarfarm/2026-09-04/essences/skills-1913.json": {
+      "role": "reference",
+      "sha256": "b0c8635b46aeae9e67405b98322a2f7ec1d70c94ff10db7bca174d83dc06fa7d"
+    },
+    "content/references/swarfarm/2026-09-04/essences/skills-2598.json": {
+      "role": "reference",
+      "sha256": "4dfb63eb196ae21c3cd18d5fcffc06a898ffa07a4e95f43148e34e2df87a2c2d"
+    },
+    "content/references/swarfarm/2026-09-04/essences/skills-2599.json": {
+      "role": "reference",
+      "sha256": "b1ab7bbbdd6c4259ea838d25fc5de3bde2a54ffd603a229a9cf08c4fb3cc950b"
+    },
+    "content/references/swarfarm/2026-09-04/essences/skills-2600.json": {
+      "role": "reference",
+      "sha256": "d9350f9c63257f43aa0e55d87115591872bb12e7fa9ecf8ca91c0c3411182fde"
+    },
+    "content/references/swarfarm/2026-09-04/essences/skills-2601.json": {
+      "role": "reference",
+      "sha256": "b0b3fb7edbce3a65fdae787f09987cdbed70f0984a9ac337de2bbd7109cf0704"
+    },
+    "content/references/swarfarm/2026-09-04/essences/skills-2602.json": {
+      "role": "reference",
+      "sha256": "93df700bb222f1ae7dff0b2775f55741f7eb375b3b23f6ad5cb652cbfcf586cb"
+    },
+    "content/references/swarfarm/2026-09-04/essences/skills-2603.json": {
+      "role": "reference",
+      "sha256": "257f5ce3540ff487eaab74142ae31730fae89d97e626dee540f0b0e7a85bc86f"
+    },
+    "content/references/swarfarm/2026-09-04/essences/skills-2604.json": {
+      "role": "reference",
+      "sha256": "aa71a4a275c7cc761a000d2a83ed1975a9ae0efe6bad6c67b0f2dae59ef3bc58"
+    },
+    "content/references/swarfarm/2026-09-04/essences/skills-2605.json": {
+      "role": "reference",
+      "sha256": "850538c78a30cd0a06e2bdd4d14af47561fa658a474e3791c47685d84e09c013"
+    },
+    "content/references/swarfarm/2026-09-04/essences/skills-2606.json": {
+      "role": "reference",
+      "sha256": "871a75ef22b8f9fd89f9abbd018ec17e7b63bc3055a96d60e78a28771618408f"
+    },
+    "content/references/swarfarm/2026-09-04/essences/skills-2607.json": {
+      "role": "reference",
+      "sha256": "e9717947a4ce39c3ce82396e857364fde6c33923f06efc8532426694f47ae247"
+    },
+    "content/references/swarfarm/2026-09-04/essences/skills-393.json": {
+      "role": "reference",
+      "sha256": "9f4c4f7f447af0597eda9cc27297abe19ad902a4e124fcfa0674a7853c5b1484"
+    },
+    "content/references/swarfarm/2026-09-04/essences/skills-394.json": {
+      "role": "reference",
+      "sha256": "9dae65157385f6bc5a48278e6c300e0e9e3a89b01ff5f922e89f9acf7184cdb6"
+    },
+    "content/references/swarfarm/2026-09-04/essences/skills-395.json": {
+      "role": "reference",
+      "sha256": "530d3545577c11fde667091dfd2e01d47755749f2e80672fada6fcbd5daf6f27"
+    },
+    "content/references/swarfarm/2026-09-04/essences/skills-396.json": {
+      "role": "reference",
+      "sha256": "e126a73727fff66ec32cd14cb257ad912a1afabae7688d60de4baac4e5faa53e"
+    },
+    "content/references/swarfarm/2026-09-04/essences/skills-397.json": {
+      "role": "reference",
+      "sha256": "7a4b8bf6d7bddfaa0b8edca653a443ebfb112d50579f04986b3093befd85d79d"
+    },
+    "content/references/swarfarm/2026-09-04/essences/skills-398.json": {
+      "role": "reference",
+      "sha256": "bee1f84a1671b91996ec7eb957a92bfa5500cdd5652c5b742efb174a54888e0e"
+    },
+    "content/references/swarfarm/2026-09-04/essences/skills-399.json": {
+      "role": "reference",
+      "sha256": "b26d320ebc24cf757eea797f1ee3aa1790da446bf75ccc7b95f48312b64f7800"
+    },
+    "content/references/swarfarm/2026-09-04/essences/skills-400.json": {
+      "role": "reference",
+      "sha256": "65823a384e6cf27bf4fe0ea952623821291af6b6c2351477888cee6bb46544d8"
+    },
+    "content/references/swarfarm/2026-09-04/essences/skills-401.json": {
+      "role": "reference",
+      "sha256": "26c787cf8741cfc22ae18984d340cc4e50e6134fb0995ee2d8af2b010122a22b"
+    },
+    "content/references/swarfarm/2026-09-04/essences/skills-404.json": {
+      "role": "reference",
+      "sha256": "69fa95071e84bb1164d5ed1b9b0ad38fa095165cbae7c035c502dc26e39304d5"
+    },
+    "content/references/swarfarm/2026-09-04/essences/skills-405.json": {
+      "role": "reference",
+      "sha256": "484a2e3ad87f1722f6dc5a6099d8fb339f71e2583a0761ac0ababde0bf61b215"
+    },
+    "content/references/swarfarm/2026-09-04/level-355.json": {
+      "role": "reference",
+      "sha256": "6663388d165d3fa9f459cd7f5a59d62066a4e8b1871e004f7b590a660539cc2f"
+    },
+    "content/references/swarfarm/2026-09-04/level-356.json": {
+      "role": "reference",
+      "sha256": "7e0e6c90b3fe90821b7e0e0b9329f1b9c5e65eb0a8360657563d8b7295d53f1f"
+    },
+    "content/references/swarfarm/2026-09-04/level-357.json": {
+      "role": "reference",
+      "sha256": "899e2ef319a9925ae4e3d7f409a127286ab549c0b146aab3e0578a0b840fad4f"
+    },
+    "content/references/swarfarm/2026-09-04/level-358.json": {
+      "role": "reference",
+      "sha256": "736b303958d95438c2dde75b1a66fb8ef9e9ff42f194fe838a48cee9edfa6dae"
+    },
+    "content/references/swarfarm/2026-09-04/level-359.json": {
+      "role": "reference",
+      "sha256": "63805c6b74f2a3c62c103905a737f0f8b617cbeead3d73a2b32ce7f9cf3c9855"
+    },
+    "content/references/swarfarm/2026-09-04/level-360.json": {
+      "role": "reference",
+      "sha256": "706042d54fb7d518f2cdc634a766e2c9235de58c9d3e4c706ded241da7d9a6ab"
+    },
+    "content/references/swarfarm/2026-09-04/level-361.json": {
+      "role": "reference",
+      "sha256": "55390e55b9a4448e8587de4121f2bef3fb92a159569e85a9d878a6fbe1d1eba5"
+    },
+    "content/references/swarfarm/2026-09-04/level-362.json": {
+      "role": "reference",
+      "sha256": "25d2f83ad4a1958ec24e0613ad2508d437f79abcd8087227c433edfa1f110790"
+    },
+    "content/references/swarfarm/2026-09-04/level-363.json": {
+      "role": "reference",
+      "sha256": "97fc97335636b8d7a7f63631812ed82622faf5f72ee6b6dd45026f857cf68799"
+    },
+    "content/references/swarfarm/2026-09-04/level-364.json": {
+      "role": "reference",
+      "sha256": "7363f13e1d4d61abebb08859cba60aed2502fd1aad9409353195b139b873609c"
+    },
+    "content/references/swarfarm/2026-09-04/level-365.json": {
+      "role": "reference",
+      "sha256": "c7df317f6d07b9962a3de0ab9471136cb0feabdd55ac6f15ebfd8e2d92da4676"
+    },
+    "content/references/swarfarm/2026-09-04/level-366.json": {
+      "role": "reference",
+      "sha256": "fed574e074a028730463ce874554c648fc7db3f4ac74e6e246c08ab5c875565a"
+    },
+    "content/references/swarfarm/2026-09-04/level-367.json": {
+      "role": "reference",
+      "sha256": "e2b756fd9dc0c5e6fc9947e13662ca53f6cc1a69f5554af111ad822cdc0c0b0a"
+    },
+    "content/references/swarfarm/2026-09-04/level-368.json": {
+      "role": "reference",
+      "sha256": "fb17f47486840f69c0283eb9eae382c7f8778c7df56fd7f448caf6107967d5e5"
+    },
+    "content/references/swarfarm/2026-09-04/level-369.json": {
+      "role": "reference",
+      "sha256": "07a037ff87f99a940d5436a86ecf8ce38cb7a368734d389f379a97b166bc4cda"
+    },
+    "content/references/swarfarm/2026-09-04/level-370.json": {
+      "role": "reference",
+      "sha256": "598da01d765cd05c6bfc0662337cc1136e051b632ae671ae53e3eec11c4a9006"
+    },
+    "content/references/swarfarm/2026-09-04/level-371.json": {
+      "role": "reference",
+      "sha256": "3d89d63ee92f37f613bddeca43baa5fb634d8146053fa5c3b506c9c96fee3923"
+    },
+    "content/references/swarfarm/2026-09-04/level-372.json": {
+      "role": "reference",
+      "sha256": "932a06e925a1762be5b4fa3288e5fa29584b9f4dc5e96fcb362a540551fc7cb6"
+    },
+    "content/references/swarfarm/2026-09-04/level-373.json": {
+      "role": "reference",
+      "sha256": "5c0d0a80d54fce3a731023fda2b9f3079346b9cffcdb300c4c88359d1402b81c"
+    },
+    "content/references/swarfarm/2026-09-04/level-374.json": {
+      "role": "reference",
+      "sha256": "2ca4720ced1f7630fd1fa1bc04af1d4ddb6d9b2228b9bdbf0462cdcbfccd2af7"
+    },
+    "content/references/swarfarm/2026-09-04/level-375.json": {
+      "role": "reference",
+      "sha256": "dd29fe6457b0d08d84d29239da038dc3a1adbaa42f9e22a8d449c68e9b92eac7"
+    },
+    "content/references/swarfarm/2026-09-04/level-376.json": {
+      "role": "reference",
+      "sha256": "d53c3677c98f50b3a2156fa7f24bc065c8273777972a2ddaa8963c8383bcad2d"
+    },
+    "content/references/swarfarm/2026-09-04/level-377.json": {
+      "role": "reference",
+      "sha256": "d76bb143f1e45b8729a860a19f02a2f30dee0baf535757fbde12d739cad133a1"
+    },
+    "content/references/swarfarm/2026-09-04/level-378.json": {
+      "role": "reference",
+      "sha256": "9a17eb6dd93357d2849ca165bbae0ed35f858acb418b04418c4c1a695e5055f3"
+    },
+    "content/references/swarfarm/2026-09-04/level-379.json": {
+      "role": "reference",
+      "sha256": "d007fd0deb9c148f6c820473f99ed7845f462493dc3e62499bc3538e80a14602"
+    },
+    "content/references/swarfarm/2026-09-04/level-380.json": {
+      "role": "reference",
+      "sha256": "9fd047e0556c3e05c42cb36346d32780ee61ecfb912294b12ab4a9c0406b3d4c"
+    },
+    "content/references/swarfarm/2026-09-04/level-381.json": {
+      "role": "reference",
+      "sha256": "30f57b6ec775f3c5263a5930f8596fe2bac900b87778bd5bf73978b814f8b5bb"
+    },
+    "content/references/swarfarm/2026-09-04/level-382.json": {
+      "role": "reference",
+      "sha256": "1c8a9b85326e9e896d771d534ff2b84377c1c405f35c5913aebd46729ee461e4"
+    },
+    "content/references/swarfarm/2026-09-04/level-383.json": {
+      "role": "reference",
+      "sha256": "735d22980bb077736e77a24d47e92f635e802a169cb363d8a741bcbf4a2e6e02"
+    },
+    "content/references/swarfarm/2026-09-04/level-384.json": {
+      "role": "reference",
+      "sha256": "b62a33415339df6d8483e3968b8f1c3ea632cbb4f563f9dc52ffaf90c4d57b1e"
+    },
+    "content/references/swarfarm/2026-09-04/manifest.json": {
+      "role": "reference",
+      "sha256": "405e18367aca916af84a8734b7ee34f5653a3babd3e3a72184d46045f506ab22"
+    },
+    "content/references/swarfarm/2026-09-04/monster-1101.json": {
+      "role": "reference",
+      "sha256": "de89b81a33b56a57d7365e4e748adf9ffdb3e7758beab4fc84b624c063e0af5d"
+    },
+    "content/references/swarfarm/2026-09-04/monster-1107.json": {
+      "role": "reference",
+      "sha256": "7cea76cf7a206358077bd21cfa147797a585142c9db3d2a3c60b822e8f88fed2"
+    },
+    "content/references/swarfarm/2026-09-04/monster-1144.json": {
+      "role": "reference",
+      "sha256": "07527676d8b956c459e2d9263c61f7ff009ffdbaa73e96117b57d841cba31c19"
+    },
+    "content/references/swarfarm/2026-09-04/monster-1417.json": {
+      "role": "reference",
+      "sha256": "9ccdd56e61746c479c1a5932da08ca2e1e5cec7fe817b2ab8ba5b8721aa2e516"
+    },
+    "content/references/swarfarm/2026-09-04/monster-1420.json": {
+      "role": "reference",
+      "sha256": "397ce508f2703ee7601eb99b6d1ee90c2ce55be1a09721410ba668bd2a4cf88f"
+    },
+    "content/references/swarfarm/2026-09-04/monster-1440.json": {
+      "role": "reference",
+      "sha256": "25c051976360cc79595718b77a2da70abd8f3bb1f81be02fae19a62f37d2a8f7"
+    },
+    "content/references/swarfarm/2026-09-04/monster-1441.json": {
+      "role": "reference",
+      "sha256": "ce453bd08302e711629d9d39800aa55c44253c13b57df98c3a042ba1479bcc30"
+    },
+    "content/references/swarfarm/2026-09-04/monster-1557.json": {
+      "role": "reference",
+      "sha256": "a53709dd767b1d93a283818b300a5a6dbe4c6b485c21c9cff58c88dced3f93af"
+    },
+    "content/references/swarfarm/2026-09-04/monster-1558.json": {
+      "role": "reference",
+      "sha256": "9d8364691fbcc415b48a4832f29d05f5decc6c516281af7d1cbd44dd35872d4b"
+    },
+    "content/references/swarfarm/2026-09-04/monster-1561.json": {
+      "role": "reference",
+      "sha256": "8f6d1a6e676b00c1b5a4ac3b8988767d2afcaba76f26e55a23f97c2c55859294"
+    },
+    "content/references/swarfarm/2026-09-04/monster-1562.json": {
+      "role": "reference",
+      "sha256": "f1d86fcc6e6883da94cd7155a62479b88d5134b506718f8fa261ccdd01a8b45c"
+    },
+    "content/references/swarfarm/2026-09-04/monster-1563.json": {
+      "role": "reference",
+      "sha256": "09b052cdae3e7e6f5f02bc0df278f872df07cc5191463d511a5fe5fc03c041a5"
+    },
+    "content/references/swarfarm/2026-09-04/monster-1566.json": {
+      "role": "reference",
+      "sha256": "92501c96f7bcbb885f3dc1889fd5fbbe4219c91c4c9f470b424f2e89495d378f"
+    },
+    "content/references/swarfarm/2026-09-04/monster-274.json": {
+      "role": "reference",
+      "sha256": "04b21752322d36c36b253e14d4dd21c9ec44bf846541c135d1a1fcc57f1aa2eb"
+    },
+    "content/references/swarfarm/2026-09-04/monster-313.json": {
+      "role": "reference",
+      "sha256": "03be456f50064cc606c2625503e529ef1e8d2975b5b0f82a9b2ac4c5564a29d8"
+    },
+    "content/references/swarfarm/2026-09-04/monster-314.json": {
+      "role": "reference",
+      "sha256": "3b7b599d77293816d58c5e41406450483d64ca442ab596b43a0b55c5dac5dfeb"
+    },
+    "content/references/swarfarm/2026-09-04/monster-477.json": {
+      "role": "reference",
+      "sha256": "d1ed7ca972a4f12b3b13748f755de44ba00866f5907926c626d6c2b330d6cfdf"
+    },
+    "content/references/swarfarm/2026-09-04/monster-739.json": {
+      "role": "reference",
+      "sha256": "9ba3fcb4e32e6a3625c1861503f6dac1c7b668510dd0034a1da8aa3b5c2b97c1"
+    },
+    "content/references/swarfarm/2026-09-04/raid/level-617.json": {
+      "role": "reference",
+      "sha256": "a675c780079cafd0b201d12341cb804a2bffb675eb202b1a77c28f72f36b8782"
+    },
+    "content/references/swarfarm/2026-09-04/raid/level-618.json": {
+      "role": "reference",
+      "sha256": "e9fc184b6afa0732d87e1b1b21cb4f4f3337a80cc26ae2f0c7a061e54d677524"
+    },
+    "content/references/swarfarm/2026-09-04/raid/level-619.json": {
+      "role": "reference",
+      "sha256": "85e5da45673f27210aa70ca17c59d92f7be494491135e643f599ae9674b928c3"
+    },
+    "content/references/swarfarm/2026-09-04/raid/level-620.json": {
+      "role": "reference",
+      "sha256": "06a476c25edf67c6639cca847f653923593389e249582b650203d6aacbafc25c"
+    },
+    "content/references/swarfarm/2026-09-04/raid/level-621.json": {
+      "role": "reference",
+      "sha256": "71e98b1b8d78fc36185e32792a6c8848dd645c20d74aa7939d3c9f5ef8c13ac9"
+    },
+    "content/references/swarfarm/2026-09-04/raid/manifest.json": {
+      "role": "reference",
+      "sha256": "6b45b3af527a334e11659bf36625b7b49887bcd28ce3ff4f88a38d240a6d954a"
+    },
+    "content/references/swarfarm/2026-09-04/raid/monster-1093.json": {
+      "role": "reference",
+      "sha256": "28a0e547603e1c5a28cfe0e2e62e83eb3f82094cbb310b3a8822246074845999"
+    },
+    "content/references/swarfarm/2026-09-04/raid/monster-1094.json": {
+      "role": "reference",
+      "sha256": "002fc8ea7caaaf2cd6247918cc19cace16993b446760cac1b6889b1da3694aa4"
+    },
+    "content/references/swarfarm/2026-09-04/raid/monster-1095.json": {
+      "role": "reference",
+      "sha256": "5dfd3d87c2d8cc350dac61f9c02effd1461b5bf3761b75798b1d3d155ae232d8"
+    },
+    "content/references/swarfarm/2026-09-04/raid/skill-1889.json": {
+      "role": "reference",
+      "sha256": "a56adbfe67509d51ff69e249d01c9fac609a5ccff0731b232bb2819c34807abe"
+    },
+    "content/references/swarfarm/2026-09-04/raid/skill-1890.json": {
+      "role": "reference",
+      "sha256": "e3e14da9147e0c0848debaa401116ef7628924490e0f5de81492cad4965651fc"
+    },
+    "content/references/swarfarm/2026-09-04/raid/skill-1891.json": {
+      "role": "reference",
+      "sha256": "ff727915642af5f6f5b563df92b7b2a87696f8d6d5fe35bb35418ee706f3eb12"
+    },
+    "content/references/swarfarm/2026-09-04/raid/skill-1892.json": {
+      "role": "reference",
+      "sha256": "939ca1c8945644a7ed89ea13184a33b71920835ff158b9da7d84175b7c2187e4"
+    },
+    "content/references/swarfarm/2026-09-04/raid/skill-1893.json": {
+      "role": "reference",
+      "sha256": "271f6c43aa9d3aefe7ba64001976e8da0bc4c1aa43a9cf5bb8ee90bffb3fcefb"
+    },
+    "content/references/swarfarm/2026-09-04/raid/skill-1894.json": {
+      "role": "reference",
+      "sha256": "d268b11302542b0f5190f7c3374bdf875f4dda708cb5dafd9234a48f40e34a2b"
+    },
+    "content/references/swarfarm/2026-09-04/raid/skill-1895.json": {
+      "role": "reference",
+      "sha256": "57d6cb2f91a93812c87419dedfc9f579e12f37db03769486efd80f1144d66936"
+    },
+    "content/references/swarfarm/2026-09-04/raid/skill-1896.json": {
+      "role": "reference",
+      "sha256": "97073b6e9114634f8f0da279be0415873360ad09b577f0de2969c03e6565e64e"
+    },
+    "content/references/swarfarm/2026-09-04/raid/skill-1897.json": {
+      "role": "reference",
+      "sha256": "c212f976333e763b1c971952c262f058cc81f6dd228b864826bbd9fb82ef203a"
+    },
+    "content/references/swarfarm/2026-09-04/raid/skill-1898.json": {
+      "role": "reference",
+      "sha256": "06273cf031e698a9899163c2101c917400fc1720f2eb2234c2cc58cbf75a46b3"
+    },
+    "content/references/swarfarm/2026-09-04/staples/belladeon-search.json": {
+      "role": "reference",
+      "sha256": "ef6736a8bb34b46a19d2dfdc552d00d4ad2a93c5e5821c63849d73c0d34b50fd"
+    },
+    "content/references/swarfarm/2026-09-04/staples/bernard-search.json": {
+      "role": "reference",
+      "sha256": "45b2a4d4349c17e22ff4ce32837ce753f3e73d3939d51d35666a5506540dc667"
+    },
+    "content/references/swarfarm/2026-09-04/staples/konamiya-search.json": {
+      "role": "reference",
+      "sha256": "baee6db8ec6539fd140cce714a86e258e20742be6222f67a2ae8a0454f04954c"
+    },
+    "content/references/swarfarm/2026-09-04/staples/lapis-search.json": {
+      "role": "reference",
+      "sha256": "7e32c2de31a59d36659139412f0add192ac3cd63210cf5c9eb5dab07905185bf"
+    },
+    "content/references/swarfarm/2026-09-04/staples/manifest.json": {
+      "role": "reference",
+      "sha256": "c7c4a6033e8f566090407d22bfadab5a2d994fd366c6e2a60b417d111cfd2124"
+    },
+    "content/references/swarfarm/2026-09-04/staples/monster-105.json": {
+      "role": "reference",
+      "sha256": "8fa478c4e876066653f2a2987e0196a60b8daae6b89ba790f12149bb9de97f59"
+    },
+    "content/references/swarfarm/2026-09-04/staples/monster-106.json": {
+      "role": "reference",
+      "sha256": "16be9794588ecf58f2e3a810813b16329254c06e3edf38d69f661fd9d11ff55f"
+    },
+    "content/references/swarfarm/2026-09-04/staples/monster-367.json": {
+      "role": "reference",
+      "sha256": "9eebc90e2ef7115dc4b4fd5754a689949684878a9d6acc51bf5394f0d1e9808a"
+    },
+    "content/references/swarfarm/2026-09-04/staples/monster-368.json": {
+      "role": "reference",
+      "sha256": "a2f9166e43d44baeda0f41154b0a198558eaf7fb0a97699a8d9298e8acb4aea8"
+    },
+    "content/references/swarfarm/2026-09-04/staples/monster-437.json": {
+      "role": "reference",
+      "sha256": "724392f3b03b6022d3fad90caf52cfd6102433fe63edb32777085bcfa90d6daf"
+    },
+    "content/references/swarfarm/2026-09-04/staples/monster-438.json": {
+      "role": "reference",
+      "sha256": "c1336cbe227f5098d1c48e38388f3b4fc5a2f6731a63793d8e8be428defd5208"
+    },
+    "content/references/swarfarm/2026-09-04/staples/monster-55.json": {
+      "role": "reference",
+      "sha256": "420df7583b7bd99d0abd98e8768fd9274a9d9c5733d610d1f41971f1ee655f92"
+    },
+    "content/references/swarfarm/2026-09-04/staples/monster-56.json": {
+      "role": "reference",
+      "sha256": "1232a067af598bbe54c736001edd6a067a740d71705db883581aa567611a684b"
+    },
+    "content/references/swarfarm/2026-09-04/staples/monster-646.json": {
+      "role": "reference",
+      "sha256": "69f0289670eccf21ece9f3952abd054aad09ac8ea6c280d56415425fb94d550b"
+    },
+    "content/references/swarfarm/2026-09-04/staples/monster-647.json": {
+      "role": "reference",
+      "sha256": "14097da2d2f13c206d2496ab7e2e021cd7c920ac5389a13550b1e6cca17587b5"
+    },
+    "content/references/swarfarm/2026-09-04/staples/monster-853.json": {
+      "role": "reference",
+      "sha256": "15019018afe78d4c2ac052d48bf4e3fa9d86408f84e5fb77d1e5416c8d3a46a0"
+    },
+    "content/references/swarfarm/2026-09-04/staples/monster-854.json": {
+      "role": "reference",
+      "sha256": "7a7bd7360359f14644038737c2895413bbf562828a1efa1149aeeac5664258c3"
+    },
+    "content/references/swarfarm/2026-09-04/staples/shannon-search.json": {
+      "role": "reference",
+      "sha256": "e6e8e3b5bde826d6236c08e7414b151a74f8d702f08f2f125c69a14db05802b8"
+    },
+    "content/references/swarfarm/2026-09-04/staples/sigmarus-search.json": {
+      "role": "reference",
+      "sha256": "b662e1a510cf1c57c0bfd09090a5aded491cbbde6c989f6b69d0797943cd640f"
+    },
+    "content/references/swarfarm/2026-09-04/staples/skill-1172.json": {
+      "role": "reference",
+      "sha256": "316b13b2d1b59d9efa9b85cfe6d69844865fd1f1f245f248147edd4cea582550"
+    },
+    "content/references/swarfarm/2026-09-04/staples/skill-1178.json": {
+      "role": "reference",
+      "sha256": "fc31c51a16a689e189ecedeee64e7fb8d43990bcfb0f31e3dac8811611b35964"
+    },
+    "content/references/swarfarm/2026-09-04/staples/skill-1179.json": {
+      "role": "reference",
+      "sha256": "257693c78297367e329b7ad179d186c8cfde58280379821f5616b2439cb04849"
+    },
+    "content/references/swarfarm/2026-09-04/staples/skill-1474.json": {
+      "role": "reference",
+      "sha256": "f665a97b2a468d374269e294e1cc77c7eca963a96c4a0af71176a65978851aed"
+    },
+    "content/references/swarfarm/2026-09-04/staples/skill-164.json": {
+      "role": "reference",
+      "sha256": "a94c105b4fce7cb0f6ae12d51d40a2a0ea98f779d149fee6a22b3cd1daf51b60"
+    },
+    "content/references/swarfarm/2026-09-04/staples/skill-171.json": {
+      "role": "reference",
+      "sha256": "f987e090604f6c404553ecf187c1ceb5d499379b1e2c5d7660a5d641f3b3b9a0"
+    },
+    "content/references/swarfarm/2026-09-04/staples/skill-1920.json": {
+      "role": "reference",
+      "sha256": "9417d556c1d483245e7e8f961aa7fc394e156059cf47f50fbf426feaf3a19dab"
+    },
+    "content/references/swarfarm/2026-09-04/staples/skill-408.json": {
+      "role": "reference",
+      "sha256": "e047a9a207a9fe54e7e2c8373759725f797931da16311f22c270f7f5c7aff33d"
+    },
+    "content/references/swarfarm/2026-09-04/staples/skill-417.json": {
+      "role": "reference",
+      "sha256": "7388a710d9abff6a4fca3d09cc36628241c6b9d001d4f08b18d99d66210cdbe7"
+    },
+    "content/references/swarfarm/2026-09-04/staples/skill-418.json": {
+      "role": "reference",
+      "sha256": "c949747000e606a2dc1b3c726b15fd6244a93f00fb3e0d14d814648f2812dbee"
+    },
+    "content/references/swarfarm/2026-09-04/staples/skill-502.json": {
+      "role": "reference",
+      "sha256": "32cf2da252cb4df7b0653823e4c82ac9a5c9de5b28d1ab9004061429b1f7a48a"
+    },
+    "content/references/swarfarm/2026-09-04/staples/skill-510.json": {
+      "role": "reference",
+      "sha256": "fff392029c2b6e40993b55d84fb71d2ac962e5cbae8fae9451e62d0c2e9be9d1"
+    },
+    "content/references/swarfarm/2026-09-04/staples/skill-512.json": {
+      "role": "reference",
+      "sha256": "2a771897c0253ab31b98ffa776bb9eeb29d2248c288c42c5abf6b4bb9c38d501"
+    },
+    "content/references/swarfarm/2026-09-04/staples/skill-75.json": {
+      "role": "reference",
+      "sha256": "ef5aba95a41fa5ef7cc78320e3b20af5e09ff3d640d9d51f7fb69afe78ffaaf1"
+    },
+    "content/references/swarfarm/2026-09-04/staples/skill-778.json": {
+      "role": "reference",
+      "sha256": "c846a9c8fcb74f87b390909cd5f9e3349475fcd38cc5112c6a257fb4a3d73b90"
+    },
+    "content/references/swarfarm/2026-09-04/staples/skill-780.json": {
+      "role": "reference",
+      "sha256": "14bc68d0f7d79d00364af6949295f8b66b2f06158aa54cc61324c39a3efc73de"
+    },
+    "content/references/swarfarm/2026-09-04/staples/skill-81.json": {
+      "role": "reference",
+      "sha256": "23f6586894d2cbbec960d44c42afe2e823f508d84c3a739324cdda645eaa9ba9"
+    },
+    "content/references/swarfarm/2026-09-04/staples/skill-82.json": {
+      "role": "reference",
+      "sha256": "828a9a791fd8c6bd998cd93ec14e4539175b67a0d4b88da1042da025eb1b5b61"
+    },
+    "content/rules/account-services.json": {
+      "role": "game-definition",
+      "sha256": "3ed7fddd8b248a243f66b30a9ed8ffe0f604f065cf9340e8918dc5542400023d"
+    },
+    "content/rules/activities.json": {
+      "role": "game-definition",
+      "sha256": "2c820d081220dbc3b6ad68d769476f83ac8389d3a4800dad954f047202ade5da"
+    },
+    "content/rules/alpha-progression.json": {
+      "role": "game-definition",
+      "sha256": "3594e060f7829c01751643b45ea7e7d95335ea7420435205bdf9bdf2e13cd10b"
+    },
+    "content/rules/arena-encounters.json": {
+      "role": "game-definition",
+      "sha256": "c81a8a26f2a0dd23de3340b30cce7b50bb174bb0179f1ffab7d17538bc359a58"
+    },
+    "content/rules/combat-reference.json": {
+      "role": "game-definition",
+      "sha256": "f088cdf1ebbd52e299e126ec9a4bd5a005a694816be4d6071597706f270a3d3b"
+    },
+    "content/rules/difficulties.json": {
+      "role": "game-definition",
+      "sha256": "fba0986991898032c47967ee9ee4c733ffeae86ab26703842c18a63c3e1b503a"
+    },
+    "content/rules/dungeon-benchmarks.json": {
+      "role": "game-definition",
+      "sha256": "5a79fae916d16975f3db057f9090ce50e24232c3ff410e8d331b92cbfbe8fcb2"
+    },
+    "content/rules/dungeon-encounters.json": {
+      "role": "game-definition",
+      "sha256": "6187fd3b5d410fde1ab086b66a56f21c6431836f5e65a5e41faa2a8d44b2e957"
+    },
+    "content/rules/gear-roll-tables.json": {
+      "role": "game-definition",
+      "sha256": "6abf7ba17a5e0f49d5a6edfb00e062f579d56997c8a23d969a7eb5948b4d2591"
+    },
+    "content/rules/gear-systems.json": {
+      "role": "game-definition",
+      "sha256": "5f75467b110b046faf3695de2a911e59d95133d53541ce39d228a010dcab0dfb"
+    },
+    "content/rules/raid-encounters.json": {
+      "role": "game-definition",
+      "sha256": "441b8c44e2e90e88f932b0806cb5dd90d331b8d13f0001985340acd0459b9e90"
+    },
+    "content/rules/selection-summoning.json": {
+      "role": "game-definition",
+      "sha256": "dbe6ffa007a64efaf45f0f062271e60a96281ef06c9f814c9ba46ad76152342f"
+    },
+    "content/rules/summoning.json": {
+      "role": "game-definition",
+      "sha256": "0734702fe5b0c9bd1213f11c95060d8bd5a17c67e08d34813c083f611c36f5ff"
+    },
+    "content/rules/tower-encounters.json": {
+      "role": "game-definition",
+      "sha256": "a17fca650cc9f48598edf490a6ea34d9fb939eaa6eea5c8ed6c311c31b616e16"
+    },
+    "content/rules/training.json": {
+      "role": "game-definition",
+      "sha256": "ebcb4b51920f779a96b38f0d44f6183b2b41657047c7dded9fd6f16a6f0a9539"
+    },
+    "content/rules/world-boss.json": {
+      "role": "game-definition",
+      "sha256": "8ca1595f849280f89fb2362ebc92524e8c15a6abff5cfbf3314a45e5099217ff"
+    },
+    "content/schemas/account-services.schema.json": {
+      "role": "schema",
+      "sha256": "66939f66414e110bbffa368a9a8b3e3ea9e32b59e3e5bc2c35e755add3e83ea1"
+    },
+    "content/schemas/activities.schema.json": {
+      "role": "schema",
+      "sha256": "e93d5d1b563b973c19c60f4a1bd19ba47020a737b33e692ae20866f1c6bebce9"
+    },
+    "content/schemas/alpha-progression.schema.json": {
+      "role": "schema",
+      "sha256": "15a3d6fb75efb6c319f89ec2e4c0c756b2c17be49166acfc36fbe7c5b9bf359b"
+    },
+    "content/schemas/arena-encounters.schema.json": {
+      "role": "schema",
+      "sha256": "17508a92bfc1d16bab367f9a481ddb5c9b021530267d958f5fb481f08eebcfa5"
+    },
+    "content/schemas/combat-reference.schema.json": {
+      "role": "schema",
+      "sha256": "4f39c9c11c9cf8634a0a0091144bf861d13d59184edcab5978a23937a57b79b0"
+    },
+    "content/schemas/coop-message.schema.json": {
+      "role": "schema",
+      "sha256": "1398c705d9a69f36412a8f0572237637f717d2eed754d7bd9596331396a7c0d7"
+    },
+    "content/schemas/difficulties.schema.json": {
+      "role": "schema",
+      "sha256": "6a293f50dc4dc25a522eff6f73d796affb95584fb52bb30e3479081126ae288e"
+    },
+    "content/schemas/dungeon-benchmarks.schema.json": {
+      "role": "schema",
+      "sha256": "4dd787645c1d49a7d806c9ad0b5314db48bab9c568b74ab977cd3c7c276bcae9"
+    },
+    "content/schemas/dungeon-encounters.schema.json": {
+      "role": "schema",
+      "sha256": "ce0358f60b4fcd3cb1c69a452957b6c3e0aca341882336508b192a7060b82951"
+    },
+    "content/schemas/effects.schema.json": {
+      "role": "schema",
+      "sha256": "4728c73003d5cbc1927b9a6a8235e3c2ee9d6d95c9672fe0a73675e79a262305"
+    },
+    "content/schemas/families.schema.json": {
+      "role": "schema",
+      "sha256": "3b857cb3ff73b0c9161602000ee0a89494b4cf83025c0bbf28f03ecbf4faab13"
+    },
+    "content/schemas/gear-roll-tables.schema.json": {
+      "role": "schema",
+      "sha256": "a9b09f550b0132f4feadb9d03af1f05b809025f64c6371653b875faa84dc0cd0"
+    },
+    "content/schemas/gear-systems.schema.json": {
+      "role": "schema",
+      "sha256": "cd4aee171e6526d83b210368fb97bb4b4bf72d7633be311d950d45316c3c0b02"
+    },
+    "content/schemas/item-icons.schema.json": {
+      "role": "schema",
+      "sha256": "4c75509091f33016ec00d7039a2b2994ddc414e788f3ab4254ac5143b6289ad5"
+    },
+    "content/schemas/items.schema.json": {
+      "role": "schema",
+      "sha256": "564afc75cda7bc263a6be5125ecdb1303353faf5c77cecd655807955d01e94cf"
+    },
+    "content/schemas/player-appearance.schema.json": {
+      "role": "schema",
+      "sha256": "57798355f69758086f3c8d9b7a9f353269cf3a1dd1560921eb4971eb4385d0af"
+    },
+    "content/schemas/player-profile.schema.json": {
+      "role": "schema",
+      "sha256": "ac690b9d9bcdeacd3eb7be198cc7c0684b507b78e31e55a1f7bcf535a525ad5a"
+    },
+    "content/schemas/raid-encounters.schema.json": {
+      "role": "schema",
+      "sha256": "e0ee02a1a0d02a4b2edcbdb33da6935d3b6c43f44b2d7ed14b11e1ab5b6ca447"
+    },
+    "content/schemas/refuge.schema.json": {
+      "role": "schema",
+      "sha256": "06e6cb139026f1613081a19de4bb41ce6a141b57b73432616133df59d5412cf8"
+    },
+    "content/schemas/selection-summoning.schema.json": {
+      "role": "schema",
+      "sha256": "893f58577e52aad0a82d74b798d43870fe51ecd5cfc958fb04631f2e4853c7f7"
+    },
+    "content/schemas/skills.schema.json": {
+      "role": "schema",
+      "sha256": "4dc4773fd03691ee1c8fc19fe5d03f103b135b010969e6b3ddc26fc5f110fda3"
+    },
+    "content/schemas/spell-variants.schema.json": {
+      "role": "schema",
+      "sha256": "38eef907c07c7785009bc4e33bad2c57d5cb84db6e7c8e551f92722862e2db80"
+    },
+    "content/schemas/stage-layout.schema.json": {
+      "role": "schema",
+      "sha256": "19be5e4ced90112fda5622c88f2362f6f578b3509594e2c9fe169e2e96fd0e83"
+    },
+    "content/schemas/starter-team.schema.json": {
+      "role": "schema",
+      "sha256": "934a5389f43c47d7223a2dca09bcc5cfc94668b4b33df41819dd23ae21b53f83"
+    },
+    "content/schemas/summoning.schema.json": {
+      "role": "schema",
+      "sha256": "daf716b5729e493430b9e503874450eb2b35b899c0c68601a02c485769a834c5"
+    },
+    "content/schemas/tower-encounters.schema.json": {
+      "role": "schema",
+      "sha256": "dd6558d09c26a6d2b41abd20337bec19e30645a24e3480ce8be8365e556d4475"
+    },
+    "content/schemas/training.schema.json": {
+      "role": "schema",
+      "sha256": "9482bd6b5761e21bd451de8ddeab9f0116e28563c664301e99bff9eaddc995d0"
+    },
+    "content/schemas/world-boss.schema.json": {
+      "role": "schema",
+      "sha256": "9a421f6d8185e8129f2c2b302cd158250208ca1d966bf2f5d364c02bbd3a654a"
+    },
+    "content/schemas/zones.schema.json": {
+      "role": "schema",
+      "sha256": "3bf672927ea87d418e4d5152256f1217952d7f1187359a68b4278aaea65d08bf"
+    },
+    "content/skills/effects.json": {
+      "role": "game-definition",
+      "sha256": "0336e11f33d9673b3d3a25f6c07457cfde0f63565b340db58ed266e53446d474"
+    },
+    "content/skills/skills.json": {
+      "role": "game-definition",
+      "sha256": "102fae2f77c43c7cff0b108acfd096df1f4f82a2bb0b43de18a4c0f9cb3d6631"
+    },
+    "content/starter/starter-team.json": {
+      "role": "game-definition",
+      "sha256": "44e12376e41af5f275bdd6dacb5380a3f149664f824368f536980e5954ff4e61"
+    },
+    "content/visuals/item-icons.json": {
+      "role": "game-definition",
+      "sha256": "61f541d246fe1f693eccc6bc993c11156866364fa176908fcd3d9a79f8658a7b"
+    },
+    "content/visuals/player-appearance.json": {
+      "role": "game-definition",
+      "sha256": "3b8c8b9361ea3ff1141c3d3bd42ccbfb546d569616a64b079fda889aac62afe5"
+    },
+    "content/visuals/refuge.json": {
+      "role": "game-definition",
+      "sha256": "15aa82da46771742e8f64c3cda021306250c551d70ce18fefd0a23b50811553b"
+    },
+    "content/visuals/spell-variants.json": {
+      "role": "game-definition",
+      "sha256": "0a9774709d2ce9994b5bf250cc7e7c12987b5b365967cffad9b027523ffda5c4"
+    },
+    "content/zones/stage-layout.json": {
+      "role": "game-definition",
+      "sha256": "b4374327b9e68dfbb79ed4f9718fe8849ab2fd96f39c76137b7cd04937f11022"
+    },
+    "content/zones/zones.json": {
+      "role": "game-definition",
+      "sha256": "675f08a53cd49ebfd85c653f0f08d82d53a4b95deb025d19ad9dd4fa9d468d2b"
+    },
+    "src/Game.Core/AccountServices.cs": {
+      "role": "gameplay-code",
+      "sha256": "2fddb3eef8f1d3531ed3936988e6ee00710228fb390e2e956b01ccf1a53bdbbb"
+    },
+    "src/Game.Core/Activities.cs": {
+      "role": "gameplay-code",
+      "sha256": "12b03fe56577f3ffc3abea309af6f6b2a47c762dad146959d374c678f7e22d18"
+    },
+    "src/Game.Core/ActivityScenes.cs": {
+      "role": "gameplay-code",
+      "sha256": "085de638ebd382712d18a0f8f263d0a724bb8fb77bd87afb9bc58d382e7c6e5d"
+    },
+    "src/Game.Core/AlphaRuleSet.cs": {
+      "role": "gameplay-code",
+      "sha256": "dad5b0dbdcae0bcecd441b0b29d730db71969ba779d8292d7d8fcfa028fd66df"
+    },
+    "src/Game.Core/ArenaEncounters.cs": {
+      "role": "gameplay-code",
+      "sha256": "998c07b36497ad82bf3b094956a896f0658e292777293ecad8a7df257988825c"
+    },
+    "src/Game.Core/ArenaRewards.cs": {
+      "role": "gameplay-code",
+      "sha256": "d23475340919277eefb6a9863e4e4195836a6f156486d9f4da15c1f34f2f2547"
+    },
+    "src/Game.Core/BattleActionPresentation.cs": {
+      "role": "gameplay-code",
+      "sha256": "126a254e36c7ae7278e6594b9970592505a57d8a3f673e7129525d5ee662e0fb"
+    },
+    "src/Game.Core/BattleDiagnostics.cs": {
+      "role": "gameplay-code",
+      "sha256": "f2e79505a4faee6b7652c9407201bda0f6d27b67af9f5547336be3bfd86d360d"
+    },
+    "src/Game.Core/BattleSession.Bosses.cs": {
+      "role": "gameplay-code",
+      "sha256": "50163d67b645a54d03c715361f10ea7093512605e55947a2224bd82ccdc4d8fa"
+    },
+    "src/Game.Core/BattleSession.Gear.cs": {
+      "role": "gameplay-code",
+      "sha256": "c67e7ab1240bc881992b74318838092c4ff9c48b6364475d6636fccd6ed67193"
+    },
+    "src/Game.Core/BattleSession.Raids.cs": {
+      "role": "gameplay-code",
+      "sha256": "eae458144049182726473fb34aca43479fd7dabb628e9c10d1cd3cf911c0d1dd"
+    },
+    "src/Game.Core/BattleSession.cs": {
+      "role": "gameplay-code",
+      "sha256": "60d3d162751af94b15d6bdd5951be681e01614ffeed0f54e72d16405846c9952"
+    },
+    "src/Game.Core/CampaignMigration.cs": {
+      "role": "gameplay-code",
+      "sha256": "24483d1da4bcfdf1b46e2ce3961b26041106685587583ce95e68e4eb63509084"
+    },
+    "src/Game.Core/CampaignPresentation.cs": {
+      "role": "gameplay-code",
+      "sha256": "1af04e638db2e671fc7b254781ddc59961fff6f4e03403c0430de0d48cac09c4"
+    },
+    "src/Game.Core/CampaignRewards.cs": {
+      "role": "gameplay-code",
+      "sha256": "4fb06ee505f51ed301fb7f4fb2d99cbc8b3d29082d613fe02c6a3f6bd875eb3f"
+    },
+    "src/Game.Core/CharacterGeosetNames.cs": {
+      "role": "gameplay-code",
+      "sha256": "ae1bb5f3e77ded6e841f856cec86ab8d69cf64d6d57cc2f617f24e75f06dec4d"
+    },
+    "src/Game.Core/Combat.cs": {
+      "role": "gameplay-code",
+      "sha256": "2d839ac36671eb75dd04c3600488b567634dcef3c0dbe1a446d8b73c09523ea8"
+    },
+    "src/Game.Core/CombatMath.cs": {
+      "role": "gameplay-code",
+      "sha256": "7be7a7820e0102ecd3aec9d29fd18702787d44cb7a3b79ff7dffe5767b50b4d4"
+    },
+    "src/Game.Core/ContentModels.cs": {
+      "role": "gameplay-code",
+      "sha256": "f929f76e79c1e7aaee25787ba6dd270c342e373509f79ea2089675688435f1c3"
+    },
+    "src/Game.Core/CoopFraming.cs": {
+      "role": "gameplay-code",
+      "sha256": "e2dd7312129e659c1e0c5cae6669a3e75e01d252242fd8e4309aa84e30c4359d"
+    },
+    "src/Game.Core/CooperativeRaids.cs": {
+      "role": "gameplay-code",
+      "sha256": "90bf40b021e8c2841d20be51ecb34d22a0e6c2c937624771332c45bc7a122849"
+    },
+    "src/Game.Core/DeterministicRng.cs": {
+      "role": "gameplay-code",
+      "sha256": "b311ac50c64b25622ad3d12f6f28f4048a787c04c935c2cc565c4ba36fe2ebdd"
+    },
+    "src/Game.Core/Domain.cs": {
+      "role": "gameplay-code",
+      "sha256": "34c5bdc3836ce8fa93178540f9668fbc01627229f6c06ce50d5aa9a1257d4dd9"
+    },
+    "src/Game.Core/DungeonBenchmarks.cs": {
+      "role": "gameplay-code",
+      "sha256": "6a6c5fa242a3518c203746bfb29c532eea3e8dbd98abca283ac980835148003e"
+    },
+    "src/Game.Core/DungeonEncounters.cs": {
+      "role": "gameplay-code",
+      "sha256": "8a1ce72469ff9bde8e3c0e9b28a172b6065972f39a275c5d95caa1e20360d309"
+    },
+    "src/Game.Core/Encounters.cs": {
+      "role": "gameplay-code",
+      "sha256": "144efd067d1c8693839c1199f61b38ec6a08d71db893e8f2f0eaf5e1ed223358"
+    },
+    "src/Game.Core/EquipmentAcquisition.cs": {
+      "role": "gameplay-code",
+      "sha256": "00894e9d757e06223bc4c247f58d93b0097833141b9f17b4798568fd5de76ef4"
+    },
+    "src/Game.Core/EquipmentRecolor.cs": {
+      "role": "gameplay-code",
+      "sha256": "f6be0a22cd11d750533c231680ca127829b0034e7db8cbf007b533dde4cccb6c"
+    },
+    "src/Game.Core/ExteriorLighting.cs": {
+      "role": "gameplay-code",
+      "sha256": "e179dd44320e443e46cfcd2b56d17454362cc1902bb18152eabde85bebe3fc94"
+    },
+    "src/Game.Core/GameContentLoader.cs": {
+      "role": "gameplay-code",
+      "sha256": "66a5bdf8954cd97f3aea961260356daa3f03eae8f9a3a73161c36a0f1f6a72b6"
+    },
+    "src/Game.Core/Gear.cs": {
+      "role": "gameplay-code",
+      "sha256": "cfd5b2ba5c71cfca5dc192cc8c801def3b984847dfdd7364fdaf212e3b263f18"
+    },
+    "src/Game.Core/GearMigration.cs": {
+      "role": "gameplay-code",
+      "sha256": "272b06b8feb16adba138f4444ce86d708d50af7802a225427528997fe7bda41b"
+    },
+    "src/Game.Core/GearProgression.cs": {
+      "role": "gameplay-code",
+      "sha256": "9f25bbcc7926daf34a717a80b5828bebff3807b87025961456a309d3ea0049ec"
+    },
+    "src/Game.Core/GearSystems.cs": {
+      "role": "gameplay-code",
+      "sha256": "9413a31b141599db634405b2de7dbcfd45df323aae2cfb1c6074fd7f61651d72"
+    },
+    "src/Game.Core/HomeActions.cs": {
+      "role": "gameplay-code",
+      "sha256": "63653435fdca9fc712b63995080dac4c22233da465bc71466ce4ad68c765b3aa"
+    },
+    "src/Game.Core/HourlyMarket.cs": {
+      "role": "gameplay-code",
+      "sha256": "733c77d4ccfe5209b5fdb4e429a1a6ddf424b851cc949a3b1245a2bab4230389"
+    },
+    "src/Game.Core/ItemIcons.cs": {
+      "role": "gameplay-code",
+      "sha256": "3fd9a5919a26b0b70c0ce37c5c969b972c5d339a029e4eab11bcded4c192c80b"
+    },
+    "src/Game.Core/Loot.cs": {
+      "role": "gameplay-code",
+      "sha256": "0ad2a6b5f1bc8ec2471c7161f12c16afc568b410dfb635f26d914cac87f9c84e"
+    },
+    "src/Game.Core/PlayerAppearance.cs": {
+      "role": "gameplay-code",
+      "sha256": "227a4e34632248410097405c7738ca64f7af600c931ac24928d1742022289a37"
+    },
+    "src/Game.Core/PlayerFamilyIdentity.cs": {
+      "role": "gameplay-code",
+      "sha256": "eb5fc59b50671297a97f77fbf296a0a76c1ed574f2c496e30647aa10d74a5385"
+    },
+    "src/Game.Core/PlayerProfile.cs": {
+      "role": "gameplay-code",
+      "sha256": "c354557313e68448d0d5461ed2abe102d6f919886818b84639f2a22620c3c994"
+    },
+    "src/Game.Core/ProfileActions.cs": {
+      "role": "gameplay-code",
+      "sha256": "b3d79c914200406df5608a5fd8c715e90da703ba4ace331bea63337938e7f549"
+    },
+    "src/Game.Core/ProfileRecovery.cs": {
+      "role": "gameplay-code",
+      "sha256": "7027509eba9507f3860a5b9c3081065a5f4a909b04250e4cf35081d9f22bd319"
+    },
+    "src/Game.Core/ProfileSaveService.cs": {
+      "role": "gameplay-code",
+      "sha256": "eab7bb23840f57a1bd08055b05e7eb1e974d7902056008a06a7264f9ddad51cf"
+    },
+    "src/Game.Core/Progression.cs": {
+      "role": "gameplay-code",
+      "sha256": "223439c2c5e2f6ef465c636b227bce04498809df227185eaba4cb47f275666f3"
+    },
+    "src/Game.Core/RaidEncounters.cs": {
+      "role": "gameplay-code",
+      "sha256": "2a92a04fd5738581cf1ec33fe658172762b7caadb668771c8cb91b3ee5893a2b"
+    },
+    "src/Game.Core/RefugePresentation.cs": {
+      "role": "gameplay-code",
+      "sha256": "0a361b1019efdafbb18007a09e84f1cdc238aaedd0e41d5cf661ca9dadaa0b2b"
+    },
+    "src/Game.Core/Saves.cs": {
+      "role": "gameplay-code",
+      "sha256": "bca468eba4baeb1f8306f0c48d76dff9432d76d710f4a870ec7042d0eaa2ca0b"
+    },
+    "src/Game.Core/SelectionSummoning.cs": {
+      "role": "gameplay-code",
+      "sha256": "f578723b26a507be5ecec0bbd2d888d444ccb4ff4dc207e05fc66aebeff1c068"
+    },
+    "src/Game.Core/SpellPresentation.cs": {
+      "role": "gameplay-code",
+      "sha256": "99ca0d4eebc8986174e45711f20341d3bb824b372ca7b60f990c33f4c1c4357d"
+    },
+    "src/Game.Core/StarterEquipment.cs": {
+      "role": "gameplay-code",
+      "sha256": "a5dd98f0e228d02c2ec1c463b9b3e5536a9528b6328968beeb0d8748625d6838"
+    },
+    "src/Game.Core/SummonCelebration.cs": {
+      "role": "gameplay-code",
+      "sha256": "3f79a86ce5a99f036a2873832998832db9a4991c275edc074389935723f090b5"
+    },
+    "src/Game.Core/SummonTraining.cs": {
+      "role": "gameplay-code",
+      "sha256": "36321c3007786d97cf78349c898c1f070d6f60ad04e9643ca5e37b8690f9aaea"
+    },
+    "src/Game.Core/SummonerJourney.cs": {
+      "role": "gameplay-code",
+      "sha256": "a3b8fb97042f1d42cea1393039c30744ddd03708854ce1831ba531705a626c3d"
+    },
+    "src/Game.Core/Summoning.cs": {
+      "role": "gameplay-code",
+      "sha256": "5de7b367b4f704bc5d3be23900670c9720ba392752be0463d28d3ddb511fc9ce"
+    },
+    "src/Game.Core/SupplyPacks.cs": {
+      "role": "gameplay-code",
+      "sha256": "af0f9a25b1130c26e4ce8c2aecdd2962485f597fdb144574d20fc96660bfb76b"
+    },
+    "src/Game.Core/TeamPresets.cs": {
+      "role": "gameplay-code",
+      "sha256": "258b57b50b643b67ae78e19fbf7ce12794dc84081c66aa5285070b8b5ee284b4"
+    },
+    "src/Game.Core/TowerEncounters.cs": {
+      "role": "gameplay-code",
+      "sha256": "e90ed19410bd80bcf17cb9e94cf0140806d601a6ed6312417b0c417643c1cedc"
+    },
+    "src/Game.Core/VanillaLighting.cs": {
+      "role": "gameplay-code",
+      "sha256": "92197b79df1eedda3243419f27bd1c1aca6d8c1391fb3c0db43c06bf19d754a2"
+    },
+    "src/Game.Core/WorldBoss.cs": {
+      "role": "gameplay-code",
+      "sha256": "f4c9885aa03a9aac10b7e9157f6a208ec8b2db997236352493bd8124ceb880b6"
+    }
+  },
+  "stats": {
+    "definitions": [
+      "content/rules/gear-roll-tables.json",
+      "content/rules/gear-systems.json",
+      "content/rules/alpha-progression.json"
+    ],
+    "implementation": [
+      "src/Game.Core/Gear.cs",
+      "src/Game.Core/CombatMath.cs"
+    ],
+    "rule": "Equipment stats are generated from stars, quality, slot, sets and upgrades; source MMO item levels are provenance, not War stats."
+  }
+}

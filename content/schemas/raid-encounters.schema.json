@@ -1,0 +1,580 @@
+{
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "integer"
+    },
+    "revision": {
+      "type": "string"
+    },
+    "sourceUrl": {
+      "type": "string"
+    },
+    "adaptationNote": {
+      "type": "string"
+    },
+    "floors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "floor": {
+            "type": "integer"
+          },
+          "stats": {
+            "type": "object",
+            "properties": {
+              "maxHealth": {
+                "type": "integer"
+              },
+              "attack": {
+                "type": "integer"
+              },
+              "defense": {
+                "type": "integer"
+              },
+              "speed": {
+                "type": "integer"
+              },
+              "critRate": {
+                "type": "integer"
+              },
+              "critDamage": {
+                "type": "integer"
+              },
+              "hit": {
+                "type": "integer"
+              },
+              "resistance": {
+                "type": "integer"
+              }
+            },
+            "additionalProperties": false
+          },
+          "breathChancePercent": {
+            "type": "integer"
+          },
+          "level": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "floor",
+          "stats",
+          "breathChancePercent"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "kit": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "displayName": {
+          "type": "string"
+        },
+        "source": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "enum": [
+                "creature",
+                "playerClass"
+              ]
+            },
+            "creatureEntries": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            },
+            "playerRace": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "playerSex": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "playerClass": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "playerSpec": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "sourceTable": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "sourceTable"
+          ],
+          "additionalProperties": false
+        },
+        "leaderSkill": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "displayName": {
+              "type": "string"
+            },
+            "sourceSpellId": {
+              "type": "integer"
+            },
+            "icon": {
+              "type": "string"
+            },
+            "stat": {
+              "enum": [
+                "attack",
+                "maxHealth",
+                "defense",
+                "speed",
+                "critRate",
+                "hit",
+                "resistance"
+              ]
+            },
+            "percent": {
+              "type": "integer"
+            },
+            "condition": {
+              "enum": [
+                "allAllies",
+                "sameElement"
+              ]
+            }
+          },
+          "required": [
+            "displayName",
+            "icon"
+          ],
+          "additionalProperties": false
+        },
+        "skills": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "referenceSkillId": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "requiresAwakening": {
+                "type": "boolean"
+              },
+              "unawakenedEffectChance": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "isPassive": {
+                "type": "boolean"
+              },
+              "passiveTrigger": {
+                "enum": [
+                  "battleStart",
+                  "turnStart",
+                  "afterAttack",
+                  "afterBeingHit",
+                  "death"
+                ]
+              },
+              "id": {
+                "type": "string"
+              },
+              "displayName": {
+                "type": "string"
+              },
+              "sourceSpellId": {
+                "type": "integer"
+              },
+              "icon": {
+                "type": "string"
+              },
+              "slot": {
+                "type": "integer"
+              },
+              "cooldownTurns": {
+                "type": "integer"
+              },
+              "delivery": {
+                "enum": [
+                  "melee",
+                  "ranged",
+                  "spell"
+                ]
+              },
+              "target": {
+                "type": "object",
+                "properties": {
+                  "scope": {
+                    "enum": [
+                      "singleEnemy",
+                      "allEnemies",
+                      "randomEnemy",
+                      "self",
+                      "singleAlly",
+                      "allAllies",
+                      "randomAlly"
+                    ]
+                  },
+                  "count": {
+                    "type": "integer"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "hitCount": {
+                "type": "integer"
+              },
+              "finalHitAllEnemies": {
+                "type": "boolean"
+              },
+              "finalHitMultiplierPercent": {
+                "type": "integer"
+              },
+              "seekLowestHealth": {
+                "type": "boolean"
+              },
+              "drainDamagePercent": {
+                "type": "integer"
+              },
+              "damage": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "targetMaxHealthPercent": {
+                    "type": "integer"
+                  },
+                  "speedOffset": {
+                    "type": "integer"
+                  },
+                  "speedDivisor": {
+                    "type": "integer"
+                  },
+                  "stat": {
+                    "enum": [
+                      "attack",
+                      "maxHealth",
+                      "defense",
+                      "speed"
+                    ]
+                  },
+                  "multiplierPercent": {
+                    "type": "integer"
+                  },
+                  "perHit": {
+                    "type": "boolean"
+                  },
+                  "flatBonus": {
+                    "type": "integer"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "effects": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "perHit": {
+                      "type": "boolean"
+                    },
+                    "effectId": {
+                      "type": "string"
+                    },
+                    "chancePercent": {
+                      "type": "integer"
+                    },
+                    "applyTo": {
+                      "enum": [
+                        "target",
+                        "self",
+                        "casterTeam",
+                        "enemyTeam"
+                      ]
+                    },
+                    "durationTurns": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "magnitude": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "effectId"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "id",
+              "displayName",
+              "icon"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "id",
+        "displayName",
+        "source"
+      ],
+      "additionalProperties": false
+    },
+    "roar": {
+      "type": "object",
+      "properties": {
+        "referenceSkillId": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "requiresAwakening": {
+          "type": "boolean"
+        },
+        "unawakenedEffectChance": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "isPassive": {
+          "type": "boolean"
+        },
+        "passiveTrigger": {
+          "enum": [
+            "battleStart",
+            "turnStart",
+            "afterAttack",
+            "afterBeingHit",
+            "death"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "displayName": {
+          "type": "string"
+        },
+        "sourceSpellId": {
+          "type": "integer"
+        },
+        "icon": {
+          "type": "string"
+        },
+        "slot": {
+          "type": "integer"
+        },
+        "cooldownTurns": {
+          "type": "integer"
+        },
+        "delivery": {
+          "enum": [
+            "melee",
+            "ranged",
+            "spell"
+          ]
+        },
+        "target": {
+          "$ref": "#/properties/kit/properties/skills/items/properties/target"
+        },
+        "hitCount": {
+          "type": "integer"
+        },
+        "finalHitAllEnemies": {
+          "type": "boolean"
+        },
+        "finalHitMultiplierPercent": {
+          "type": "integer"
+        },
+        "seekLowestHealth": {
+          "type": "boolean"
+        },
+        "drainDamagePercent": {
+          "type": "integer"
+        },
+        "damage": {
+          "$ref": "#/properties/kit/properties/skills/items/properties/damage"
+        },
+        "effects": {
+          "$ref": "#/properties/kit/properties/skills/items/properties/effects"
+        }
+      },
+      "required": [
+        "id",
+        "displayName",
+        "icon"
+      ],
+      "additionalProperties": false
+    },
+    "transition": {
+      "type": "object",
+      "properties": {
+        "referenceSkillId": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "requiresAwakening": {
+          "type": "boolean"
+        },
+        "unawakenedEffectChance": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "isPassive": {
+          "type": "boolean"
+        },
+        "passiveTrigger": {
+          "enum": [
+            "battleStart",
+            "turnStart",
+            "afterAttack",
+            "afterBeingHit",
+            "death"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "displayName": {
+          "type": "string"
+        },
+        "sourceSpellId": {
+          "type": "integer"
+        },
+        "icon": {
+          "type": "string"
+        },
+        "slot": {
+          "type": "integer"
+        },
+        "cooldownTurns": {
+          "type": "integer"
+        },
+        "delivery": {
+          "enum": [
+            "melee",
+            "ranged",
+            "spell"
+          ]
+        },
+        "target": {
+          "$ref": "#/properties/kit/properties/skills/items/properties/target"
+        },
+        "hitCount": {
+          "type": "integer"
+        },
+        "finalHitAllEnemies": {
+          "type": "boolean"
+        },
+        "finalHitMultiplierPercent": {
+          "type": "integer"
+        },
+        "seekLowestHealth": {
+          "type": "boolean"
+        },
+        "drainDamagePercent": {
+          "type": "integer"
+        },
+        "damage": {
+          "$ref": "#/properties/kit/properties/skills/items/properties/damage"
+        },
+        "effects": {
+          "$ref": "#/properties/kit/properties/skills/items/properties/effects"
+        }
+      },
+      "required": [
+        "id",
+        "displayName",
+        "icon"
+      ],
+      "additionalProperties": false
+    },
+    "frontlineSlots": {
+      "type": "integer"
+    },
+    "enrageTurns": {
+      "type": "integer"
+    },
+    "transitionHealthPercent": {
+      "type": "integer"
+    },
+    "additionalHits": {
+      "type": "integer"
+    },
+    "roarAttackGrowthPercent": {
+      "type": "integer"
+    },
+    "healPerBuffPercent": {
+      "type": "number"
+    },
+    "transitionStatGrowthPercent": {
+      "type": "integer"
+    },
+    "crushCoefficient": {
+      "type": "number"
+    },
+    "crushExponentialBase": {
+      "type": "number"
+    },
+    "crushDefenseFactor": {
+      "type": "number"
+    },
+    "crushOffset": {
+      "type": "number"
+    },
+    "helperGearStars": {
+      "type": "integer"
+    },
+    "helperGearUpgrade": {
+      "type": "integer"
+    }
+  },
+  "required": [
+    "revision",
+    "sourceUrl",
+    "adaptationNote",
+    "kit",
+    "roar",
+    "transition"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scrolls-and-slots.local/schemas/raid-encounters.schema.json",
+  "title": "raid-encounters",
+  "$comment": "Generated from the serialization contract by Game.Sim --export-schemas. GameContentLoader and profile validators additionally enforce cross-reference, gameplay range and migration constraints."
+}

@@ -1,0 +1,138 @@
+{
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "integer"
+    },
+    "revision": {
+      "type": "string"
+    },
+    "setReferenceUrl": {
+      "type": "string"
+    },
+    "innateChancePercent": {
+      "type": "integer"
+    },
+    "buybackCapacity": {
+      "type": "integer"
+    },
+    "transferGoldCost": {
+      "type": "integer"
+    },
+    "gemGoldCost": {
+      "type": "integer"
+    },
+    "grindGoldCost": {
+      "type": "integer"
+    },
+    "craftGoldCost": {
+      "type": "integer"
+    },
+    "craftDustCost": {
+      "type": "integer"
+    },
+    "grindMax": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer"
+      }
+    },
+    "sets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "referenceSet": {
+            "type": "string"
+          },
+          "pieces": {
+            "type": "integer"
+          },
+          "stat": {
+            "enum": [
+              "attackPower",
+              "attackPowerPercent",
+              "hitPoints",
+              "hitPointsPercent",
+              "defense",
+              "defensePercent",
+              "speed",
+              "critRate",
+              "critDamage",
+              "hit",
+              "resistance",
+              null
+            ]
+          },
+          "value": {
+            "type": "integer"
+          },
+          "behavior": {
+            "enum": [
+              "none",
+              "will",
+              "shield",
+              "vampire",
+              "violent",
+              "despair",
+              "revenge",
+              "nemesis",
+              "destroy"
+            ]
+          },
+          "maxActivations": {
+            "type": "integer"
+          },
+          "team": {
+            "type": "boolean"
+          },
+          "baseSpeedPercent": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "displayName",
+          "referenceSet"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "weaponProficiencies": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "shieldClasses": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "dualWieldClasses": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "revision",
+    "setReferenceUrl"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scrolls-and-slots.local/schemas/gear-systems.schema.json",
+  "title": "gear-systems",
+  "$comment": "Generated from the serialization contract by Game.Sim --export-schemas. GameContentLoader and profile validators additionally enforce cross-reference, gameplay range and migration constraints."
+}

@@ -1,0 +1,196 @@
+{
+  "date": "2026-09-06",
+  "scope": "SuperUI-War isolated local QA",
+  "tests": {
+    "total": 269,
+    "core": 216,
+    "packBuilder": 31,
+    "assetFormats": 22
+  },
+  "spellAudit": {
+    "summonVariants": 560,
+    "bossSkills": 11,
+    "passed": 571,
+    "failed": 0,
+    "path": "_work\\live-qa\\polish-20260906\\control-225753922\\spells-8\\audit.json"
+  },
+  "normalSpeedSpellChecks": 2,
+  "statusStress": {
+    "units": 10,
+    "overlaps": false,
+    "passed": true
+  },
+  "combat": {
+    "manualCommandsBefore": 0,
+    "manualCommandsAfter": 1,
+    "samples": [
+      {
+        "sequence": 10,
+        "rendering": {
+          "width": 1920,
+          "height": 1080,
+          "fps": 60,
+          "sampleFrames": 600,
+          "averageMs": 17.023005,
+          "worstMs": 145.279,
+          "p95Ms": 17.044,
+          "drawCalls": 342,
+          "memoryBytes": 288113387
+        },
+        "wave": {
+          "wave": 2,
+          "transitioning": true,
+          "focus": [
+            252.4922,
+            81.7635,
+            230.6191
+          ],
+          "route": [
+            [
+              222.49219,
+              83.398506,
+              236.61914
+            ],
+            [
+              252.4922,
+              81.7635,
+              230.6191
+            ],
+            [
+              216.49219,
+              82.2644,
+              182.61914
+            ]
+          ]
+        }
+      },
+      {
+        "sequence": 11,
+        "rendering": {
+          "width": 1920,
+          "height": 1080,
+          "fps": 56,
+          "sampleFrames": 600,
+          "averageMs": 16.98957833333335,
+          "worstMs": 116.687,
+          "p95Ms": 17.002,
+          "drawCalls": 470,
+          "memoryBytes": 287916980
+        },
+        "wave": {
+          "wave": 3,
+          "transitioning": false,
+          "focus": [
+            216.49219,
+            82.2644,
+            182.61914
+          ],
+          "route": [
+            [
+              222.49219,
+              83.398506,
+              236.61914
+            ],
+            [
+              252.4922,
+              81.7635,
+              230.6191
+            ],
+            [
+              216.49219,
+              82.2644,
+              182.61914
+            ]
+          ]
+        }
+      },
+      {
+        "sequence": 12,
+        "rendering": {
+          "width": 1920,
+          "height": 1080,
+          "fps": 60,
+          "sampleFrames": 600,
+          "averageMs": 16.739733333333334,
+          "worstMs": 103.747,
+          "p95Ms": 16.962,
+          "drawCalls": 223,
+          "memoryBytes": 288823691
+        },
+        "wave": {
+          "wave": 3,
+          "transitioning": false,
+          "focus": [
+            216.49219,
+            82.2644,
+            182.61914
+          ],
+          "route": [
+            [
+              222.49219,
+              83.398506,
+              236.61914
+            ],
+            [
+              252.4922,
+              81.7635,
+              230.6191
+            ],
+            [
+              216.49219,
+              82.2644,
+              182.61914
+            ]
+          ]
+        }
+      }
+    ],
+    "victory": true
+  },
+  "weeklyPersistence": {
+    "shards": 350,
+    "legendaryScrolls": 10001,
+    "soldOut": true
+  },
+  "inventoryAudit": {
+    "contentFingerprint": "60d3918663e92a12b8b2698b22446dce68e174835c9f9f9dd817b7016c6bc273",
+    "summons": 2003,
+    "gear": 10000,
+    "matches": 9997,
+    "suggestions": 10,
+    "serializedBytes": 7049308,
+    "milliseconds": {
+      "validate": 30.768,
+      "searchBackpack": 8.6775,
+      "serialize": 139.3402,
+      "deserialize": 540.4028,
+      "suggestHeadForParty": 240.8736
+    },
+    "note": "Single local measurement, pure in-memory profile, no live save or renderer. Includes first-use overhead; not a timing assertion."
+  },
+  "artifacts": [
+    {
+      "configuration": "Debug",
+      "path": "godot\\.godot\\mono\\temp\\bin\\Debug\\ScrollsAndSlots.M0.dll",
+      "sha256": "9248027e7fe77132e43633f741bec7f70aed56284bee1beb5b993beb1fc91645",
+      "bytes": 675328
+    },
+    {
+      "configuration": "Release",
+      "path": "godot\\.godot\\mono\\temp\\bin\\Release\\ScrollsAndSlots.M0.dll",
+      "sha256": "951f8e27283f70d379495e1890ed2eeb8926fbd278415446fa43e13d9755545b",
+      "bytes": 632320
+    }
+  ],
+  "limitations": [
+    "Frame-time samples include isolated 103.747\u2013145.279 ms spikes; no hitch-free claim.",
+    "Automated spell checks validate rendering/animation invariants; representative captures were visually reviewed.",
+    "Godot sky/effects are adaptations, not full MSUIClient rendering parity."
+  ],
+  "captures": {
+    "waves": "_work\\live-qa\\polish-20260906\\night-wave-sheet.jpg",
+    "weeklyShop": "_work\\live-qa\\polish-20260906\\control-231841790\\0005.png",
+    "gear": "_work\\live-qa\\polish-20260906\\night-restart-231043\\0004.png",
+    "spells": "_work\\live-qa\\polish-20260906\\final-spell-sheet.jpg"
+  }
+}

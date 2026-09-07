@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "path": "level-617.json",
+      "url": "https://swarfarm.com/api/v2/levels/617/",
+      "sha256": "a675c780079cafd0b201d12341cb804a2bffb675eb202b1a77c28f72f36b8782"
+    },
+    {
+      "path": "level-618.json",
+      "url": "https://swarfarm.com/api/v2/levels/618/",
+      "sha256": "e9fc184b6afa0732d87e1b1b21cb4f4f3337a80cc26ae2f0c7a061e54d677524"
+    },
+    {
+      "path": "level-619.json",
+      "url": "https://swarfarm.com/api/v2/levels/619/",
+      "sha256": "85e5da45673f27210aa70ca17c59d92f7be494491135e643f599ae9674b928c3"
+    },
+    {
+      "path": "level-620.json",
+      "url": "https://swarfarm.com/api/v2/levels/620/",
+      "sha256": "06a476c25edf67c6639cca847f653923593389e249582b650203d6aacbafc25c"
+    },
+    {
+      "path": "level-621.json",
+      "url": "https://swarfarm.com/api/v2/levels/621/",
+      "sha256": "71e98b1b8d78fc36185e32792a6c8848dd645c20d74aa7939d3c9f5ef8c13ac9"
+    },
+    {
+      "path": "monster-1093.json",
+      "url": "https://swarfarm.com/api/v2/monsters/1093/",
+      "sha256": "28a0e547603e1c5a28cfe0e2e62e83eb3f82094cbb310b3a8822246074845999"
+    },
+    {
+      "path": "skill-1889.json",
+      "url": "https://swarfarm.com/api/v2/skills/1889/",
+      "sha256": "a56adbfe67509d51ff69e249d01c9fac609a5ccff0731b232bb2819c34807abe"
+    },
+    {
+      "path": "skill-1892.json",
+      "url": "https://swarfarm.com/api/v2/skills/1892/",
+      "sha256": "939ca1c8945644a7ed89ea13184a33b71920835ff158b9da7d84175b7c2187e4"
+    },
+    {
+      "path": "skill-1895.json",
+      "url": "https://swarfarm.com/api/v2/skills/1895/",
+      "sha256": "57d6cb2f91a93812c87419dedfc9f579e12f37db03769486efd80f1144d66936"
+    },
+    {
+      "path": "skill-1898.json",
+      "url": "https://swarfarm.com/api/v2/skills/1898/",
+      "sha256": "06273cf031e698a9899163c2101c917400fc1720f2eb2234c2cc58cbf75a46b3"
+    },
+    {
+      "path": "monster-1094.json",
+      "url": "https://swarfarm.com/api/v2/monsters/1094/",
+      "sha256": "002fc8ea7caaaf2cd6247918cc19cace16993b446760cac1b6889b1da3694aa4"
+    },
+    {
+      "path": "skill-1890.json",
+      "url": "https://swarfarm.com/api/v2/skills/1890/",
+      "sha256": "e3e14da9147e0c0848debaa401116ef7628924490e0f5de81492cad4965651fc"
+    },
+    {
+      "path": "skill-1893.json",
+      "url": "https://swarfarm.com/api/v2/skills/1893/",
+      "sha256": "271f6c43aa9d3aefe7ba64001976e8da0bc4c1aa43a9cf5bb8ee90bffb3fcefb"
+    },
+    {
+      "path": "skill-1896.json",
+      "url": "https://swarfarm.com/api/v2/skills/1896/",
+      "sha256": "97073b6e9114634f8f0da279be0415873360ad09b577f0de2969c03e6565e64e"
+    },
+    {
+      "path": "monster-1095.json",
+      "url": "https://swarfarm.com/api/v2/monsters/1095/",
+      "sha256": "5dfd3d87c2d8cc350dac61f9c02effd1461b5bf3761b75798b1d3d155ae232d8"
+    },
+    {
+      "path": "skill-1891.json",
+      "url": "https://swarfarm.com/api/v2/skills/1891/",
+      "sha256": "ff727915642af5f6f5b563df92b7b2a87696f8d6d5fe35bb35418ee706f3eb12"
+    },
+    {
+      "path": "skill-1894.json",
+      "url": "https://swarfarm.com/api/v2/skills/1894/",
+      "sha256": "d268b11302542b0f5190f7c3374bdf875f4dda708cb5dafd9234a48f40e34a2b"
+    },
+    {
+      "path": "skill-1897.json",
+      "url": "https://swarfarm.com/api/v2/skills/1897/",
+      "sha256": "c212f976333e763b1c971952c262f058cc81f6dd228b864826bbd9fb82ef203a"
+    }
+  ]
+}

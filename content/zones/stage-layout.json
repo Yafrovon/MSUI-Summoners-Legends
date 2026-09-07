@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "scenario-standard-v1",
+  "stages": [
+    { "number": 1, "kind": "regular", "targetSlot": "head", "waveCount": 3, "enemyCountPerWave": 3, "powerOffset": 0 },
+    { "number": 2, "kind": "regular", "targetSlot": "shoulder", "waveCount": 3, "enemyCountPerWave": 3, "powerOffset": 2 },
+    { "number": 3, "kind": "regular", "targetSlot": "chest", "waveCount": 3, "enemyCountPerWave": 3, "powerOffset": 4 },
+    { "number": 4, "kind": "regular", "targetSlot": "wrist", "waveCount": 3, "enemyCountPerWave": 3, "powerOffset": 6 },
+    { "number": 5, "kind": "regular", "targetSlot": "hands", "waveCount": 3, "enemyCountPerWave": 3, "powerOffset": 8 },
+    { "number": 6, "kind": "regular", "targetSlot": "waist", "waveCount": 3, "enemyCountPerWave": 3, "powerOffset": 10 },
+    { "number": 7, "kind": "regular", "targetSlot": "legs", "waveCount": 3, "enemyCountPerWave": 3, "powerOffset": 12 },
+    { "number": 8, "kind": "regular", "targetSlot": "feet", "waveCount": 3, "enemyCountPerWave": 3, "powerOffset": 14 },
+    { "number": 9, "kind": "regular", "targetSlot": "back", "waveCount": 3, "enemyCountPerWave": 3, "powerOffset": 16 },
+    { "number": 10, "kind": "regular", "targetSlot": "tabard", "waveCount": 3, "enemyCountPerWave": 3, "powerOffset": 18 },
+    { "number": 11, "kind": "regular", "targetSlot": "neck", "waveCount": 3, "enemyCountPerWave": 3, "powerOffset": 20 },
+    { "number": 12, "kind": "regular", "targetSlot": "ring1", "waveCount": 3, "enemyCountPerWave": 3, "powerOffset": 22 },
+    { "number": 13, "kind": "regular", "targetSlot": "ring2", "waveCount": 3, "enemyCountPerWave": 3, "powerOffset": 24 },
+    { "number": 14, "kind": "regular", "targetSlot": "trinket1", "waveCount": 3, "enemyCountPerWave": 3, "powerOffset": 26 },
+    { "number": 15, "kind": "regular", "targetSlot": "trinket2", "waveCount": 3, "enemyCountPerWave": 3, "powerOffset": 28 },
+    { "number": 16, "kind": "regular", "targetSlot": "mainHand", "waveCount": 3, "enemyCountPerWave": 3, "powerOffset": 30 },
+    { "number": 17, "kind": "regular", "targetSlot": "offHand", "waveCount": 3, "enemyCountPerWave": 3, "powerOffset": 32 },
+    { "number": 18, "kind": "boss", "targetSlot": null, "waveCount": 1, "enemyCountPerWave": 3, "powerOffset": 58 }
+  ]
+}

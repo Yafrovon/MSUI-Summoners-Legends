@@ -1,0 +1,94 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/M0Bootstrap.cs" id="1_bootstrap"]
+
+[sub_resource type="Environment" id="Environment_stage"]
+background_mode = 1
+background_color = Color(0.0196, 0.0275, 0.0431, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.36, 0.43, 0.55, 1)
+ambient_light_energy = 0.65
+
+[sub_resource type="StandardMaterial3D" id="Material_floor"]
+albedo_color = Color(0.075, 0.094, 0.12, 1)
+roughness = 0.92
+
+[sub_resource type="CylinderMesh" id="Mesh_floor"]
+material = SubResource("Material_floor")
+top_radius = 2.4
+bottom_radius = 2.55
+height = 0.18
+
+[sub_resource type="StyleBoxFlat" id="Style_status"]
+bg_color = Color(0.027, 0.039, 0.063, 0.88)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.25, 0.36, 0.52, 0.8)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="M0" type="Node3D"]
+script = ExtResource("1_bootstrap")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_stage")
+
+[node name="KeyLight" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-48, -32, 0)
+light_color = Color(1, 0.86, 0.7, 1)
+light_energy = 1.5
+shadow_enabled = true
+
+[node name="FillLight" type="OmniLight3D" parent="."]
+position = Vector3(-2.5, 2.6, 2.4)
+light_color = Color(0.36, 0.56, 1, 1)
+light_energy = 3.0
+omni_range = 7.0
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.09, 0)
+mesh = SubResource("Mesh_floor")
+
+[node name="CharacterAnchor" type="Node3D" parent="."]
+
+[node name="Camera" type="Camera3D" parent="."]
+position = Vector3(0, 1.55, 4.2)
+current = true
+fov = 42.0
+
+[node name="Interface" type="CanvasLayer" parent="."]
+
+[node name="SafeArea" type="MarginContainer" parent="Interface"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="Interface/SafeArea"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("Style_status")
+
+[node name="Content" type="MarginContainer" parent="Interface/SafeArea/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 12
+
+[node name="Status" type="Label" parent="Interface/SafeArea/Panel/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.92, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "VANILLA SPIKE  •  VALIDATING EXTERNAL CONTENT PACK…"

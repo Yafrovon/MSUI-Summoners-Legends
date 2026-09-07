@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "source": "DBFilesClient\\ItemDisplayInfo.dbc",
+  "sourceHash": "43b2e948018669d682f12c71dfaf18184da03370790d10e2c1f20fd764da06d8",
+  "note": "Numeric display references from the local vanilla DBC. Project names and shared gear rules; no client artwork.",
+  "items": [
+    {
+      "id": "cloth-head-01",
+      "name": "Runewoven Helm",
+      "slot": "head",
+      "armorClass": "Cloth",
+      "displayId": 31512
+    },
+    {
+      "id": "cloth-shoulder-01",
+      "name": "Runewoven Pauldrons",
+      "slot": "shoulder",
+      "armorClass": "Cloth",
+      "displayId": 30586
+    },
+    {
+      "id": "cloth-chest-01",
+      "name": "Runewoven Cuirass",
+      "slot": "chest",
+      "armorClass": "Cloth",
+      "displayId": 30581
+    },
+    {
+      "id": "cloth-wrist-01",
+      "name": "Runewoven Bracers",
+      "slot": "wrist",
+      "armorClass": "Cloth",
+      "displayId": 30584
+    },
+    {
+      "id": "cloth-hands-01",
+      "name": "Runewoven Gauntlets",
+      "slot": "hands",
+      "armorClass": "Cloth",
+      "displayId": 30585
+    },
+    {
+      "id": "cloth-waist-01",
+      "name": "Runewoven Girdle",
+      "slot": "waist",
+      "armorClass": "Cloth",
+      "displayId": 30583
+    },
+    {
+      "id": "cloth-legs-01",
+      "name": "Runewoven Legguards",
+      "slot": "legs",
+      "armorClass": "Cloth",
+      "displayId": 30582
+    },
+    {
+      "id": "cloth-feet-01",
+      "name": "Runewoven Boots",
+      "slot": "feet",
+      "armorClass": "Cloth",
+      "displayId": 30587
+    },
+    {
+      "id": "leather-head-01",
+      "name": "Shadowhide Helm",
+      "slot": "head",
+      "armorClass": "Leather",
+      "displayId": 31501
+    },
+    {
+      "id": "leather-shoulder-01",
+      "name": "Shadowhide Pauldrons",
+      "slot": "shoulder",
+      "armorClass": "Leather",
+      "displayId": 31341
+    },
+    {
+      "id": "leather-chest-01",
+      "name": "Shadowhide Cuirass",
+      "slot": "chest",
+      "armorClass": "Leather",
+      "displayId": 31105
+    },
+    {
+      "id": "leather-wrist-01",
+      "name": "Shadowhide Bracers",
+      "slot": "wrist",
+      "armorClass": "Leather",
+      "displayId": 31106
+    },
+    {
+      "id": "leather-hands-01",
+      "name": "Shadowhide Gauntlets",
+      "slot": "hands",
+      "armorClass": "Leather",
+      "displayId": 31107
+    },
+    {
+      "id": "leather-waist-01",
+      "name": "Shadowhide Girdle",
+      "slot": "waist",
+      "armorClass": "Leather",
+      "displayId": 31339
+    },
+    {
+      "id": "leather-legs-01",
+      "name": "Shadowhide Legguards",
+      "slot": "legs",
+      "armorClass": "Leather",
+      "displayId": 31340
+    },
+    {
+      "id": "leather-feet-01",
+      "name": "Shadowhide Boots",
+      "slot": "feet",
+      "armorClass": "Leather",
+      "displayId": 31109
+    },
+    {
+      "id": "mail-head-01",
+      "name": "Stormchain Helm",
+      "slot": "head",
+      "armorClass": "Mail",
+      "displayId": 32017
+    },
+    {
+      "id": "mail-shoulder-01",
+      "name": "Stormchain Pauldrons",
+      "slot": "shoulder",
+      "armorClass": "Mail",
+      "displayId": 32030
+    },
+    {
+      "id": "mail-chest-01",
+      "name": "Stormchain Cuirass",
+      "slot": "chest",
+      "armorClass": "Mail",
+      "displayId": 32022
+    },
+    {
+      "id": "mail-wrist-01",
+      "name": "Stormchain Bracers",
+      "slot": "wrist",
+      "armorClass": "Mail",
+      "displayId": 32018
+    },
+    {
+      "id": "mail-hands-01",
+      "name": "Stormchain Gauntlets",
+      "slot": "hands",
+      "armorClass": "Mail",
+      "displayId": 32024
+    },
+    {
+      "id": "mail-waist-01",
+      "name": "Stormchain Girdle",
+      "slot": "waist",
+      "armorClass": "Mail",
+      "displayId": 32019
+    },
+    {
+      "id": "mail-legs-01",
+      "name": "Stormchain Legguards",
+      "slot": "legs",
+      "armorClass": "Mail",
+      "displayId": 32023
+    },
+    {
+      "id": "mail-feet-01",
+      "name": "Stormchain Boots",
+      "slot": "feet",
+      "armorClass": "Mail",
+      "displayId": 32020
+    },
+    {
+      "id": "plate-head-01",
+      "name": "Warplate Helm",
+      "slot": "head",
+      "armorClass": "Plate",
+      "displayId": 31259
+    },
+    {
+      "id": "plate-shoulder-01",
+      "name": "Warplate Pauldrons",
+      "slot": "shoulder",
+      "armorClass": "Plate",
+      "displayId": 31024
+    },
+    {
+      "id": "plate-chest-01",
+      "name": "Warplate Cuirass",
+      "slot": "chest",
+      "armorClass": "Plate",
+      "displayId": 31021
+    },
+    {
+      "id": "plate-wrist-01",
+      "name": "Warplate Bracers",
+      "slot": "wrist",
+      "armorClass": "Plate",
+      "displayId": 31020
+    },
+    {
+      "id": "plate-hands-01",
+      "name": "Warplate Gauntlets",
+      "slot": "hands",
+      "armorClass": "Plate",
+      "displayId": 31022
+    },
+    {
+      "id": "plate-waist-01",
+      "name": "Warplate Girdle",
+      "slot": "waist",
+      "armorClass": "Plate",
+      "displayId": 31019
+    },
+    {
+      "id": "plate-legs-01",
+      "name": "Warplate Legguards",
+      "slot": "legs",
+      "armorClass": "Plate",
+      "displayId": 31023
+    },
+    {
+      "id": "plate-feet-01",
+      "name": "Warplate Boots",
+      "slot": "feet",
+      "armorClass": "Plate",
+      "displayId": 31025
+    }
+  ]
+}

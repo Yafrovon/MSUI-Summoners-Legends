@@ -1,0 +1,74 @@
+{
+  "contentFingerprint": "069f40a259ba806c3d6ab31eed8960e7fa7d53942f2aecc4531a16ddb1b1eab1",
+  "calibratedSkills": 571,
+  "assumptions": "Per-skill runtime calibration; unmeasured NPC actions use representative 8 m approach/return. Five low-grade staples, legal fixed gear, auto at 3x, 3 combat seeds per farming candidate, 2s result/entry allowance. Candidate chapters assumed unlocked. Each level band uses its endpoint strength: optimistic bound, not measured wall-clock playtime. No rested XP, quests, purchased boosts, or luck assumed. Gear and awakening acquisition time is additional.",
+  "xpHours": 111.23,
+  "optimisticHoursWithSurplusGoldFeeding": 100.86,
+  "feedingAssumption": "Spends all surplus gold on expected recruitment fodder XP after evolution costs; ignores gear upgrade, awakening and manual management time. This is a lower-bound approximation, not measured playtime.",
+  "estimatedGoldDuringXp": 25419693,
+  "recruitmentCount": 2724,
+  "fodderPurchaseGold": 2995424,
+  "conservativeEvolutionGold": 1330000,
+  "bands": [
+    {
+      "fromLevel": 1,
+      "toLevel": 20,
+      "stars": 3,
+      "Zone": "elwynn-northshire",
+      "Stage": 10,
+      "Difficulty": "Normal",
+      "runSeconds": 16.16,
+      "sharedXpPerHour": 334092,
+      "xpNeeded": 1852500,
+      "hours": 5.54
+    },
+    {
+      "fromLevel": 20,
+      "toLevel": 30,
+      "stars": 3,
+      "Zone": "durotar-valley-of-trials",
+      "Stage": 10,
+      "Difficulty": "Hard",
+      "runSeconds": 17.03,
+      "sharedXpPerHour": 348746,
+      "xpNeeded": 4563750,
+      "hours": 13.09
+    },
+    {
+      "fromLevel": 30,
+      "toLevel": 40,
+      "stars": 4,
+      "Zone": "alterac-mountains",
+      "Stage": 15,
+      "Difficulty": "Normal",
+      "runSeconds": 18.12,
+      "sharedXpPerHour": 422180,
+      "xpNeeded": 8988750,
+      "hours": 21.29
+    },
+    {
+      "fromLevel": 40,
+      "toLevel": 50,
+      "stars": 5,
+      "Zone": "stranglethorn-vale",
+      "Stage": 15,
+      "Difficulty": "Normal",
+      "runSeconds": 15.15,
+      "sharedXpPerHour": 504831,
+      "xpNeeded": 14913750,
+      "hours": 29.54
+    },
+    {
+      "fromLevel": 50,
+      "toLevel": 60,
+      "stars": 6,
+      "Zone": "stranglethorn-vale",
+      "Stage": 15,
+      "Difficulty": "Hard",
+      "runSeconds": 15.74,
+      "sharedXpPerHour": 534882,
+      "xpNeeded": 22338750,
+      "hours": 41.76
+    }
+  ]
+}

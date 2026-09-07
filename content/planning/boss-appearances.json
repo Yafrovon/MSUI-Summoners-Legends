@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "bosses": [
+    {
+      "activity": "deadmines",
+      "creatureEntry": 642,
+      "displayId": 1269,
+      "name": "Sneed's Shredder",
+      "source": "https://github.com/mangoszero/database/blob/master/World/Setup/FullDB/creature_template.sql"
+    },
+    {
+      "activity": "blackrock-spire",
+      "creatureEntry": 9568,
+      "displayId": 8711,
+      "name": "Overlord Wyrmthalak",
+      "source": "https://github.com/mangoszero/database/blob/master/World/Setup/FullDB/creature_template.sql"
+    },
+    {
+      "activity": "scholomance",
+      "creatureEntry": 10508,
+      "displayId": 7919,
+      "name": "Ras Frostwhisper",
+      "source": "https://github.com/mangoszero/database/blob/master/World/Setup/FullDB/creature_template.sql"
+    },
+    {
+      "activity": "onyxia-raid",
+      "creatureEntry": 10184,
+      "displayId": 8570,
+      "name": "Onyxia",
+      "source": "https://github.com/mangoszero/database/blob/master/World/Setup/FullDB/creature_template.sql"
+    },
+    {
+      "activity": "azuregos",
+      "creatureEntry": 6109,
+      "displayId": 11460,
+      "name": "Azuregos",
+      "source": "https://github.com/mangoszero/database/blob/master/World/Setup/FullDB/creature_template.sql"
+    }
+  ]
+}

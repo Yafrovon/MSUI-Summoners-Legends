@@ -1,0 +1,32 @@
+{
+  "date": "2026-09-05",
+  "status": "built-alpha-candidate-live-qa-partial",
+  "contentFingerprint": "00e74b2697830e12a9f0d985a4229c53060bf5dbde233b65685146cec00358ad",
+  "testsPassed": 247,
+  "packsVerified": 54,
+  "modeCoverage": {
+    "combinations": 300,
+    "battles": 11000,
+    "uncleared": []
+  },
+  "raidBattles": 400,
+  "pacingAssumptions": "Five low-grade staples, legal fixed gear, auto at 3x, 3 combat seeds per farming candidate, 2s result/entry allowance. Candidate chapters assumed unlocked. Each level band uses its endpoint strength: optimistic bound, not measured wall-clock playtime. No rested XP, quests, purchased boosts, or luck assumed. Gear and awakening acquisition time is additional.",
+  "farmingHours": 85.12,
+  "optimisticHoursWithGoldFeeding": 77.18,
+  "artifacts": [
+    {
+      "configuration": "Debug",
+      "path": "godot/.godot/mono/temp/bin/Debug/ScrollsAndSlots.M0.dll",
+      "sha256": "ddc233b612564c9ce9a0b40f8d717413b2e43c50f1a83861b798658b7714ac76",
+      "bytes": 501760
+    },
+    {
+      "configuration": "Release",
+      "path": "godot/.godot/mono/temp/bin/Release/ScrollsAndSlots.M0.dll",
+      "sha256": "5216176139b1d76d5b6b98bfcbac1635cbca388695c6e379d6fc76bca005715c",
+      "bytes": 471040
+    }
+  ],
+  "runtimeAcceptance": "Battle UI/camera/icon/lighting QA completed on isolated starter and endgame fixtures, including 1080p sampling and saved preferences. Full alpha acceptance remains partial; see LIVE-QA-2026-09-05.md.",
+  "earlyArmorPacingReport": "_work/alpha-build-logs/early-gear.json"
+}

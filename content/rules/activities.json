@@ -1,0 +1,952 @@
+{
+  "schemaVersion": 1,
+  "revision": "alpha-activities-2-six-essence-halls",
+  "activities": [
+    {
+      "id": "deadmines",
+      "displayName": "The Deadmines",
+      "kind": "dungeon",
+      "location": "Deadmines instance \u2022 Mine \u2192 Foundry \u2192 Docks \u2192 Ship",
+      "floors": 10,
+      "teamSize": 5,
+      "uniqueMembers": false,
+      "waves": 4,
+      "enemiesPerWave": 4,
+      "enemyMembers": [
+        "defias-fire",
+        "wolf-water",
+        "kobold-earth",
+        "defias-wizard-dark"
+      ],
+      "benchmarkActivityId": "deadmines",
+      "baseStatScale": 0.6,
+      "floorGrowth": 0.2,
+      "goldReward": 600,
+      "experienceReward": 1800,
+      "materialReward": null,
+      "materialCount": 1,
+      "gearDrop": true,
+      "gearSets": [
+        "vitality",
+        "fury",
+        "precision",
+        "celerity",
+        "bulwark",
+        "dread"
+      ],
+      "helperMembers": [],
+      "helperGrade": 5,
+      "helperLevel": 40,
+      "prerequisiteZone": null,
+      "bossImmuneEffects": [
+        "stun",
+        "freeze",
+        "sleep",
+        "provoke",
+        "oblivion"
+      ],
+      "scene": {
+        "regionId": "activity-deadmines-interior",
+        "worldX": -194,
+        "worldY": -439,
+        "worldZ": 53.45079040527344,
+        "viewYawDegrees": 210,
+        "source": "Owned vanilla DeadminesInstance ADT/WMO; authored interior combat rooms",
+        "rooms": [
+          {
+            "name": "Mine Overseer Chamber",
+            "worldX": -194,
+            "worldY": -439,
+            "worldZ": 53.45079040527344,
+            "viewYawDegrees": 210
+          },
+          {
+            "name": "Goblin Foundry",
+            "worldX": -199,
+            "worldY": -567,
+            "worldZ": 20.9768009185791,
+            "viewYawDegrees": 210
+          },
+          {
+            "name": "Ironclad Docks",
+            "worldX": -100,
+            "worldY": -662,
+            "worldZ": 7.416034698486328,
+            "viewYawDegrees": 300
+          },
+          {
+            "name": "The Defias Ship",
+            "worldX": -64,
+            "worldY": -808,
+            "worldZ": 41.20610046386719,
+            "viewYawDegrees": 270
+          }
+        ]
+      },
+      "bossName": "Sneed's Shredder",
+      "bossVisual": {
+        "assetId": "models/vanilla/creature/1269",
+        "displayId": 1269,
+        "sourceEra": "vanilla"
+      },
+      "minimumTeamLevel": 8
+    },
+    {
+      "id": "blackrock-spire",
+      "displayName": "Blackrock Spire",
+      "kind": "dungeon",
+      "location": "Blackrock Mountain",
+      "floors": 10,
+      "teamSize": 5,
+      "uniqueMembers": false,
+      "waves": 4,
+      "enemiesPerWave": 4,
+      "enemyMembers": [
+        "defias-fire",
+        "wolf-water",
+        "kobold-earth",
+        "defias-wizard-dark"
+      ],
+      "benchmarkActivityId": "blackrock-spire",
+      "baseStatScale": 0.6,
+      "floorGrowth": 0.2,
+      "goldReward": 600,
+      "experienceReward": 1800,
+      "materialReward": null,
+      "materialCount": 1,
+      "gearDrop": true,
+      "gearSets": [
+        "resolve",
+        "devastation",
+        "focus",
+        "warband",
+        "onslaught",
+        "freedom",
+        "aegis",
+        "reprisal"
+      ],
+      "helperMembers": [],
+      "helperGrade": 5,
+      "helperLevel": 40,
+      "prerequisiteZone": null,
+      "bossImmuneEffects": [
+        "stun",
+        "freeze",
+        "sleep",
+        "provoke",
+        "oblivion"
+      ],
+      "scene": {
+        "regionId": "activity-blackrock-spire-interior",
+        "worldX": 80,
+        "worldY": -291,
+        "worldZ": 60.70179748535156,
+        "viewYawDegrees": 150,
+        "source": "Owned vanilla instance WDT/ADT/WMO; authored interior combat rooms",
+        "rooms": [
+          {
+            "name": "Hall of Blackhand",
+            "worldX": 80,
+            "worldY": -291,
+            "worldZ": 60.70179748535156,
+            "viewYawDegrees": 150
+          },
+          {
+            "name": "Dragonspire Hall",
+            "worldX": 86,
+            "worldY": -356,
+            "worldZ": 60.70179748535156,
+            "viewYawDegrees": 210
+          },
+          {
+            "name": "Upper Dragonspire",
+            "worldX": 83,
+            "worldY": -286,
+            "worldZ": 91.44747924804688,
+            "viewYawDegrees": 210
+          },
+          {
+            "name": "Blackrock Stadium",
+            "worldX": 162,
+            "worldY": -312,
+            "worldZ": 70.9561996459961,
+            "viewYawDegrees": 90
+          }
+        ]
+      },
+      "bossName": "Overlord Wyrmthalak",
+      "bossVisual": {
+        "assetId": "models/vanilla/creature/8711",
+        "displayId": 8711,
+        "sourceEra": "vanilla"
+      },
+      "minimumTeamLevel": 8
+    },
+    {
+      "id": "scholomance",
+      "displayName": "Scholomance",
+      "kind": "dungeon",
+      "location": "Western Plaguelands \u2014 Caer Darrow",
+      "floors": 10,
+      "teamSize": 5,
+      "uniqueMembers": false,
+      "waves": 4,
+      "enemiesPerWave": 4,
+      "enemyMembers": [
+        "defias-fire",
+        "wolf-water",
+        "kobold-earth",
+        "defias-wizard-dark"
+      ],
+      "benchmarkActivityId": "scholomance",
+      "baseStatScale": 0.6,
+      "floorGrowth": 0.2,
+      "goldReward": 600,
+      "experienceReward": 1800,
+      "materialReward": null,
+      "materialCount": 1,
+      "gearDrop": true,
+      "gearSets": [
+        "fortitude",
+        "vigilance",
+        "insight",
+        "solidarity",
+        "leech",
+        "retribution",
+        "ruin"
+      ],
+      "helperMembers": [],
+      "helperGrade": 5,
+      "helperLevel": 40,
+      "prerequisiteZone": null,
+      "bossImmuneEffects": [
+        "stun",
+        "freeze",
+        "sleep",
+        "provoke",
+        "oblivion"
+      ],
+      "scene": {
+        "regionId": "activity-scholomance-interior",
+        "worldX": 263,
+        "worldY": 84,
+        "worldZ": 109.97059631347656,
+        "viewYawDegrees": 210,
+        "source": "Owned vanilla instance WDT/ADT/WMO; authored interior combat rooms",
+        "rooms": [
+          {
+            "name": "The Reliquary",
+            "worldX": 263,
+            "worldY": 84,
+            "worldZ": 109.97059631347656,
+            "viewYawDegrees": 210
+          },
+          {
+            "name": "Chamber of Summoning",
+            "worldX": 130,
+            "worldY": 91,
+            "worldZ": 101.5960693359375,
+            "viewYawDegrees": 210
+          },
+          {
+            "name": "The Great Ossuary",
+            "worldX": 0,
+            "worldY": 142,
+            "worldZ": 83.90019989013672,
+            "viewYawDegrees": 210
+          },
+          {
+            "name": "Headmaster Chamber",
+            "worldX": 181,
+            "worldY": 0,
+            "worldZ": 75.47879791259766,
+            "viewYawDegrees": 90
+          }
+        ]
+      },
+      "bossName": "Ras Frostwhisper",
+      "bossVisual": {
+        "assetId": "models/vanilla/creature/7919",
+        "displayId": 7919,
+        "sourceEra": "vanilla"
+      },
+      "minimumTeamLevel": 8
+    },
+    {
+      "id": "essence-fire",
+      "displayName": "Fire Attunement",
+      "kind": "elemental",
+      "location": "Burning Steppes",
+      "floors": 10,
+      "teamSize": 5,
+      "uniqueMembers": false,
+      "waves": 3,
+      "enemiesPerWave": 4,
+      "enemyMembers": [
+        "warrior-fire",
+        "defias-wizard-fire",
+        "kobold-fire",
+        "wolf-fire"
+      ],
+      "benchmarkActivityId": null,
+      "baseStatScale": 0.3,
+      "floorGrowth": 0.2,
+      "goldReward": 600,
+      "experienceReward": 1800,
+      "materialReward": "essence-fire",
+      "materialCount": 5,
+      "gearDrop": false,
+      "gearSets": [],
+      "helperMembers": [],
+      "helperGrade": 5,
+      "helperLevel": 40,
+      "prerequisiteZone": null,
+      "bossImmuneEffects": [
+        "stun",
+        "freeze",
+        "sleep",
+        "provoke",
+        "silence",
+        "oblivion"
+      ],
+      "scene": {
+        "regionId": "burning-steppes",
+        "worldX": -8224.541,
+        "worldY": -1511.8301,
+        "worldZ": 142.5565,
+        "viewYawDegrees": 0,
+        "source": "Shared authored chapter region: burning-steppes; local pack arena survey",
+        "rooms": [
+          {
+            "name": "Outer grounds",
+            "worldX": -8224.541,
+            "worldY": -1511.8301,
+            "worldZ": 142.5565,
+            "viewYawDegrees": 0
+          },
+          {
+            "name": "Inner ward",
+            "worldX": -8116.541,
+            "worldY": -1775.8301,
+            "worldZ": 133.1589,
+            "viewYawDegrees": 0
+          },
+          {
+            "name": "Keeper's circle",
+            "worldX": -8122.541,
+            "worldY": -1625.8301,
+            "worldZ": 133.1764,
+            "viewYawDegrees": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "essence-water",
+      "displayName": "Water Attunement",
+      "kind": "elemental",
+      "location": "Wetlands",
+      "floors": 10,
+      "teamSize": 5,
+      "uniqueMembers": false,
+      "waves": 3,
+      "enemiesPerWave": 4,
+      "enemyMembers": [
+        "warrior-water",
+        "defias-wizard-water",
+        "kobold-water",
+        "wolf-water"
+      ],
+      "benchmarkActivityId": null,
+      "baseStatScale": 0.3,
+      "floorGrowth": 0.2,
+      "goldReward": 600,
+      "experienceReward": 1800,
+      "materialReward": "essence-water",
+      "materialCount": 5,
+      "gearDrop": false,
+      "gearSets": [],
+      "helperMembers": [],
+      "helperGrade": 5,
+      "helperLevel": 40,
+      "prerequisiteZone": null,
+      "bossImmuneEffects": [
+        "stun",
+        "freeze",
+        "sleep",
+        "provoke",
+        "silence",
+        "oblivion"
+      ],
+      "scene": {
+        "regionId": "wetlands",
+        "worldX": -3102.8105,
+        "worldY": -2365.041,
+        "worldZ": 9.146,
+        "viewYawDegrees": 0,
+        "source": "Shared authored chapter region: wetlands; local pack arena survey",
+        "rooms": [
+          {
+            "name": "Outer grounds",
+            "worldX": -3102.8105,
+            "worldY": -2365.041,
+            "worldZ": 9.146,
+            "viewYawDegrees": 0
+          },
+          {
+            "name": "Inner ward",
+            "worldX": -3372.8105,
+            "worldY": -2569.041,
+            "worldZ": 15.9578,
+            "viewYawDegrees": 0
+          },
+          {
+            "name": "Keeper's circle",
+            "worldX": -3390.8105,
+            "worldY": -2305.041,
+            "worldZ": 51.8987,
+            "viewYawDegrees": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "essence-earth",
+      "displayName": "Earth Attunement",
+      "kind": "elemental",
+      "location": "Badlands",
+      "floors": 10,
+      "teamSize": 5,
+      "uniqueMembers": false,
+      "waves": 3,
+      "enemiesPerWave": 4,
+      "enemyMembers": [
+        "warrior-earth",
+        "defias-wizard-earth",
+        "kobold-earth",
+        "wolf-earth"
+      ],
+      "benchmarkActivityId": null,
+      "baseStatScale": 0.3,
+      "floorGrowth": 0.2,
+      "goldReward": 600,
+      "experienceReward": 1800,
+      "materialReward": "essence-earth",
+      "materialCount": 5,
+      "gearDrop": false,
+      "gearSets": [],
+      "helperMembers": [],
+      "helperGrade": 5,
+      "helperLevel": 40,
+      "prerequisiteZone": null,
+      "bossImmuneEffects": [
+        "stun",
+        "freeze",
+        "sleep",
+        "provoke",
+        "silence",
+        "oblivion"
+      ],
+      "scene": {
+        "regionId": "badlands",
+        "worldX": -6723.2012,
+        "worldY": -3421.6406,
+        "worldZ": 241.6667,
+        "viewYawDegrees": 0,
+        "source": "Shared authored chapter region: badlands; local pack arena survey",
+        "rooms": [
+          {
+            "name": "Outer grounds",
+            "worldX": -6723.2012,
+            "worldY": -3421.6406,
+            "worldZ": 241.6667,
+            "viewYawDegrees": 0
+          },
+          {
+            "name": "Inner ward",
+            "worldX": -6933.2012,
+            "worldY": -3499.6406,
+            "worldZ": 241.6667,
+            "viewYawDegrees": 0
+          },
+          {
+            "name": "Keeper's circle",
+            "worldX": -6663.2012,
+            "worldY": -3583.6406,
+            "worldZ": 241.6667,
+            "viewYawDegrees": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "essence-light",
+      "displayName": "Light Attunement",
+      "kind": "elemental",
+      "location": "Tirisfal Glades",
+      "floors": 10,
+      "teamSize": 5,
+      "uniqueMembers": false,
+      "waves": 3,
+      "enemiesPerWave": 4,
+      "enemyMembers": [
+        "warrior-light",
+        "defias-wizard-light",
+        "kobold-light",
+        "wolf-light"
+      ],
+      "benchmarkActivityId": null,
+      "baseStatScale": 0.3,
+      "floorGrowth": 0.2,
+      "goldReward": 600,
+      "experienceReward": 1800,
+      "materialReward": "essence-light",
+      "materialCount": 5,
+      "gearDrop": false,
+      "gearSets": [],
+      "helperMembers": [],
+      "helperGrade": 5,
+      "helperLevel": 40,
+      "prerequisiteZone": null,
+      "bossImmuneEffects": [
+        "stun",
+        "freeze",
+        "sleep",
+        "provoke",
+        "silence",
+        "oblivion"
+      ],
+      "scene": {
+        "regionId": "tirisfal-glades",
+        "worldX": 2020.0195,
+        "worldY": 169.3301,
+        "worldZ": 33.92,
+        "viewYawDegrees": 0,
+        "source": "Shared authored chapter region: tirisfal-glades; local pack arena survey",
+        "rooms": [
+          {
+            "name": "Outer grounds",
+            "worldX": 2020.0195,
+            "worldY": 169.3301,
+            "worldZ": 33.92,
+            "viewYawDegrees": 0
+          },
+          {
+            "name": "Inner ward",
+            "worldX": 2158.0195,
+            "worldY": 1.3301,
+            "worldZ": 42.3439,
+            "viewYawDegrees": 0
+          },
+          {
+            "name": "Keeper's circle",
+            "worldX": 2086.0195,
+            "worldY": 325.3301,
+            "worldZ": 57.6636,
+            "viewYawDegrees": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "essence-dark",
+      "displayName": "Dark Attunement",
+      "kind": "elemental",
+      "location": "Deadwind Pass",
+      "floors": 10,
+      "teamSize": 5,
+      "uniqueMembers": false,
+      "waves": 3,
+      "enemiesPerWave": 4,
+      "enemyMembers": [
+        "warrior-dark",
+        "defias-wizard-dark",
+        "kobold-dark",
+        "wolf-dark"
+      ],
+      "benchmarkActivityId": null,
+      "baseStatScale": 0.3,
+      "floorGrowth": 0.2,
+      "goldReward": 600,
+      "experienceReward": 1800,
+      "materialReward": "essence-dark",
+      "materialCount": 5,
+      "gearDrop": false,
+      "gearSets": [],
+      "helperMembers": [],
+      "helperGrade": 5,
+      "helperLevel": 40,
+      "prerequisiteZone": null,
+      "bossImmuneEffects": [
+        "stun",
+        "freeze",
+        "sleep",
+        "provoke",
+        "silence",
+        "oblivion"
+      ],
+      "scene": {
+        "regionId": "deadwind-pass",
+        "worldX": -10448.7988,
+        "worldY": -1864.75,
+        "worldZ": 105.0738,
+        "viewYawDegrees": 22.5,
+        "source": "Shared authored chapter region: deadwind-pass; local pack arena survey",
+        "rooms": [
+          {
+            "name": "Outer grounds",
+            "worldX": -10448.7988,
+            "worldY": -1864.75,
+            "worldZ": 105.0738,
+            "viewYawDegrees": 22.5
+          },
+          {
+            "name": "Inner ward",
+            "worldX": -10538.7988,
+            "worldY": -2092.75,
+            "worldZ": 91.4131,
+            "viewYawDegrees": 22.5
+          },
+          {
+            "name": "Keeper's circle",
+            "worldX": -10286.7988,
+            "worldY": -2014.75,
+            "worldZ": 50.8434,
+            "viewYawDegrees": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "essence-common",
+      "displayName": "Arcane Confluence",
+      "kind": "elemental",
+      "location": "Deadwind Pass \u2014 leyline breach",
+      "floors": 10,
+      "teamSize": 5,
+      "uniqueMembers": false,
+      "waves": 3,
+      "enemiesPerWave": 4,
+      "enemyMembers": [
+        "gnome-male-mage-earth",
+        "gnome-male-mage-water",
+        "gnome-male-mage-dark"
+      ],
+      "benchmarkActivityId": null,
+      "baseStatScale": 0.3,
+      "floorGrowth": 0.2,
+      "goldReward": 600,
+      "experienceReward": 1800,
+      "materialReward": "essence-common",
+      "materialCount": 5,
+      "gearDrop": false,
+      "gearSets": [],
+      "helperMembers": [],
+      "helperGrade": 5,
+      "helperLevel": 40,
+      "prerequisiteZone": null,
+      "bossImmuneEffects": [
+        "stun",
+        "freeze",
+        "sleep",
+        "provoke",
+        "silence",
+        "oblivion"
+      ],
+      "scene": {
+        "regionId": "deadwind-pass",
+        "worldX": -10448.7988,
+        "worldY": -1864.75,
+        "worldZ": 105.0738,
+        "viewYawDegrees": 22.5,
+        "source": "Shared authored chapter region: deadwind-pass; local pack arena survey",
+        "rooms": [
+          {
+            "name": "Outer grounds",
+            "worldX": -10448.7988,
+            "worldY": -1864.75,
+            "worldZ": 105.0738,
+            "viewYawDegrees": 22.5
+          },
+          {
+            "name": "Inner ward",
+            "worldX": -10538.7988,
+            "worldY": -2092.75,
+            "worldZ": 91.4131,
+            "viewYawDegrees": 22.5
+          },
+          {
+            "name": "Keeper's circle",
+            "worldX": -10286.7988,
+            "worldY": -2014.75,
+            "worldZ": 50.8434,
+            "viewYawDegrees": 0
+          }
+        ]
+      },
+      "bossName": "Keeper of the Confluence"
+    },
+    {
+      "id": "trial-medivh",
+      "displayName": "Trial of Medivh",
+      "kind": "tower",
+      "location": "Deadwind Pass \u2014 Master's Cellar approach",
+      "floors": 100,
+      "teamSize": 5,
+      "uniqueMembers": true,
+      "waves": 3,
+      "enemiesPerWave": 4,
+      "enemyMembers": [
+        "defias-fire",
+        "wolf-water",
+        "kobold-earth",
+        "defias-wizard-dark"
+      ],
+      "benchmarkActivityId": null,
+      "baseStatScale": 0.35,
+      "floorGrowth": 0.14,
+      "goldReward": 2000,
+      "experienceReward": 0,
+      "materialReward": "essence-common",
+      "materialCount": 5,
+      "gearDrop": false,
+      "gearSets": [],
+      "helperMembers": [],
+      "helperGrade": 5,
+      "helperLevel": 40,
+      "prerequisiteZone": null,
+      "bossImmuneEffects": [],
+      "scene": {
+        "regionId": "deadwind-pass",
+        "worldX": -10448.7988,
+        "worldY": -1864.75,
+        "worldZ": 105.0738,
+        "viewYawDegrees": 22.5,
+        "source": "Shared authored chapter region: deadwind-pass; local pack arena survey",
+        "rooms": [
+          {
+            "name": "The approach",
+            "worldX": -10448.7988,
+            "worldY": -1864.75,
+            "worldZ": 105.0738,
+            "viewYawDegrees": 22.5
+          },
+          {
+            "name": "Arcane ward",
+            "worldX": -10538.7988,
+            "worldY": -2092.75,
+            "worldZ": 91.4131,
+            "viewYawDegrees": 22.5
+          },
+          {
+            "name": "Medivh's trial",
+            "worldX": -10286.7988,
+            "worldY": -2014.75,
+            "worldZ": 50.8434,
+            "viewYawDegrees": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "gurubashi-arena",
+      "displayName": "Gurubashi Arena",
+      "kind": "arena",
+      "location": "Stranglethorn Vale \u2014 Gurubashi Arena",
+      "floors": 10,
+      "teamSize": 4,
+      "uniqueMembers": false,
+      "waves": 1,
+      "enemiesPerWave": 4,
+      "enemyMembers": [
+        "warrior-fire",
+        "warrior-water",
+        "warrior-earth",
+        "warrior-light",
+        "warrior-dark",
+        "defias-wizard-fire",
+        "defias-wizard-water",
+        "northshire-guard-light"
+      ],
+      "benchmarkActivityId": null,
+      "baseStatScale": 1,
+      "floorGrowth": 0.25,
+      "goldReward": 500,
+      "experienceReward": 0,
+      "materialReward": "glory",
+      "materialCount": 3,
+      "gearDrop": false,
+      "gearSets": [],
+      "helperMembers": [],
+      "helperGrade": 5,
+      "helperLevel": 40,
+      "prerequisiteZone": null,
+      "bossImmuneEffects": [],
+      "scene": {
+        "regionId": "activity-gurubashi-arena",
+        "worldX": -13277.4,
+        "worldY": 127.372,
+        "worldZ": 26.1418,
+        "viewYawDegrees": 64.10137220364625,
+        "source": "MaNGOS Zero vanilla game_tele: GurubashiArena; structural arena floor anchor; runtime WMO collision supplies surface height"
+      }
+    },
+    {
+      "id": "onyxia-raid",
+      "displayName": "Onyxia's Brood",
+      "kind": "raid",
+      "location": "Dustwallow Marsh \u2014 Wyrmbog",
+      "floors": 5,
+      "teamSize": 5,
+      "uniqueMembers": true,
+      "waves": 1,
+      "enemiesPerWave": 1,
+      "enemyMembers": [
+        "defias-fire",
+        "wolf-water",
+        "kobold-earth",
+        "defias-wizard-dark"
+      ],
+      "benchmarkActivityId": null,
+      "baseStatScale": 120,
+      "floorGrowth": 0.5,
+      "goldReward": 2000,
+      "experienceReward": 1800,
+      "materialReward": "grindstone",
+      "materialCount": 1,
+      "gearDrop": false,
+      "gearSets": [],
+      "helperMembers": [
+        "human-female-warrior-earth",
+        "human-male-paladin-light",
+        "dwarf-male-priest-light",
+        "tauren-female-shaman-water",
+        "orc-male-warrior-earth",
+        "human-female-paladin-light",
+        "dwarf-female-priest-light",
+        "tauren-male-shaman-water"
+      ],
+      "helperGrade": 5,
+      "helperLevel": 40,
+      "prerequisiteZone": null,
+      "bossImmuneEffects": [
+        "stun",
+        "freeze",
+        "sleep",
+        "provoke",
+        "oblivion",
+        "continuousDamage",
+        "attackBarDecrease",
+        "attackBarAbsorb"
+      ],
+      "scene": {
+        "regionId": "activity-onyxia-interior",
+        "worldX": -36,
+        "worldY": -214,
+        "worldZ": -88,
+        "viewYawDegrees": 225,
+        "source": "Owned vanilla instance WDT/ADT/WMO; authored interior combat rooms",
+        "rooms": [
+          {
+            "name": "Onyxia\u2019s Lair",
+            "worldX": -36,
+            "worldY": -214,
+            "worldZ": -88,
+            "viewYawDegrees": 225
+          }
+        ]
+      },
+      "bossName": "Onyxia",
+      "bossVisual": {
+        "assetId": "models/vanilla/creature/8570",
+        "displayId": 8570,
+        "sourceEra": "vanilla"
+      }
+    },
+    {
+      "id": "azuregos",
+      "displayName": "Azuregos",
+      "kind": "worldBoss",
+      "location": "Azshara \u2014 southern ruins",
+      "floors": 1,
+      "teamSize": 5,
+      "uniqueMembers": false,
+      "waves": 1,
+      "enemiesPerWave": 1,
+      "enemyMembers": [
+        "defias-fire",
+        "wolf-water",
+        "kobold-earth",
+        "defias-wizard-dark"
+      ],
+      "benchmarkActivityId": null,
+      "baseStatScale": 100,
+      "floorGrowth": 0,
+      "goldReward": 20000,
+      "experienceReward": 0,
+      "materialReward": "enchanting-gem",
+      "materialCount": 2,
+      "gearDrop": false,
+      "gearSets": [],
+      "helperMembers": [],
+      "helperGrade": 5,
+      "helperLevel": 40,
+      "prerequisiteZone": null,
+      "bossImmuneEffects": [
+        "stun",
+        "freeze",
+        "sleep",
+        "provoke",
+        "oblivion",
+        "continuousDamage",
+        "attackBarDecrease",
+        "attackBarAbsorb"
+      ],
+      "scene": {
+        "regionId": "activity-azuregos",
+        "worldX": 3271.3604,
+        "worldY": -4697.791,
+        "worldZ": 128.0513,
+        "viewYawDegrees": 112.5,
+        "source": "MaNGOS Zero vanilla game_tele: Azshara; local pack arena survey"
+      },
+      "bossName": "Azuregos",
+      "bossVisual": {
+        "assetId": "models/vanilla/creature/11460",
+        "displayId": 11460,
+        "sourceEra": "vanilla"
+      }
+    }
+  ],
+  "arenaRanks": [
+    {
+      "id": "challenger",
+      "minimumRating": 0,
+      "weeklyGold": 5000,
+      "weeklyGlory": 20
+    },
+    {
+      "id": "fighter",
+      "minimumRating": 1000,
+      "weeklyGold": 10000,
+      "weeklyGlory": 50
+    },
+    {
+      "id": "conqueror",
+      "minimumRating": 1300,
+      "weeklyGold": 20000,
+      "weeklyGlory": 100
+    },
+    {
+      "id": "guardian",
+      "minimumRating": 1600,
+      "weeklyGold": 40000,
+      "weeklyGlory": 200
+    }
+  ],
+  "arenaInitialRating": 1000,
+  "arenaRatingWin": 15,
+  "arenaRatingLoss": 10,
+  "arenaOpponentCount": 10,
+  "worldBossRosterLimit": 20
+}

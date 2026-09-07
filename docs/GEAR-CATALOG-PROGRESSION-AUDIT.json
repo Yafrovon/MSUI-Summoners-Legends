@@ -1,0 +1,235 @@
+{
+  "catalogItems": 78,
+  "databaseLinkedItems": 34,
+  "uniqueDisplays": 66,
+  "itemsBySlot": {
+    "head": 6,
+    "shoulder": 6,
+    "chest": 6,
+    "wrist": 6,
+    "hands": 6,
+    "waist": 6,
+    "legs": 6,
+    "feet": 6,
+    "back": 2,
+    "tabard": 2,
+    "neck": 2,
+    "ring1": 2,
+    "ring2": 2,
+    "trinket1": 2,
+    "trinket2": 2,
+    "mainHand": 10,
+    "offHand": 6
+  },
+  "sourceExtract": {
+    "rows": 1319,
+    "requiredLevelMin": 0,
+    "requiredLevelMax": 15
+  },
+  "zones": [
+    {
+      "id": "elwynn-northshire",
+      "displayName": "Elwynn: Northshire",
+      "progressionTier": 1,
+      "prerequisites": []
+    },
+    {
+      "id": "durotar-valley-of-trials",
+      "displayName": "Valley of Trials",
+      "progressionTier": 1,
+      "prerequisites": []
+    },
+    {
+      "id": "elwynn-forest",
+      "displayName": "Elwynn Forest",
+      "progressionTier": 2,
+      "prerequisites": [
+        "elwynn-northshire"
+      ]
+    },
+    {
+      "id": "westfall",
+      "displayName": "Westfall",
+      "progressionTier": 3,
+      "prerequisites": [
+        "elwynn-forest"
+      ]
+    },
+    {
+      "id": "redridge-mountains",
+      "displayName": "Redridge Mountains",
+      "progressionTier": 4,
+      "prerequisites": [
+        "westfall"
+      ]
+    },
+    {
+      "id": "duskwood",
+      "displayName": "Duskwood",
+      "progressionTier": 5,
+      "prerequisites": [
+        "redridge-mountains"
+      ]
+    },
+    {
+      "id": "dun-morogh",
+      "displayName": "Dun Morogh",
+      "progressionTier": 3,
+      "prerequisites": [
+        "elwynn-forest"
+      ]
+    },
+    {
+      "id": "loch-modan",
+      "displayName": "Loch Modan",
+      "progressionTier": 4,
+      "prerequisites": [
+        "dun-morogh"
+      ]
+    },
+    {
+      "id": "wetlands",
+      "displayName": "Wetlands",
+      "progressionTier": 5,
+      "prerequisites": [
+        "loch-modan"
+      ]
+    },
+    {
+      "id": "tirisfal-glades",
+      "displayName": "Tirisfal Glades",
+      "progressionTier": 3,
+      "prerequisites": [
+        "elwynn-forest"
+      ]
+    },
+    {
+      "id": "silverpine-forest",
+      "displayName": "Silverpine Forest",
+      "progressionTier": 4,
+      "prerequisites": [
+        "tirisfal-glades"
+      ]
+    },
+    {
+      "id": "hillsbrad-foothills",
+      "displayName": "Hillsbrad Foothills",
+      "progressionTier": 5,
+      "prerequisites": [
+        "silverpine-forest"
+      ]
+    },
+    {
+      "id": "alterac-mountains",
+      "displayName": "Alterac Mountains",
+      "progressionTier": 6,
+      "prerequisites": [
+        "hillsbrad-foothills"
+      ]
+    },
+    {
+      "id": "arathi-highlands",
+      "displayName": "Arathi Highlands",
+      "progressionTier": 6,
+      "prerequisites": [
+        "wetlands"
+      ]
+    },
+    {
+      "id": "the-hinterlands",
+      "displayName": "The Hinterlands",
+      "progressionTier": 7,
+      "prerequisites": [
+        "arathi-highlands",
+        "alterac-mountains"
+      ]
+    },
+    {
+      "id": "stranglethorn-vale",
+      "displayName": "Stranglethorn Vale",
+      "progressionTier": 6,
+      "prerequisites": [
+        "duskwood"
+      ]
+    },
+    {
+      "id": "swamp-of-sorrows",
+      "displayName": "Swamp of Sorrows",
+      "progressionTier": 7,
+      "prerequisites": [
+        "duskwood"
+      ]
+    },
+    {
+      "id": "blasted-lands",
+      "displayName": "Blasted Lands",
+      "progressionTier": 8,
+      "prerequisites": [
+        "swamp-of-sorrows"
+      ]
+    },
+    {
+      "id": "badlands",
+      "displayName": "Badlands",
+      "progressionTier": 7,
+      "prerequisites": [
+        "loch-modan"
+      ]
+    },
+    {
+      "id": "searing-gorge",
+      "displayName": "Searing Gorge",
+      "progressionTier": 8,
+      "prerequisites": [
+        "badlands"
+      ]
+    },
+    {
+      "id": "burning-steppes",
+      "displayName": "Burning Steppes",
+      "progressionTier": 9,
+      "prerequisites": [
+        "searing-gorge",
+        "redridge-mountains"
+      ]
+    },
+    {
+      "id": "deadwind-pass",
+      "displayName": "Deadwind Pass",
+      "progressionTier": 9,
+      "prerequisites": [
+        "duskwood",
+        "blasted-lands"
+      ]
+    },
+    {
+      "id": "western-plaguelands",
+      "displayName": "Western Plaguelands",
+      "progressionTier": 9,
+      "prerequisites": [
+        "the-hinterlands"
+      ]
+    },
+    {
+      "id": "eastern-plaguelands",
+      "displayName": "Eastern Plaguelands",
+      "progressionTier": 10,
+      "prerequisites": [
+        "western-plaguelands",
+        "burning-steppes",
+        "deadwind-pass"
+      ]
+    }
+  ],
+  "campaignDropBandUsesZoneTier": false,
+  "sharedMainHandPoolAcrossAllChapters": true,
+  "missing": [
+    "Full versioned vMaNGOS equipment import",
+    "Source item-level and required-level progression",
+    "Source-derived zone/dungeon/boss loot identity",
+    "Broad MMO appearance coverage",
+    "Difficulty rewards combined with chapter tier",
+    "Continuous Kalimdor progression route"
+  ],
+  "auditOnly": true
+}

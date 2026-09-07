@@ -1,0 +1,59 @@
+{
+  "date": "2026-09-05T17:18:54.523608+00:00",
+  "scope": "current-catalogue-battle-presentation",
+  "contentFingerprint": "3536028811edba135494fe50e86484c47a74163352eb5a70918b33abdc9a554a",
+  "testsPassed": 249,
+  "testsBySuite": {
+    "Game.Core": 199,
+    "PackBuilder": 31,
+    "WowFormats": 19
+  },
+  "packsVerified": 54,
+  "packFailures": 0,
+  "schemas": 28,
+  "authoringIdempotent": true,
+  "artifacts": [
+    {
+      "configuration": "Debug",
+      "path": "godot/.godot/mono/temp/bin/Debug/ScrollsAndSlots.M0.dll",
+      "sha256": "4ca605e233d054faeca2c66b86865e2f84d5ca37f2358366e6d6047404f7edfc",
+      "bytes": 536576
+    },
+    {
+      "configuration": "Release",
+      "path": "godot/.godot/mono/temp/bin/Release/ScrollsAndSlots.M0.dll",
+      "sha256": "e3b3354f396ee88f437bf79fd9a26730f903dad5449daa7ade72ede99907a478",
+      "bytes": 502272
+    }
+  ],
+  "catalogueSkills": 560,
+  "bossActions": 11,
+  "combinedRuntimeCases": 571,
+  "combinedRuntimeFailures": 0,
+  "normalSpeedTargetedCases": 39,
+  "sourceSpellIds": 78,
+  "fullAudit": "_work/live-qa/20260905-spell-audit/control-124010477/spells-3/audit.json",
+  "targetedAudit": "_work/live-qa/20260905-spell-audit/control-130226051/retests.json",
+  "finalGestureRetest": "_work/live-qa/20260905-spell-audit/control-130823933/spells-3/audit.json",
+  "combinedAudit": "_work/live-qa/20260905-spell-audit/final-combined-audit.json",
+  "realBattle": {
+    "control": "_work/live-qa/20260905-spell-audit/control-130957395",
+    "manualCommandSnapshot": "0006.json",
+    "resultSnapshot": "0010.json",
+    "victory": true,
+    "waves": 3,
+    "turns": 20,
+    "goldBefore": 10160,
+    "goldAfter": 10280,
+    "gearBefore": 3,
+    "gearAfter": 4,
+    "speed": 1,
+    "activeSampleFrames": 600,
+    "averageMs": 16.66025333333332,
+    "p95Ms": 16.943,
+    "worstMs": 47.024,
+    "qaAdapterNote": "One stale button path was rejected before auto was enabled; refreshed observation and retry succeeded. No renderer/engine errors."
+  },
+  "restartControl": "_work/live-qa/20260905-spell-audit/control-131720790",
+  "limits": "Reduced source FX track/ribbon fidelity; synthetic catalogue coverage plus separately tested real battle; wider alpha acceptance remains open."
+}

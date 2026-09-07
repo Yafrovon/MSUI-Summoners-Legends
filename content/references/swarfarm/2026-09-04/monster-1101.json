@@ -1,0 +1,15 @@
+{
+  "id": 1101,
+  "name": "Ancient Giant",
+  "element": "Water",
+  "crit_rate": 15,
+  "crit_damage": 50,
+  "accuracy": 0,
+  "skills": [
+    1783,
+    1788,
+    1793
+  ],
+  "sourceUrl": "https://swarfarm.com/api/v2/monsters/1101/",
+  "capturedDate": "2026-09-04"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "hourly-shop",
+  "name": "Refuge Market",
+  "assetId": "models/vanilla/doodad/world/generic/human/passive-doodads/vendorawnings/stormwindvendorawning01",
+  "service": "shop",
+  "upgradeId": null,
+  "x": 11,
+  "z": -11,
+  "scale": 1.1
+}

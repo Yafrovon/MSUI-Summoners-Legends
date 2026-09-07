@@ -1,0 +1,359 @@
+{
+  "schemaVersion": 1,
+  "capturedDate": "2026-09-04",
+  "source": "SWARFARM API v2",
+  "patchVersion": null,
+  "notes": "Retrieved B1-B10 data. Retrieval date is not an assertion about the original game patch. Keep Abyss and 2A references separate.",
+  "levels": [
+    {
+      "id": 355,
+      "dungeon": 8001,
+      "floor": 1,
+      "sourceUrl": "https://swarfarm.com/api/v2/levels/355/",
+      "file": "level-355.json",
+      "sha256": "6663388d165d3fa9f459cd7f5a59d62066a4e8b1871e004f7b590a660539cc2f"
+    },
+    {
+      "id": 356,
+      "dungeon": 8001,
+      "floor": 2,
+      "sourceUrl": "https://swarfarm.com/api/v2/levels/356/",
+      "file": "level-356.json",
+      "sha256": "7e0e6c90b3fe90821b7e0e0b9329f1b9c5e65eb0a8360657563d8b7295d53f1f"
+    },
+    {
+      "id": 357,
+      "dungeon": 8001,
+      "floor": 3,
+      "sourceUrl": "https://swarfarm.com/api/v2/levels/357/",
+      "file": "level-357.json",
+      "sha256": "899e2ef319a9925ae4e3d7f409a127286ab549c0b146aab3e0578a0b840fad4f"
+    },
+    {
+      "id": 358,
+      "dungeon": 8001,
+      "floor": 4,
+      "sourceUrl": "https://swarfarm.com/api/v2/levels/358/",
+      "file": "level-358.json",
+      "sha256": "736b303958d95438c2dde75b1a66fb8ef9e9ff42f194fe838a48cee9edfa6dae"
+    },
+    {
+      "id": 359,
+      "dungeon": 8001,
+      "floor": 5,
+      "sourceUrl": "https://swarfarm.com/api/v2/levels/359/",
+      "file": "level-359.json",
+      "sha256": "63805c6b74f2a3c62c103905a737f0f8b617cbeead3d73a2b32ce7f9cf3c9855"
+    },
+    {
+      "id": 360,
+      "dungeon": 8001,
+      "floor": 6,
+      "sourceUrl": "https://swarfarm.com/api/v2/levels/360/",
+      "file": "level-360.json",
+      "sha256": "706042d54fb7d518f2cdc634a766e2c9235de58c9d3e4c706ded241da7d9a6ab"
+    },
+    {
+      "id": 361,
+      "dungeon": 8001,
+      "floor": 7,
+      "sourceUrl": "https://swarfarm.com/api/v2/levels/361/",
+      "file": "level-361.json",
+      "sha256": "55390e55b9a4448e8587de4121f2bef3fb92a159569e85a9d878a6fbe1d1eba5"
+    },
+    {
+      "id": 362,
+      "dungeon": 8001,
+      "floor": 8,
+      "sourceUrl": "https://swarfarm.com/api/v2/levels/362/",
+      "file": "level-362.json",
+      "sha256": "25d2f83ad4a1958ec24e0613ad2508d437f79abcd8087227c433edfa1f110790"
+    },
+    {
+      "id": 363,
+      "dungeon": 8001,
+      "floor": 9,
+      "sourceUrl": "https://swarfarm.com/api/v2/levels/363/",
+      "file": "level-363.json",
+      "sha256": "97fc97335636b8d7a7f63631812ed82622faf5f72ee6b6dd45026f857cf68799"
+    },
+    {
+      "id": 364,
+      "dungeon": 8001,
+      "floor": 10,
+      "sourceUrl": "https://swarfarm.com/api/v2/levels/364/",
+      "file": "level-364.json",
+      "sha256": "7363f13e1d4d61abebb08859cba60aed2502fd1aad9409353195b139b873609c"
+    },
+    {
+      "id": 365,
+      "dungeon": 9001,
+      "floor": 1,
+      "sourceUrl": "https://swarfarm.com/api/v2/levels/365/",
+      "file": "level-365.json",
+      "sha256": "c7df317f6d07b9962a3de0ab9471136cb0feabdd55ac6f15ebfd8e2d92da4676"
+    },
+    {
+      "id": 366,
+      "dungeon": 9001,
+      "floor": 2,
+      "sourceUrl": "https://swarfarm.com/api/v2/levels/366/",
+      "file": "level-366.json",
+      "sha256": "fed574e074a028730463ce874554c648fc7db3f4ac74e6e246c08ab5c875565a"
+    },
+    {
+      "id": 367,
+      "dungeon": 9001,
+      "floor": 3,
+      "sourceUrl": "https://swarfarm.com/api/v2/levels/367/",
+      "file": "level-367.json",
+      "sha256": "e2b756fd9dc0c5e6fc9947e13662ca53f6cc1a69f5554af111ad822cdc0c0b0a"
+    },
+    {
+      "id": 368,
+      "dungeon": 9001,
+      "floor": 4,
+      "sourceUrl": "https://swarfarm.com/api/v2/levels/368/",
+      "file": "level-368.json",
+      "sha256": "fb17f47486840f69c0283eb9eae382c7f8778c7df56fd7f448caf6107967d5e5"
+    },
+    {
+      "id": 369,
+      "dungeon": 9001,
+      "floor": 5,
+      "sourceUrl": "https://swarfarm.com/api/v2/levels/369/",
+      "file": "level-369.json",
+      "sha256": "07a037ff87f99a940d5436a86ecf8ce38cb7a368734d389f379a97b166bc4cda"
+    },
+    {
+      "id": 370,
+      "dungeon": 9001,
+      "floor": 6,
+      "sourceUrl": "https://swarfarm.com/api/v2/levels/370/?format=json",
+      "file": "level-370.json",
+      "sha256": "598da01d765cd05c6bfc0662337cc1136e051b632ae671ae53e3eec11c4a9006"
+    },
+    {
+      "id": 371,
+      "dungeon": 9001,
+      "floor": 7,
+      "sourceUrl": "https://swarfarm.com/api/v2/levels/371/",
+      "file": "level-371.json",
+      "sha256": "3d89d63ee92f37f613bddeca43baa5fb634d8146053fa5c3b506c9c96fee3923"
+    },
+    {
+      "id": 372,
+      "dungeon": 9001,
+      "floor": 8,
+      "sourceUrl": "https://swarfarm.com/api/v2/levels/372/",
+      "file": "level-372.json",
+      "sha256": "932a06e925a1762be5b4fa3288e5fa29584b9f4dc5e96fcb362a540551fc7cb6"
+    },
+    {
+      "id": 373,
+      "dungeon": 9001,
+      "floor": 9,
+      "sourceUrl": "https://swarfarm.com/api/v2/levels/373/",
+      "file": "level-373.json",
+      "sha256": "5c0d0a80d54fce3a731023fda2b9f3079346b9cffcdb300c4c88359d1402b81c"
+    },
+    {
+      "id": 374,
+      "dungeon": 9001,
+      "floor": 10,
+      "sourceUrl": "https://swarfarm.com/api/v2/levels/374/",
+      "file": "level-374.json",
+      "sha256": "2ca4720ced1f7630fd1fa1bc04af1d4ddb6d9b2228b9bdbf0462cdcbfccd2af7"
+    },
+    {
+      "id": 375,
+      "dungeon": 6001,
+      "floor": 1,
+      "sourceUrl": "https://swarfarm.com/api/v2/levels/375/",
+      "file": "level-375.json",
+      "sha256": "dd29fe6457b0d08d84d29239da038dc3a1adbaa42f9e22a8d449c68e9b92eac7"
+    },
+    {
+      "id": 376,
+      "dungeon": 6001,
+      "floor": 2,
+      "sourceUrl": "https://swarfarm.com/api/v2/levels/376/",
+      "file": "level-376.json",
+      "sha256": "d53c3677c98f50b3a2156fa7f24bc065c8273777972a2ddaa8963c8383bcad2d"
+    },
+    {
+      "id": 377,
+      "dungeon": 6001,
+      "floor": 3,
+      "sourceUrl": "https://swarfarm.com/api/v2/levels/377/",
+      "file": "level-377.json",
+      "sha256": "d76bb143f1e45b8729a860a19f02a2f30dee0baf535757fbde12d739cad133a1"
+    },
+    {
+      "id": 378,
+      "dungeon": 6001,
+      "floor": 4,
+      "sourceUrl": "https://swarfarm.com/api/v2/levels/378/",
+      "file": "level-378.json",
+      "sha256": "9a17eb6dd93357d2849ca165bbae0ed35f858acb418b04418c4c1a695e5055f3"
+    },
+    {
+      "id": 379,
+      "dungeon": 6001,
+      "floor": 5,
+      "sourceUrl": "https://swarfarm.com/api/v2/levels/379/",
+      "file": "level-379.json",
+      "sha256": "d007fd0deb9c148f6c820473f99ed7845f462493dc3e62499bc3538e80a14602"
+    },
+    {
+      "id": 380,
+      "dungeon": 6001,
+      "floor": 6,
+      "sourceUrl": "https://swarfarm.com/api/v2/levels/380/",
+      "file": "level-380.json",
+      "sha256": "9fd047e0556c3e05c42cb36346d32780ee61ecfb912294b12ab4a9c0406b3d4c"
+    },
+    {
+      "id": 381,
+      "dungeon": 6001,
+      "floor": 7,
+      "sourceUrl": "https://swarfarm.com/api/v2/levels/381/",
+      "file": "level-381.json",
+      "sha256": "30f57b6ec775f3c5263a5930f8596fe2bac900b87778bd5bf73978b814f8b5bb"
+    },
+    {
+      "id": 382,
+      "dungeon": 6001,
+      "floor": 8,
+      "sourceUrl": "https://swarfarm.com/api/v2/levels/382/",
+      "file": "level-382.json",
+      "sha256": "1c8a9b85326e9e896d771d534ff2b84377c1c405f35c5913aebd46729ee461e4"
+    },
+    {
+      "id": 383,
+      "dungeon": 6001,
+      "floor": 9,
+      "sourceUrl": "https://swarfarm.com/api/v2/levels/383/",
+      "file": "level-383.json",
+      "sha256": "735d22980bb077736e77a24d47e92f635e802a169cb363d8a741bcbf4a2e6e02"
+    },
+    {
+      "id": 384,
+      "dungeon": 6001,
+      "floor": 10,
+      "sourceUrl": "https://swarfarm.com/api/v2/levels/384/",
+      "file": "level-384.json",
+      "sha256": "b62a33415339df6d8483e3968b8f1c3ea632cbb4f563f9dc52ffaf90c4d57b1e"
+    }
+  ],
+  "monsters": [
+    {
+      "id": 1101,
+      "sha256": "e27d9eb6b12bd7750d54b07a32d1e024f874a9e667e706efd2c97c103a4e3ac4",
+      "sourceUrl": "https://swarfarm.com/api/v2/monsters/1101/",
+      "file": "monster-1101.json"
+    },
+    {
+      "id": 1107,
+      "sha256": "2ea5d4cff8d5589f413ec68f54f74180960bead64be856d8f1adaa66e635c240",
+      "sourceUrl": "https://swarfarm.com/api/v2/monsters/1107/",
+      "file": "monster-1107.json"
+    },
+    {
+      "id": 1144,
+      "sha256": "dd197f2aec30adf0f75e93838cb331290236d4d53badb4924f44af854aebca40",
+      "sourceUrl": "https://swarfarm.com/api/v2/monsters/1144/",
+      "file": "monster-1144.json"
+    },
+    {
+      "id": 1417,
+      "sha256": "0be4692c3b40a8682971c7752594679988fd7bcb43ebce421b43ef3b6fafb4cc",
+      "sourceUrl": "https://swarfarm.com/api/v2/monsters/1417/",
+      "file": "monster-1417.json"
+    },
+    {
+      "id": 1420,
+      "sha256": "f2a38a453e209e24b1ff0d0b2dcf876922f35b055fc011dda56ad8565cc2877e",
+      "sourceUrl": "https://swarfarm.com/api/v2/monsters/1420/",
+      "file": "monster-1420.json"
+    },
+    {
+      "id": 1440,
+      "sha256": "1a8c131d765a88185ffa7e77ee1a1c88020284557f1b470a5c5f58e50327dccb",
+      "sourceUrl": "https://swarfarm.com/api/v2/monsters/1440/",
+      "file": "monster-1440.json"
+    },
+    {
+      "id": 1441,
+      "sha256": "a57dad967870a5e3fbe5b2598ade3cfd63deda0d9019325129a83ddab34c5a18",
+      "sourceUrl": "https://swarfarm.com/api/v2/monsters/1441/",
+      "file": "monster-1441.json"
+    },
+    {
+      "id": 1557,
+      "sha256": "02343004b60df9db9c26827a55e5132e4db849e3fccaff51f322193427725dd2",
+      "sourceUrl": "https://swarfarm.com/api/v2/monsters/1557/",
+      "file": "monster-1557.json"
+    },
+    {
+      "id": 1558,
+      "sha256": "15280a8f8a41e33b0d62e540a2a5183c57637cac5bbb2ddf30465fd73b1a4252",
+      "sourceUrl": "https://swarfarm.com/api/v2/monsters/1558/",
+      "file": "monster-1558.json"
+    },
+    {
+      "id": 1561,
+      "sha256": "5d42c666bb7328aceda5e29ea08e408b60cb2db143eb767cb49b7cb7fa3d49b6",
+      "sourceUrl": "https://swarfarm.com/api/v2/monsters/1561/",
+      "file": "monster-1561.json"
+    },
+    {
+      "id": 1562,
+      "sha256": "3629bc70db0e8e03425a867cdec38a710cef67d852d54b4b5a101ae1e029a870",
+      "sourceUrl": "https://swarfarm.com/api/v2/monsters/1562/",
+      "file": "monster-1562.json"
+    },
+    {
+      "id": 1563,
+      "sha256": "7fed913c3ccc2b37212e4d89dfdf9fb2e45caa8c3e28dd9a3df9c83158272df1",
+      "sourceUrl": "https://swarfarm.com/api/v2/monsters/1563/",
+      "file": "monster-1563.json"
+    },
+    {
+      "id": 1566,
+      "sha256": "a850a446d44753ead71505aa084f6b814062fa7f2066c3c9764a023e24299ed7",
+      "sourceUrl": "https://swarfarm.com/api/v2/monsters/1566/",
+      "file": "monster-1566.json"
+    },
+    {
+      "id": 274,
+      "sha256": "313538127e76187f6ba7883c17244e6d4287873fecbfc168ba5ab4982d62ea79",
+      "sourceUrl": "https://swarfarm.com/api/v2/monsters/274/",
+      "file": "monster-274.json"
+    },
+    {
+      "id": 313,
+      "sha256": "c04a0da04ace524306bfe67a6c152105e66cd67bc1f3396aa38301b034c32ade",
+      "sourceUrl": "https://swarfarm.com/api/v2/monsters/313/",
+      "file": "monster-313.json"
+    },
+    {
+      "id": 314,
+      "sha256": "3b8fbb0ee8199de30d556330eecef7f3be1aafac91600e9c2c9a83df400e6c88",
+      "sourceUrl": "https://swarfarm.com/api/v2/monsters/314/",
+      "file": "monster-314.json"
+    },
+    {
+      "id": 477,
+      "sha256": "5997b617b3709946fc85aca3a72abdf42d4b013d3aea18a47059001d68f45f10",
+      "sourceUrl": "https://swarfarm.com/api/v2/monsters/477/",
+      "file": "monster-477.json"
+    },
+    {
+      "id": 739,
+      "sha256": "e51ae97e6b40b2a70081a21f454cdf49cba651bd0b85f3e20b3fc8f530d92af4",
+      "sourceUrl": "https://swarfarm.com/api/v2/monsters/739/",
+      "file": "monster-739.json"
+    }
+  ]
+}

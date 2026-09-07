@@ -1,0 +1,61 @@
+{
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "integer"
+    },
+    "revision": {
+      "type": "string"
+    },
+    "defenseNumerator": {
+      "type": "number"
+    },
+    "defenseConstant": {
+      "type": "number"
+    },
+    "defenseCoefficient": {
+      "type": "number"
+    },
+    "minimumResistancePercent": {
+      "type": "integer"
+    },
+    "elementCriticalAdjustment": {
+      "type": "integer"
+    },
+    "disadvantageGlanceChance": {
+      "type": "integer"
+    },
+    "advantageCrushChance": {
+      "type": "integer"
+    },
+    "glanceMultiplier": {
+      "type": "number"
+    },
+    "disadvantageGlanceMultiplier": {
+      "type": "number"
+    },
+    "crushMultiplier": {
+      "type": "number"
+    },
+    "damageVariance": {
+      "type": "number"
+    },
+    "attackBarPerSpeedTick": {
+      "type": "number"
+    },
+    "raidAttackBarPerSpeedTick": {
+      "type": "number"
+    },
+    "violentConsecutiveMultiplier": {
+      "type": "number"
+    },
+    "maximumTurns": {
+      "type": "integer"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scrolls-and-slots.local/schemas/combat-reference.schema.json",
+  "title": "combat-reference",
+  "$comment": "Generated from the serialization contract by Game.Sim --export-schemas. GameContentLoader and profile validators additionally enforce cross-reference, gameplay range and migration constraints."
+}

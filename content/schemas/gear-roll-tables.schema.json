@@ -1,0 +1,109 @@
+{
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "integer"
+    },
+    "maximumUpgradeLevel": {
+      "type": "integer"
+    },
+    "maximumSubstats": {
+      "type": "integer"
+    },
+    "upgradeMilestones": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      }
+    },
+    "qualityStartingSubstats": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer"
+      }
+    },
+    "slots": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "allowedMainStats": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "attackPower",
+                "attackPowerPercent",
+                "hitPoints",
+                "hitPointsPercent",
+                "defense",
+                "defensePercent",
+                "speed",
+                "critRate",
+                "critDamage",
+                "hit",
+                "resistance"
+              ]
+            }
+          },
+          "allowedSubstats": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "attackPower",
+                "attackPowerPercent",
+                "hitPoints",
+                "hitPointsPercent",
+                "defense",
+                "defensePercent",
+                "speed",
+                "critRate",
+                "critDamage",
+                "hit",
+                "resistance"
+              ]
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "stats": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "initialMinByStars": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "initialMaxByStars": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "mainBaseByStars": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "mainUpgradeByStars": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scrolls-and-slots.local/schemas/gear-roll-tables.schema.json",
+  "title": "gear-roll-tables",
+  "$comment": "Generated from the serialization contract by Game.Sim --export-schemas. GameContentLoader and profile validators additionally enforce cross-reference, gameplay range and migration constraints."
+}

@@ -1,0 +1,332 @@
+{
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "integer"
+    },
+    "families": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "startingWeaponId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "naturalGrade": {
+            "type": "integer"
+          },
+          "archetype": {
+            "enum": [
+              "attack",
+              "defense",
+              "hp",
+              "support"
+            ]
+          },
+          "source": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "creature",
+                  "playerClass"
+                ]
+              },
+              "creatureEntries": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              },
+              "playerRace": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "playerSex": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "playerClass": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "playerSpec": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sourceTable": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "sourceTable"
+            ],
+            "additionalProperties": false
+          },
+          "members": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "maxLevelStats": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "maxHealth": {
+                      "type": "integer"
+                    },
+                    "attack": {
+                      "type": "integer"
+                    },
+                    "defense": {
+                      "type": "integer"
+                    },
+                    "speed": {
+                      "type": "integer"
+                    },
+                    "critRate": {
+                      "type": "integer"
+                    },
+                    "critDamage": {
+                      "type": "integer"
+                    },
+                    "hit": {
+                      "type": "integer"
+                    },
+                    "resistance": {
+                      "type": "integer"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "awakenedMaxLevelStats": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "maxHealth": {
+                      "type": "integer"
+                    },
+                    "attack": {
+                      "type": "integer"
+                    },
+                    "defense": {
+                      "type": "integer"
+                    },
+                    "speed": {
+                      "type": "integer"
+                    },
+                    "critRate": {
+                      "type": "integer"
+                    },
+                    "critDamage": {
+                      "type": "integer"
+                    },
+                    "hit": {
+                      "type": "integer"
+                    },
+                    "resistance": {
+                      "type": "integer"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "referenceMonster": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "specIdentity": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "id": {
+                  "type": "string"
+                },
+                "displayName": {
+                  "type": "string"
+                },
+                "awakenedName": {
+                  "type": "string"
+                },
+                "naturalGrade": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "element": {
+                  "enum": [
+                    "fire",
+                    "water",
+                    "earth",
+                    "light",
+                    "dark"
+                  ]
+                },
+                "stats": {
+                  "type": "object",
+                  "properties": {
+                    "maxHealth": {
+                      "type": "integer"
+                    },
+                    "attack": {
+                      "type": "integer"
+                    },
+                    "defense": {
+                      "type": "integer"
+                    },
+                    "speed": {
+                      "type": "integer"
+                    },
+                    "critRate": {
+                      "type": "integer"
+                    },
+                    "critDamage": {
+                      "type": "integer"
+                    },
+                    "hit": {
+                      "type": "integer"
+                    },
+                    "resistance": {
+                      "type": "integer"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "visual": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "assetId": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "displayId": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "sourceEra": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "appearance": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "properties": {
+                        "race": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "sex": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "skinId": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "faceId": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "hairStyleId": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "hairColorId": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "facialHairId": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    "defaultAnimation": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "skillKitId": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "displayName",
+                "awakenedName",
+                "skillKitId"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "displayName",
+          "source"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scrolls-and-slots.local/schemas/families.schema.json",
+  "title": "families",
+  "$comment": "Generated from the serialization contract by Game.Sim --export-schemas. GameContentLoader and profile validators additionally enforce cross-reference, gameplay range and migration constraints."
+}

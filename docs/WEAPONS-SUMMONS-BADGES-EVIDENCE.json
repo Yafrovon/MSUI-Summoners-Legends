@@ -1,0 +1,23 @@
+{
+  "tests": 254,
+  "families": 28,
+  "armedFamilies": 25,
+  "runtimeCases": 39,
+  "runtimePassed": 39,
+  "heldWeaponsRestored": true,
+  "runtimeAudit": "_work\\live-qa\\20260905-spell-audit\\control-135913236\\spells-9\\audit.json",
+  "uiControl": "C:\\Users\\nico\\Desktop\\SuperUI-War\\_work\\live-qa\\20260905-spell-audit\\control-140501386",
+  "apkVersion": "0.4.0",
+  "apkSha256": "ef35c6781e4b07c5c68ac3102046176457bd8c5f96e5262e6b028d01b3dc7c72",
+  "pixel": {
+    "serial": "192.168.0.176:44457",
+    "version": "0.4.0",
+    "installed": true,
+    "verifiedAssets": 8492,
+    "existingSummons": 6,
+    "gold": 9700,
+    "profilePreserved": true,
+    "isolatedActualSaveMigrationWeapons": 4,
+    "onDeviceVisualCheck": "Awaiting device unlock; screenState SCREEN_STATE_OFF"
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "revision": "hub-hourly-market-2026-09-06",
+  "sourcePack": "elwynn-northshire",
+  "props": [
+    {
+      "id": "shrine",
+      "name": "Summonhenge",
+      "assetId": "models/vanilla/doodad/world/azeroth/burningsteppes/passivedoodads/warlockshrine/warlockshrine",
+      "service": "shrine",
+      "upgradeId": null,
+      "x": -9,
+      "z": -4,
+      "scale": 1,
+      "packId": "burning-steppes"
+    },
+    {
+      "id": "forge",
+      "name": "Equipment Forge",
+      "assetId": "models/vanilla/doodad/world/azeroth/elwynn/passivedoodads/anvil/anvil",
+      "service": "gear",
+      "upgradeId": null,
+      "x": 9,
+      "z": -4,
+      "scale": 1.4
+    },
+    {
+      "id": "archive",
+      "name": "Expedition Archive",
+      "assetId": "models/vanilla/doodad/world/generic/human/passive-doodads/bookshelves/abbeyshelf01",
+      "service": "activities",
+      "upgradeId": null,
+      "x": 0,
+      "z": -12,
+      "scale": 0.7
+    },
+    {
+      "id": "war-banner",
+      "name": "War Banner",
+      "assetId": "models/vanilla/doodad/world/generic/human/passive-doodads/banners/stormwindlionbanner",
+      "service": "services",
+      "upgradeId": "war-banner",
+      "x": -12,
+      "z": 3,
+      "scale": 0.7
+    },
+    {
+      "id": "ancestral-totem",
+      "name": "Ancestral Totem",
+      "assetId": "models/vanilla/doodad/world/generic/human/passive-doodads/bookstacks/generalbookstacktall01",
+      "service": "services",
+      "upgradeId": "ancestral-totem",
+      "x": -7,
+      "z": 9,
+      "scale": 1
+    },
+    {
+      "id": "stone-ward",
+      "name": "Stone Ward",
+      "assetId": "models/vanilla/doodad/world/azeroth/elwynn/passivedoodads/anvil/anvil",
+      "service": "services",
+      "upgradeId": "stone-ward",
+      "x": 0,
+      "z": 12,
+      "scale": 1
+    },
+    {
+      "id": "wind-shrine",
+      "name": "Wind Shrine",
+      "assetId": "models/vanilla/doodad/world/generic/human/passive-doodads/banners/stormwindgriffonbanner01",
+      "service": "services",
+      "upgradeId": "wind-shrine",
+      "x": 7,
+      "z": 9,
+      "scale": 0.7
+    },
+    {
+      "id": "battle-standard",
+      "name": "Battle Standard",
+      "assetId": "models/vanilla/doodad/world/generic/human/passive-doodads/banners/stormwindlionbanner",
+      "service": "services",
+      "upgradeId": "battle-standard",
+      "x": 12,
+      "z": 3,
+      "scale": 0.7
+    },
+    {
+      "id": "hourly-shop",
+      "name": "Refuge Market",
+      "assetId": "models/vanilla/doodad/world/generic/human/passive-doodads/vendorawnings/stormwindvendorawning01",
+      "service": "shop",
+      "upgradeId": null,
+      "x": 11,
+      "z": -11,
+      "scale": 1.1
+    }
+  ]
+}

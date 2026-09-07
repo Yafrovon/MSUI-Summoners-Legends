@@ -1,0 +1,160 @@
+{
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "integer"
+    },
+    "revision": {
+      "type": "string"
+    },
+    "tuningNote": {
+      "type": "string"
+    },
+    "feedGoldPerGrade": {
+      "type": "integer"
+    },
+    "feedExperienceByGrade": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      }
+    },
+    "piecesByNaturalGrade": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      }
+    },
+    "skills": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "damagePercent": {
+              "type": "integer",
+              "default": 0
+            },
+            "effectChance": {
+              "type": "integer",
+              "default": 0
+            },
+            "recoveryPercent": {
+              "type": "integer",
+              "default": 0
+            },
+            "cooldownReduction": {
+              "type": "integer",
+              "default": 0
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "awakenings": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "healthPercent": {
+            "type": "integer"
+          },
+          "attackPercent": {
+            "type": "integer"
+          },
+          "defensePercent": {
+            "type": "integer"
+          },
+          "speed": {
+            "type": "integer"
+          },
+          "accuracy": {
+            "type": "integer"
+          },
+          "resistance": {
+            "type": "integer"
+          },
+          "critRate": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "healthPercent",
+          "attackPercent",
+          "defensePercent",
+          "speed",
+          "accuracy",
+          "resistance",
+          "critRate"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "fusions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "resultMemberId": {
+            "type": "string"
+          },
+          "goldCost": {
+            "type": "integer"
+          },
+          "ingredients": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "memberId": {
+                  "type": "string"
+                },
+                "grade": {
+                  "type": "integer"
+                },
+                "level": {
+                  "type": "integer"
+                },
+                "awakened": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "memberId",
+                "grade",
+                "level",
+                "awakened"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "displayName",
+          "resultMemberId",
+          "goldCost",
+          "ingredients"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "revision",
+    "tuningNote"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scrolls-and-slots.local/schemas/training.schema.json",
+  "title": "training",
+  "$comment": "Generated from the serialization contract by Game.Sim --export-schemas. GameContentLoader and profile validators additionally enforce cross-reference, gameplay range and migration constraints."
+}

@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "difficulties": {
+    "normal": {
+      "enabled": true,
+      "enemyPowerMultiplier": 1.0,
+      "regularDrops": {
+        "minStars": 1,
+        "maxStars": 3,
+        "qualities": [
+          {
+            "quality": "common",
+            "weight": 85
+          },
+          {
+            "quality": "uncommon",
+            "weight": 15
+          }
+        ]
+      },
+      "bossDrops": {
+        "minStars": 2,
+        "maxStars": 4,
+        "qualities": [
+          {
+            "quality": "uncommon",
+            "weight": 80
+          },
+          {
+            "quality": "rare",
+            "weight": 20
+          }
+        ]
+      }
+    },
+    "hard": {
+      "enabled": true,
+      "enemyPowerMultiplier": 1.75,
+      "regularDrops": {
+        "minStars": 3,
+        "maxStars": 5,
+        "qualities": [
+          {
+            "quality": "uncommon",
+            "weight": 60
+          },
+          {
+            "quality": "rare",
+            "weight": 35
+          },
+          {
+            "quality": "epic",
+            "weight": 5
+          }
+        ]
+      },
+      "bossDrops": {
+        "minStars": 4,
+        "maxStars": 6,
+        "qualities": [
+          {
+            "quality": "rare",
+            "weight": 65
+          },
+          {
+            "quality": "epic",
+            "weight": 30
+          },
+          {
+            "quality": "legendary",
+            "weight": 5
+          }
+        ]
+      }
+    },
+    "heroic": {
+      "enabled": true,
+      "enemyPowerMultiplier": 2.75,
+      "regularDrops": {
+        "minStars": 5,
+        "maxStars": 6,
+        "qualities": [
+          {
+            "quality": "rare",
+            "weight": 60
+          },
+          {
+            "quality": "epic",
+            "weight": 35
+          },
+          {
+            "quality": "legendary",
+            "weight": 5
+          }
+        ]
+      },
+      "bossDrops": {
+        "minStars": 6,
+        "maxStars": 6,
+        "qualities": [
+          {
+            "quality": "epic",
+            "weight": 80
+          },
+          {
+            "quality": "legendary",
+            "weight": 20
+          }
+        ]
+      }
+    }
+  }
+}

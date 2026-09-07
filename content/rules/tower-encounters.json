@@ -1,0 +1,1007 @@
+{
+  "schemaVersion": 1,
+  "revision": "alpha-tower-2-mode-audit",
+  "adaptationNote": "Seven authored themes rotate monthly across all 100 Normal and Hard floors. Bosses reuse implemented Giant/Dragon/Lich/Keeper mechanics in Medivh-themed echoes. Grade, gear, scaling and rewards are provisional project curves, not claims about a specific Summoners War monthly lineup.",
+  "themes": [
+    {
+      "id": "iron",
+      "name": "Iron and Thunder",
+      "members": [
+        "human-female-warrior-earth",
+        "orc-male-warrior-earth",
+        "tauren-male-shaman-water",
+        "human-male-paladin-water",
+        "troll-male-hunter-earth"
+      ]
+    },
+    {
+      "id": "frost",
+      "name": "The Frozen Gallery",
+      "members": [
+        "gnome-female-mage-water",
+        "gnome-male-mage-water",
+        "dwarf-female-priest-water",
+        "troll-female-hunter-water",
+        "night-elf-female-druid-water"
+      ]
+    },
+    {
+      "id": "shadow",
+      "name": "The Shadow Archive",
+      "members": [
+        "undead-male-warlock-dark",
+        "undead-female-warlock-dark",
+        "undead-male-rogue-dark",
+        "undead-female-rogue-dark",
+        "dwarf-male-priest-dark"
+      ]
+    },
+    {
+      "id": "dawn",
+      "name": "The Dawn Chorus",
+      "members": [
+        "human-male-paladin-light",
+        "human-female-paladin-light",
+        "dwarf-male-priest-light",
+        "dwarf-female-priest-light",
+        "night-elf-male-druid-light"
+      ]
+    },
+    {
+      "id": "wild",
+      "name": "The Verdant Labyrinth",
+      "members": [
+        "night-elf-male-druid-earth",
+        "night-elf-female-druid-earth",
+        "tauren-female-shaman-earth",
+        "troll-male-hunter-earth",
+        "troll-female-hunter-earth"
+      ]
+    },
+    {
+      "id": "embers",
+      "name": "The Ember Hall",
+      "members": [
+        "orc-male-warrior-fire",
+        "gnome-male-mage-fire",
+        "undead-male-warlock-fire",
+        "undead-female-rogue-fire",
+        "human-female-warrior-fire"
+      ]
+    },
+    {
+      "id": "mirrors",
+      "name": "The Mirror Chamber",
+      "members": [
+        "gnome-female-mage-water",
+        "gnome-female-mage-water",
+        "tauren-male-shaman-water",
+        "human-female-paladin-water",
+        "dwarf-female-priest-water"
+      ]
+    }
+  ],
+  "floors": [
+    {
+      "floor": 1,
+      "grade": 3,
+      "level": 15,
+      "gearStars": 1,
+      "gearUpgrade": 0,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 2,
+      "grade": 3,
+      "level": 16,
+      "gearStars": 1,
+      "gearUpgrade": 0,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 3,
+      "grade": 3,
+      "level": 16,
+      "gearStars": 1,
+      "gearUpgrade": 0,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 4,
+      "grade": 3,
+      "level": 17,
+      "gearStars": 1,
+      "gearUpgrade": 0,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 5,
+      "grade": 3,
+      "level": 17,
+      "gearStars": 1,
+      "gearUpgrade": 0,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 6,
+      "grade": 3,
+      "level": 18,
+      "gearStars": 1,
+      "gearUpgrade": 0,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 7,
+      "grade": 3,
+      "level": 18,
+      "gearStars": 1,
+      "gearUpgrade": 0,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 8,
+      "grade": 3,
+      "level": 19,
+      "gearStars": 1,
+      "gearUpgrade": 0,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 9,
+      "grade": 3,
+      "level": 19,
+      "gearStars": 1,
+      "gearUpgrade": 0,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 10,
+      "grade": 3,
+      "level": 20,
+      "gearStars": 1,
+      "gearUpgrade": 0,
+      "boss": "giant",
+      "bossName": "The Iron Sentinel"
+    },
+    {
+      "floor": 11,
+      "grade": 3,
+      "level": 20,
+      "gearStars": 1,
+      "gearUpgrade": 0,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 12,
+      "grade": 3,
+      "level": 21,
+      "gearStars": 1,
+      "gearUpgrade": 0,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 13,
+      "grade": 3,
+      "level": 21,
+      "gearStars": 1,
+      "gearUpgrade": 0,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 14,
+      "grade": 3,
+      "level": 22,
+      "gearStars": 1,
+      "gearUpgrade": 0,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 15,
+      "grade": 3,
+      "level": 22,
+      "gearStars": 1,
+      "gearUpgrade": 0,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 16,
+      "grade": 3,
+      "level": 23,
+      "gearStars": 1,
+      "gearUpgrade": 0,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 17,
+      "grade": 3,
+      "level": 23,
+      "gearStars": 1,
+      "gearUpgrade": 0,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 18,
+      "grade": 3,
+      "level": 24,
+      "gearStars": 1,
+      "gearUpgrade": 0,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 19,
+      "grade": 3,
+      "level": 24,
+      "gearStars": 1,
+      "gearUpgrade": 0,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 20,
+      "grade": 3,
+      "level": 25,
+      "gearStars": 1,
+      "gearUpgrade": 0,
+      "boss": "dragon",
+      "bossName": "Keeper of the Flame"
+    },
+    {
+      "floor": 21,
+      "grade": 3,
+      "level": 25,
+      "gearStars": 2,
+      "gearUpgrade": 3,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 22,
+      "grade": 3,
+      "level": 26,
+      "gearStars": 2,
+      "gearUpgrade": 3,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 23,
+      "grade": 3,
+      "level": 26,
+      "gearStars": 2,
+      "gearUpgrade": 3,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 24,
+      "grade": 3,
+      "level": 27,
+      "gearStars": 2,
+      "gearUpgrade": 3,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 25,
+      "grade": 3,
+      "level": 27,
+      "gearStars": 2,
+      "gearUpgrade": 3,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 26,
+      "grade": 4,
+      "level": 28,
+      "gearStars": 2,
+      "gearUpgrade": 3,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 27,
+      "grade": 4,
+      "level": 28,
+      "gearStars": 2,
+      "gearUpgrade": 3,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 28,
+      "grade": 4,
+      "level": 29,
+      "gearStars": 2,
+      "gearUpgrade": 3,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 29,
+      "grade": 4,
+      "level": 29,
+      "gearStars": 2,
+      "gearUpgrade": 3,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 30,
+      "grade": 4,
+      "level": 30,
+      "gearStars": 2,
+      "gearUpgrade": 3,
+      "boss": "lich",
+      "bossName": "The Soul Archivist"
+    },
+    {
+      "floor": 31,
+      "grade": 4,
+      "level": 30,
+      "gearStars": 2,
+      "gearUpgrade": 3,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 32,
+      "grade": 4,
+      "level": 31,
+      "gearStars": 2,
+      "gearUpgrade": 3,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 33,
+      "grade": 4,
+      "level": 31,
+      "gearStars": 2,
+      "gearUpgrade": 3,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 34,
+      "grade": 4,
+      "level": 32,
+      "gearStars": 2,
+      "gearUpgrade": 3,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 35,
+      "grade": 4,
+      "level": 32,
+      "gearStars": 2,
+      "gearUpgrade": 3,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 36,
+      "grade": 4,
+      "level": 33,
+      "gearStars": 2,
+      "gearUpgrade": 3,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 37,
+      "grade": 4,
+      "level": 33,
+      "gearStars": 2,
+      "gearUpgrade": 3,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 38,
+      "grade": 4,
+      "level": 34,
+      "gearStars": 2,
+      "gearUpgrade": 3,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 39,
+      "grade": 4,
+      "level": 34,
+      "gearStars": 2,
+      "gearUpgrade": 3,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 40,
+      "grade": 4,
+      "level": 35,
+      "gearStars": 2,
+      "gearUpgrade": 3,
+      "boss": "giant",
+      "bossName": "Guardian of the Stair"
+    },
+    {
+      "floor": 41,
+      "grade": 4,
+      "level": 35,
+      "gearStars": 3,
+      "gearUpgrade": 6,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 42,
+      "grade": 4,
+      "level": 36,
+      "gearStars": 3,
+      "gearUpgrade": 6,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 43,
+      "grade": 4,
+      "level": 36,
+      "gearStars": 3,
+      "gearUpgrade": 6,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 44,
+      "grade": 4,
+      "level": 37,
+      "gearStars": 3,
+      "gearUpgrade": 6,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 45,
+      "grade": 4,
+      "level": 37,
+      "gearStars": 3,
+      "gearUpgrade": 6,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 46,
+      "grade": 4,
+      "level": 38,
+      "gearStars": 3,
+      "gearUpgrade": 6,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 47,
+      "grade": 4,
+      "level": 38,
+      "gearStars": 3,
+      "gearUpgrade": 6,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 48,
+      "grade": 4,
+      "level": 39,
+      "gearStars": 3,
+      "gearUpgrade": 6,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 49,
+      "grade": 4,
+      "level": 39,
+      "gearStars": 3,
+      "gearUpgrade": 6,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 50,
+      "grade": 4,
+      "level": 40,
+      "gearStars": 3,
+      "gearUpgrade": 6,
+      "boss": "dragon",
+      "bossName": "The Burning Shade"
+    },
+    {
+      "floor": 51,
+      "grade": 5,
+      "level": 40,
+      "gearStars": 3,
+      "gearUpgrade": 6,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 52,
+      "grade": 5,
+      "level": 41,
+      "gearStars": 3,
+      "gearUpgrade": 6,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 53,
+      "grade": 5,
+      "level": 41,
+      "gearStars": 3,
+      "gearUpgrade": 6,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 54,
+      "grade": 5,
+      "level": 42,
+      "gearStars": 3,
+      "gearUpgrade": 6,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 55,
+      "grade": 5,
+      "level": 42,
+      "gearStars": 3,
+      "gearUpgrade": 6,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 56,
+      "grade": 5,
+      "level": 43,
+      "gearStars": 3,
+      "gearUpgrade": 6,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 57,
+      "grade": 5,
+      "level": 43,
+      "gearStars": 3,
+      "gearUpgrade": 6,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 58,
+      "grade": 5,
+      "level": 44,
+      "gearStars": 3,
+      "gearUpgrade": 6,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 59,
+      "grade": 5,
+      "level": 44,
+      "gearStars": 3,
+      "gearUpgrade": 6,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 60,
+      "grade": 5,
+      "level": 45,
+      "gearStars": 3,
+      "gearUpgrade": 6,
+      "boss": "lich",
+      "bossName": "Master of Broken Mirrors"
+    },
+    {
+      "floor": 61,
+      "grade": 5,
+      "level": 45,
+      "gearStars": 4,
+      "gearUpgrade": 9,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 62,
+      "grade": 5,
+      "level": 46,
+      "gearStars": 4,
+      "gearUpgrade": 9,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 63,
+      "grade": 5,
+      "level": 46,
+      "gearStars": 4,
+      "gearUpgrade": 9,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 64,
+      "grade": 5,
+      "level": 47,
+      "gearStars": 4,
+      "gearUpgrade": 9,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 65,
+      "grade": 5,
+      "level": 47,
+      "gearStars": 4,
+      "gearUpgrade": 9,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 66,
+      "grade": 5,
+      "level": 48,
+      "gearStars": 4,
+      "gearUpgrade": 9,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 67,
+      "grade": 5,
+      "level": 48,
+      "gearStars": 4,
+      "gearUpgrade": 9,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 68,
+      "grade": 5,
+      "level": 49,
+      "gearStars": 4,
+      "gearUpgrade": 9,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 69,
+      "grade": 5,
+      "level": 49,
+      "gearStars": 4,
+      "gearUpgrade": 9,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 70,
+      "grade": 5,
+      "level": 50,
+      "gearStars": 4,
+      "gearUpgrade": 9,
+      "boss": "giant",
+      "bossName": "Warden of the Vault"
+    },
+    {
+      "floor": 71,
+      "grade": 5,
+      "level": 50,
+      "gearStars": 4,
+      "gearUpgrade": 9,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 72,
+      "grade": 5,
+      "level": 50,
+      "gearStars": 4,
+      "gearUpgrade": 9,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 73,
+      "grade": 5,
+      "level": 50,
+      "gearStars": 4,
+      "gearUpgrade": 9,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 74,
+      "grade": 5,
+      "level": 50,
+      "gearStars": 4,
+      "gearUpgrade": 9,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 75,
+      "grade": 5,
+      "level": 50,
+      "gearStars": 4,
+      "gearUpgrade": 9,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 76,
+      "grade": 6,
+      "level": 53,
+      "gearStars": 4,
+      "gearUpgrade": 9,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 77,
+      "grade": 6,
+      "level": 53,
+      "gearStars": 4,
+      "gearUpgrade": 9,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 78,
+      "grade": 6,
+      "level": 54,
+      "gearStars": 4,
+      "gearUpgrade": 9,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 79,
+      "grade": 6,
+      "level": 54,
+      "gearStars": 4,
+      "gearUpgrade": 9,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 80,
+      "grade": 6,
+      "level": 55,
+      "gearStars": 4,
+      "gearUpgrade": 9,
+      "boss": "dragon",
+      "bossName": "The Last Ember"
+    },
+    {
+      "floor": 81,
+      "grade": 6,
+      "level": 55,
+      "gearStars": 5,
+      "gearUpgrade": 12,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 82,
+      "grade": 6,
+      "level": 56,
+      "gearStars": 5,
+      "gearUpgrade": 12,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 83,
+      "grade": 6,
+      "level": 56,
+      "gearStars": 5,
+      "gearUpgrade": 12,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 84,
+      "grade": 6,
+      "level": 57,
+      "gearStars": 5,
+      "gearUpgrade": 12,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 85,
+      "grade": 6,
+      "level": 57,
+      "gearStars": 5,
+      "gearUpgrade": 12,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 86,
+      "grade": 6,
+      "level": 58,
+      "gearStars": 5,
+      "gearUpgrade": 12,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 87,
+      "grade": 6,
+      "level": 58,
+      "gearStars": 5,
+      "gearUpgrade": 12,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 88,
+      "grade": 6,
+      "level": 59,
+      "gearStars": 5,
+      "gearUpgrade": 12,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 89,
+      "grade": 6,
+      "level": 59,
+      "gearStars": 5,
+      "gearUpgrade": 12,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 90,
+      "grade": 6,
+      "level": 60,
+      "gearStars": 5,
+      "gearUpgrade": 12,
+      "boss": "keeper",
+      "bossName": "The Bound Magus"
+    },
+    {
+      "floor": 91,
+      "grade": 6,
+      "level": 60,
+      "gearStars": 5,
+      "gearUpgrade": 12,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 92,
+      "grade": 6,
+      "level": 60,
+      "gearStars": 5,
+      "gearUpgrade": 12,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 93,
+      "grade": 6,
+      "level": 60,
+      "gearStars": 5,
+      "gearUpgrade": 12,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 94,
+      "grade": 6,
+      "level": 60,
+      "gearStars": 5,
+      "gearUpgrade": 12,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 95,
+      "grade": 6,
+      "level": 60,
+      "gearStars": 5,
+      "gearUpgrade": 12,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 96,
+      "grade": 6,
+      "level": 60,
+      "gearStars": 5,
+      "gearUpgrade": 12,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 97,
+      "grade": 6,
+      "level": 60,
+      "gearStars": 5,
+      "gearUpgrade": 12,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 98,
+      "grade": 6,
+      "level": 60,
+      "gearStars": 5,
+      "gearUpgrade": 12,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 99,
+      "grade": 6,
+      "level": 60,
+      "gearStars": 5,
+      "gearUpgrade": 12,
+      "boss": null,
+      "bossName": null
+    },
+    {
+      "floor": 100,
+      "grade": 6,
+      "level": 60,
+      "gearStars": 5,
+      "gearUpgrade": 12,
+      "boss": "keeper",
+      "bossName": "Echo of Medivh"
+    }
+  ],
+  "normalStatScale": 0.7,
+  "bossHealthMultiplier": 3,
+  "bossAttackMultiplier": 0.65,
+  "bossDefenseMultiplier": 1.2,
+  "hardBaseScale": 0.48,
+  "hardFloorGrowth": 0.0015,
+  "normalBarrierBase": 2,
+  "hardBarrierBase": 3,
+  "barrierFloorsPerHit": 50,
+  "bossAttackGrowthPercent": 5,
+  "bossImmunities": [
+    "stun",
+    "freeze",
+    "sleep",
+    "provoke",
+    "silence",
+    "oblivion",
+    "continuousDamage",
+    "attackBarDecrease",
+    "attackBarAbsorb"
+  ]
+}

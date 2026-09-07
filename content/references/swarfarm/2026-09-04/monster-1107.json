@@ -1,0 +1,15 @@
+{
+  "id": 1107,
+  "name": "Legendary Dragon",
+  "element": "Fire",
+  "crit_rate": 15,
+  "crit_damage": 50,
+  "accuracy": 0,
+  "skills": [
+    1795,
+    1800,
+    1804
+  ],
+  "sourceUrl": "https://swarfarm.com/api/v2/monsters/1107/",
+  "capturedDate": "2026-09-04"
+}

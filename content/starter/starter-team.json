@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "units": [
+    {
+      "id": "starter-fire",
+      "displayName": "Fire Vanguard",
+      "element": "fire",
+      "stats": { "maxHealth": 1500, "attack": 185, "defense": 115, "speed": 105, "critRate": 20, "critDamage": 150, "hit": 15, "resistance": 10 },
+      "visual": null
+    },
+    {
+      "id": "starter-water",
+      "displayName": "Water Guardian",
+      "element": "water",
+      "stats": { "maxHealth": 1700, "attack": 150, "defense": 145, "speed": 96, "critRate": 15, "critDamage": 150, "hit": 10, "resistance": 20 },
+      "visual": null
+    },
+    {
+      "id": "starter-earth",
+      "displayName": "Earth Warden",
+      "element": "earth",
+      "stats": { "maxHealth": 1800, "attack": 145, "defense": 155, "speed": 92, "critRate": 15, "critDamage": 150, "hit": 10, "resistance": 25 },
+      "visual": null
+    },
+    {
+      "id": "starter-light",
+      "displayName": "Light Adept",
+      "element": "light",
+      "stats": { "maxHealth": 1450, "attack": 170, "defense": 110, "speed": 112, "critRate": 18, "critDamage": 155, "hit": 20, "resistance": 15 },
+      "visual": null
+    },
+    {
+      "id": "starter-dark",
+      "displayName": "Dark Scout",
+      "element": "dark",
+      "stats": { "maxHealth": 1400, "attack": 190, "defense": 100, "speed": 118, "critRate": 25, "critDamage": 160, "hit": 25, "resistance": 10 },
+      "visual": null
+    }
+  ]
+}
