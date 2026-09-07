@@ -20,4 +20,5 @@ jobs:
       - run: python scripts/game-catalog.py check
       - run: python -m unittest discover -s tests/workflow -v
       - run: dotnet test ScrollsAndSlots.sln --verbosity minimal
+      - run: mkdir -p _work
       - run: dotnet run --project tools/Game.Sim -- --content-audit content _work/ci-content.json
