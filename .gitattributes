@@ -6,3 +6,6 @@
 *.ps1 text eol=lf
 *.py text eol=lf
 .githooks/* text eol=lf
+
+# Archived reference manifests verify exact downloaded metadata bytes.
+content/references/** -text
