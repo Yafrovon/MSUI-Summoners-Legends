@@ -78,7 +78,7 @@ public sealed class PackCharacter
         _prototype = null;
     }
 
-    public CharacterInstance Instantiate(string? element, PackGear? gear = null, IReadOnlyList<string>? equipped = null, PackAppearance? appearances = null, ScrollsAndSlots.Game.Core.AppearanceReference? appearance = null)
+    public CharacterInstance Instantiate(string? element, PackGear? gear = null, IReadOnlyList<string>? equipped = null, PackAppearance? appearances = null, ScrollsAndSlots.Game.Core.AppearanceReference? appearance = null, bool awakened = false)
     {
         _prototype ??= PackGltf.LoadScene(_pack.PathOf(_model.Id), _pack.Root);
         var scene = (Node3D)_prototype.Duplicate();
@@ -112,6 +112,7 @@ public sealed class PackCharacter
 
         gear?.Apply(scene, _pack, _model, element ?? "earth", equipped ?? [], appearances, appearance);
         VanillaWorldMaterials.Apply(scene, unit: true);
+        AwakeningMaterials.Apply(scene, awakened, element);
         var instance = new CharacterInstance(scene, Scale);
         instance.Play(DefaultAnimation);
         return instance;

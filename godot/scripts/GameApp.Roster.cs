@@ -92,7 +92,7 @@ public partial class GameApp
         CombatUnitTemplate summon = ProfileActions.Unit(_profile, _content, selected.Id);
         if (!WorldActive) AddLabel("3D view needs the world packs", new Rect2(300, 380, 470, 24), 14, Muted, align: HorizontalAlignment.Center);
         AddPanel(new Rect2(410, 584, 360, 104), new Color("#171c25c8"), new Color("#856a42"), 1, 10);
-        AddLabel(summon.DisplayName, new Rect2(420, 588, 340, 40), 22, Parchment, bold: true, align: HorizontalAlignment.Center);
+        AddLabel(summon.DisplayName + (selected.Awakened ? " · Awakened" : ""), new Rect2(420, 588, 340, 40), 22, Parchment, bold: true, align: HorizontalAlignment.Center);
         AddLabel($"{Stars(selected.CurrentGrade)} Lv {selected.Level}/{OwnedSummonRules.LevelCap(selected.CurrentGrade)} • HP {summon.Stats.MaxHealth} • ATK {summon.Stats.Attack}\nDEF {summon.Stats.Defense} • SPD {summon.Stats.Speed}",
             new Rect2(420, 633, 340, 49), 14, GameCanvas.ElementColor(summon.Element), align: HorizontalAlignment.Center);
         SkillKit kit = _content.Kit(OwnedSummonRules.Definition(_content, selected.MemberId).Member.SkillKitId);
@@ -120,9 +120,10 @@ public partial class GameApp
         AddButton("GEAR MANAGER", new Rect2(1090, 104, 154, 28), BuildGearWorkshop);
         OwnedSummon owner = SelectedOwned;
         Dictionary<GearSlot, string> worn = _profile.EquipmentBySummon.TryGetValue(owner.Id, out var equipment) ? equipment : [];
-        for (int index = 0; index < GearSlots.All.Count; index++)
+        GearSlot[] displayedSlots = [.. RuneEquipment.Slots, .. GearSlots.All.Where(s => !RuneEquipment.IsCore(s))];
+        for (int index = 0; index < displayedSlots.Length; index++)
         {
-            GearSlot slot = GearSlots.All[index];
+            GearSlot slot = displayedSlots[index];
             ItemInstance? equipped = worn.TryGetValue(slot, out string? itemId) ? _inventory.First(x => x.Id == itemId) : null;
             string text = equipped is null ? $"{PrettySlot(slot)} — empty" : $"{PrettySlot(slot)} +{equipped.UpgradeLevel} {Stars(equipped.Stars)}";
             var slotButton = AddButton("", new Rect2(804 + index % 6 * 74, 142 + index / 6 * 72, 70, 68), () =>
@@ -136,11 +137,14 @@ public partial class GameApp
                 slotButton.AddChild(new TextureRect { Texture = icon, Position = new Vector2(13, 3), Size = new Vector2(44, 44),
                     ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
                     Modulate = equipped is null ? new Color(.35f, .35f, .35f, .75f) : Colors.White, MouseFilter = MouseFilterEnum.Ignore });
-            slotButton.TooltipText = text + (equipped is null ? "" : "\n" + _content.Items[equipped.DefinitionId].DisplayName);
-            var slotLabel = new Label { Text = PrettySlot(slot), Position = new Vector2(2, 47), Size = new Vector2(66, 18), HorizontalAlignment = HorizontalAlignment.Center,
+            slotButton.TooltipText = text + "\n" + RuneEquipment.SlotDescription(slot) + (equipped is null ? "" : "\n" + _content.Items[equipped.DefinitionId].DisplayName);
+            var slotLabel = new Label { Text = (RuneEquipment.IsCore(slot) ? RuneEquipment.RuneNumber(slot) + " " : "") + PrettySlot(slot), Position = new Vector2(2, 47), Size = new Vector2(66, 18), HorizontalAlignment = HorizontalAlignment.Center,
                 TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis, MouseFilter = MouseFilterEnum.Ignore };
             slotLabel.AddThemeFontSizeOverride("font_size", 11); slotButton.AddChild(slotLabel);
         }
+        var active = GearSystems.ActiveSets(_profile,_content,owner.Id);
+        var activeLabel = AddLabel(string.Join(" · ",active.Select(x=>x.Set.DisplayName+" ×"+x.Count)),new Rect2(806,356,212,40),12,Gold);
+        activeLabel.TooltipText = "Active inscriptions: " + string.Join(", ",active.Select(x=>x.Set.DisplayName+" ×"+x.Count)) + "\nOnly the numbered first row counts toward sets.";
         AddButton("ALL SLOTS", new Rect2(1026, 366, 102, 26), () => { _gearFilter = null; ShowView(GameView.Gear); });
         AddButton(_backpackOnly ? "BACKPACK" : "ALL OWNERS", new Rect2(1134, 366, 108, 26),
             () => { _backpackOnly = !_backpackOnly; ShowView(GameView.Gear); });

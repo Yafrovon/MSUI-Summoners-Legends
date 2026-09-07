@@ -117,3 +117,7 @@ three tested seeds reach the unlock at 2.30, 2.97 and 3.31 modeled hours at 3x,
 or 6.02–8.59 hours at 1x. This excludes manual decisions/management and does not
 measure other routes, recruitment, feeding, or actual wall-clock playtime. The
 requested 2–3 hours remains an approximate pacing target, not a waiting timer.
+
+## Six-inscription authoring revision
+
+Use `content/planning/authoring/source-set-mapping.json` for stable source-set appearance defaults. Requested item-instance inscriptions override those defaults. Never restore name-substring tier inference or count auxiliary equipment as set pieces. `legacy-gear-roll-tables.json` is a migration dependency: preserve its original values. Current main rolls use explicit `mainMaximumByStars` ceilings. Mapped members carry raw `referenceGrowth` plus an explicit family budget; `SummonGrowth` is the runtime calculation. Gear-dungeon floor HP/ATK budgets are explicit in `dungeon-encounters.json`, separate from archived source records. See [implemented audit](audits/RUNE-COMBAT-AUDIT.md) and its reproduction commands.

@@ -98,10 +98,12 @@ public partial class GameApp
             new Rect2(726, 254, 479, 115), 15, Parchment);
         var acquisition = _content.Items[selected.DefinitionId].Acquisition;
         if (acquisition?.SourceSetName is { } sourceSet)
-            AddLabel($"{sourceSet} · {selectedSet?.ReferenceSet ?? selectedSet?.DisplayName}", new Rect2(630, 353, 575, 24), 13, Gold);
+            AddLabel($"Appearance: {sourceSet} · Inscription: {selectedSet?.ReferenceSet ?? "None"}", new Rect2(630, 353, 575, 24), 13, Gold);
         string detail = string.Join("\n", selected.Substats.Select((x, i) => $"{i + 1}. {PrettyStat(x)}" + (selected.Grinds.GetValueOrDefault(x.Kind) > 0 ? $" +{selected.Grinds[x.Kind]} grind" : "") + (selected.EnchantedSlot == i ? " • Gemmed" : "")));
         if (selected.Innate is not null) detail += "\nInnate: " + PrettyStat(selected.Innate);
-        AddLabel(detail, new Rect2(630, 375, 575, 132), 15, Muted);
+        detail += "\n" + RuneEquipment.SlotDescription(selected.Slot);
+        if (selected.LegacyRolls is not null) detail += "\nConverted from legacy gear; original rolls retained in save.";
+        AddLabel(detail, new Rect2(630, 375, 575, 140), 14, Muted);
         AddButton(selected.Locked ? "UNLOCK" : "LOCK", new Rect2(630, 524, 170, 36), () => GearAction(() => GearSystems.Protect(_profile, _content, selected.Id, !selected.Locked), "Gear protection saved."));
         AddButton("GEM / GRIND", new Rect2(810, 524, 190, 36), () => BuildRefinementOverlay(selected.Id), disabled: selected.Locked || selected.Substats.Count == 0);
         AddButton("COMPARE / SUGGEST", new Rect2(1010, 524, 215, 36), () => BuildSuggestionOverlay(selected.Slot), disabled: _profile.Summons.Count == 0 || SelectedOwned.Location == SummonLocation.Shrine);
@@ -139,12 +141,11 @@ public partial class GameApp
         var set = GearOption(new Rect2(700, 225, 345, 40), _content.GearSystems.Sets.Select(x => x.DisplayName));
         void BindPatternSet()
         {
-            string? fixedSet = patterns[pattern.Selected].GearSetId;
-            set.Disabled = fixedSet is not null;
-            if (fixedSet is not null) set.Selected = _content.GearSystems.Sets.ToList().FindIndex(x => x.Id == fixedSet);
+            set.Disabled = !RuneEquipment.IsCore(patterns[pattern.Selected].Slot);
+            set.TooltipText = RuneEquipment.SlotDescription(patterns[pattern.Selected].Slot);
         }
         pattern.ItemSelected += _ => BindPatternSet(); BindPatternSet();
-        AddLabel("Source sets keep their bonus. Rolls: 4–6 stars, Rare–Legendary.", new Rect2(180,300,900,35),18,Parchment);
+        AddLabel("Choose appearance and inscription separately. Rolls: 4–6 stars, Rare–Legendary.", new Rect2(180,300,900,35),18,Parchment);
         AddResources(new Rect2(180,350,900,36), [("gold", $"{_content.GearSystems.CraftGoldCost:N0} gold"), ("arcane-dust", $"{_content.GearSystems.CraftDustCost} arcane dust • {_profile.Materials.GetValueOrDefault("arcane-dust"):N0} owned")]);
         AddButton("CRAFT", new Rect2(180, 440, 865, 48), () => GearAction(() => GearSystems.Craft(_profile, _content, patterns[pattern.Selected].Id, _content.GearSystems.Sets[set.Selected].Id), "Item crafted."));
         AddButton("BACK", new Rect2(180, 526, 865, 42), BuildGearWorkshop);

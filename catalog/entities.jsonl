@@ -381,6 +381,7 @@
 {"file":"content/skills/effects.json","id":"recovery-over-time","kind":"effect","name":"Recovery","pointer":"/effects/16"}
 {"file":"content/skills/effects.json","id":"reflect-damage","kind":"effect","name":"Reflect Damage","pointer":"/effects/14"}
 {"file":"content/skills/effects.json","id":"revive","kind":"effect","name":"Revive","pointer":"/effects/31"}
+{"file":"content/skills/effects.json","id":"rune-seal","kind":"effect","name":"Sealed Inscriptions","pointer":"/effects/35"}
 {"file":"content/skills/effects.json","id":"shield","kind":"effect","name":"Shield","pointer":"/effects/13"}
 {"file":"content/skills/effects.json","id":"silence","kind":"effect","name":"Silence","pointer":"/effects/21"}
 {"file":"content/skills/effects.json","id":"sleep","kind":"effect","name":"Sleep","pointer":"/effects/25"}
@@ -12857,10 +12858,12 @@
 {"file":"content/rules/account-services.json","id":"wind-shrine","kind":"record","name":"Wind Shrine","pointer":"/upgrades/3"}
 {"file":"content/visuals/refuge.json","id":"wind-shrine","kind":"record","name":"Wind Shrine","pointer":"/props/6"}
 {"file":"content/rules/gear-systems.json","id":"aegis","kind":"set","name":"Aegis","pointer":"/sets/14"}
+{"file":"content/rules/gear-systems.json","id":"binding","kind":"set","name":"Binding","pointer":"/sets/21"}
 {"file":"content/rules/gear-systems.json","id":"bulwark","kind":"set","name":"Bulwark","pointer":"/sets/5"}
 {"file":"content/rules/gear-systems.json","id":"celerity","kind":"set","name":"Celerity","pointer":"/sets/3"}
 {"file":"content/rules/gear-systems.json","id":"devastation","kind":"set","name":"Devastation","pointer":"/sets/7"}
 {"file":"content/rules/gear-systems.json","id":"dread","kind":"set","name":"Dread","pointer":"/sets/17"}
+{"file":"content/rules/gear-systems.json","id":"echo","kind":"set","name":"Echo","pointer":"/sets/22"}
 {"file":"content/rules/gear-systems.json","id":"focus","kind":"set","name":"Focus","pointer":"/sets/4"}
 {"file":"content/rules/gear-systems.json","id":"fortitude","kind":"set","name":"Fortitude","pointer":"/sets/9"}
 {"file":"content/rules/gear-systems.json","id":"freedom","kind":"set","name":"Freedom","pointer":"/sets/13"}

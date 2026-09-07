@@ -1370,7 +1370,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-human-female-warrior-fire"
+          "skillKitId": "kit-human-female-warrior-fire",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 57,
+              "attack": 35,
+              "defense": 58
+            },
+            "awakened": {
+              "hitPoints": 63,
+              "attack": 38,
+              "defense": 64
+            },
+            "budgetMultiplier": 1.0
+          }
         },
         {
           "id": "human-female-warrior-water",
@@ -1424,7 +1437,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-human-female-warrior-water"
+          "skillKitId": "kit-human-female-warrior-water",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 57,
+              "attack": 35,
+              "defense": 58
+            },
+            "awakened": {
+              "hitPoints": 63,
+              "attack": 38,
+              "defense": 64
+            },
+            "budgetMultiplier": 1.0
+          }
         },
         {
           "id": "human-female-warrior-earth",
@@ -1478,7 +1504,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-human-female-warrior-earth"
+          "skillKitId": "kit-human-female-warrior-earth",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 57,
+              "attack": 35,
+              "defense": 58
+            },
+            "awakened": {
+              "hitPoints": 63,
+              "attack": 38,
+              "defense": 64
+            },
+            "budgetMultiplier": 1.0
+          }
         },
         {
           "id": "human-female-warrior-light",
@@ -1532,7 +1571,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-human-female-warrior-light"
+          "skillKitId": "kit-human-female-warrior-light",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 57,
+              "attack": 35,
+              "defense": 58
+            },
+            "awakened": {
+              "hitPoints": 63,
+              "attack": 38,
+              "defense": 64
+            },
+            "budgetMultiplier": 1.0
+          }
         },
         {
           "id": "human-female-warrior-dark",
@@ -1586,7 +1638,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-human-female-warrior-dark"
+          "skillKitId": "kit-human-female-warrior-dark",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 57,
+              "attack": 35,
+              "defense": 58
+            },
+            "awakened": {
+              "hitPoints": 63,
+              "attack": 38,
+              "defense": 64
+            },
+            "budgetMultiplier": 1.0
+          }
         }
       ],
       "startingWeaponId": "elwynn-main-hand-02"
@@ -1657,7 +1722,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-human-male-paladin-fire"
+          "skillKitId": "kit-human-male-paladin-fire",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 55,
+              "attack": 40,
+              "defense": 55
+            },
+            "awakened": {
+              "hitPoints": 60,
+              "attack": 43,
+              "defense": 62
+            },
+            "budgetMultiplier": 1.0
+          }
         },
         {
           "id": "human-male-paladin-water",
@@ -1711,7 +1789,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-human-male-paladin-water"
+          "skillKitId": "kit-human-male-paladin-water",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 55,
+              "attack": 40,
+              "defense": 55
+            },
+            "awakened": {
+              "hitPoints": 60,
+              "attack": 43,
+              "defense": 62
+            },
+            "budgetMultiplier": 1.0
+          }
         },
         {
           "id": "human-male-paladin-earth",
@@ -1765,7 +1856,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-human-male-paladin-earth"
+          "skillKitId": "kit-human-male-paladin-earth",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 55,
+              "attack": 40,
+              "defense": 55
+            },
+            "awakened": {
+              "hitPoints": 60,
+              "attack": 43,
+              "defense": 62
+            },
+            "budgetMultiplier": 1.0
+          }
         },
         {
           "id": "human-male-paladin-light",
@@ -1819,7 +1923,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-human-male-paladin-light"
+          "skillKitId": "kit-human-male-paladin-light",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 55,
+              "attack": 40,
+              "defense": 55
+            },
+            "awakened": {
+              "hitPoints": 60,
+              "attack": 43,
+              "defense": 62
+            },
+            "budgetMultiplier": 1.0
+          }
         },
         {
           "id": "human-male-paladin-dark",
@@ -1873,7 +1990,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-human-male-paladin-dark"
+          "skillKitId": "kit-human-male-paladin-dark",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 55,
+              "attack": 40,
+              "defense": 55
+            },
+            "awakened": {
+              "hitPoints": 60,
+              "attack": 43,
+              "defense": 62
+            },
+            "budgetMultiplier": 1.0
+          }
         }
       ],
       "startingWeaponId": "elwynn-main-hand-06"
@@ -1944,7 +2074,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-human-female-paladin-fire"
+          "skillKitId": "kit-human-female-paladin-fire",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 63,
+              "attack": 31,
+              "defense": 41
+            },
+            "awakened": {
+              "hitPoints": 71,
+              "attack": 35,
+              "defense": 44
+            },
+            "budgetMultiplier": 1.2
+          }
         },
         {
           "id": "human-female-paladin-water",
@@ -1998,7 +2141,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-human-female-paladin-water"
+          "skillKitId": "kit-human-female-paladin-water",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 63,
+              "attack": 31,
+              "defense": 41
+            },
+            "awakened": {
+              "hitPoints": 71,
+              "attack": 35,
+              "defense": 44
+            },
+            "budgetMultiplier": 1.2
+          }
         },
         {
           "id": "human-female-paladin-earth",
@@ -2052,7 +2208,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-human-female-paladin-earth"
+          "skillKitId": "kit-human-female-paladin-earth",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 63,
+              "attack": 31,
+              "defense": 41
+            },
+            "awakened": {
+              "hitPoints": 71,
+              "attack": 35,
+              "defense": 44
+            },
+            "budgetMultiplier": 1.2
+          }
         },
         {
           "id": "human-female-paladin-light",
@@ -2106,7 +2275,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-human-female-paladin-light"
+          "skillKitId": "kit-human-female-paladin-light",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 63,
+              "attack": 31,
+              "defense": 41
+            },
+            "awakened": {
+              "hitPoints": 71,
+              "attack": 35,
+              "defense": 44
+            },
+            "budgetMultiplier": 1.2
+          }
         },
         {
           "id": "human-female-paladin-dark",
@@ -2160,7 +2342,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-human-female-paladin-dark"
+          "skillKitId": "kit-human-female-paladin-dark",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 63,
+              "attack": 31,
+              "defense": 41
+            },
+            "awakened": {
+              "hitPoints": 71,
+              "attack": 35,
+              "defense": 44
+            },
+            "budgetMultiplier": 1.2
+          }
         }
       ],
       "startingWeaponId": "elwynn-main-hand-06"
@@ -2231,7 +2426,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-dwarf-male-priest-fire"
+          "skillKitId": "kit-dwarf-male-priest-fire",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 55,
+              "attack": 40,
+              "defense": 55
+            },
+            "awakened": {
+              "hitPoints": 60,
+              "attack": 43,
+              "defense": 62
+            },
+            "budgetMultiplier": 1.0
+          }
         },
         {
           "id": "dwarf-male-priest-water",
@@ -2285,7 +2493,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-dwarf-male-priest-water"
+          "skillKitId": "kit-dwarf-male-priest-water",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 55,
+              "attack": 40,
+              "defense": 55
+            },
+            "awakened": {
+              "hitPoints": 60,
+              "attack": 43,
+              "defense": 62
+            },
+            "budgetMultiplier": 1.0
+          }
         },
         {
           "id": "dwarf-male-priest-earth",
@@ -2339,7 +2560,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-dwarf-male-priest-earth"
+          "skillKitId": "kit-dwarf-male-priest-earth",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 55,
+              "attack": 40,
+              "defense": 55
+            },
+            "awakened": {
+              "hitPoints": 60,
+              "attack": 43,
+              "defense": 62
+            },
+            "budgetMultiplier": 1.0
+          }
         },
         {
           "id": "dwarf-male-priest-light",
@@ -2393,7 +2627,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-dwarf-male-priest-light"
+          "skillKitId": "kit-dwarf-male-priest-light",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 55,
+              "attack": 40,
+              "defense": 55
+            },
+            "awakened": {
+              "hitPoints": 60,
+              "attack": 43,
+              "defense": 62
+            },
+            "budgetMultiplier": 1.0
+          }
         },
         {
           "id": "dwarf-male-priest-dark",
@@ -2447,7 +2694,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-dwarf-male-priest-dark"
+          "skillKitId": "kit-dwarf-male-priest-dark",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 55,
+              "attack": 40,
+              "defense": 55
+            },
+            "awakened": {
+              "hitPoints": 60,
+              "attack": 43,
+              "defense": 62
+            },
+            "budgetMultiplier": 1.0
+          }
         }
       ],
       "startingWeaponId": "elwynn-main-hand-07"
@@ -2518,7 +2778,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-dwarf-female-priest-fire"
+          "skillKitId": "kit-dwarf-female-priest-fire",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 63,
+              "attack": 31,
+              "defense": 41
+            },
+            "awakened": {
+              "hitPoints": 71,
+              "attack": 35,
+              "defense": 44
+            },
+            "budgetMultiplier": 1.0
+          }
         },
         {
           "id": "dwarf-female-priest-water",
@@ -2572,7 +2845,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-dwarf-female-priest-water"
+          "skillKitId": "kit-dwarf-female-priest-water",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 63,
+              "attack": 31,
+              "defense": 41
+            },
+            "awakened": {
+              "hitPoints": 71,
+              "attack": 35,
+              "defense": 44
+            },
+            "budgetMultiplier": 1.0
+          }
         },
         {
           "id": "dwarf-female-priest-earth",
@@ -2626,7 +2912,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-dwarf-female-priest-earth"
+          "skillKitId": "kit-dwarf-female-priest-earth",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 63,
+              "attack": 31,
+              "defense": 41
+            },
+            "awakened": {
+              "hitPoints": 71,
+              "attack": 35,
+              "defense": 44
+            },
+            "budgetMultiplier": 1.0
+          }
         },
         {
           "id": "dwarf-female-priest-light",
@@ -2680,7 +2979,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-dwarf-female-priest-light"
+          "skillKitId": "kit-dwarf-female-priest-light",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 63,
+              "attack": 31,
+              "defense": 41
+            },
+            "awakened": {
+              "hitPoints": 71,
+              "attack": 35,
+              "defense": 44
+            },
+            "budgetMultiplier": 1.0
+          }
         },
         {
           "id": "dwarf-female-priest-dark",
@@ -2734,7 +3046,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-dwarf-female-priest-dark"
+          "skillKitId": "kit-dwarf-female-priest-dark",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 63,
+              "attack": 31,
+              "defense": 41
+            },
+            "awakened": {
+              "hitPoints": 71,
+              "attack": 35,
+              "defense": 44
+            },
+            "budgetMultiplier": 1.0
+          }
         }
       ],
       "startingWeaponId": "elwynn-main-hand-07"
@@ -2805,7 +3130,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-gnome-male-mage-fire"
+          "skillKitId": "kit-gnome-male-mage-fire",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 53,
+              "attack": 81,
+              "defense": 46
+            },
+            "awakened": {
+              "hitPoints": 59,
+              "attack": 90,
+              "defense": 46
+            },
+            "budgetMultiplier": 1.0
+          }
         },
         {
           "id": "gnome-male-mage-water",
@@ -2859,7 +3197,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-gnome-male-mage-water"
+          "skillKitId": "kit-gnome-male-mage-water",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 53,
+              "attack": 81,
+              "defense": 46
+            },
+            "awakened": {
+              "hitPoints": 59,
+              "attack": 90,
+              "defense": 46
+            },
+            "budgetMultiplier": 1.0
+          }
         },
         {
           "id": "gnome-male-mage-earth",
@@ -2913,7 +3264,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-gnome-male-mage-earth"
+          "skillKitId": "kit-gnome-male-mage-earth",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 53,
+              "attack": 81,
+              "defense": 46
+            },
+            "awakened": {
+              "hitPoints": 59,
+              "attack": 90,
+              "defense": 46
+            },
+            "budgetMultiplier": 1.0
+          }
         },
         {
           "id": "gnome-male-mage-light",
@@ -2967,7 +3331,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-gnome-male-mage-light"
+          "skillKitId": "kit-gnome-male-mage-light",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 53,
+              "attack": 81,
+              "defense": 46
+            },
+            "awakened": {
+              "hitPoints": 59,
+              "attack": 90,
+              "defense": 46
+            },
+            "budgetMultiplier": 1.0
+          }
         },
         {
           "id": "gnome-male-mage-dark",
@@ -3021,7 +3398,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-gnome-male-mage-dark"
+          "skillKitId": "kit-gnome-male-mage-dark",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 53,
+              "attack": 81,
+              "defense": 46
+            },
+            "awakened": {
+              "hitPoints": 59,
+              "attack": 90,
+              "defense": 46
+            },
+            "budgetMultiplier": 1.0
+          }
         }
       ],
       "startingWeaponId": "elwynn-main-hand-07"
@@ -3092,7 +3482,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-gnome-female-mage-fire"
+          "skillKitId": "kit-gnome-female-mage-fire",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 57,
+              "attack": 60,
+              "defense": 48
+            },
+            "awakened": {
+              "hitPoints": 60,
+              "attack": 67,
+              "defense": 53
+            },
+            "budgetMultiplier": 0.8333333333333333
+          }
         },
         {
           "id": "gnome-female-mage-water",
@@ -3146,7 +3549,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-gnome-female-mage-water"
+          "skillKitId": "kit-gnome-female-mage-water",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 57,
+              "attack": 60,
+              "defense": 48
+            },
+            "awakened": {
+              "hitPoints": 60,
+              "attack": 67,
+              "defense": 53
+            },
+            "budgetMultiplier": 0.8333333333333333
+          }
         },
         {
           "id": "gnome-female-mage-earth",
@@ -3200,7 +3616,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-gnome-female-mage-earth"
+          "skillKitId": "kit-gnome-female-mage-earth",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 57,
+              "attack": 60,
+              "defense": 48
+            },
+            "awakened": {
+              "hitPoints": 60,
+              "attack": 67,
+              "defense": 53
+            },
+            "budgetMultiplier": 0.8333333333333333
+          }
         },
         {
           "id": "gnome-female-mage-light",
@@ -3254,7 +3683,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-gnome-female-mage-light"
+          "skillKitId": "kit-gnome-female-mage-light",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 57,
+              "attack": 60,
+              "defense": 48
+            },
+            "awakened": {
+              "hitPoints": 60,
+              "attack": 67,
+              "defense": 53
+            },
+            "budgetMultiplier": 0.8333333333333333
+          }
         },
         {
           "id": "gnome-female-mage-dark",
@@ -3308,7 +3750,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-gnome-female-mage-dark"
+          "skillKitId": "kit-gnome-female-mage-dark",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 57,
+              "attack": 60,
+              "defense": 48
+            },
+            "awakened": {
+              "hitPoints": 60,
+              "attack": 67,
+              "defense": 53
+            },
+            "budgetMultiplier": 0.8333333333333333
+          }
         }
       ],
       "startingWeaponId": "elwynn-main-hand-07"
@@ -3379,7 +3834,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-night-elf-male-druid-fire"
+          "skillKitId": "kit-night-elf-male-druid-fire",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 45,
+              "attack": 43,
+              "defense": 47
+            },
+            "awakened": {
+              "hitPoints": 53,
+              "attack": 46,
+              "defense": 51
+            },
+            "budgetMultiplier": 1.0
+          }
         },
         {
           "id": "night-elf-male-druid-water",
@@ -3433,7 +3901,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-night-elf-male-druid-water"
+          "skillKitId": "kit-night-elf-male-druid-water",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 45,
+              "attack": 43,
+              "defense": 47
+            },
+            "awakened": {
+              "hitPoints": 53,
+              "attack": 46,
+              "defense": 51
+            },
+            "budgetMultiplier": 1.0
+          }
         },
         {
           "id": "night-elf-male-druid-earth",
@@ -3487,7 +3968,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-night-elf-male-druid-earth"
+          "skillKitId": "kit-night-elf-male-druid-earth",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 45,
+              "attack": 43,
+              "defense": 47
+            },
+            "awakened": {
+              "hitPoints": 53,
+              "attack": 46,
+              "defense": 51
+            },
+            "budgetMultiplier": 1.0
+          }
         },
         {
           "id": "night-elf-male-druid-light",
@@ -3541,7 +4035,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-night-elf-male-druid-light"
+          "skillKitId": "kit-night-elf-male-druid-light",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 45,
+              "attack": 43,
+              "defense": 47
+            },
+            "awakened": {
+              "hitPoints": 53,
+              "attack": 46,
+              "defense": 51
+            },
+            "budgetMultiplier": 1.0
+          }
         },
         {
           "id": "night-elf-male-druid-dark",
@@ -3595,7 +4102,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-night-elf-male-druid-dark"
+          "skillKitId": "kit-night-elf-male-druid-dark",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 45,
+              "attack": 43,
+              "defense": 47
+            },
+            "awakened": {
+              "hitPoints": 53,
+              "attack": 46,
+              "defense": 51
+            },
+            "budgetMultiplier": 1.0
+          }
         }
       ],
       "startingWeaponId": "elwynn-main-hand-07"
@@ -3666,7 +4186,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-night-elf-female-druid-fire"
+          "skillKitId": "kit-night-elf-female-druid-fire",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 55,
+              "attack": 40,
+              "defense": 55
+            },
+            "awakened": {
+              "hitPoints": 60,
+              "attack": 43,
+              "defense": 62
+            },
+            "budgetMultiplier": 1.0
+          }
         },
         {
           "id": "night-elf-female-druid-water",
@@ -3720,7 +4253,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-night-elf-female-druid-water"
+          "skillKitId": "kit-night-elf-female-druid-water",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 55,
+              "attack": 40,
+              "defense": 55
+            },
+            "awakened": {
+              "hitPoints": 60,
+              "attack": 43,
+              "defense": 62
+            },
+            "budgetMultiplier": 1.0
+          }
         },
         {
           "id": "night-elf-female-druid-earth",
@@ -3774,7 +4320,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-night-elf-female-druid-earth"
+          "skillKitId": "kit-night-elf-female-druid-earth",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 55,
+              "attack": 40,
+              "defense": 55
+            },
+            "awakened": {
+              "hitPoints": 60,
+              "attack": 43,
+              "defense": 62
+            },
+            "budgetMultiplier": 1.0
+          }
         },
         {
           "id": "night-elf-female-druid-light",
@@ -3828,7 +4387,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-night-elf-female-druid-light"
+          "skillKitId": "kit-night-elf-female-druid-light",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 55,
+              "attack": 40,
+              "defense": 55
+            },
+            "awakened": {
+              "hitPoints": 60,
+              "attack": 43,
+              "defense": 62
+            },
+            "budgetMultiplier": 1.0
+          }
         },
         {
           "id": "night-elf-female-druid-dark",
@@ -3882,7 +4454,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-night-elf-female-druid-dark"
+          "skillKitId": "kit-night-elf-female-druid-dark",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 55,
+              "attack": 40,
+              "defense": 55
+            },
+            "awakened": {
+              "hitPoints": 60,
+              "attack": 43,
+              "defense": 62
+            },
+            "budgetMultiplier": 1.0
+          }
         }
       ],
       "startingWeaponId": "elwynn-main-hand-07"
@@ -3953,7 +4538,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-orc-male-warrior-fire"
+          "skillKitId": "kit-orc-male-warrior-fire",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 53,
+              "attack": 81,
+              "defense": 46
+            },
+            "awakened": {
+              "hitPoints": 59,
+              "attack": 90,
+              "defense": 46
+            },
+            "budgetMultiplier": 0.9391304347826088
+          }
         },
         {
           "id": "orc-male-warrior-water",
@@ -4007,7 +4605,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-orc-male-warrior-water"
+          "skillKitId": "kit-orc-male-warrior-water",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 53,
+              "attack": 81,
+              "defense": 46
+            },
+            "awakened": {
+              "hitPoints": 59,
+              "attack": 90,
+              "defense": 46
+            },
+            "budgetMultiplier": 0.9391304347826088
+          }
         },
         {
           "id": "orc-male-warrior-earth",
@@ -4061,7 +4672,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-orc-male-warrior-earth"
+          "skillKitId": "kit-orc-male-warrior-earth",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 53,
+              "attack": 81,
+              "defense": 46
+            },
+            "awakened": {
+              "hitPoints": 59,
+              "attack": 90,
+              "defense": 46
+            },
+            "budgetMultiplier": 0.9391304347826088
+          }
         },
         {
           "id": "orc-male-warrior-light",
@@ -4115,7 +4739,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-orc-male-warrior-light"
+          "skillKitId": "kit-orc-male-warrior-light",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 53,
+              "attack": 81,
+              "defense": 46
+            },
+            "awakened": {
+              "hitPoints": 59,
+              "attack": 90,
+              "defense": 46
+            },
+            "budgetMultiplier": 0.9391304347826088
+          }
         },
         {
           "id": "orc-male-warrior-dark",
@@ -4169,7 +4806,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-orc-male-warrior-dark"
+          "skillKitId": "kit-orc-male-warrior-dark",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 53,
+              "attack": 81,
+              "defense": 46
+            },
+            "awakened": {
+              "hitPoints": 59,
+              "attack": 90,
+              "defense": 46
+            },
+            "budgetMultiplier": 0.9391304347826088
+          }
         }
       ],
       "startingWeaponId": "elwynn-main-hand-04"
@@ -4240,7 +4890,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-orc-female-warrior-fire"
+          "skillKitId": "kit-orc-female-warrior-fire",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 57,
+              "attack": 35,
+              "defense": 58
+            },
+            "awakened": {
+              "hitPoints": 63,
+              "attack": 38,
+              "defense": 64
+            },
+            "budgetMultiplier": 1.0
+          }
         },
         {
           "id": "orc-female-warrior-water",
@@ -4294,7 +4957,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-orc-female-warrior-water"
+          "skillKitId": "kit-orc-female-warrior-water",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 57,
+              "attack": 35,
+              "defense": 58
+            },
+            "awakened": {
+              "hitPoints": 63,
+              "attack": 38,
+              "defense": 64
+            },
+            "budgetMultiplier": 1.0
+          }
         },
         {
           "id": "orc-female-warrior-earth",
@@ -4348,7 +5024,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-orc-female-warrior-earth"
+          "skillKitId": "kit-orc-female-warrior-earth",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 57,
+              "attack": 35,
+              "defense": 58
+            },
+            "awakened": {
+              "hitPoints": 63,
+              "attack": 38,
+              "defense": 64
+            },
+            "budgetMultiplier": 1.0
+          }
         },
         {
           "id": "orc-female-warrior-light",
@@ -4402,7 +5091,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-orc-female-warrior-light"
+          "skillKitId": "kit-orc-female-warrior-light",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 57,
+              "attack": 35,
+              "defense": 58
+            },
+            "awakened": {
+              "hitPoints": 63,
+              "attack": 38,
+              "defense": 64
+            },
+            "budgetMultiplier": 1.0
+          }
         },
         {
           "id": "orc-female-warrior-dark",
@@ -4456,7 +5158,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-orc-female-warrior-dark"
+          "skillKitId": "kit-orc-female-warrior-dark",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 57,
+              "attack": 35,
+              "defense": 58
+            },
+            "awakened": {
+              "hitPoints": 63,
+              "attack": 38,
+              "defense": 64
+            },
+            "budgetMultiplier": 1.0
+          }
         }
       ],
       "startingWeaponId": "elwynn-main-hand-04"
@@ -4527,7 +5242,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-troll-male-hunter-fire"
+          "skillKitId": "kit-troll-male-hunter-fire",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 57,
+              "attack": 35,
+              "defense": 58
+            },
+            "awakened": {
+              "hitPoints": 63,
+              "attack": 38,
+              "defense": 64
+            },
+            "budgetMultiplier": 1.0
+          }
         },
         {
           "id": "troll-male-hunter-water",
@@ -4581,7 +5309,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-troll-male-hunter-water"
+          "skillKitId": "kit-troll-male-hunter-water",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 57,
+              "attack": 35,
+              "defense": 58
+            },
+            "awakened": {
+              "hitPoints": 63,
+              "attack": 38,
+              "defense": 64
+            },
+            "budgetMultiplier": 1.0
+          }
         },
         {
           "id": "troll-male-hunter-earth",
@@ -4635,7 +5376,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-troll-male-hunter-earth"
+          "skillKitId": "kit-troll-male-hunter-earth",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 57,
+              "attack": 35,
+              "defense": 58
+            },
+            "awakened": {
+              "hitPoints": 63,
+              "attack": 38,
+              "defense": 64
+            },
+            "budgetMultiplier": 1.0
+          }
         },
         {
           "id": "troll-male-hunter-light",
@@ -4689,7 +5443,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-troll-male-hunter-light"
+          "skillKitId": "kit-troll-male-hunter-light",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 57,
+              "attack": 35,
+              "defense": 58
+            },
+            "awakened": {
+              "hitPoints": 63,
+              "attack": 38,
+              "defense": 64
+            },
+            "budgetMultiplier": 1.0
+          }
         },
         {
           "id": "troll-male-hunter-dark",
@@ -4743,7 +5510,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-troll-male-hunter-dark"
+          "skillKitId": "kit-troll-male-hunter-dark",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 57,
+              "attack": 35,
+              "defense": 58
+            },
+            "awakened": {
+              "hitPoints": 63,
+              "attack": 38,
+              "defense": 64
+            },
+            "budgetMultiplier": 1.0
+          }
         }
       ],
       "startingWeaponId": "elwynn-main-hand-09"
@@ -4814,7 +5594,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-troll-female-hunter-fire"
+          "skillKitId": "kit-troll-female-hunter-fire",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 53,
+              "attack": 81,
+              "defense": 46
+            },
+            "awakened": {
+              "hitPoints": 59,
+              "attack": 90,
+              "defense": 46
+            },
+            "budgetMultiplier": 0.9391304347826088
+          }
         },
         {
           "id": "troll-female-hunter-water",
@@ -4868,7 +5661,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-troll-female-hunter-water"
+          "skillKitId": "kit-troll-female-hunter-water",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 53,
+              "attack": 81,
+              "defense": 46
+            },
+            "awakened": {
+              "hitPoints": 59,
+              "attack": 90,
+              "defense": 46
+            },
+            "budgetMultiplier": 0.9391304347826088
+          }
         },
         {
           "id": "troll-female-hunter-earth",
@@ -4922,7 +5728,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-troll-female-hunter-earth"
+          "skillKitId": "kit-troll-female-hunter-earth",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 53,
+              "attack": 81,
+              "defense": 46
+            },
+            "awakened": {
+              "hitPoints": 59,
+              "attack": 90,
+              "defense": 46
+            },
+            "budgetMultiplier": 0.9391304347826088
+          }
         },
         {
           "id": "troll-female-hunter-light",
@@ -4976,7 +5795,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-troll-female-hunter-light"
+          "skillKitId": "kit-troll-female-hunter-light",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 53,
+              "attack": 81,
+              "defense": 46
+            },
+            "awakened": {
+              "hitPoints": 59,
+              "attack": 90,
+              "defense": 46
+            },
+            "budgetMultiplier": 0.9391304347826088
+          }
         },
         {
           "id": "troll-female-hunter-dark",
@@ -5030,7 +5862,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-troll-female-hunter-dark"
+          "skillKitId": "kit-troll-female-hunter-dark",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 53,
+              "attack": 81,
+              "defense": 46
+            },
+            "awakened": {
+              "hitPoints": 59,
+              "attack": 90,
+              "defense": 46
+            },
+            "budgetMultiplier": 0.9391304347826088
+          }
         }
       ],
       "startingWeaponId": "elwynn-main-hand-09"
@@ -5101,7 +5946,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-tauren-male-shaman-fire"
+          "skillKitId": "kit-tauren-male-shaman-fire",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 63,
+              "attack": 31,
+              "defense": 41
+            },
+            "awakened": {
+              "hitPoints": 71,
+              "attack": 35,
+              "defense": 44
+            },
+            "budgetMultiplier": 1.0
+          }
         },
         {
           "id": "tauren-male-shaman-water",
@@ -5155,7 +6013,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-tauren-male-shaman-water"
+          "skillKitId": "kit-tauren-male-shaman-water",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 63,
+              "attack": 31,
+              "defense": 41
+            },
+            "awakened": {
+              "hitPoints": 71,
+              "attack": 35,
+              "defense": 44
+            },
+            "budgetMultiplier": 1.0
+          }
         },
         {
           "id": "tauren-male-shaman-earth",
@@ -5209,7 +6080,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-tauren-male-shaman-earth"
+          "skillKitId": "kit-tauren-male-shaman-earth",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 63,
+              "attack": 31,
+              "defense": 41
+            },
+            "awakened": {
+              "hitPoints": 71,
+              "attack": 35,
+              "defense": 44
+            },
+            "budgetMultiplier": 1.0
+          }
         },
         {
           "id": "tauren-male-shaman-light",
@@ -5263,7 +6147,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-tauren-male-shaman-light"
+          "skillKitId": "kit-tauren-male-shaman-light",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 63,
+              "attack": 31,
+              "defense": 41
+            },
+            "awakened": {
+              "hitPoints": 71,
+              "attack": 35,
+              "defense": 44
+            },
+            "budgetMultiplier": 1.0
+          }
         },
         {
           "id": "tauren-male-shaman-dark",
@@ -5317,7 +6214,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-tauren-male-shaman-dark"
+          "skillKitId": "kit-tauren-male-shaman-dark",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 63,
+              "attack": 31,
+              "defense": 41
+            },
+            "awakened": {
+              "hitPoints": 71,
+              "attack": 35,
+              "defense": 44
+            },
+            "budgetMultiplier": 1.0
+          }
         }
       ],
       "startingWeaponId": "elwynn-main-hand-04"
@@ -5388,7 +6298,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-tauren-female-shaman-fire"
+          "skillKitId": "kit-tauren-female-shaman-fire",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 45,
+              "attack": 43,
+              "defense": 47
+            },
+            "awakened": {
+              "hitPoints": 53,
+              "attack": 46,
+              "defense": 51
+            },
+            "budgetMultiplier": 1.1111111111111112
+          }
         },
         {
           "id": "tauren-female-shaman-water",
@@ -5442,7 +6365,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-tauren-female-shaman-water"
+          "skillKitId": "kit-tauren-female-shaman-water",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 45,
+              "attack": 43,
+              "defense": 47
+            },
+            "awakened": {
+              "hitPoints": 53,
+              "attack": 46,
+              "defense": 51
+            },
+            "budgetMultiplier": 1.1111111111111112
+          }
         },
         {
           "id": "tauren-female-shaman-earth",
@@ -5496,7 +6432,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-tauren-female-shaman-earth"
+          "skillKitId": "kit-tauren-female-shaman-earth",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 45,
+              "attack": 43,
+              "defense": 47
+            },
+            "awakened": {
+              "hitPoints": 53,
+              "attack": 46,
+              "defense": 51
+            },
+            "budgetMultiplier": 1.1111111111111112
+          }
         },
         {
           "id": "tauren-female-shaman-light",
@@ -5550,7 +6499,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-tauren-female-shaman-light"
+          "skillKitId": "kit-tauren-female-shaman-light",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 45,
+              "attack": 43,
+              "defense": 47
+            },
+            "awakened": {
+              "hitPoints": 53,
+              "attack": 46,
+              "defense": 51
+            },
+            "budgetMultiplier": 1.1111111111111112
+          }
         },
         {
           "id": "tauren-female-shaman-dark",
@@ -5604,7 +6566,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-tauren-female-shaman-dark"
+          "skillKitId": "kit-tauren-female-shaman-dark",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 45,
+              "attack": 43,
+              "defense": 47
+            },
+            "awakened": {
+              "hitPoints": 53,
+              "attack": 46,
+              "defense": 51
+            },
+            "budgetMultiplier": 1.1111111111111112
+          }
         }
       ],
       "startingWeaponId": "elwynn-main-hand-04"
@@ -5675,7 +6650,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-undead-male-rogue-fire"
+          "skillKitId": "kit-undead-male-rogue-fire",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 57,
+              "attack": 35,
+              "defense": 58
+            },
+            "awakened": {
+              "hitPoints": 63,
+              "attack": 38,
+              "defense": 64
+            },
+            "budgetMultiplier": 1.0
+          }
         },
         {
           "id": "undead-male-rogue-water",
@@ -5729,7 +6717,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-undead-male-rogue-water"
+          "skillKitId": "kit-undead-male-rogue-water",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 57,
+              "attack": 35,
+              "defense": 58
+            },
+            "awakened": {
+              "hitPoints": 63,
+              "attack": 38,
+              "defense": 64
+            },
+            "budgetMultiplier": 1.0
+          }
         },
         {
           "id": "undead-male-rogue-earth",
@@ -5783,7 +6784,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-undead-male-rogue-earth"
+          "skillKitId": "kit-undead-male-rogue-earth",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 57,
+              "attack": 35,
+              "defense": 58
+            },
+            "awakened": {
+              "hitPoints": 63,
+              "attack": 38,
+              "defense": 64
+            },
+            "budgetMultiplier": 1.0
+          }
         },
         {
           "id": "undead-male-rogue-light",
@@ -5837,7 +6851,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-undead-male-rogue-light"
+          "skillKitId": "kit-undead-male-rogue-light",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 57,
+              "attack": 35,
+              "defense": 58
+            },
+            "awakened": {
+              "hitPoints": 63,
+              "attack": 38,
+              "defense": 64
+            },
+            "budgetMultiplier": 1.0
+          }
         },
         {
           "id": "undead-male-rogue-dark",
@@ -5891,7 +6918,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-undead-male-rogue-dark"
+          "skillKitId": "kit-undead-male-rogue-dark",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 57,
+              "attack": 35,
+              "defense": 58
+            },
+            "awakened": {
+              "hitPoints": 63,
+              "attack": 38,
+              "defense": 64
+            },
+            "budgetMultiplier": 1.0
+          }
         }
       ],
       "startingWeaponId": "elwynn-main-hand-08"
@@ -5962,7 +7002,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-undead-female-rogue-fire"
+          "skillKitId": "kit-undead-female-rogue-fire",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 53,
+              "attack": 81,
+              "defense": 46
+            },
+            "awakened": {
+              "hitPoints": 59,
+              "attack": 90,
+              "defense": 46
+            },
+            "budgetMultiplier": 0.9391304347826088
+          }
         },
         {
           "id": "undead-female-rogue-water",
@@ -6016,7 +7069,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-undead-female-rogue-water"
+          "skillKitId": "kit-undead-female-rogue-water",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 53,
+              "attack": 81,
+              "defense": 46
+            },
+            "awakened": {
+              "hitPoints": 59,
+              "attack": 90,
+              "defense": 46
+            },
+            "budgetMultiplier": 0.9391304347826088
+          }
         },
         {
           "id": "undead-female-rogue-earth",
@@ -6070,7 +7136,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-undead-female-rogue-earth"
+          "skillKitId": "kit-undead-female-rogue-earth",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 53,
+              "attack": 81,
+              "defense": 46
+            },
+            "awakened": {
+              "hitPoints": 59,
+              "attack": 90,
+              "defense": 46
+            },
+            "budgetMultiplier": 0.9391304347826088
+          }
         },
         {
           "id": "undead-female-rogue-light",
@@ -6124,7 +7203,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-undead-female-rogue-light"
+          "skillKitId": "kit-undead-female-rogue-light",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 53,
+              "attack": 81,
+              "defense": 46
+            },
+            "awakened": {
+              "hitPoints": 59,
+              "attack": 90,
+              "defense": 46
+            },
+            "budgetMultiplier": 0.9391304347826088
+          }
         },
         {
           "id": "undead-female-rogue-dark",
@@ -6178,7 +7270,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-undead-female-rogue-dark"
+          "skillKitId": "kit-undead-female-rogue-dark",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 53,
+              "attack": 81,
+              "defense": 46
+            },
+            "awakened": {
+              "hitPoints": 59,
+              "attack": 90,
+              "defense": 46
+            },
+            "budgetMultiplier": 0.9391304347826088
+          }
         }
       ],
       "startingWeaponId": "elwynn-main-hand-08"
@@ -6249,7 +7354,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-undead-male-warlock-fire"
+          "skillKitId": "kit-undead-male-warlock-fire",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 53,
+              "attack": 81,
+              "defense": 46
+            },
+            "awakened": {
+              "hitPoints": 59,
+              "attack": 90,
+              "defense": 46
+            },
+            "budgetMultiplier": 1.0
+          }
         },
         {
           "id": "undead-male-warlock-water",
@@ -6303,7 +7421,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-undead-male-warlock-water"
+          "skillKitId": "kit-undead-male-warlock-water",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 53,
+              "attack": 81,
+              "defense": 46
+            },
+            "awakened": {
+              "hitPoints": 59,
+              "attack": 90,
+              "defense": 46
+            },
+            "budgetMultiplier": 1.0
+          }
         },
         {
           "id": "undead-male-warlock-earth",
@@ -6357,7 +7488,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-undead-male-warlock-earth"
+          "skillKitId": "kit-undead-male-warlock-earth",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 53,
+              "attack": 81,
+              "defense": 46
+            },
+            "awakened": {
+              "hitPoints": 59,
+              "attack": 90,
+              "defense": 46
+            },
+            "budgetMultiplier": 1.0
+          }
         },
         {
           "id": "undead-male-warlock-light",
@@ -6411,7 +7555,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-undead-male-warlock-light"
+          "skillKitId": "kit-undead-male-warlock-light",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 53,
+              "attack": 81,
+              "defense": 46
+            },
+            "awakened": {
+              "hitPoints": 59,
+              "attack": 90,
+              "defense": 46
+            },
+            "budgetMultiplier": 1.0
+          }
         },
         {
           "id": "undead-male-warlock-dark",
@@ -6465,7 +7622,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-undead-male-warlock-dark"
+          "skillKitId": "kit-undead-male-warlock-dark",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 53,
+              "attack": 81,
+              "defense": 46
+            },
+            "awakened": {
+              "hitPoints": 59,
+              "attack": 90,
+              "defense": 46
+            },
+            "budgetMultiplier": 1.0
+          }
         }
       ],
       "startingWeaponId": "elwynn-main-hand-07"
@@ -6536,7 +7706,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-undead-female-warlock-fire"
+          "skillKitId": "kit-undead-female-warlock-fire",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 55,
+              "attack": 40,
+              "defense": 55
+            },
+            "awakened": {
+              "hitPoints": 60,
+              "attack": 43,
+              "defense": 62
+            },
+            "budgetMultiplier": 1.08
+          }
         },
         {
           "id": "undead-female-warlock-water",
@@ -6590,7 +7773,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-undead-female-warlock-water"
+          "skillKitId": "kit-undead-female-warlock-water",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 55,
+              "attack": 40,
+              "defense": 55
+            },
+            "awakened": {
+              "hitPoints": 60,
+              "attack": 43,
+              "defense": 62
+            },
+            "budgetMultiplier": 1.08
+          }
         },
         {
           "id": "undead-female-warlock-earth",
@@ -6644,7 +7840,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-undead-female-warlock-earth"
+          "skillKitId": "kit-undead-female-warlock-earth",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 55,
+              "attack": 40,
+              "defense": 55
+            },
+            "awakened": {
+              "hitPoints": 60,
+              "attack": 43,
+              "defense": 62
+            },
+            "budgetMultiplier": 1.08
+          }
         },
         {
           "id": "undead-female-warlock-light",
@@ -6698,7 +7907,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-undead-female-warlock-light"
+          "skillKitId": "kit-undead-female-warlock-light",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 55,
+              "attack": 40,
+              "defense": 55
+            },
+            "awakened": {
+              "hitPoints": 60,
+              "attack": 43,
+              "defense": 62
+            },
+            "budgetMultiplier": 1.08
+          }
         },
         {
           "id": "undead-female-warlock-dark",
@@ -6752,7 +7974,20 @@
             },
             "defaultAnimation": "Stand"
           },
-          "skillKitId": "kit-undead-female-warlock-dark"
+          "skillKitId": "kit-undead-female-warlock-dark",
+          "referenceGrowth": {
+            "base": {
+              "hitPoints": 55,
+              "attack": 40,
+              "defense": 55
+            },
+            "awakened": {
+              "hitPoints": 60,
+              "attack": 43,
+              "defense": 62
+            },
+            "budgetMultiplier": 1.08
+          }
         }
       ],
       "startingWeaponId": "elwynn-main-hand-07"

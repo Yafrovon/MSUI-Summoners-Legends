@@ -9,6 +9,9 @@
       "items": {
         "type": "object",
         "properties": {
+          "awakened": {
+            "type": "boolean"
+          },
           "id": {
             "type": "string"
           },

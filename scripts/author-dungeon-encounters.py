@@ -29,7 +29,7 @@ for activity,first,kind in [('deadmines',355,'giant'),('blackrock-spire',365,'dr
                 fighters.append(dict(memberId=member,stats=stats,role=role,sourceMonsterId=enemy['monster'],neutralAffinity=source_element=='pure'))
             waves.append(fighters)
         floors.append(dict(activityId=activity,floor=floor,sourceUrl=source['url'],boss=dict(kind=kind,counterHits=7,barrierHits=min(7,3+(floor-1)//2),speedCap=130,rageHealthPercent=30,rageAttackPercent=100,damagePerDebuffPercent=30,drainPercent=50,attackGrowthPercent=5,destroyPercent=30,revivePercent=50,reviveCooldown=9,releaseHealthPercent=50),waves=waves))
-write('content/rules/dungeon-encounters.json',dict(schemaVersion=1,revision='archived-b1-b10-2026-09-04',adaptationNote='All wave stats copied from archived SWARFARM levels. Source boss formulas and tower roles; Azeroth models and regular kits are adaptations. Barrier floor curve, 25% rockslide stun, 100% rage attack, 30% per-debuff damage and 5% lich attack growth are explicit provisional project coefficients. These are not claimed verified SW numerical constants.',floors=floors))
+write('content/rules/dungeon-encounters.json',dict(schemaVersion=1,revision='six-inscription-dungeons-2026-09-07',maximumFloorHealthAttackScale=.7,adaptationNote='All wave stats copied from archived SWARFARM levels. Source boss formulas and tower roles; Azeroth models and regular kits are adaptations. Barrier floor curve, 25% rockslide stun, 100% rage attack, 30% per-debuff damage and 5% lich attack growth are explicit provisional project coefficients. These are not claimed verified SW numerical constants.',floors=floors))
 a=read('content/rules/activities.json')
 for activity in a['activities']:
     if activity.get('benchmarkActivityId'):

@@ -12,6 +12,7 @@ public static class VanillaWorldMaterials
         if (_initialized) return; _initialized = true;
         foreach (string name in new[] { "wow_ambient", "wow_diffuse", "wow_sun", "wow_fog" })
             RenderingServer.GlobalShaderParameterAdd(name, RenderingServer.GlobalShaderParameterType.Vec3, new Vector3(.5f,.5f,.5f));
+        RenderingServer.GlobalShaderParameterAdd("awakening_visibility", RenderingServer.GlobalShaderParameterType.Float, 1f);
         RenderingServer.GlobalShaderParameterAdd("wow_fog_start", RenderingServer.GlobalShaderParameterType.Float, 350f);
         RenderingServer.GlobalShaderParameterAdd("wow_fog_end", RenderingServer.GlobalShaderParameterType.Float, 777f);
     }

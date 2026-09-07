@@ -24,19 +24,13 @@ public static class ProfileActions
         (FamilyDefinition family, FamilyMember member) = OwnedSummonRules.Definition(content, owned.MemberId);
         AlphaRuleSet rules = content.AlphaRules;
         int naturalGrade = member.NaturalGrade ?? family.NaturalGrade;
-        double levelFactor = rules.LevelOneStatFraction + (1 - rules.LevelOneStatFraction) *
-            (owned.Level - 1.0) / (OwnedSummonRules.LevelCap(owned.CurrentGrade) - 1);
-        double scale = rules.GradeStatFactors[owned.CurrentGrade - 1] /
-            rules.GradeStatFactors[naturalGrade - 1] * levelFactor;
         CombatStats basis = owned.Awakened ? member.AwakenedMaxLevelStats ?? member.MaxLevelStats ?? member.Stats : member.MaxLevelStats ?? member.Stats;
-        if (member.MaxLevelStats is not null) scale = rules.GradeStatFactors[owned.CurrentGrade - 1] / rules.GradeStatFactors[5] * levelFactor;
-        int Scaled(int value) => Math.Max(1, checked((int)Math.Round(value * scale)));
+        CombatStats grown = SummonGrowth.Stats(member, basis, naturalGrade, owned.CurrentGrade, owned.Level, owned.Awakened, rules);
         var unit = new CombatUnitTemplate
         {
-            Id = owned.Id, Level = owned.Level, DisplayName = owned.Awakened ? member.AwakenedName : member.DisplayName,
+            Id = owned.Id, Level = owned.Level, Awakened = owned.Awakened, DisplayName = owned.Awakened ? member.AwakenedName : member.DisplayName,
             Element = member.Element, Visual = member.Visual is null ? null : member.Visual with { Appearance = owned.Appearance ?? content.PlayerAppearance.For(member.Visual)?.Default ?? member.Visual.Appearance }, SkillKit = SummonTraining.Kit(content, owned),
-            Stats = basis with { MaxHealth = Scaled(basis.MaxHealth),
-                Attack = Scaled(basis.Attack), Defense = Scaled(basis.Defense) },
+            Stats = grown,
         };
         if (member.AwakenedMaxLevelStats is null) unit = unit with { Stats = SummonTraining.AwakenedStats(content, owned, unit.Stats) };
         if (!includeGear) return unit;

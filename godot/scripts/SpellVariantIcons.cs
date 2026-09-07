@@ -8,11 +8,18 @@ namespace ScrollsAndSlots.M0;
 public sealed class SpellVariantIcons
 {
     private readonly RegionPack _pack;
+    private readonly Dictionary<string,string> _effectAliases = new(StringComparer.Ordinal);
     private readonly Dictionary<string, Texture2D> _cache = new(StringComparer.Ordinal);
 
     private SpellVariantIcons(RegionPack pack, GameContent content)
     {
         _pack = pack;
+        foreach (var effect in content.Effects.Values)
+            if (!pack.Has("textures/effects/" + effect.Id))
+            {
+                var equivalent = content.Effects.Values.FirstOrDefault(e => e.Icon == effect.Icon && e.SourceSpellId == effect.SourceSpellId && pack.Has("textures/effects/" + e.Id));
+                if (equivalent is not null) _effectAliases[effect.Id] = equivalent.Id;
+            }
         foreach (SpellPresentationVariant variant in content.SpellPresentation.Variants)
         {
             var asset = pack.Find("textures/spells/" + variant.Id);
@@ -38,7 +45,7 @@ public sealed class SpellVariantIcons
     }
     public Texture2D? Effect(string id)
     {
-        string asset="textures/effects/"+id;
+        string asset="textures/effects/"+_effectAliases.GetValueOrDefault(id,id);
         if (_pack.Find(asset) is null) return null;
         if (!_cache.TryGetValue(asset,out var texture)) _cache[asset]=texture=_pack.LoadTexture(asset,mipmaps:false);
         return texture;

@@ -44,7 +44,19 @@ public static class EquipmentLoot
         var eligible = content.Items.Values.Where(x => x.Acquisition is { } a && a.Activities.Contains(activity.Id) &&
             sourceFloor >= a.MinimumFloor && sourceFloor <= a.MaximumFloor && GearProgression.CanAcquire(profile, content, x.Slot))
             .OrderBy(x => x.Id, StringComparer.Ordinal).ToArray();
-        return eligible.Length > 0 ? eligible : GearProgression.AvailableItems(profile, content);
+        var pool = (eligible.Length > 0 ? eligible : GearProgression.AvailableItems(profile, content)).ToList();
+        if (activity.Kind == ActivityKind.Dungeon)
+            foreach (string armor in new[] { "Cloth", "Leather", "Mail", "Plate" })
+            foreach (GearSlot slot in RuneEquipment.Slots)
+                if (!pool.Any(x => x.Slot == slot && x.Visual?.ArmorClass == armor))
+                {
+                    var fallback = content.Items.Values.Where(x => x.Slot == slot && x.Visual?.ArmorClass == armor && x.Acquisition is null)
+                        .OrderBy(x => x.Id, StringComparer.Ordinal).FirstOrDefault()
+                        ?? content.Items.Values.Where(x => x.Slot == slot && x.Visual?.ArmorClass == armor && x.Acquisition?.MinimumFloor <= sourceFloor)
+                            .OrderBy(x => x.Id, StringComparer.Ordinal).First();
+                    pool.Add(fallback);
+                }
+        return pool.OrderBy(x => x.Id, StringComparer.Ordinal).ToArray();
     }
 
     public static bool Unlocked(PlayerProfile profile, GameContent content, ItemDefinition item)

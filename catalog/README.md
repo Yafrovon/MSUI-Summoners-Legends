@@ -8,12 +8,12 @@ The complete definitions live in `content/`; executable rules live in `src/Game.
 | --- | ---: |
 | activity | 13 |
 | campaign-stage | 343 |
-| effect | 35 |
+| effect | 36 |
 | family | 28 |
 | item | 11,498 |
 | milestone | 25 |
 | record | 916 |
-| set | 21 |
+| set | 23 |
 | shop-offer | 38 |
 | skill | 560 |
 | skill-kit | 140 |

@@ -1,0 +1,719 @@
+{
+  "schemaVersion": 1,
+  "maximumUpgradeLevel": 12,
+  "maximumSubstats": 4,
+  "upgradeMilestones": [
+    3,
+    6,
+    9,
+    12
+  ],
+  "qualityStartingSubstats": {
+    "common": 0,
+    "uncommon": 1,
+    "rare": 2,
+    "epic": 3,
+    "legendary": 4
+  },
+  "slots": {
+    "head": {
+      "allowedMainStats": [
+        "hit"
+      ],
+      "allowedSubstats": [
+        "attackPower",
+        "attackPowerPercent",
+        "hitPoints",
+        "hitPointsPercent",
+        "defense",
+        "defensePercent",
+        "speed",
+        "critRate",
+        "critDamage",
+        "hit",
+        "resistance"
+      ]
+    },
+    "shoulder": {
+      "allowedMainStats": [
+        "defense"
+      ],
+      "allowedSubstats": [
+        "attackPower",
+        "attackPowerPercent",
+        "hitPoints",
+        "hitPointsPercent",
+        "defense",
+        "defensePercent",
+        "speed",
+        "critRate",
+        "critDamage",
+        "hit",
+        "resistance"
+      ]
+    },
+    "chest": {
+      "allowedMainStats": [
+        "hitPoints"
+      ],
+      "allowedSubstats": [
+        "attackPower",
+        "attackPowerPercent",
+        "hitPoints",
+        "hitPointsPercent",
+        "defense",
+        "defensePercent",
+        "speed",
+        "critRate",
+        "critDamage",
+        "hit",
+        "resistance"
+      ]
+    },
+    "wrist": {
+      "allowedMainStats": [
+        "attackPowerPercent",
+        "hitPointsPercent",
+        "defensePercent"
+      ],
+      "allowedSubstats": [
+        "attackPower",
+        "attackPowerPercent",
+        "hitPoints",
+        "hitPointsPercent",
+        "defense",
+        "defensePercent",
+        "speed",
+        "critRate",
+        "critDamage",
+        "hit",
+        "resistance"
+      ]
+    },
+    "hands": {
+      "allowedMainStats": [
+        "attackPower"
+      ],
+      "allowedSubstats": [
+        "attackPower",
+        "attackPowerPercent",
+        "hitPoints",
+        "hitPointsPercent",
+        "defense",
+        "defensePercent",
+        "speed",
+        "critRate",
+        "critDamage",
+        "hit",
+        "resistance"
+      ]
+    },
+    "waist": {
+      "allowedMainStats": [
+        "attackPowerPercent",
+        "hitPointsPercent",
+        "defensePercent"
+      ],
+      "allowedSubstats": [
+        "attackPower",
+        "attackPowerPercent",
+        "hitPoints",
+        "hitPointsPercent",
+        "defense",
+        "defensePercent",
+        "speed",
+        "critRate",
+        "critDamage",
+        "hit",
+        "resistance"
+      ]
+    },
+    "legs": {
+      "allowedMainStats": [
+        "hitPoints"
+      ],
+      "allowedSubstats": [
+        "attackPower",
+        "attackPowerPercent",
+        "hitPoints",
+        "hitPointsPercent",
+        "defense",
+        "defensePercent",
+        "speed",
+        "critRate",
+        "critDamage",
+        "hit",
+        "resistance"
+      ]
+    },
+    "feet": {
+      "allowedMainStats": [
+        "defense"
+      ],
+      "allowedSubstats": [
+        "attackPower",
+        "attackPowerPercent",
+        "hitPoints",
+        "hitPointsPercent",
+        "defense",
+        "defensePercent",
+        "speed",
+        "critRate",
+        "critDamage",
+        "hit",
+        "resistance"
+      ]
+    },
+    "back": {
+      "allowedMainStats": [
+        "speed"
+      ],
+      "allowedSubstats": [
+        "attackPower",
+        "attackPowerPercent",
+        "hitPoints",
+        "hitPointsPercent",
+        "defense",
+        "defensePercent",
+        "speed",
+        "critRate",
+        "critDamage",
+        "hit",
+        "resistance"
+      ]
+    },
+    "tabard": {
+      "allowedMainStats": [
+        "attackPowerPercent",
+        "hitPointsPercent",
+        "defensePercent"
+      ],
+      "allowedSubstats": [
+        "attackPower",
+        "attackPowerPercent",
+        "hitPoints",
+        "hitPointsPercent",
+        "defense",
+        "defensePercent",
+        "speed",
+        "critRate",
+        "critDamage",
+        "hit",
+        "resistance"
+      ]
+    },
+    "neck": {
+      "allowedMainStats": [
+        "attackPowerPercent",
+        "hitPointsPercent",
+        "defensePercent",
+        "critRate",
+        "critDamage",
+        "hit",
+        "resistance"
+      ],
+      "allowedSubstats": [
+        "attackPower",
+        "attackPowerPercent",
+        "hitPoints",
+        "hitPointsPercent",
+        "defense",
+        "defensePercent",
+        "speed",
+        "critRate",
+        "critDamage",
+        "hit",
+        "resistance"
+      ]
+    },
+    "ring1": {
+      "allowedMainStats": [
+        "critRate",
+        "critDamage",
+        "attackPowerPercent"
+      ],
+      "allowedSubstats": [
+        "attackPower",
+        "attackPowerPercent",
+        "hitPoints",
+        "hitPointsPercent",
+        "defense",
+        "defensePercent",
+        "speed",
+        "critRate",
+        "critDamage",
+        "hit",
+        "resistance"
+      ]
+    },
+    "ring2": {
+      "allowedMainStats": [
+        "critRate",
+        "critDamage",
+        "attackPowerPercent"
+      ],
+      "allowedSubstats": [
+        "attackPower",
+        "attackPowerPercent",
+        "hitPoints",
+        "hitPointsPercent",
+        "defense",
+        "defensePercent",
+        "speed",
+        "critRate",
+        "critDamage",
+        "hit",
+        "resistance"
+      ]
+    },
+    "trinket1": {
+      "allowedMainStats": [
+        "hit",
+        "resistance",
+        "hitPointsPercent"
+      ],
+      "allowedSubstats": [
+        "attackPower",
+        "attackPowerPercent",
+        "hitPoints",
+        "hitPointsPercent",
+        "defense",
+        "defensePercent",
+        "speed",
+        "critRate",
+        "critDamage",
+        "hit",
+        "resistance"
+      ]
+    },
+    "trinket2": {
+      "allowedMainStats": [
+        "hit",
+        "resistance",
+        "hitPointsPercent"
+      ],
+      "allowedSubstats": [
+        "attackPower",
+        "attackPowerPercent",
+        "hitPoints",
+        "hitPointsPercent",
+        "defense",
+        "defensePercent",
+        "speed",
+        "critRate",
+        "critDamage",
+        "hit",
+        "resistance"
+      ]
+    },
+    "mainHand": {
+      "allowedMainStats": [
+        "attackPower"
+      ],
+      "allowedSubstats": [
+        "attackPower",
+        "attackPowerPercent",
+        "hitPoints",
+        "hitPointsPercent",
+        "defense",
+        "speed",
+        "critRate",
+        "critDamage",
+        "hit",
+        "resistance"
+      ]
+    },
+    "offHand": {
+      "allowedMainStats": [
+        "attackPower"
+      ],
+      "allowedSubstats": [
+        "attackPower",
+        "hitPoints",
+        "hitPointsPercent",
+        "defense",
+        "defensePercent",
+        "speed",
+        "critRate",
+        "hit",
+        "resistance"
+      ]
+    }
+  },
+  "stats": {
+    "attackPower": {
+      "initialMinByStars": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+      ],
+      "initialMaxByStars": [
+        4,
+        5,
+        6,
+        8,
+        10,
+        12
+      ],
+      "mainBaseByStars": [
+        12,
+        18,
+        25,
+        33,
+        42,
+        52
+      ],
+      "mainUpgradeByStars": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "attackPowerPercent": {
+      "initialMinByStars": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        3
+      ],
+      "initialMaxByStars": [
+        2,
+        3,
+        3,
+        4,
+        4,
+        5
+      ],
+      "mainBaseByStars": [
+        3,
+        5,
+        7,
+        9,
+        11,
+        14
+      ],
+      "mainUpgradeByStars": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    "hitPoints": {
+      "initialMinByStars": [
+        12,
+        18,
+        25,
+        33,
+        42,
+        52
+      ],
+      "initialMaxByStars": [
+        20,
+        28,
+        38,
+        50,
+        64,
+        80
+      ],
+      "mainBaseByStars": [
+        80,
+        120,
+        170,
+        230,
+        300,
+        380
+      ],
+      "mainUpgradeByStars": [
+        10,
+        15,
+        20,
+        28,
+        36,
+        46
+      ]
+    },
+    "hitPointsPercent": {
+      "initialMinByStars": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        3
+      ],
+      "initialMaxByStars": [
+        2,
+        3,
+        3,
+        4,
+        4,
+        5
+      ],
+      "mainBaseByStars": [
+        3,
+        5,
+        7,
+        9,
+        11,
+        14
+      ],
+      "mainUpgradeByStars": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    "defense": {
+      "initialMinByStars": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+      ],
+      "initialMaxByStars": [
+        4,
+        5,
+        6,
+        8,
+        10,
+        12
+      ],
+      "mainBaseByStars": [
+        10,
+        15,
+        21,
+        28,
+        36,
+        45
+      ],
+      "mainUpgradeByStars": [
+        2,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "defensePercent": {
+      "initialMinByStars": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        3
+      ],
+      "initialMaxByStars": [
+        2,
+        3,
+        3,
+        4,
+        4,
+        5
+      ],
+      "mainBaseByStars": [
+        3,
+        5,
+        7,
+        9,
+        11,
+        14
+      ],
+      "mainUpgradeByStars": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    "speed": {
+      "initialMinByStars": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "initialMaxByStars": [
+        2,
+        2,
+        3,
+        3,
+        4,
+        5
+      ],
+      "mainBaseByStars": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+      ],
+      "mainUpgradeByStars": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "critRate": {
+      "initialMinByStars": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        3
+      ],
+      "initialMaxByStars": [
+        2,
+        3,
+        3,
+        4,
+        4,
+        5
+      ],
+      "mainBaseByStars": [
+        3,
+        5,
+        7,
+        9,
+        11,
+        14
+      ],
+      "mainUpgradeByStars": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    "critDamage": {
+      "initialMinByStars": [
+        1,
+        2,
+        2,
+        3,
+        3,
+        4
+      ],
+      "initialMaxByStars": [
+        3,
+        3,
+        4,
+        4,
+        5,
+        6
+      ],
+      "mainBaseByStars": [
+        4,
+        6,
+        8,
+        10,
+        13,
+        16
+      ],
+      "mainUpgradeByStars": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2
+      ]
+    },
+    "hit": {
+      "initialMinByStars": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        3
+      ],
+      "initialMaxByStars": [
+        2,
+        3,
+        3,
+        4,
+        4,
+        5
+      ],
+      "mainBaseByStars": [
+        3,
+        5,
+        7,
+        9,
+        11,
+        14
+      ],
+      "mainUpgradeByStars": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    "resistance": {
+      "initialMinByStars": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        3
+      ],
+      "initialMaxByStars": [
+        2,
+        3,
+        3,
+        4,
+        4,
+        5
+      ],
+      "mainBaseByStars": [
+        3,
+        5,
+        7,
+        9,
+        11,
+        14
+      ],
+      "mainUpgradeByStars": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2
+      ]
+    }
+  }
+}

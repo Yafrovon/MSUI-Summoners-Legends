@@ -43,7 +43,10 @@ public static class ProfileSaveService
             if (!document.RootElement.TryGetProperty("campaignRevision", out _))
                 profile = CampaignMigration.FromStarterLayout(profile);
             profile = CampaignMigration.FromEarlyArmorLayout(profile, content);
+            if (!document.RootElement.TryGetProperty("runeGearRevision", out _))
+                profile = profile with { RuneGearRevision = 1 };
             profile = GearMigration.Upgrade(profile, content);
+            profile = RuneEquipment.Migrate(profile, content);
             if (!document.RootElement.TryGetProperty("equipmentRevision", out _)) profile = GearMigration.FromUnrestrictedWeapons(profile, content);
             if (!document.RootElement.TryGetProperty("startingEquipmentRevision", out _) || profile.StartingEquipmentRevision == 0)
                 profile = StarterEquipment.Migrate(profile, content);
@@ -59,6 +62,8 @@ public static class ProfileSaveService
     public static PlayerProfile MigrateV1(GameSaveV1 legacy, IReadOnlyList<OwnedSummon> summons,
         IReadOnlyList<string> team, GameContent content, ProfileLimits? limits = null)
     {
+        if (legacy.RuneGearRevision == 1)
+            legacy = legacy with { RuneGearRevision = 2, Inventory = legacy.Inventory.Select(i => RuneEquipment.ConvertLegacy(GearMigration.OffHandAttack(i,content,true),content)).ToArray() };
         GameSaveService.Validate(legacy, content);
         var result = new PlayerProfile
         {

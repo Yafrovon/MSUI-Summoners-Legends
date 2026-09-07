@@ -54603,7 +54603,7 @@
         "weaponClass": "Fist",
         "setId": 261
       },
-      "gearSetId": "fury",
+      "gearSetId": "dread",
       "acquisition": {
         "sourceSetName": "Spirit of Eskhandar",
         "sourceTier": null,
@@ -54635,7 +54635,7 @@
         "weaponClass": "Fist",
         "setId": 261
       },
-      "gearSetId": "fury",
+      "gearSetId": "dread",
       "acquisition": {
         "sourceSetName": "Spirit of Eskhandar",
         "sourceTier": null,
@@ -63772,7 +63772,7 @@
         "weaponClass": "Axe1H",
         "setId": 495
       },
-      "gearSetId": "fury",
+      "gearSetId": "dread",
       "acquisition": {
         "sourceSetName": "Battlegear of Unyielding Strength",
         "sourceTier": null,
@@ -63807,7 +63807,7 @@
         "weaponClass": "Sword1H",
         "setId": 506
       },
-      "gearSetId": "fury",
+      "gearSetId": "dread",
       "acquisition": {
         "sourceSetName": "Battlegear of Eternal Justice",
         "sourceTier": null,
@@ -63842,7 +63842,7 @@
         "weaponClass": "Mace1H",
         "setId": 502
       },
-      "gearSetId": "fury",
+      "gearSetId": "dread",
       "acquisition": {
         "sourceSetName": "Gift of the Gathering Storm",
         "sourceTier": null,
@@ -63877,7 +63877,7 @@
         "weaponClass": "Axe1H",
         "setId": 510
       },
-      "gearSetId": "fury",
+      "gearSetId": "dread",
       "acquisition": {
         "sourceSetName": "Trappings of the Unseen Path",
         "sourceTier": null,
@@ -63912,7 +63912,7 @@
         "weaponClass": "Dagger",
         "setId": 498
       },
-      "gearSetId": "fury",
+      "gearSetId": "dread",
       "acquisition": {
         "sourceSetName": "Emblems of Veiled Shadows",
         "sourceTier": null,
@@ -63947,7 +63947,7 @@
         "weaponClass": "Mace1H",
         "setId": 494
       },
-      "gearSetId": "fury",
+      "gearSetId": "dread",
       "acquisition": {
         "sourceSetName": "Symbols of Unending Life",
         "sourceTier": null,
@@ -63982,7 +63982,7 @@
         "weaponClass": "Mace1H",
         "setId": 508
       },
-      "gearSetId": "fury",
+      "gearSetId": "dread",
       "acquisition": {
         "sourceSetName": "Finery of Infinite Wisdom",
         "sourceTier": null,
@@ -64017,7 +64017,7 @@
         "weaponClass": "Sword1H",
         "setId": 504
       },
-      "gearSetId": "fury",
+      "gearSetId": "dread",
       "acquisition": {
         "sourceSetName": "Trappings of Vaulted Secrets",
         "sourceTier": null,
@@ -64052,7 +64052,7 @@
         "weaponClass": "Dagger",
         "setId": 500
       },
-      "gearSetId": "fury",
+      "gearSetId": "dread",
       "acquisition": {
         "sourceSetName": "Implements of Unspoken Names",
         "sourceTier": null,
@@ -313876,7 +313876,7 @@
         "weaponClass": null,
         "setId": 474
       },
-      "gearSetId": "bulwark",
+      "gearSetId": "dread",
       "acquisition": {
         "sourceSetName": "Vindicator's Battlegear",
         "sourceTier": null,
@@ -313907,7 +313907,7 @@
         "weaponClass": null,
         "setId": 474
       },
-      "gearSetId": "bulwark",
+      "gearSetId": "dread",
       "acquisition": {
         "sourceSetName": "Vindicator's Battlegear",
         "sourceTier": null,
@@ -313938,7 +313938,7 @@
         "weaponClass": null,
         "setId": 474
       },
-      "gearSetId": "bulwark",
+      "gearSetId": "dread",
       "acquisition": {
         "sourceSetName": "Vindicator's Battlegear",
         "sourceTier": null,
@@ -313969,7 +313969,7 @@
         "weaponClass": null,
         "setId": 475
       },
-      "gearSetId": "bulwark",
+      "gearSetId": "dread",
       "acquisition": {
         "sourceSetName": "Freethinker's Armor",
         "sourceTier": null,
@@ -314000,7 +314000,7 @@
         "weaponClass": null,
         "setId": 475
       },
-      "gearSetId": "bulwark",
+      "gearSetId": "dread",
       "acquisition": {
         "sourceSetName": "Freethinker's Armor",
         "sourceTier": null,
@@ -314031,7 +314031,7 @@
         "weaponClass": null,
         "setId": 475
       },
-      "gearSetId": "bulwark",
+      "gearSetId": "dread",
       "acquisition": {
         "sourceSetName": "Freethinker's Armor",
         "sourceTier": null,
@@ -314062,7 +314062,7 @@
         "weaponClass": null,
         "setId": 476
       },
-      "gearSetId": "precision",
+      "gearSetId": "dread",
       "acquisition": {
         "sourceSetName": "Augur's Regalia",
         "sourceTier": null,
@@ -314093,7 +314093,7 @@
         "weaponClass": null,
         "setId": 476
       },
-      "gearSetId": "precision",
+      "gearSetId": "dread",
       "acquisition": {
         "sourceSetName": "Augur's Regalia",
         "sourceTier": null,
@@ -314124,7 +314124,7 @@
         "weaponClass": null,
         "setId": 476
       },
-      "gearSetId": "precision",
+      "gearSetId": "dread",
       "acquisition": {
         "sourceSetName": "Augur's Regalia",
         "sourceTier": null,
@@ -314155,7 +314155,7 @@
         "weaponClass": null,
         "setId": 477
       },
-      "gearSetId": "precision",
+      "gearSetId": "dread",
       "acquisition": {
         "sourceSetName": "Predator's Armor",
         "sourceTier": null,
@@ -314186,7 +314186,7 @@
         "weaponClass": null,
         "setId": 477
       },
-      "gearSetId": "precision",
+      "gearSetId": "dread",
       "acquisition": {
         "sourceSetName": "Predator's Armor",
         "sourceTier": null,
@@ -314217,7 +314217,7 @@
         "weaponClass": null,
         "setId": 477
       },
-      "gearSetId": "precision",
+      "gearSetId": "dread",
       "acquisition": {
         "sourceSetName": "Predator's Armor",
         "sourceTier": null,
@@ -314248,7 +314248,7 @@
         "weaponClass": null,
         "setId": 478
       },
-      "gearSetId": "celerity",
+      "gearSetId": "dread",
       "acquisition": {
         "sourceSetName": "Madcap's Outfit",
         "sourceTier": null,
@@ -314279,7 +314279,7 @@
         "weaponClass": null,
         "setId": 478
       },
-      "gearSetId": "celerity",
+      "gearSetId": "dread",
       "acquisition": {
         "sourceSetName": "Madcap's Outfit",
         "sourceTier": null,
@@ -314310,7 +314310,7 @@
         "weaponClass": null,
         "setId": 478
       },
-      "gearSetId": "celerity",
+      "gearSetId": "dread",
       "acquisition": {
         "sourceSetName": "Madcap's Outfit",
         "sourceTier": null,
@@ -314341,7 +314341,7 @@
         "weaponClass": null,
         "setId": 479
       },
-      "gearSetId": "celerity",
+      "gearSetId": "dread",
       "acquisition": {
         "sourceSetName": "Haruspex's Garb",
         "sourceTier": null,
@@ -314372,7 +314372,7 @@
         "weaponClass": null,
         "setId": 479
       },
-      "gearSetId": "celerity",
+      "gearSetId": "dread",
       "acquisition": {
         "sourceSetName": "Haruspex's Garb",
         "sourceTier": null,
@@ -314403,7 +314403,7 @@
         "weaponClass": null,
         "setId": 479
       },
-      "gearSetId": "celerity",
+      "gearSetId": "dread",
       "acquisition": {
         "sourceSetName": "Haruspex's Garb",
         "sourceTier": null,
@@ -329448,7 +329448,7 @@
         "weaponClass": null,
         "setId": 499
       },
-      "gearSetId": "dread",
+      "gearSetId": "leech",
       "acquisition": {
         "sourceSetName": "Doomcaller's Attire",
         "sourceTier": "T2.5",
@@ -329456,7 +329456,7 @@
         "sourceMaps": [],
         "scenarioZones": [],
         "activities": [
-          "deadmines",
+          "scholomance",
           "onyxia-raid"
         ],
         "minimumFloor": 8,
@@ -329478,7 +329478,7 @@
         "weaponClass": null,
         "setId": 499
       },
-      "gearSetId": "dread",
+      "gearSetId": "leech",
       "acquisition": {
         "sourceSetName": "Doomcaller's Attire",
         "sourceTier": "T2.5",
@@ -329486,7 +329486,7 @@
         "sourceMaps": [],
         "scenarioZones": [],
         "activities": [
-          "deadmines",
+          "scholomance",
           "onyxia-raid"
         ],
         "minimumFloor": 8,
@@ -329508,7 +329508,7 @@
         "weaponClass": null,
         "setId": 499
       },
-      "gearSetId": "dread",
+      "gearSetId": "leech",
       "acquisition": {
         "sourceSetName": "Doomcaller's Attire",
         "sourceTier": "T2.5",
@@ -329516,7 +329516,7 @@
         "sourceMaps": [],
         "scenarioZones": [],
         "activities": [
-          "deadmines",
+          "scholomance",
           "onyxia-raid"
         ],
         "minimumFloor": 8,
@@ -329538,7 +329538,7 @@
         "weaponClass": null,
         "setId": 499
       },
-      "gearSetId": "dread",
+      "gearSetId": "leech",
       "acquisition": {
         "sourceSetName": "Doomcaller's Attire",
         "sourceTier": "T2.5",
@@ -329546,7 +329546,7 @@
         "sourceMaps": [],
         "scenarioZones": [],
         "activities": [
-          "deadmines",
+          "scholomance",
           "onyxia-raid"
         ],
         "minimumFloor": 8,
@@ -329568,7 +329568,7 @@
         "weaponClass": null,
         "setId": 499
       },
-      "gearSetId": "dread",
+      "gearSetId": "leech",
       "acquisition": {
         "sourceSetName": "Doomcaller's Attire",
         "sourceTier": "T2.5",
@@ -329576,7 +329576,7 @@
         "sourceMaps": [],
         "scenarioZones": [],
         "activities": [
-          "deadmines",
+          "scholomance",
           "onyxia-raid"
         ],
         "minimumFloor": 8,
@@ -349293,18 +349293,19 @@
         "weaponClass": null,
         "setId": 534
       },
-      "gearSetId": "onslaught",
+      "gearSetId": "celerity",
       "acquisition": {
         "sourceSetName": "Undead Slayer's Armor",
-        "sourceTier": "T6",
+        "sourceTier": null,
         "sourceLevel": 0,
         "sourceMaps": [],
-        "scenarioZones": [],
-        "activities": [
-          "blackrock-spire",
-          "onyxia-raid"
+        "scenarioZones": [
+          "elwynn-northshire",
+          "durotar-valley-of-trials",
+          "elwynn-forest"
         ],
-        "minimumFloor": 8,
+        "activities": [],
+        "minimumFloor": 1,
         "maximumFloor": 10
       }
     },
@@ -349323,18 +349324,19 @@
         "weaponClass": null,
         "setId": 535
       },
-      "gearSetId": "onslaught",
+      "gearSetId": "precision",
       "acquisition": {
         "sourceSetName": "Garb of the Undead Slayer",
-        "sourceTier": "T6",
+        "sourceTier": null,
         "sourceLevel": 0,
         "sourceMaps": [],
-        "scenarioZones": [],
-        "activities": [
-          "blackrock-spire",
-          "onyxia-raid"
+        "scenarioZones": [
+          "elwynn-northshire",
+          "durotar-valley-of-trials",
+          "elwynn-forest"
         ],
-        "minimumFloor": 8,
+        "activities": [],
+        "minimumFloor": 1,
         "maximumFloor": 10
       }
     },
@@ -349458,18 +349460,25 @@
         "weaponClass": null,
         "setId": 535
       },
-      "gearSetId": "onslaught",
+      "gearSetId": "precision",
       "acquisition": {
         "sourceSetName": "Garb of the Undead Slayer",
-        "sourceTier": "T6",
+        "sourceTier": null,
         "sourceLevel": 58,
         "sourceMaps": [],
-        "scenarioZones": [],
-        "activities": [
-          "blackrock-spire",
-          "onyxia-raid"
+        "scenarioZones": [
+          "the-hinterlands",
+          "swamp-of-sorrows",
+          "blasted-lands",
+          "badlands",
+          "searing-gorge",
+          "burning-steppes",
+          "deadwind-pass",
+          "western-plaguelands",
+          "eastern-plaguelands"
         ],
-        "minimumFloor": 8,
+        "activities": [],
+        "minimumFloor": 1,
         "maximumFloor": 10
       }
     },
@@ -349488,18 +349497,25 @@
         "weaponClass": null,
         "setId": 534
       },
-      "gearSetId": "onslaught",
+      "gearSetId": "celerity",
       "acquisition": {
         "sourceSetName": "Undead Slayer's Armor",
-        "sourceTier": "T6",
+        "sourceTier": null,
         "sourceLevel": 58,
         "sourceMaps": [],
-        "scenarioZones": [],
-        "activities": [
-          "blackrock-spire",
-          "onyxia-raid"
+        "scenarioZones": [
+          "the-hinterlands",
+          "swamp-of-sorrows",
+          "blasted-lands",
+          "badlands",
+          "searing-gorge",
+          "burning-steppes",
+          "deadwind-pass",
+          "western-plaguelands",
+          "eastern-plaguelands"
         ],
-        "minimumFloor": 8,
+        "activities": [],
+        "minimumFloor": 1,
         "maximumFloor": 10
       }
     },
@@ -349592,18 +349608,25 @@
         "weaponClass": null,
         "setId": 535
       },
-      "gearSetId": "onslaught",
+      "gearSetId": "precision",
       "acquisition": {
         "sourceSetName": "Garb of the Undead Slayer",
-        "sourceTier": "T6",
+        "sourceTier": null,
         "sourceLevel": 58,
         "sourceMaps": [],
-        "scenarioZones": [],
-        "activities": [
-          "blackrock-spire",
-          "onyxia-raid"
+        "scenarioZones": [
+          "the-hinterlands",
+          "swamp-of-sorrows",
+          "blasted-lands",
+          "badlands",
+          "searing-gorge",
+          "burning-steppes",
+          "deadwind-pass",
+          "western-plaguelands",
+          "eastern-plaguelands"
         ],
-        "minimumFloor": 8,
+        "activities": [],
+        "minimumFloor": 1,
         "maximumFloor": 10
       }
     },
@@ -349622,18 +349645,25 @@
         "weaponClass": null,
         "setId": 534
       },
-      "gearSetId": "onslaught",
+      "gearSetId": "celerity",
       "acquisition": {
         "sourceSetName": "Undead Slayer's Armor",
-        "sourceTier": "T6",
+        "sourceTier": null,
         "sourceLevel": 58,
         "sourceMaps": [],
-        "scenarioZones": [],
-        "activities": [
-          "blackrock-spire",
-          "onyxia-raid"
+        "scenarioZones": [
+          "the-hinterlands",
+          "swamp-of-sorrows",
+          "blasted-lands",
+          "badlands",
+          "searing-gorge",
+          "burning-steppes",
+          "deadwind-pass",
+          "western-plaguelands",
+          "eastern-plaguelands"
         ],
-        "minimumFloor": 8,
+        "activities": [],
+        "minimumFloor": 1,
         "maximumFloor": 10
       }
     },

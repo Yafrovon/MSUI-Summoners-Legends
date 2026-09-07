@@ -45,7 +45,7 @@ Archived JSON under `content/references/swarfarm/2026-09-04/staples` supplies mo
 
 The table is an index, not a declaration that all five elemental variants copy the entire source kit. Ordinary source-element members retain the selected backbone; other elements alter riders, fourth skills are racial adaptations, and natural-grade changes apply explicit stat budgets.
 
-Lapis maps to the Gnome Spellweaver family. The Water member has three first-skill hits with a final all-enemy sweep, a four-hit lowest-health retargeting second skill, and a 4×ATK all-enemy third skill with actual-damage healing and 25% bar absorption. The first skill's final-sweep coefficient is **project tuning**, because the retrieved description does not establish it precisely. It is excluded from `exactSourceSlots`. Her original natural-four reference is adapted to a natural-two family with a 0.9 stat budget; this is deliberately not presented as source rarity parity.
+Lapis maps to the Gnome Spellweaver family. The Water member has three first-skill hits with a final all-enemy sweep, a four-hit lowest-health retargeting second skill, and a 4×ATK all-enemy third skill with actual-damage healing and 25% bar absorption. The first skill's final-sweep coefficient is **project tuning**, because the retrieved description does not establish it precisely. It is excluded from `exactSourceSlots`. Her original natural-four reference is adapted to a natural-two family with a 0.9/1.08 (0.8333333) relative stat budget; this is deliberately not presented as source rarity parity.
 
 The original Human Fighter and simple creature kits use SW-style mechanics without a claimed exact named-staple identity. The remaining 60 planned player families still need content authoring; they are not fabricated as complete source conversions.
 
@@ -59,7 +59,7 @@ Thirty original B1–B10 level records plus referenced monster records are archi
 | Blackrock Spire → Dragon | [Level 374](https://swarfarm.com/api/v2/levels/374/) | 265545 / 7515 / 3605 / 163 | 1 / 0.6 / 0.8 |
 | Scholomance → Lich | [Level 384](https://swarfarm.com/api/v2/levels/384/) | 189615 / 6904 / 1449 / 109 | 0.3 / 0.3 / 0.75 |
 
-Speed mapping remains 1.0. These factors apply to the corresponding B1–B10 boss references. `SourceStats` and raw wave records remain unchanged; the encounter applies `MappedStats` at construction. Regular-wave visuals and player-family kits are Azeroth adaptations rather than exact copies of every source trash monster.
+A subsequent fixed dungeon-budget multiplier applies to HP and ATK after these mappings: 1.0 at B1, falling linearly to 0.7 at B10, including regular enemies. Thus the table shows source-to-boss mapping factors before that extra budget adjustment. Speed mapping remains 1.0. These factors apply to the corresponding B1–B10 boss references. `SourceStats` and raw wave records remain unchanged; the encounter applies `MappedStats` at construction. Regular-wave visuals and player-family kits are Azeroth adaptations rather than exact copies of every source trash monster.
 
 Boss skills are separately archived under `boss-skills` and authored in `dungeon-encounters.json`:
 
@@ -69,7 +69,7 @@ Boss skills are separately archived under `boss-skills` and authored in `dungeon
 
 Barrier progression, activation chances, Dragon rage/debuff amplification, Lich drain/growth/destruction/release percentages and mapping scales are exposed project coefficients wherever the source is incomplete. Lich attack growth is now 5% per drain action; this is calibrated project tuning, not a claimed SW constant. See the JSON adaptation notes for the complete distinction.
 
-The full-floor audit confirms that each floor can be cleared by at least one tested party; it does not establish a desired farming success rate. Scholomance B10 remains demanding and benefits from multi-hit, healing denial, sustain and reaction sets. Further balance work should preserve the raw references and adjust the separate mappings.
+The latest rune audit reports measured clear rates by fixture and floor; it does not establish a desired farming success rate. Scholomance B10 remains demanding and benefits from multi-hit, healing denial, sustain and reaction sets. Further balance work should preserve the raw references and adjust the separate mappings.
 
 ## Essence / magic halls
 
@@ -104,10 +104,10 @@ Azuregos uses a transparent project scoring formula over up to 20 eligible summo
 
 ## Progression and economy evidence
 
-Level caps 10–60, no-reset same-grade evolution, 17-slot stat budgets, 4/8-piece set thresholds, free initial equipment transfers, no energy and no offline gains are approved adaptations.
+Level caps 10–60, no-reset same-grade evolution, six inscription slots with 2/4-piece thresholds, a fixed 90% core / 10% auxiliary equipment budget, free initial equipment transfers, no energy and no offline gains are approved adaptations. The other eleven paper-doll slots never count toward sets. All 23 rune types are mapped; see [implemented rune audit](audits/RUNE-COMBAT-AUDIT.md).
 
-EXP, gold, feeding, pity thresholds, shop stock, account upgrades and rewards are editable project rules. The latest isolated pacing audit estimates **85.1 farming hours** for five six-star level-60 units, or **77.2 optimistic hours** if all surplus gold funds fodder feeding after evolution costs.
+EXP, gold, feeding, pity thresholds, shop stock, account upgrades and rewards are editable project rules. The pre-inscription-rebalance isolated pacing audit estimated **85.1 farming hours** for five six-star level-60 units, or **77.2 optimistic hours** if all surplus gold funds fodder feeding after evolution costs.
 
-Those are modeled bounds, not measured human playtime: candidate chapters are assumed unlocked, each level band uses endpoint strength, gear/awakening acquisition is additional, and timing assumes auto at 3x with an entry/result allowance. The approved 80–120-hour target still needs owner play measurement.
+Those historical estimates have not been recalibrated for the new growth/equipment rules and must not be presented as current pacing. They are modeled bounds, not measured human playtime: candidate chapters are assumed unlocked, each level band uses endpoint strength, gear/awakening acquisition is additional, and timing assumes auto at 3x with an entry/result allowance. The approved 80–120-hour target still needs owner play measurement.
 
 Repeatable evidence: `Game.Sim --alpha-audit`, `--mode-audit`, `--pacing-audit`, `--inventory-audit`; see [CONTENT-AUTHORING](CONTENT-AUTHORING.md). All tests and simulations are isolated from live profiles and network runtime.

@@ -148,7 +148,7 @@ public partial class WorldStage
         {
             CombatUnitTemplate template = _liveWaves[wave - 1][i];
             PackCharacter? source = ResolveSummonModel(template.Visual?.AssetId);
-            CharacterInstance? character = source?.Instantiate(template.Element.ToString().ToLowerInvariant(), _gearAppearance, template.GearVisualIds, _playerAppearance, template.Visual?.Appearance);
+            CharacterInstance? character = source?.Instantiate(template.Element.ToString().ToLowerInvariant(), _gearAppearance, template.GearVisualIds, _playerAppearance, template.Visual?.Appearance, template.Awakened);
             character?.SetCombatReady(true);
             character?.Play("Stand");
             var body = new Node3D { Name = "LiveEnemy_" + i };

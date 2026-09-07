@@ -74,6 +74,8 @@ public partial class GameApp
             AddLabel($"{selected.HelperMembers.Count} helpers • {selected.HelperGrade}★ Lv {selected.HelperLevel} • {_content.Raids.HelperGearStars}★ gear +{_content.Raids.HelperGearUpgrade}\nFirst two slots per party are frontline. Helpers use ordinary AI.\nThe raid can fail; private co-op lets you replace helpers with partners.", new Rect2(437, 451, 780, 85), 16, Muted);
         else if (selected.Kind == ActivityKind.Tower)
             AddLabel("Boss every tenth floor. First-clear rewards reset monthly.\nChange your team between floors; each entry keeps its team through every wave.", new Rect2(437, 451, 780, 75), 17, Muted);
+        if (selected.Kind is ActivityKind.Dungeon or ActivityKind.Elemental)
+            AddButton("BOSS GUIDE & STARTER TEAMS", new Rect2(437, 474, 758, 48), () => BuildDungeonGuide(selected, _activityFloor));
         if (selected.Kind == ActivityKind.Raid) AddButton("PRIVATE CO-OP", new Rect2(437, 544, 758, 36), () => { _coopActivity = selected.Id; _coopFloor = _activityFloor; ShowView(GameView.Coop); });
         string? entryReason = EncounterActions.ActivityEntryReason(_profile, selected);
         AddLabel(entryReason ?? $"Entry level {selected.MinimumTeamLevel} • Team ready", new Rect2(437, 574, 758, 29), 16, entryReason is null ? Muted : new Color("#eeaa79"));

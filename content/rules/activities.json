@@ -32,7 +32,8 @@
         "precision",
         "celerity",
         "bulwark",
-        "dread"
+        "dread",
+        "echo"
       ],
       "helperMembers": [],
       "helperGrade": 5,
@@ -123,7 +124,8 @@
         "onslaught",
         "freedom",
         "aegis",
-        "reprisal"
+        "reprisal",
+        "echo"
       ],
       "helperMembers": [],
       "helperGrade": 5,
@@ -213,7 +215,9 @@
         "solidarity",
         "leech",
         "retribution",
-        "ruin"
+        "ruin",
+        "binding",
+        "echo"
       ],
       "helperMembers": [],
       "helperGrade": 5,

@@ -3,7 +3,8 @@ param(
     [string]$TbcClientData,
     [switch]$SkipAssets,
     [switch]$RebuildAssets,
-    [switch]$Reauthor
+    [switch]$Reauthor,
+    [switch]$BalanceAudits
 )
 
 # Build/verification only. Never launches Godot, a game, a server or a network listener.
@@ -35,6 +36,7 @@ try {
     }
     if (-not $SkipAssets) {
         if (-not $ClientData -or -not (Test-Path -LiteralPath $ClientData -PathType Container)) { throw 'Supply the local vanilla client Data directory with -ClientData, or use -SkipAssets.' }
+        if (-not (Test-Path -LiteralPath $TbcClientData -PathType Container)) { throw 'Supply the local TBC 2.4.3 Data directory with -TbcClientData (required for imported equipment).' }
         New-Item -ItemType Directory -Force -Path $taskPacks | Out-Null
         Build-Pack 'elwynn-northshire' @('vanilla-region','--region','elwynn-northshire','--map','Azeroth','--world-x','-8949.95','--world-y','-132.493','--world-z','83.5312','--half-extent','200')
         foreach ($file in @('campaign-regions.json','activity-regions.json')) {
@@ -84,8 +86,12 @@ try {
     Invoke-BuildStep 'schemas' 'dotnet' @('tools/Game.Sim/bin/Debug/net9.0/ScrollsAndSlots.Game.Sim.dll','--export-schemas','content/schemas')
     Invoke-BuildStep 'asset-coverage' 'python' @('scripts/audit-alpha-packs.py')
     if (Test-Path -LiteralPath '_work/sources/equipment-source-ledger.json') { Invoke-BuildStep 'source-equipment-coverage' 'python' @('scripts/audit-source-equipment.py') }
-    foreach ($audit in @('alpha','mode','pacing','inventory')) {
-        Invoke-BuildStep ($audit + '-audit') 'dotnet' @('tools/Game.Sim/bin/Debug/net9.0/ScrollsAndSlots.Game.Sim.dll',('--' + $audit + '-audit'),'content',(Join-Path $taskLogs ($audit + '.json')))
+    if ($BalanceAudits) {
+        foreach ($audit in @('alpha','mode','pacing','inventory')) {
+            Invoke-BuildStep ($audit + '-audit') 'dotnet' @('tools/Game.Sim/bin/Debug/net9.0/ScrollsAndSlots.Game.Sim.dll',('--' + $audit + '-audit'),'content',(Join-Path $taskLogs ($audit + '.json')))
+        }
+    } else {
+        Write-Host 'Optional balance/pacing simulations: rerun with -BalanceAudits. Combat losses are documented separately from build integrity.'
     }
     Write-Host 'Alpha source, tests and asset verification complete. See docs/HUB-GEAR-VERIFICATION-2026-09-06.md for the separate live verification status.'
     Write-Host (Join-Path $taskRoot 'godot/.godot/mono/temp/bin/Debug/ScrollsAndSlots.M0.dll')

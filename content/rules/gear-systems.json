@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": "alpha-gear-1",
+  "revision": "six-inscriptions-2",
   "setReferenceUrl": "https://sw.com2us.com/en/skyarena/game",
   "innateChancePercent": 10,
   "buybackCapacity": 50,
@@ -23,140 +23,153 @@
       "id": "vitality",
       "displayName": "Vitality",
       "referenceSet": "Energy",
-      "pieces": 4,
+      "pieces": 2,
       "stat": "hitPointsPercent",
       "value": 15,
       "team": false,
-      "baseSpeedPercent": false
+      "baseSpeedPercent": false,
+      "maxActivations": 3
     },
     {
       "id": "fury",
       "displayName": "Fury",
       "referenceSet": "Fatal",
-      "pieces": 8,
+      "pieces": 4,
       "stat": "attackPowerPercent",
       "value": 35,
       "team": false,
-      "baseSpeedPercent": false
+      "baseSpeedPercent": false,
+      "maxActivations": 1
     },
     {
       "id": "precision",
       "displayName": "Precision",
       "referenceSet": "Blade",
-      "pieces": 4,
+      "pieces": 2,
       "stat": "critRate",
       "value": 12,
       "team": false,
-      "baseSpeedPercent": false
+      "baseSpeedPercent": false,
+      "maxActivations": 3
     },
     {
       "id": "celerity",
       "displayName": "Celerity",
       "referenceSet": "Swift",
-      "pieces": 8,
+      "pieces": 4,
       "stat": "speed",
       "value": 25,
       "team": false,
-      "baseSpeedPercent": true
+      "baseSpeedPercent": true,
+      "maxActivations": 1
     },
     {
       "id": "focus",
       "displayName": "Focus",
       "referenceSet": "Focus",
-      "pieces": 4,
+      "pieces": 2,
       "stat": "hit",
       "value": 20,
       "team": false,
-      "baseSpeedPercent": false
+      "baseSpeedPercent": false,
+      "maxActivations": 3
     },
     {
       "id": "bulwark",
       "displayName": "Bulwark",
       "referenceSet": "Guard",
-      "pieces": 4,
+      "pieces": 2,
       "stat": "defensePercent",
       "value": 15,
       "team": false,
-      "baseSpeedPercent": false
+      "baseSpeedPercent": false,
+      "maxActivations": 3
     },
     {
       "id": "resolve",
       "displayName": "Resolve",
       "referenceSet": "Endure",
-      "pieces": 4,
+      "pieces": 2,
       "stat": "resistance",
       "value": 20,
       "team": false,
-      "baseSpeedPercent": false
+      "baseSpeedPercent": false,
+      "maxActivations": 3
     },
     {
       "id": "devastation",
       "displayName": "Devastation",
       "referenceSet": "Rage",
-      "pieces": 8,
+      "pieces": 4,
       "stat": "critDamage",
       "value": 40,
       "team": false,
-      "baseSpeedPercent": false
+      "baseSpeedPercent": false,
+      "maxActivations": 1
     },
     {
       "id": "warband",
       "displayName": "Warband",
       "referenceSet": "Fight",
-      "pieces": 4,
+      "pieces": 2,
       "stat": "attackPowerPercent",
       "value": 8,
       "team": true,
-      "baseSpeedPercent": false
+      "baseSpeedPercent": false,
+      "maxActivations": 3
     },
     {
       "id": "fortitude",
       "displayName": "Fortitude",
       "referenceSet": "Enhance",
-      "pieces": 4,
+      "pieces": 2,
       "stat": "hitPointsPercent",
       "value": 8,
       "team": true,
-      "baseSpeedPercent": false
+      "baseSpeedPercent": false,
+      "maxActivations": 3
     },
     {
       "id": "vigilance",
       "displayName": "Vigilance",
       "referenceSet": "Determination",
-      "pieces": 4,
+      "pieces": 2,
       "stat": "defensePercent",
       "value": 8,
       "team": true,
-      "baseSpeedPercent": false
+      "baseSpeedPercent": false,
+      "maxActivations": 3
     },
     {
       "id": "insight",
       "displayName": "Insight",
       "referenceSet": "Accuracy",
-      "pieces": 4,
+      "pieces": 2,
       "stat": "hit",
       "value": 10,
       "team": true,
-      "baseSpeedPercent": false
+      "baseSpeedPercent": false,
+      "maxActivations": 3
     },
     {
       "id": "solidarity",
       "displayName": "Solidarity",
       "referenceSet": "Tolerance",
-      "pieces": 4,
+      "pieces": 2,
       "stat": "resistance",
       "value": 10,
       "team": true,
-      "baseSpeedPercent": false
+      "baseSpeedPercent": false,
+      "maxActivations": 3
     },
     {
       "id": "freedom",
       "displayName": "Freedom",
       "referenceSet": "Will",
-      "pieces": 4,
+      "pieces": 2,
       "value": 1,
       "behavior": "will",
-      "maxActivations": 1,
+      "maxActivations": 3,
       "stat": null,
       "team": false,
       "baseSpeedPercent": false
@@ -165,10 +178,10 @@
       "id": "aegis",
       "displayName": "Aegis",
       "referenceSet": "Shield",
-      "pieces": 4,
+      "pieces": 2,
       "value": 15,
       "behavior": "shield",
-      "maxActivations": 4,
+      "maxActivations": 3,
       "stat": null,
       "team": false,
       "baseSpeedPercent": false
@@ -177,7 +190,7 @@
       "id": "leech",
       "displayName": "Leech",
       "referenceSet": "Vampire",
-      "pieces": 8,
+      "pieces": 4,
       "value": 35,
       "behavior": "vampire",
       "maxActivations": 1,
@@ -189,7 +202,7 @@
       "id": "onslaught",
       "displayName": "Onslaught",
       "referenceSet": "Violent",
-      "pieces": 8,
+      "pieces": 4,
       "value": 22,
       "behavior": "violent",
       "maxActivations": 1,
@@ -201,7 +214,7 @@
       "id": "dread",
       "displayName": "Dread",
       "referenceSet": "Despair",
-      "pieces": 8,
+      "pieces": 4,
       "value": 25,
       "behavior": "despair",
       "maxActivations": 1,
@@ -213,10 +226,10 @@
       "id": "reprisal",
       "displayName": "Reprisal",
       "referenceSet": "Revenge",
-      "pieces": 4,
+      "pieces": 2,
       "value": 15,
       "behavior": "revenge",
-      "maxActivations": 4,
+      "maxActivations": 3,
       "stat": null,
       "team": false,
       "baseSpeedPercent": false
@@ -225,10 +238,10 @@
       "id": "retribution",
       "displayName": "Retribution",
       "referenceSet": "Nemesis",
-      "pieces": 4,
+      "pieces": 2,
       "value": 4,
       "behavior": "nemesis",
-      "maxActivations": 4,
+      "maxActivations": 3,
       "stat": null,
       "team": false,
       "baseSpeedPercent": false
@@ -237,13 +250,31 @@
       "id": "ruin",
       "displayName": "Ruin",
       "referenceSet": "Destroy",
-      "pieces": 4,
+      "pieces": 2,
       "value": 30,
       "behavior": "destroy",
-      "maxActivations": 4,
+      "maxActivations": 3,
       "stat": null,
       "team": false,
       "baseSpeedPercent": false
+    },
+    {
+      "id": "binding",
+      "displayName": "Binding",
+      "referenceSet": "Seal",
+      "pieces": 2,
+      "value": 15,
+      "behavior": "seal",
+      "maxActivations": 3
+    },
+    {
+      "id": "echo",
+      "displayName": "Echo",
+      "referenceSet": "Intangible",
+      "pieces": 1,
+      "value": 1,
+      "behavior": "wildcard",
+      "maxActivations": 1
     }
   ],
   "weaponProficiencies": {

@@ -57,7 +57,9 @@ public partial class GameApp
         }
         ButtonAt("RESET PAINTERLY",new Rect2(22,588,265,42),()=>{_graphics.Values=PainterlySettings.Specs.ToDictionary(s=>s.Key,s=>s.Default);GraphicsChanged();OpenGraphicsOptions();});
         ButtonAt("ORIGINAL LOOK",new Rect2(310,588,235,42),()=>{_graphics.Enabled=false;_graphics.SquareUi=false;GraphicsChanged();SaveGraphicsPreferences();ShowView(_view);});
-        LabelAt("Saved for this profile",new Rect2(565,590,240,38),15);
+        var awakening = new CheckButton { Name = "AwakeningGlow", Text = "Awakening glow", Position = new Vector2(560,588), Size = new Vector2(250,42), ButtonPressed = _graphics.AwakeningGlow };
+        panel.AddChild(awakening); awakening.Toggled += v => { _graphics.AwakeningGlow = v; GraphicsChanged(); };
+        awakening.TooltipText = "Steady inner light on awakened summons. No flashing or motion. Awakening labels remain when disabled.";
     }
     private static void ApplySquareButton(Button button)
     {

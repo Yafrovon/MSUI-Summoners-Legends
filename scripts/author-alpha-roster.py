@@ -118,7 +118,9 @@ for index, family_plan in enumerate(x for x in plan['families'] if x['initialAlp
           appearance=dict(race=family_plan['race'],sex=family_plan['sex'],skinId=0,faceId=0,hairStyleId=0,hairColorId=0,facialHairId=0),defaultAnimation='Stand')
         member=dict(id=member_id,displayName=element.capitalize()+' '+family['displayName'],awakenedName=entry['awakenedName'],
           naturalGrade=grade,element=element,stats=base,maxLevelStats=maximum,awakenedMaxLevelStats=awakened,
-          referenceMonster=name,specIdentity=entry['specIdentity'],visual=visual,skillKitId=kit_id)
+          referenceMonster=name,specIdentity=entry['specIdentity'],visual=visual,skillKitId=kit_id,
+          referenceGrowth=dict(base=dict(hitPoints=unawakened["raw_hp"],attack=unawakened["raw_attack"],defense=unawakened["raw_defense"]),
+            awakened=dict(hitPoints=reference["raw_hp"],attack=reference["raw_attack"],defense=reference["raw_defense"]),budgetMultiplier=ratio))
         family['members'].append(member)
         kit=dict(id=kit_id,displayName=member['displayName'],source=source|dict(playerSpec=entry['specIdentity']),skills=[])
         for slot in range(4):

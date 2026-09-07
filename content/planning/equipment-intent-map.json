@@ -1,5 +1,5 @@
 {
-  "revision": "source-sets-2026-09-06",
+  "revision": "source-sets-2026-09-07-six-inscriptions",
   "sets": [
     {
       "era": "vanilla",
@@ -372,9 +372,9 @@
       "name": "Doomcaller's Attire",
       "tier": "T2.5",
       "armor": "Cloth",
-      "effectId": "dread",
+      "effectId": "leech",
       "activities": [
-        "deadmines",
+        "scholomance",
         "onyxia-raid"
       ],
       "minimumFloor": 8,
@@ -714,34 +714,6 @@
       "tier": "T3",
       "armor": "Cloth",
       "effectId": "freedom",
-      "activities": [
-        "blackrock-spire",
-        "onyxia-raid"
-      ],
-      "minimumFloor": 8,
-      "maximumFloor": 10
-    },
-    {
-      "era": "vanilla",
-      "sourceSetId": 534,
-      "name": "Undead Slayer's Armor",
-      "tier": "T6",
-      "armor": "Leather",
-      "effectId": "onslaught",
-      "activities": [
-        "blackrock-spire",
-        "onyxia-raid"
-      ],
-      "minimumFloor": 8,
-      "maximumFloor": 10
-    },
-    {
-      "era": "vanilla",
-      "sourceSetId": 535,
-      "name": "Garb of the Undead Slayer",
-      "tier": "T6",
-      "armor": "Mail",
-      "effectId": "onslaught",
       "activities": [
         "blackrock-spire",
         "onyxia-raid"

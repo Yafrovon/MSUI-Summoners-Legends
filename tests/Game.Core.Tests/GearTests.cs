@@ -131,11 +131,11 @@ public sealed class GearTests
         loadout.Equip(inventory, item.Id);
 
         CombatStats geared = LoadoutStats.Apply(baseStats, inventory, loadout);
-        Assert.Equal(3900, geared.MaxHealth);
-        Assert.Equal(245, geared.Attack);
-        Assert.Equal(107, geared.Speed);
+        Assert.Equal(3810, geared.MaxHealth);
+        Assert.Equal(241, geared.Attack);
+        Assert.Equal(106, geared.Speed);
         Assert.Equal(baseStats.Defense, geared.Defense);
-        Assert.Equal(baseStats with { MaxHealth = 3900, Attack = 245, Speed = 107 }, geared);
+        Assert.Equal(baseStats with { MaxHealth = 3810, Attack = 241, Speed = 106 }, geared);
     }
 
     [Fact]

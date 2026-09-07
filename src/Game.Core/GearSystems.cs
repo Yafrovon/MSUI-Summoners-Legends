@@ -1,6 +1,6 @@
 namespace ScrollsAndSlots.Game.Core;
 
-public enum GearSetBehavior { None, Will, Shield, Vampire, Violent, Despair, Revenge, Nemesis, Destroy }
+public enum GearSetBehavior { None, Will, Shield, Vampire, Violent, Despair, Revenge, Nemesis, Destroy, Seal, Wildcard }
 
 public sealed record GearSetDefinition
 {
@@ -45,7 +45,7 @@ public sealed record GearSystemsRules
         if (WeaponProficiencies.Count != classes.Length || classes.Any(c => !WeaponProficiencies.TryGetValue(c, out var weapons) || weapons.Count == 0 || weapons.Any(string.IsNullOrWhiteSpace) || weapons.Distinct().Count() != weapons.Count) ||
             ShieldClasses.Any(c => !classes.Contains(c)) || DualWieldClasses.Any(c => !classes.Contains(c))) throw new InvalidDataException("Incomplete equipment proficiencies.");
         foreach (GearSetDefinition set in Sets)
-            if (string.IsNullOrWhiteSpace(set.Id) || string.IsNullOrWhiteSpace(set.DisplayName) || set.Pieces is not (4 or 8) ||
+            if (string.IsNullOrWhiteSpace(set.Id) || string.IsNullOrWhiteSpace(set.DisplayName) || (set.Behavior == GearSetBehavior.Wildcard ? set.Pieces != 1 : set.Pieces is not (2 or 4)) ||
                 set.Value <= 0 || set.MaxActivations < 1 || !Enum.IsDefined(set.Behavior) || (set.Stat is null) == (set.Behavior == GearSetBehavior.None) || set.Stat is { } stat && !Enum.IsDefined(stat) || set.BaseSpeedPercent && set.Stat != StatKind.Speed)
                 throw new InvalidDataException("Invalid gear set definition.");
     }
@@ -87,7 +87,7 @@ public static class GearSystems
     {
         var random = new DeterministicRng(SeedMixer.Mix(item.RollSeed, 731));
         GearSystemsRules rules = content.GearSystems;
-        setId = content.Items[item.DefinitionId].GearSetId ?? setId ?? rules.Sets[random.NextInt(rules.Sets.Count)].Id;
+        setId = setId ?? content.Items[item.DefinitionId].GearSetId ?? rules.Sets[random.NextInt(rules.Sets.Count)].Id;
         if (!rules.Sets.Any(x => x.Id == setId)) throw new InvalidOperationException("Unknown gameplay set.");
         StatKind[] choices = content.GearRules.ForSlot(item.Slot).AllowedSubstats
             .Where(x => x != item.MainStat.Kind && item.Substats.All(s => s.Kind != x)).ToArray();
@@ -97,7 +97,7 @@ public static class GearSystems
             StatKind stat = choices[random.NextInt(choices.Length)];
             innate = new StatRoll(stat, content.GearRules.RollSubstat(stat, item.Stars, random) * (item.OccupiesBothHands ? 2 : 1));
         }
-        return item with { SetId = setId, Innate = innate };
+        return item with { SetId = RuneEquipment.IsCore(item.Slot) ? setId : null, Innate = innate };
     }
 
     public static void Validate(ItemInstance item, GameContent content)
@@ -128,8 +128,16 @@ public static class GearSystems
     {
         if (!profile.EquipmentBySummon.TryGetValue(ownerId, out var equipped)) return [];
         var pieces = equipped.Values.Distinct().Select(id => profile.Inventory.Single(x => x.Id == id))
-            .Where(x => x.SetId is not null).GroupBy(x => x.SetId!).ToDictionary(x => x.Key, x => x.Sum(i => i.OccupiesBothHands ? 2 : 1));
-        return content.GearSystems.Sets.Select(s => (Set: s, Count: Math.Min(s.MaxActivations, pieces.GetValueOrDefault(s.Id) / s.Pieces))).Where(x => x.Count > 0).ToArray();
+            .Where(x => RuneEquipment.IsCore(x.Slot) && x.SetId is not null)
+            .GroupBy(x => x.SetId!).ToDictionary(x => x.Key, x => x.Count());
+        var ordinary = content.GearSystems.Sets.Where(s => s.Behavior != GearSetBehavior.Wildcard).ToArray();
+        if (pieces.GetValueOrDefault("echo") == 1)
+        {
+            var incomplete = ordinary.Where(s => pieces.GetValueOrDefault(s.Id) % s.Pieces == s.Pieces - 1 &&
+                pieces.GetValueOrDefault(s.Id) / s.Pieces < s.MaxActivations).ToArray();
+            if (incomplete.Length == 1) pieces[incomplete[0].Id] = pieces.GetValueOrDefault(incomplete[0].Id) + 1;
+        }
+        return ordinary.Select(s => (Set: s, Count: Math.Min(s.MaxActivations, pieces.GetValueOrDefault(s.Id) / s.Pieces))).Where(x => x.Count > 0).ToArray();
     }
 
     public static CombatStats ApplySets(CombatStats stats, CombatStats basis, IEnumerable<(GearSetDefinition Set, int Count)> sets)
@@ -252,13 +260,16 @@ public static class GearSystems
             StatKind.CritDamage => s.CritDamage, StatKind.Hit => s.Hit, StatKind.Resistance => s.Resistance,
             _ => s.Attack * (1 + s.CritRate / 100.0 * (s.CritDamage / 100.0 - 1)),
         };
-        return profile.Inventory.Where(x => x.Slot == slot && CanWear(content, summon, x)).Select(item =>
+        bool HasOtherEcho() => equipment.GetValueOrDefault(summonId)?.Where(x => x.Key != slot).Any(x => wornItems.Any(i => i.Id == x.Value && RuneEquipment.IsCore(i.Slot) && i.SetId == "echo")) == true;
+        return profile.Inventory.Where(x => x.Slot == slot && CanWear(content, summon, x) && (x.SetId != "echo" || !HasOtherEcho())).Select(item =>
         {
             // Candidate simulation changes only a copy; suggestions never equip or transfer anything.
             PlayerProfile preview = compact with { Inventory = worn.Contains(item.Id) ? wornItems : [.. wornItems, item], Gold = Math.Max(profile.Gold, content.GearSystems.TransferGoldCost) };
             PlayerProfile candidate = PlayerProfileRules.Equip(preview, content, summonId, item.Id, content.AlphaRules.Limits);
             double gain = Compared(candidate).Sum(x => Score(x.Stats)) - before.Sum(x => Score(x.Stats));
-            return new GearSuggestion(item.Id, gain, $"{priority}: {gain:+0.##;-0.##;0} across the selected party, including replaced gear, leader bonuses, personal and party sets; owner {PlayerProfileRules.EquipmentOwner(profile, item.Id) ?? "backpack"}.");
+            string Sets(PlayerProfile p) => string.Join(", ", ActiveSets(p,content,summonId).Select(x => x.Set.DisplayName + " ×" + x.Count));
+            string change = $" Sets: [{Sets(compact)}] → [{Sets(candidate)}].";
+            return new GearSuggestion(item.Id, gain, $"{priority}: {gain:+0.##;-0.##;0} across the selected party, including replaced gear, leader bonuses, personal and party sets; owner {PlayerProfileRules.EquipmentOwner(profile, item.Id) ?? "backpack"}.{change}");
         }).OrderByDescending(x => x.Score).ThenBy(x => x.ItemId, StringComparer.Ordinal).Take(10).ToArray();
     }
 

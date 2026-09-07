@@ -58,11 +58,12 @@ public sealed record DungeonEncounterFile
     public int SchemaVersion { get; init; }
     public required string Revision { get; init; }
     public required string AdaptationNote { get; init; }
+    public double MaximumFloorHealthAttackScale { get; init; } = 1;
     public IReadOnlyList<DungeonFloor> Floors { get; init; } = [];
     public IReadOnlyDictionary<BossKind, SkillKit> Kits { get; init; } = new Dictionary<BossKind, SkillKit>();
     public void Validate(GameContent content)
     {
-        if (SchemaVersion != 1 || string.IsNullOrWhiteSpace(Revision) || string.IsNullOrWhiteSpace(AdaptationNote) ||
+        if (!double.IsFinite(MaximumFloorHealthAttackScale) || MaximumFloorHealthAttackScale is <= 0 or > 1 || SchemaVersion != 1 || string.IsNullOrWhiteSpace(Revision) || string.IsNullOrWhiteSpace(AdaptationNote) ||
             Floors.Select(x => (x.ActivityId, x.Floor)).Distinct().Count() != Floors.Count)
             throw new InvalidDataException("Invalid dungeon encounters.");
         foreach (BossKind kind in Enum.GetValues<BossKind>())
@@ -89,6 +90,14 @@ public sealed record DungeonEncounterFile
 
 public static class DungeonEncounters
 {
+    public static CombatStats EffectiveStats(GameContent content, ActivityDefinition activity, int floor, DungeonFighter fighter)
+    {
+        var basis = fighter.Role == DungeonRole.Boss ? content.DungeonBenchmarks.Values.SingleOrDefault(x => x.ActivityId == activity.Id && x.Floor == floor)?.MappedStats ?? fighter.Stats : fighter.Stats;
+        double scale = activity.Kind == ActivityKind.Dungeon
+            ? 1 + (content.DungeonEncounters.MaximumFloorHealthAttackScale - 1) * (floor - 1d) / Math.Max(1, activity.Floors - 1) : 1;
+        return basis with { MaxHealth = Math.Max(1, (int)Math.Round(basis.MaxHealth * scale)), Attack = Math.Max(0, (int)Math.Round(basis.Attack * scale)) };
+    }
+
     public static BattleSession Create(PlayerProfile profile, GameContent content, ActiveEncounter run, ActivityDefinition activity)
     {
         DungeonFloor floor = content.DungeonEncounters.Floors.Single(x => x.ActivityId == activity.Id && x.Floor == run.Floor);
@@ -102,7 +111,7 @@ public static class DungeonEncounters
                 Level = fighter.Level,
                 GearVisualIds = (fighter.Role == DungeonRole.Foe || boss && activity.BossVisual is null) &&
                     OwnedSummonRules.Definition(content, member.Id).Family.StartingWeaponId is { } basicWeapon ? [basicWeapon] : [],
-                Element = member.Element, Stats = boss ? content.DungeonBenchmarks.Values.SingleOrDefault(x => x.ActivityId == activity.Id && x.Floor == run.Floor)?.MappedStats ?? fighter.Stats : fighter.Stats, Visual = boss ? activity.BossVisual ?? member.Visual : member.Visual, IsBoss = boss,
+                Element = member.Element, Stats = EffectiveStats(content,activity,run.Floor,fighter), Visual = boss ? activity.BossVisual ?? member.Visual : member.Visual, IsBoss = boss,
                 Boss = boss ? floor.Boss : null, DungeonRole = fighter.Role, NeutralAffinity = fighter.NeutralAffinity,
                 SkillKit = boss ? BossKit(floor.Boss.Kind, content) : fighter.Role == DungeonRole.Foe ? content.Kit(member.SkillKitId) : null,
                 ImmuneEffects = boss ? activity.BossImmuneEffects : []

@@ -11,7 +11,7 @@ public sealed partial class BattleSession
         foreach (Unit unit in All)
         {
             if (unit.Proc(GearSetBehavior.Will) > 0 && immunity is not null)
-                AddStatus(unit, immunity, 1, 0, unit.Id);
+                AddStatus(unit, immunity, unit.Proc(GearSetBehavior.Will), 0, unit.Id);
             int totalShield = Allies(unit).Sum(x => checked(x.MaxHealth * x.Proc(GearSetBehavior.Shield) / 100));
             if (totalShield > 0 && shield is not null) AddStatus(unit, shield, 3, totalShield, "gear-shield");
         }
@@ -38,6 +38,13 @@ public sealed partial class BattleSession
                 target.Health = Math.Min(target.Health, target.MaxHealth);
                 if (amount > 0) Log(actor, target, 0, null, "gear-destroy");
             }
+        }
+        int seal = actor.Proc(GearSetBehavior.Seal);
+        if (firstHit && seal > 0 && target.Alive && _random.NextInt(100) < seal &&
+            !target.Has(EffectBehavior.Immunity) && !target.Template.ImmuneEffects.Contains(EffectBehavior.Seal))
+        {
+            EffectDefinition? effect = _effects.Values.FirstOrDefault(x => x.Behavior == EffectBehavior.Seal);
+            if (effect is not null) { AddStatus(target, effect, 1, 0, actor.Id); Log(actor, target, 0, null, "gear-seal"); }
         }
         int despair = actor.Proc(GearSetBehavior.Despair);
         if (firstHit && despair > 0 && target.Alive && _random.NextInt(100) < despair &&

@@ -7,14 +7,14 @@ public sealed class GearProgressionTests
     private static readonly GameContent Content = TestContent.Value;
     [Theory]
     [InlineData(GearSlot.Head)] [InlineData(GearSlot.Shoulder)]
-    public void CampaignGateAppliesToCraftingAndTheActivityRewardCatalogue(GearSlot slot)
+    public void CoreArmorIsAvailableForCompleteInscriptionBuildsFromTheStart(GearSlot slot)
     {
         PlayerProfile start = ProfileActions.NewGame(Content, "delayed-armor", 71) with
         { Gold = 1_000_000, Materials = new Dictionary<string, long> { ["arcane-dust"] = 500 } };
         string definition = Content.Items.Values.First(x => x.Slot == slot).Id;
-        Assert.False(GearProgression.CanAcquire(start, Content, slot));
-        Assert.DoesNotContain(GearProgression.AvailableItems(start, Content), x => x.Slot == slot);
-        Assert.Throws<InvalidOperationException>(() => GearSystems.Craft(start, Content, definition, "fury"));
+        Assert.True(GearProgression.CanAcquire(start, Content, slot));
+        Assert.Contains(GearProgression.AvailableItems(start, Content), x => x.Slot == slot);
+        Assert.Equal("fury", GearSystems.Craft(start, Content, definition, "fury").Inventory.Last().SetId);
         var progress = new CampaignProgress();
         foreach (string id in new[] { "elwynn-northshire", "elwynn-forest", "westfall", "redridge-mountains", "duskwood" })
         foreach (StageDefinition stage in Content.Zone(id).Stages)
@@ -48,7 +48,7 @@ public sealed class GearProgressionTests
         Assert.True(JsonNode.DeepEquals(legacy["inventory"], JsonNode.Parse(ProfileSaveService.Serialize(migrated, Content))!["inventory"]));
         Assert.Equal(start.Gold, migrated.Gold);
         Assert.Equal(start.NextSeed, migrated.NextSeed);
-        Assert.False(GearProgression.CanAcquire(migrated, Content, GearSlot.Head));
+        Assert.True(GearProgression.CanAcquire(migrated, Content, GearSlot.Head));
         string saved = ProfileSaveService.Serialize(migrated, Content);
         Assert.Equal(saved, ProfileSaveService.Serialize(ProfileSaveService.Deserialize(saved, Content), Content));
         clears.Add(clears[0]!.DeepClone());

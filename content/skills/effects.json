@@ -560,6 +560,22 @@
       "icon": "Interface\\Icons\\Ability_Gouge",
       "sourceSpellId": 772,
       "description": "Explodes after three affected turns. Cleanse removes it; immunity prevents application. Fixed damage ignores defense."
+    },
+    {
+      "id": "rune-seal",
+      "displayName": "Sealed Inscriptions",
+      "polarity": "harmful",
+      "behavior": "seal",
+      "defaultDurationTurns": 1,
+      "magnitude": null,
+      "magnitudeUnit": "none",
+      "maxStacks": 1,
+      "cleansable": true,
+      "stripable": false,
+      "blockedByImmunity": true,
+      "icon": "Interface\\Icons\\Spell_Holy_MindSooth",
+      "description": "Disables triggered inscription effects for one turn. Static stat bonuses and existing opening shields/immunity remain.",
+      "sourceSpellId": 453
     }
   ]
 }

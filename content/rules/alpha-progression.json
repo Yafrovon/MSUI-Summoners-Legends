@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": "alpha-economy-3-delayed-head-shoulders",
+  "revision": "alpha-economy-4-six-inscriptions",
   "limits": {
     "activeSummons": 200,
     "storedSummons": 2000,
@@ -43,7 +43,7 @@
   "hardExperienceMultiplier": 1.1,
   "heroicExperienceMultiplier": 1.2,
   "gearSlotUnlockTiers": {
-    "head": 6,
-    "shoulder": 6
+    "head": 1,
+    "shoulder": 1
   }
 }

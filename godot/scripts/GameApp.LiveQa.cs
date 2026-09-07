@@ -162,6 +162,14 @@ public partial class GameApp
                         using Image capture = GetViewport().GetTexture().GetImage(); capture.SavePng(Path.Combine(directory, item.Name + ".png"));
                     }
                 }
+                else if (action == "awakening-audit")
+                {
+                    ShowView(GameView.Hub);
+                    while (_homeViewLoading) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+                    foreach (Control overlay in _overlay) overlay.Visible = false;
+                    string directory=Path.Combine(_liveQaDirectory,"awakening-"+sequence);Directory.CreateDirectory(directory);
+                    await _world!.AuditAwakening(_content,directory);
+                }
                 else if (action == "gear-visibility-audit")
                 {
                     ShowView(GameView.Hub);

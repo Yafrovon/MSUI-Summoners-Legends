@@ -6,7 +6,7 @@ public partial class WorldStage
     public Node3D? CreatePortraitBody(CombatUnitTemplate unit)
     {
         var character = ResolveSummonModel(unit.Visual?.AssetId)?.Instantiate(unit.Element.ToString().ToLowerInvariant(),
-            _gearAppearance, unit.GearVisualIds, _playerAppearance, unit.Visual?.Appearance);
+            _gearAppearance, unit.GearVisualIds, _playerAppearance, unit.Visual?.Appearance, unit.Awakened);
         if (character is null) return null;
         character.Root.Scale = Vector3.One * character.Scale; character.Play("Stand");
         return character.Root;

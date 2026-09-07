@@ -5,6 +5,8 @@ public partial class WorldStage
     private MeshInstance3D? _painterlyDepth;
     public void UpdatePainterly(PainterlySettings settings)
     {
+        VanillaWorldMaterials.Initialize();
+        RenderingServer.GlobalShaderParameterSet("awakening_visibility", settings.AwakeningGlow ? 1f : 0f);
         if(_camera is null) return;
         if(_painterlyDepth is null && settings.Enabled)
         {

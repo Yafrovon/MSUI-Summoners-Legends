@@ -6,7 +6,7 @@ public sealed class CatalogueTests
     public void EffectCatalogueCoversTheClosedBehaviourVocabulary()
     {
         GameContent content = TestContent.Value;
-        Assert.Equal(35, Enum.GetValues<EffectBehavior>().Length);
+        Assert.Equal(36, Enum.GetValues<EffectBehavior>().Length);
         foreach (EffectBehavior behavior in Enum.GetValues<EffectBehavior>())
             Assert.Contains(content.Effects.Values, x => x.Behavior == behavior);
 

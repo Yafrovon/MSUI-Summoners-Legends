@@ -13,7 +13,7 @@ internal static class SchemaExport
         { PropertyNamingPolicy = JsonNamingPolicy.CamelCase, UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow,
             TypeInfoResolver = new DefaultJsonTypeInfoResolver(), Converters = { new JsonStringEnumConverter(JsonNamingPolicy.CamelCase, false) } };
         (string Name, Type Type)[] roots = [
-            ("gear-roll-tables",typeof(GearRuleSetFile)), ("difficulties",typeof(DifficultyFile)), ("stage-layout",typeof(StageLayoutFile)),
+            ("gear-roll-tables",typeof(GearRuleSetFile)), ("legacy-gear-roll-tables",typeof(GearRuleSetFile)), ("difficulties",typeof(DifficultyFile)), ("stage-layout",typeof(StageLayoutFile)),
             ("zones",typeof(ZonesFile)), ("items",typeof(ItemsFile)), ("starter-team",typeof(StarterTeamFile)), ("effects",typeof(EffectsFile)),
             ("skills",typeof(SkillsFile)), ("families",typeof(FamiliesFile)), ("spell-variants",typeof(SpellPresentationFile)),
             ("alpha-progression",typeof(AlphaRuleSet)), ("combat-reference",typeof(CombatRuleSet)), ("summoning",typeof(SummoningRuleSet)),

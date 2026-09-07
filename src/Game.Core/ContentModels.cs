@@ -14,6 +14,7 @@ public sealed record StatValueTable
     public IReadOnlyList<int> InitialMaxByStars { get; init; } = [];
     public IReadOnlyList<int> MainBaseByStars { get; init; } = [];
     public IReadOnlyList<int> MainUpgradeByStars { get; init; } = [];
+    public IReadOnlyList<int> MainMaximumByStars { get; init; } = [];
 }
 
 public sealed record GearRuleSetFile
@@ -77,6 +78,7 @@ public sealed class GearRuleSet
             ValidateSix(values.InitialMaxByStars, stat, nameof(values.InitialMaxByStars));
             ValidateSix(values.MainBaseByStars, stat, nameof(values.MainBaseByStars));
             ValidateSix(values.MainUpgradeByStars, stat, nameof(values.MainUpgradeByStars));
+            if (values.MainMaximumByStars.Count != 0) ValidateSix(values.MainMaximumByStars, stat, nameof(values.MainMaximumByStars));
             for (int i = 0; i < 6; i++)
             {
                 if (values.InitialMinByStars[i] <= 0 ||
@@ -84,6 +86,7 @@ public sealed class GearRuleSet
                 {
                     throw new InvalidDataException($"Invalid {stat} roll range for {i + 1} stars.");
                 }
+                if (values.MainMaximumByStars.Count > 0 && values.MainMaximumByStars[i] < values.MainBaseByStars[i]) throw new InvalidDataException("Main ceiling is below its starting value.");
                 if (values.MainBaseByStars[i] <= 0 || values.MainUpgradeByStars[i] <= 0)
                     throw new InvalidDataException($"Invalid {stat} main-stat values for {i + 1} stars.");
             }
@@ -113,6 +116,16 @@ public sealed class GearRuleSet
     public int MainBase(StatKind stat, int stars) => AtStars(_stats[stat].MainBaseByStars, stars);
 
     public int MainUpgrade(StatKind stat, int stars) => AtStars(_stats[stat].MainUpgradeByStars, stars);
+
+    public double SubstatMean(StatKind stat, int stars) => (AtStars(_stats[stat].InitialMinByStars, stars) + AtStars(_stats[stat].InitialMaxByStars, stars)) / 2d;
+
+    public int MainValue(StatKind stat, int stars, int upgrade)
+    {
+        if (upgrade < 0 || upgrade > MaximumUpgradeLevel) throw new ArgumentOutOfRangeException(nameof(upgrade));
+        var maximum = _stats[stat].MainMaximumByStars;
+        return maximum.Count == 0 ? MainBase(stat, stars) + MainUpgrade(stat, stars) * upgrade
+            : checked((int)Math.Round(MainBase(stat, stars) + (AtStars(maximum, stars) - MainBase(stat, stars)) * upgrade / (double)MaximumUpgradeLevel));
+    }
 
     public int RollSubstat(StatKind stat, int stars, DeterministicRng random)
     {
@@ -333,6 +346,7 @@ public sealed record CombatStats
 
 public sealed record CombatUnitTemplate
 {
+    public bool Awakened { get; init; }
     [JsonIgnore]
     public int Level { get; init; } = 1;
     [JsonIgnore]
@@ -490,9 +504,13 @@ public sealed record SkillsFile
     public IReadOnlyList<SkillKit> Kits { get; init; } = [];
 }
 
+public sealed record RawGrowthStats(int HitPoints, int Attack, int Defense);
+public sealed record ReferenceGrowth(RawGrowthStats Base, RawGrowthStats Awakened, double BudgetMultiplier);
+
 public sealed record FamilyMember
 {
     /// <summary>Source-mapped six-star max-level anchors; alpha remaps that endpoint to level 60.</summary>
+    public ReferenceGrowth? ReferenceGrowth { get; init; }
     public CombatStats? MaxLevelStats { get; init; }
     public CombatStats? AwakenedMaxLevelStats { get; init; }
     public string? ReferenceMonster { get; init; }
@@ -596,6 +614,7 @@ public sealed class GameContent
     public TrainingRules Training { get; internal set; } = new() { Revision = "unloaded", TuningNote = "unloaded" };
     public GearSystemsRules GearSystems { get; internal set; } = new() { Revision = "unloaded", SetReferenceUrl = "https://sw.com2us.com/en/skyarena/game" };
     public GearRuleSet GearRules { get; }
+    public GearRuleSet LegacyGearRules { get; internal set; } = null!;
     public IReadOnlyDictionary<GameDifficulty, DifficultyDefinition> Difficulties { get; }
     public IReadOnlyDictionary<string, ItemDefinition> Items { get; }
     public IReadOnlyDictionary<string, RegularLootPool> RegularLootPools { get; }

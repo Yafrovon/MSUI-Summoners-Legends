@@ -3,6 +3,7 @@ public sealed class PainterlySettings
 {
     public bool Enabled { get; set; }
     public bool SquareUi { get; set; }
+    public bool AwakeningGlow { get; set; } = true;
     public Dictionary<string,float> Values { get; set; } = Specs.ToDictionary(s=>s.Key,s=>s.Default);
     public sealed record Spec(string Key,string Label,float Min,float Max,float Step,float Default);
     public static readonly Spec[] Specs = [

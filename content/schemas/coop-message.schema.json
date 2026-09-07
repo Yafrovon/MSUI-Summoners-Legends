@@ -361,6 +361,99 @@
                   },
                   "rollSeed": {
                     "type": "integer"
+                  },
+                  "legacyRolls": {
+                    "type": [
+                      "object",
+                      "null"
+                    ],
+                    "properties": {
+                      "mainStat": {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "enum": [
+                              "attackPower",
+                              "attackPowerPercent",
+                              "hitPoints",
+                              "hitPointsPercent",
+                              "defense",
+                              "defensePercent",
+                              "speed",
+                              "critRate",
+                              "critDamage",
+                              "hit",
+                              "resistance"
+                            ]
+                          },
+                          "value": {
+                            "type": "integer"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "value"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "substats": {
+                        "type": "array",
+                        "items": {
+                          "$ref": "#/properties/party/properties/profile/properties/inventory/items/properties/substats/items"
+                        }
+                      },
+                      "innate": {
+                        "type": [
+                          "object",
+                          "null"
+                        ],
+                        "properties": {
+                          "kind": {
+                            "enum": [
+                              "attackPower",
+                              "attackPowerPercent",
+                              "hitPoints",
+                              "hitPointsPercent",
+                              "defense",
+                              "defensePercent",
+                              "speed",
+                              "critRate",
+                              "critDamage",
+                              "hit",
+                              "resistance"
+                            ]
+                          },
+                          "value": {
+                            "type": "integer"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "value"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "grinds": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "integer"
+                        }
+                      },
+                      "setId": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "mainStat",
+                      "substats",
+                      "innate",
+                      "grinds",
+                      "setId"
+                    ],
+                    "additionalProperties": false
                   }
                 },
                 "required": [
@@ -452,6 +545,9 @@
                       },
                       "rollSeed": {
                         "type": "integer"
+                      },
+                      "legacyRolls": {
+                        "$ref": "#/properties/party/properties/profile/properties/inventory/items/properties/legacyRolls"
                       }
                     },
                     "required": [
@@ -481,6 +577,9 @@
               }
             },
             "equipmentRevision": {
+              "type": "integer"
+            },
+            "runeGearRevision": {
               "type": "integer"
             },
             "startingEquipmentRevision": {
@@ -606,6 +705,30 @@
                 "purchases": {
                   "type": "object",
                   "additionalProperties": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "additionalProperties": false
+            },
+            "journey": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "experience": {
+                  "type": "integer"
+                },
+                "claimedZones": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "claimedLevels": {
+                  "type": "array",
+                  "items": {
                     "type": "integer"
                   }
                 }
@@ -1076,6 +1199,9 @@
                     },
                     "rollSeed": {
                       "type": "integer"
+                    },
+                    "legacyRolls": {
+                      "$ref": "#/properties/party/properties/profile/properties/inventory/items/properties/legacyRolls"
                     }
                   },
                   "required": [
@@ -1139,6 +1265,12 @@
                     "contributions"
                   ],
                   "additionalProperties": false
+                },
+                "summonerExperience": {
+                  "type": "integer"
+                },
+                "summonerLevelBefore": {
+                  "type": "integer"
                 }
               },
               "required": [

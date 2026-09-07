@@ -45,6 +45,7 @@ public sealed record PlayerProfile
     public IReadOnlyDictionary<string, Dictionary<GearSlot, string>> EquipmentBySummon { get; init; } =
         new Dictionary<string, Dictionary<GearSlot, string>>(StringComparer.Ordinal);
     public int EquipmentRevision { get; init; } = 1;
+    public int RuneGearRevision { get; init; } = 2;
     public int StartingEquipmentRevision { get; init; } = 1;
     public int CampaignRevision { get; init; } = 2;
     public string HomeZoneId { get; init; } = "elwynn-northshire";
@@ -188,7 +189,10 @@ public static class PlayerProfileRules
             }
         }
 
-        if (profile.StartingEquipmentRevision is < 0 or > 1 || profile.EquipmentRevision != 1 || profile.CampaignRevision != 2 || !content.Zones.TryGetValue(profile.HomeZoneId, out ZoneDefinition? home) || !home.Enabled || !home.IsHome)
+        foreach (var loadout in profile.EquipmentBySummon.Values)
+            if (loadout.Values.Distinct().Count(id => profile.Inventory.Any(i => i.Id == id && RuneEquipment.IsCore(i.Slot) && i.SetId == "echo")) > 1)
+                throw new InvalidDataException("Only one Echo inscription may be equipped per summon.");
+        if (profile.RuneGearRevision != 2 || profile.StartingEquipmentRevision is < 0 or > 1 || profile.EquipmentRevision != 1 || profile.CampaignRevision != 2 || !content.Zones.TryGetValue(profile.HomeZoneId, out ZoneDefinition? home) || !home.Enabled || !home.IsHome)
             throw new InvalidDataException("Invalid campaign revision or refuge.");
         ActivityService.ValidateProgress(profile, content);
         AccountServices.Validate(profile, content);

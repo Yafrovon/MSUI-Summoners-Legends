@@ -10,6 +10,9 @@
     "adaptationNote": {
       "type": "string"
     },
+    "maximumFloorHealthAttackScale": {
+      "type": "number"
+    },
     "floors": {
       "type": "array",
       "items": {

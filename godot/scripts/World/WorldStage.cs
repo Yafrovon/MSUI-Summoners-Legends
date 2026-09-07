@@ -753,7 +753,7 @@ public partial class WorldStage : Node3D
             string element = elements[index % elements.Length];
             string? assetId = _roster[index].Visual?.AssetId;
             PackCharacter? model = ResolveSummonModel(assetId);
-            CharacterInstance? character = model?.Instantiate(element, _gearAppearance, _roster[index].GearVisualIds, _playerAppearance, _roster[index].Visual?.Appearance);
+            CharacterInstance? character = model?.Instantiate(element, _gearAppearance, _roster[index].GearVisualIds, _playerAppearance, _roster[index].Visual?.Appearance, _roster[index].Awakened);
             var body = new StaticBody3D
             {
                 Name = $"Summon_{index}_{element}",

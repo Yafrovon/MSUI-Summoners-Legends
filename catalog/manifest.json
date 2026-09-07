@@ -8,12 +8,12 @@
   "counts": {
     "activity": 13,
     "campaign-stage": 343,
-    "effect": 35,
+    "effect": 36,
     "family": 28,
     "item": 11498,
     "milestone": 25,
     "record": 916,
-    "set": 21,
+    "set": 23,
     "shop-offer": 38,
     "skill": 560,
     "skill-kit": 140,
@@ -25,15 +25,15 @@
     "quests": "Narrative quests are not implemented. Campaign progression and milestones are implemented."
   },
   "schemaVersion": 1,
-  "sourceFingerprint": "f26fe149588bda4051a824b4da84aa276e88fd4f54925a6014a01db2631cfcea",
+  "sourceFingerprint": "c85d450a9b30f8b33acba8a5017ed36af8504a8bedcef13e8aaed39775948ccc",
   "sources": {
     "content/families/families.json": {
       "role": "game-definition",
-      "sha256": "7b83cc5a2b90923fc4b5347642d04f7d0882e041e49d9a5890f102ca915e1864"
+      "sha256": "139ce1287568cc1cc489453e78f3a69eb8439a5cc200abce89b5c98cbf099a32"
     },
     "content/items/elwynn-northshire-items.json": {
       "role": "game-definition",
-      "sha256": "17012834f29dc5d5dd838317e7e1cfcaa30623cca7796d86e49c59d5024212d5"
+      "sha256": "2931208e92d5661990788c1fdbc39275a59cb7fbb9a894f0274068c79e37abd3"
     },
     "content/planning/activity-regions.json": {
       "role": "authoring-input",
@@ -59,6 +59,10 @@
       "role": "authoring-input",
       "sha256": "e91aa5c6f8550990193e392dd524e5a141c7b1f5004fc64b43acd84ea53417a5"
     },
+    "content/planning/authoring/source-set-mapping.json": {
+      "role": "authoring-input",
+      "sha256": "a53c641d297ea42e9d7b5923a3bbbf8875ab3efc64e1c47de5243a16d3c48ebd"
+    },
     "content/planning/authoring/spell-bindings.json": {
       "role": "authoring-input",
       "sha256": "a18f1371d92c7c65236b382760c6f193ccc5ee6fdfb01ee518ace4fc56decff5"
@@ -81,7 +85,7 @@
     },
     "content/planning/equipment-intent-map.json": {
       "role": "authoring-input",
-      "sha256": "7dec174f5b7cea64114ed2fae3fb9ee098f59aafc706755a1d3dcdb1e2fc4d10"
+      "sha256": "057725d092791eadba2d1d446b7bff19d87e19b034dcdb617436ea1c4fb6bb0a"
     },
     "content/planning/equipment-source-exclusions.json": {
       "role": "authoring-input",
@@ -1129,11 +1133,11 @@
     },
     "content/rules/activities.json": {
       "role": "game-definition",
-      "sha256": "2c820d081220dbc3b6ad68d769476f83ac8389d3a4800dad954f047202ade5da"
+      "sha256": "05c9939f4f5a46ab5349a175bd229a47af712b3dbca253ed87b861e1eb5a9a7f"
     },
     "content/rules/alpha-progression.json": {
       "role": "game-definition",
-      "sha256": "3594e060f7829c01751643b45ea7e7d95335ea7420435205bdf9bdf2e13cd10b"
+      "sha256": "b119ca0177eb203614f639f7ab43f63c45bb643273c60de5c1320c2cac6a8335"
     },
     "content/rules/arena-encounters.json": {
       "role": "game-definition",
@@ -1153,15 +1157,19 @@
     },
     "content/rules/dungeon-encounters.json": {
       "role": "game-definition",
-      "sha256": "6187fd3b5d410fde1ab086b66a56f21c6431836f5e65a5e41faa2a8d44b2e957"
+      "sha256": "c4cc99c4ed9cfc9c27b3a3d20af97605fddcdba1ea23aefd73dc09f8e83d5db7"
     },
     "content/rules/gear-roll-tables.json": {
       "role": "game-definition",
-      "sha256": "6abf7ba17a5e0f49d5a6edfb00e062f579d56997c8a23d969a7eb5948b4d2591"
+      "sha256": "8c9990302c9ca26eca5712d7bd6830ee57f3b0b6f47ccaff024fa1cafd35ea7f"
     },
     "content/rules/gear-systems.json": {
       "role": "game-definition",
-      "sha256": "5f75467b110b046faf3695de2a911e59d95133d53541ce39d228a010dcab0dfb"
+      "sha256": "6b097dbfb0c59013b228bf36b8db60ed2820a795dace99876e6989457220463b"
+    },
+    "content/rules/legacy-gear-roll-tables.json": {
+      "role": "game-definition",
+      "sha256": "6abf7ba17a5e0f49d5a6edfb00e062f579d56997c8a23d969a7eb5948b4d2591"
     },
     "content/rules/raid-encounters.json": {
       "role": "game-definition",
@@ -1193,7 +1201,7 @@
     },
     "content/schemas/activities.schema.json": {
       "role": "schema",
-      "sha256": "e93d5d1b563b973c19c60f4a1bd19ba47020a737b33e692ae20866f1c6bebce9"
+      "sha256": "904c1ef0394987a3d32304c259155bd04b1b632502f93c76ba03b5f6d92abc39"
     },
     "content/schemas/alpha-progression.schema.json": {
       "role": "schema",
@@ -1209,7 +1217,7 @@
     },
     "content/schemas/coop-message.schema.json": {
       "role": "schema",
-      "sha256": "1398c705d9a69f36412a8f0572237637f717d2eed754d7bd9596331396a7c0d7"
+      "sha256": "3503acef19b6cee2f5473d92a45d388d35e7c4ceb904f351bbc9f736ccf702d4"
     },
     "content/schemas/difficulties.schema.json": {
       "role": "schema",
@@ -1221,23 +1229,23 @@
     },
     "content/schemas/dungeon-encounters.schema.json": {
       "role": "schema",
-      "sha256": "ce0358f60b4fcd3cb1c69a452957b6c3e0aca341882336508b192a7060b82951"
+      "sha256": "aa30aabbbd961c38c982da19c688827b5fcc6642ab21ebb4e4cbe7f60ae4a01b"
     },
     "content/schemas/effects.schema.json": {
       "role": "schema",
-      "sha256": "4728c73003d5cbc1927b9a6a8235e3c2ee9d6d95c9672fe0a73675e79a262305"
+      "sha256": "6bceb51e27ac9993627298d35b8768106a66e2c35b48687adc3b1fbdd0554049"
     },
     "content/schemas/families.schema.json": {
       "role": "schema",
-      "sha256": "3b857cb3ff73b0c9161602000ee0a89494b4cf83025c0bbf28f03ecbf4faab13"
+      "sha256": "8781fec5891e0f5747088b8272644b43def40d79b5e9938ba96305e74cffb4e1"
     },
     "content/schemas/gear-roll-tables.schema.json": {
       "role": "schema",
-      "sha256": "a9b09f550b0132f4feadb9d03af1f05b809025f64c6371653b875faa84dc0cd0"
+      "sha256": "a0e45f504184bf89c6712ba9c89a983971eea78615a9703c19770336220c8441"
     },
     "content/schemas/gear-systems.schema.json": {
       "role": "schema",
-      "sha256": "cd4aee171e6526d83b210368fb97bb4b4bf72d7633be311d950d45316c3c0b02"
+      "sha256": "5d6e02e3632689c5cc092b0f1327d223b9f744b0eefde6b4cbba5a5718e3cda3"
     },
     "content/schemas/item-icons.schema.json": {
       "role": "schema",
@@ -1247,13 +1255,17 @@
       "role": "schema",
       "sha256": "564afc75cda7bc263a6be5125ecdb1303353faf5c77cecd655807955d01e94cf"
     },
+    "content/schemas/legacy-gear-roll-tables.schema.json": {
+      "role": "schema",
+      "sha256": "73b4e83c0799d73d02a7e3ca1ded718986a02f5b0a8dec29a4000c19ee70b8ba"
+    },
     "content/schemas/player-appearance.schema.json": {
       "role": "schema",
       "sha256": "57798355f69758086f3c8d9b7a9f353269cf3a1dd1560921eb4971eb4385d0af"
     },
     "content/schemas/player-profile.schema.json": {
       "role": "schema",
-      "sha256": "ac690b9d9bcdeacd3eb7be198cc7c0684b507b78e31e55a1f7bcf535a525ad5a"
+      "sha256": "599dbc387aef3c6aa88fabbe34fed7d8653740fd03a8b3b673c342384a783c39"
     },
     "content/schemas/raid-encounters.schema.json": {
       "role": "schema",
@@ -1281,7 +1293,7 @@
     },
     "content/schemas/starter-team.schema.json": {
       "role": "schema",
-      "sha256": "934a5389f43c47d7223a2dca09bcc5cfc94668b4b33df41819dd23ae21b53f83"
+      "sha256": "3a0b8195a4e91de5d19dfa220b4f89ae5f04502d025d80ba5adaca45318e9554"
     },
     "content/schemas/summoning.schema.json": {
       "role": "schema",
@@ -1289,7 +1301,7 @@
     },
     "content/schemas/tower-encounters.schema.json": {
       "role": "schema",
-      "sha256": "dd6558d09c26a6d2b41abd20337bec19e30645a24e3480ce8be8365e556d4475"
+      "sha256": "0d6a1513689e7f6d67cce04c4e8161842d76d03ca589fa22a74aa9f359afd1fd"
     },
     "content/schemas/training.schema.json": {
       "role": "schema",
@@ -1305,7 +1317,7 @@
     },
     "content/skills/effects.json": {
       "role": "game-definition",
-      "sha256": "0336e11f33d9673b3d3a25f6c07457cfde0f63565b340db58ed266e53446d474"
+      "sha256": "a397262981075fa8c58f2ab462c5f790fb8891d62a387815deeb3dcf1afea151"
     },
     "content/skills/skills.json": {
       "role": "game-definition",
@@ -1377,7 +1389,7 @@
     },
     "src/Game.Core/BattleSession.Gear.cs": {
       "role": "gameplay-code",
-      "sha256": "c67e7ab1240bc881992b74318838092c4ff9c48b6364475d6636fccd6ed67193"
+      "sha256": "bc90cb7ca36821f8a66dca0eec8cde8b81aa1d40154c40102815b301629f8598"
     },
     "src/Game.Core/BattleSession.Raids.cs": {
       "role": "gameplay-code",
@@ -1385,7 +1397,7 @@
     },
     "src/Game.Core/BattleSession.cs": {
       "role": "gameplay-code",
-      "sha256": "60d3d162751af94b15d6bdd5951be681e01614ffeed0f54e72d16405846c9952"
+      "sha256": "c4a709469033aea742bb6562d99c5347f0b625b0c45036b5b9bad05fc27268c1"
     },
     "src/Game.Core/CampaignMigration.cs": {
       "role": "gameplay-code",
@@ -1413,7 +1425,7 @@
     },
     "src/Game.Core/ContentModels.cs": {
       "role": "gameplay-code",
-      "sha256": "f929f76e79c1e7aaee25787ba6dd270c342e373509f79ea2089675688435f1c3"
+      "sha256": "5ff931f6a393f7c62536b97d0691c1cc25d39c754fa6cdc76711e0e414b91156"
     },
     "src/Game.Core/CoopFraming.cs": {
       "role": "gameplay-code",
@@ -1429,7 +1441,7 @@
     },
     "src/Game.Core/Domain.cs": {
       "role": "gameplay-code",
-      "sha256": "34c5bdc3836ce8fa93178540f9668fbc01627229f6c06ce50d5aa9a1257d4dd9"
+      "sha256": "dd6fe401c633e258f64fb2a77c6a68013df88abe348c9d2e4e5502f4b94ae867"
     },
     "src/Game.Core/DungeonBenchmarks.cs": {
       "role": "gameplay-code",
@@ -1437,7 +1449,11 @@
     },
     "src/Game.Core/DungeonEncounters.cs": {
       "role": "gameplay-code",
-      "sha256": "8a1ce72469ff9bde8e3c0e9b28a172b6065972f39a275c5d95caa1e20360d309"
+      "sha256": "f8267c649130485a86f6faf5e16fba886a3edc3f08cd96f6630930c3c759c613"
+    },
+    "src/Game.Core/DungeonGuide.cs": {
+      "role": "gameplay-code",
+      "sha256": "e80ae19d6e07650ff40de38785cf61fa16ca1c0ae9cb6251d177341d202a480c"
     },
     "src/Game.Core/Encounters.cs": {
       "role": "gameplay-code",
@@ -1445,7 +1461,7 @@
     },
     "src/Game.Core/EquipmentAcquisition.cs": {
       "role": "gameplay-code",
-      "sha256": "00894e9d757e06223bc4c247f58d93b0097833141b9f17b4798568fd5de76ef4"
+      "sha256": "4f7cb05b2798e8c3f2b5ee94c153d8f87d4bf0e8c895434fd009596de3be3c0f"
     },
     "src/Game.Core/EquipmentRecolor.cs": {
       "role": "gameplay-code",
@@ -1457,15 +1473,15 @@
     },
     "src/Game.Core/GameContentLoader.cs": {
       "role": "gameplay-code",
-      "sha256": "66a5bdf8954cd97f3aea961260356daa3f03eae8f9a3a73161c36a0f1f6a72b6"
+      "sha256": "c77f9c50779b9ed98fe2ef2d69cbe6ca9115f7dd8e46b9844f8a20d096159b57"
     },
     "src/Game.Core/Gear.cs": {
       "role": "gameplay-code",
-      "sha256": "cfd5b2ba5c71cfca5dc192cc8c801def3b984847dfdd7364fdaf212e3b263f18"
+      "sha256": "652d1451044bb4c932e5d5fc94c1d0bf87fcdcf3f5920b302e612017101bc771"
     },
     "src/Game.Core/GearMigration.cs": {
       "role": "gameplay-code",
-      "sha256": "272b06b8feb16adba138f4444ce86d708d50af7802a225427528997fe7bda41b"
+      "sha256": "5549c953b0eeb3b132d0f24418986c7fba1771d27c5566e687e2690783c879e5"
     },
     "src/Game.Core/GearProgression.cs": {
       "role": "gameplay-code",
@@ -1473,7 +1489,7 @@
     },
     "src/Game.Core/GearSystems.cs": {
       "role": "gameplay-code",
-      "sha256": "9413a31b141599db634405b2de7dbcfd45df323aae2cfb1c6074fd7f61651d72"
+      "sha256": "8f26cd5b8f86607a5658d788379940aea46f2b60458988b20985671d99ab84b6"
     },
     "src/Game.Core/HomeActions.cs": {
       "role": "gameplay-code",
@@ -1501,11 +1517,11 @@
     },
     "src/Game.Core/PlayerProfile.cs": {
       "role": "gameplay-code",
-      "sha256": "c354557313e68448d0d5461ed2abe102d6f919886818b84639f2a22620c3c994"
+      "sha256": "57ead5287efcfe6b43c8b05b083d4eea1e7291110f3e7db365c19c065a4a6da3"
     },
     "src/Game.Core/ProfileActions.cs": {
       "role": "gameplay-code",
-      "sha256": "b3d79c914200406df5608a5fd8c715e90da703ba4ace331bea63337938e7f549"
+      "sha256": "5e1cf3a2ca8d9a398c083380bbac02e9326a3ca4fb20ef75b056524da9a484e7"
     },
     "src/Game.Core/ProfileRecovery.cs": {
       "role": "gameplay-code",
@@ -1513,7 +1529,7 @@
     },
     "src/Game.Core/ProfileSaveService.cs": {
       "role": "gameplay-code",
-      "sha256": "eab7bb23840f57a1bd08055b05e7eb1e974d7902056008a06a7264f9ddad51cf"
+      "sha256": "18bfe38fd931400f65971f95fed7d8160634d19941b126724a934cf562c7f285"
     },
     "src/Game.Core/Progression.cs": {
       "role": "gameplay-code",
@@ -1527,9 +1543,13 @@
       "role": "gameplay-code",
       "sha256": "0a361b1019efdafbb18007a09e84f1cdc238aaedd0e41d5cf661ca9dadaa0b2b"
     },
+    "src/Game.Core/RuneEquipment.cs": {
+      "role": "gameplay-code",
+      "sha256": "adf4ecd79495bf3a66bd83367d27b025f2a33f1985fc622d3bb52a1cc1b2ddb3"
+    },
     "src/Game.Core/Saves.cs": {
       "role": "gameplay-code",
-      "sha256": "bca468eba4baeb1f8306f0c48d76dff9432d76d710f4a870ec7042d0eaa2ca0b"
+      "sha256": "b2e3827a419f0bdf5e8e6d7dd39ede2db7801f85428c501b457455a32eb192fb"
     },
     "src/Game.Core/SelectionSummoning.cs": {
       "role": "gameplay-code",
@@ -1546,6 +1566,10 @@
     "src/Game.Core/SummonCelebration.cs": {
       "role": "gameplay-code",
       "sha256": "3f79a86ce5a99f036a2873832998832db9a4991c275edc074389935723f090b5"
+    },
+    "src/Game.Core/SummonGrowth.cs": {
+      "role": "gameplay-code",
+      "sha256": "9f913671489f9c7e7fb758c1d9f74b40acf0ccddf357b537534ebd9f4193172e"
     },
     "src/Game.Core/SummonTraining.cs": {
       "role": "gameplay-code",

@@ -71,6 +71,7 @@ public static partial class GameContentLoader
             families);
         content.SpellPresentation = Read<SpellPresentationFile>(root, "visuals", "spell-variants.json");
         content.SpellPresentation.Validate(content);
+        content.LegacyGearRules = new GearRuleSet(Read<GearRuleSetFile>(root, "rules", "legacy-gear-roll-tables.json"));
         content.GearSystems = Read<GearSystemsRules>(root, "rules", "gear-systems.json");
         content.GearSystems.Validate();
         StarterEquipment.ValidateContent(content);
@@ -511,6 +512,10 @@ public static partial class GameContentLoader
                 {
                     throw new InvalidDataException($"Family member '{member.Id}' has invalid combat stats.");
                 }
+                if (member.ReferenceGrowth is { } growth && (growth.Base is null || growth.Awakened is null ||
+                    !double.IsFinite(growth.BudgetMultiplier) || growth.BudgetMultiplier <= 0 || growth.BudgetMultiplier > 10 ||
+                    new[] { growth.Base, growth.Awakened }.Any(r => r.HitPoints <= 0 || r.Attack <= 0 || r.Defense <= 0)))
+                    throw new InvalidDataException("Invalid reference growth.");
                 foreach (CombatStats anchor in new[] { member.MaxLevelStats, member.AwakenedMaxLevelStats }.OfType<CombatStats>())
                     if (anchor.MaxHealth <= 0 || anchor.Attack <= 0 || anchor.Defense < 0 || anchor.Speed <= 0 || anchor.CritRate is < 0 or > 100 ||
                         anchor.CritDamage < 100 || anchor.Hit is < 0 or > 100 || anchor.Resistance is < 0 or > 100)

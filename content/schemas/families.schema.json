@@ -85,6 +85,63 @@
             "items": {
               "type": "object",
               "properties": {
+                "referenceGrowth": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "base": {
+                      "type": "object",
+                      "properties": {
+                        "hitPoints": {
+                          "type": "integer"
+                        },
+                        "attack": {
+                          "type": "integer"
+                        },
+                        "defense": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "hitPoints",
+                        "attack",
+                        "defense"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "awakened": {
+                      "type": "object",
+                      "properties": {
+                        "hitPoints": {
+                          "type": "integer"
+                        },
+                        "attack": {
+                          "type": "integer"
+                        },
+                        "defense": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "hitPoints",
+                        "attack",
+                        "defense"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "budgetMultiplier": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "base",
+                    "awakened",
+                    "budgetMultiplier"
+                  ],
+                  "additionalProperties": false
+                },
                 "maxLevelStats": {
                   "type": [
                     "object",

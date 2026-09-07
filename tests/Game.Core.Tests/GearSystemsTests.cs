@@ -62,7 +62,7 @@ public sealed class GearSystemsTests
     }
 
     [Fact]
-    public void TwoHanderCountsTwiceForSetsButItsStatsApplyOnlyOnce()
+    public void TwoHanderDoesNotContributeToTheTwoPieceArmorSet()
     {
         PlayerProfile profile = Profile(); string owner = profile.Team[0];
         ItemDefinition[] definitions = [Content.Items.Values.First(x => x.OccupiesBothHands),

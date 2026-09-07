@@ -179,6 +179,7 @@ public enum EffectBehavior
     HealBlock,
     Brand,
     Oblivion,
+    Seal,
     Silence,
     Provoke,
     Stun,

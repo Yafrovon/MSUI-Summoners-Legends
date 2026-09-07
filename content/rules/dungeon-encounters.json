@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": "archived-nine-dungeons-2026-09-04",
-  "adaptationNote": "All wave stats copied from archived SWARFARM levels. Source boss formulas and tower roles; Azeroth models and regular kits are adaptations. Barrier floor curve, 25% rockslide stun, 100% rage attack, 30% per-debuff damage and 5% lich attack growth are explicit provisional project coefficients. These are not claimed verified SW numerical constants. Essence halls use archived B1\u2013B10 stats, keeper multipliers and crystal roles. Living-party fraction interprets TARGET_WIZARD_LIFE_RATE; 25% stun, 75% glare activation and 100% crystal activation are provisional because source effect arrays are empty. Common essence uses Hall of Magic. Crystal bomb is fixed 99999 after three affected turns, heal 100%, life crystal fixed 20% target MAX HP. Keeper kill extra turn is the source passive; no player-dependent scaling.",
+  "revision": "six-inscription-dungeons-2026-09-07",
+  "adaptationNote": "All wave stats copied from archived SWARFARM levels. Source boss formulas and tower roles; Azeroth models and regular kits are adaptations. Barrier floor curve, 25% rockslide stun, 100% rage attack, 30% per-debuff damage and 5% lich attack growth are explicit provisional project coefficients. These are not claimed verified SW numerical constants. Essence halls use archived B1\u2013B10 stats, keeper multipliers and crystal roles. Living-party fraction interprets TARGET_WIZARD_LIFE_RATE; 25% stun, 75% glare activation and 100% crystal activation are provisional because source effect arrays are empty. Common essence uses Hall of Magic. Crystal bomb is fixed 99999 after three affected turns, heal 100%, life crystal fixed 20% target MAX HP. Keeper kill extra turn is the source passive; no player-dependent scaling. Six-inscription equipment calibration: gear-dungeon wave HP/ATK multiply by a fixed linear floor budget (B1 100% to B10 70%), after existing boss benchmark coefficients. Essence halls unchanged. Source stat records remain untouched.",
   "floors": [
     {
       "activityId": "deadmines",
@@ -21545,5 +21545,6 @@
         }
       ]
     }
-  }
+  },
+  "maximumFloorHealthAttackScale": 0.7
 }

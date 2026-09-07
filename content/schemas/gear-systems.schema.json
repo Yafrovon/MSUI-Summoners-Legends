@@ -83,7 +83,9 @@
               "despair",
               "revenge",
               "nemesis",
-              "destroy"
+              "destroy",
+              "seal",
+              "wildcard"
             ]
           },
           "maxActivations": {

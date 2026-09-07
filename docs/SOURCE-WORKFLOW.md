@@ -35,7 +35,7 @@ pwsh -File tools/check-source.ps1 -SkipRestore
 
 ## New PC: compile local assets and play
 
-Keep the Vanilla 1.12.1 client Data folder and TBC 2.4.3 Data folder locally available. TBC assets are needed for the current imported TBC equipment. Set machine-specific paths once:
+The only external game-content inputs needed for a normal rebuild are your Vanilla 1.12.1 and TBC 2.4.3 MPQ archives in their client Data directories. No local database, extracted files, previous packs or player save is required. Install the development tools listed above, including Godot Mono, first. Keep the Vanilla 1.12.1 client Data folder and TBC 2.4.3 Data folder locally available. TBC assets are needed for the current imported TBC equipment. Set machine-specific paths once:
 
 ```powershell
 pwsh -File tools/configure-workspace.ps1 `
@@ -47,6 +47,8 @@ pwsh -File tools/build-alpha.ps1
 pwsh -File tools/run-game.ps1
 ```
 
+The clone already contains playable definitions, archived scalar references, equipment metadata, the stable source-set map and legacy gear migration tables. Normal builds consume these files directly; do not use `-Reauthor` merely to rebuild the game.
+
 Paths are stored only in ignored `_work/machine.json`; they are never shared with another PC. `GODOT_EDITOR`/`GODOT_CONSOLE` or a `godot` executable on PATH can also select the engine. Explicit build arguments override saved Data paths. All extracted/converted outputs go under ignored `_work/packs`. Nothing downloads or distributes client assets, operates a server, or restores a database.
 
 For Android, the existing local export tools remain separate. Do not distribute compiled client-derived packs with a source release. This workflow does not install an APK or copy client assets to another device.
@@ -57,7 +59,7 @@ For Android, the existing local export tools remain separate. Do not distribute 
 2. Edit the authoritative files in `content/` or `src/Game.Core/`. Use [CONTENT-AUTHORING](CONTENT-AUTHORING.md) to find each rule. Keep stable item/member/zone IDs so existing saves retain identity.
 3. Run `python scripts/game-catalog.py refresh`. This indexes the entire current game and updates its hashes; it does **not** regenerate or overwrite gameplay definitions.
 4. Run `pwsh -File tools/check-source.ps1`. It validates the metadata workflow, all source tests and semantic content contracts without needing assets.
-5. If appearance/audio/region/compiler inputs changed, run `pwsh -File tools/build-alpha.ps1 -RebuildAssets`, or rebuild the affected pack with PackBuilder `--force`. With current packs, `-SkipAssets` runs the full local verification/audits. Playtest changed behavior using an isolated local QA profile.
+5. If appearance/audio/region/compiler inputs changed, run `pwsh -File tools/build-alpha.ps1 -RebuildAssets`, or rebuild the affected pack with PackBuilder `--force`. With current packs, `-SkipAssets` runs source and asset integrity verification. Add `-BalanceAudits` to run the optional alpha/mode/pacing/inventory simulations; these can return a failure for an uncleared encounter even when the game builds correctly. Playtest changed behavior using an isolated local QA profile.
 6. Review `git diff`, then commit and push:
 
 ```powershell
@@ -116,3 +118,11 @@ The metadata library records hashes of its local input files, never their absolu
 The catalogue currently indexes items, families, summons, skill kits/skills, effects, 24 zones, 343 campaign stages, activities, sets, shops, summoning pools and milestones. All other rule/configuration objects remain available in the fingerprinted source documents. `show` returns the full object at its JSON pointer; item results include the stat-table and calculation-source references.
 
 Narrative quests are not implemented in this game. Campaign unlocks, summoner progression and milestones are included; the catalogue explicitly states this distinction. Future quest definition files under `content/quests` will be discovered by catalogue refresh, but implementing quest gameplay still requires game-code/content-schema work.
+
+## Publish verification: 2026-09-07
+
+The inscription update was validated from an isolated checkout exported from the actual Git index. It started without packs, extracted source files, databases, normal saves or machine configuration. The documented dependency restore succeeded; all 312 source/workflow tests and the Release game build passed. Source equipment authoring reproduced all 11,498 committed definitions exactly after normalizing Windows line endings.
+
+Using only the owner-provided Vanilla and TBC MPQs as external content inputs, that checkout compiled the updated 12,259-asset spell/item icon pack, and PackDoctor validated its hashes and structure. The main workspace also completed `build-alpha.ps1 -SkipAssets`, including all 58 existing packs and complete asset coverage. This verifies the staged source and a fresh content-dependent pack; it does not claim that every terrain/audio pack was re-extracted in this publish run.
+
+The index contains source, metadata, schemas, authoring inputs and documentation only. MPQs, compiled/extracted assets, build outputs and QA artifacts remain ignored locally.

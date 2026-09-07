@@ -77,17 +77,18 @@ public sealed class ContentValidationTests
     }
 
     [Fact]
-    public void MainStatTablesMatchTheHtmlDecision()
+    public void MainStatTablesMatchSixInscriptionAnatomy()
     {
         GearRuleSet rules = TestContent.Value.GearRules;
         AssertMain(rules, GearSlot.MainHand, StatKind.AttackPower);
         AssertMain(rules, GearSlot.OffHand, StatKind.AttackPower);
         AssertMain(rules, GearSlot.Hands, StatKind.AttackPower);
-        AssertMain(rules, GearSlot.Chest, StatKind.HitPoints);
+        AssertMain(rules, GearSlot.Chest, StatKind.Defense);
         AssertMain(rules, GearSlot.Legs, StatKind.HitPoints);
-        AssertMain(rules, GearSlot.Shoulder, StatKind.Defense);
-        AssertMain(rules, GearSlot.Feet, StatKind.Defense);
-        AssertMain(rules, GearSlot.Head, StatKind.Hit);
+        StatKind[] flexible = [StatKind.AttackPower, StatKind.AttackPowerPercent, StatKind.HitPoints, StatKind.HitPointsPercent, StatKind.Defense, StatKind.DefensePercent];
+        AssertMain(rules, GearSlot.Shoulder, [.. flexible, StatKind.Hit, StatKind.Resistance]);
+        AssertMain(rules, GearSlot.Feet, [.. flexible, StatKind.Speed]);
+        AssertMain(rules, GearSlot.Head, [.. flexible, StatKind.CritRate, StatKind.CritDamage]);
         AssertMain(rules, GearSlot.Back, StatKind.Speed);
 
         StatKind[] percent = [StatKind.AttackPowerPercent, StatKind.HitPointsPercent, StatKind.DefensePercent];

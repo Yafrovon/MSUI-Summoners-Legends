@@ -96,8 +96,9 @@ public sealed partial class BattleSession
         Execute(actor, skill, target, false);
         if (skill.CooldownTurns > 0) actor.Cooldowns[skill.Id] = skill.CooldownTurns;
         Trigger(actor, PassiveTrigger.AfterAttack, target);
+        bool sealedAtTurnEnd = actor.Has(EffectBehavior.Seal);
         FinishTurn(actor);
-        GearAfterTurn(actor);
+        if (!sealedAtTurnEnd) GearAfterTurn(actor);
     }
 
     public void AutoStep(AutoTargetPriority priority = AutoTargetPriority.LowestHealth)
@@ -487,7 +488,7 @@ public sealed partial class BattleSession
         public int MaxHealth => Math.Max(1, Template.Stats.MaxHealth - DestroyedHealth);
         public int ViolentChain { get; set; }
         public double NemesisDamage { get; set; }
-        public int Proc(GearSetBehavior behavior) => Template.GearEffects.GetValueOrDefault(behavior);
+        public int Proc(GearSetBehavior behavior) => Has(EffectBehavior.Seal) && behavior is not (GearSetBehavior.Will or GearSetBehavior.Shield) ? 0 : Template.GearEffects.GetValueOrDefault(behavior);
         public bool Alive => Health > 0;
         public double Bar { get; set; }
         public Dictionary<string, int> Cooldowns { get; } = [];

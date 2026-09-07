@@ -1,0 +1,3582 @@
+{
+  "revision": "reviewed-source-identities-1",
+  "sets": [
+    {
+      "era": "tbc",
+      "sourceSetId": 1,
+      "name": "The Gladiator",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 41,
+      "name": "Dal'Rend's Arms",
+      "tier": null,
+      "effectId": "fury"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 65,
+      "name": "Spider's Kiss",
+      "tier": null,
+      "effectId": "fury"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 81,
+      "name": "The Postmaster",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 121,
+      "name": "Cadaverous Garb",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 122,
+      "name": "Necropile Raiment",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 123,
+      "name": "Bloodmail Regalia",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 124,
+      "name": "Deathbone Guardian",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 141,
+      "name": "Volcanic Armor",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 142,
+      "name": "Stormshroud Armor",
+      "tier": null,
+      "effectId": "focus"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 143,
+      "name": "Devilsaur Armor",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 144,
+      "name": "Ironfeather Armor",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 161,
+      "name": "Defias Leather",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 162,
+      "name": "Embrace of the Viper",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 163,
+      "name": "Chain of the Scarlet Crusade",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 181,
+      "name": "Magister's Regalia",
+      "tier": "T0",
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 182,
+      "name": "Vestments of the Devout",
+      "tier": "T0",
+      "effectId": "freedom"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 183,
+      "name": "Dreadmist Raiment",
+      "tier": "T0",
+      "effectId": "leech"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 184,
+      "name": "Shadowcraft Armor",
+      "tier": "T0",
+      "effectId": "onslaught"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 185,
+      "name": "Wildheart Raiment",
+      "tier": "T0",
+      "effectId": "vitality"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 186,
+      "name": "Beaststalker Armor",
+      "tier": "T0",
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 187,
+      "name": "The Elements",
+      "tier": "T0",
+      "effectId": "focus"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 188,
+      "name": "Lightforge Armor",
+      "tier": "T0",
+      "effectId": "aegis"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 189,
+      "name": "Battlegear of Valor",
+      "tier": "T0",
+      "effectId": "bulwark"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 201,
+      "name": "Arcanist Regalia",
+      "tier": "T1",
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 202,
+      "name": "Vestments of Prophecy",
+      "tier": "T1",
+      "effectId": "freedom"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 203,
+      "name": "Felheart Raiment",
+      "tier": "T1",
+      "effectId": "leech"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 204,
+      "name": "Nightslayer Armor",
+      "tier": "T1",
+      "effectId": "onslaught"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 205,
+      "name": "Cenarion Raiment",
+      "tier": "T1",
+      "effectId": "vitality"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 206,
+      "name": "Giantstalker Armor",
+      "tier": "T1",
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 207,
+      "name": "The Earthfury",
+      "tier": "T1",
+      "effectId": "focus"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 208,
+      "name": "Lawbringer Armor",
+      "tier": "T1",
+      "effectId": "aegis"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 209,
+      "name": "Battlegear of Might",
+      "tier": "T1",
+      "effectId": "reprisal"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 210,
+      "name": "Netherwind Regalia",
+      "tier": "T2",
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 211,
+      "name": "Vestments of Transcendence",
+      "tier": "T2",
+      "effectId": "freedom"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 212,
+      "name": "Nemesis Raiment",
+      "tier": "T2",
+      "effectId": "leech"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 213,
+      "name": "Bloodfang Armor",
+      "tier": "T2",
+      "effectId": "onslaught"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 214,
+      "name": "Stormrage Raiment",
+      "tier": "T2",
+      "effectId": "vitality"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 215,
+      "name": "Dragonstalker Armor",
+      "tier": "T2",
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 216,
+      "name": "The Ten Storms",
+      "tier": "T2",
+      "effectId": "focus"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 217,
+      "name": "Judgement Armor",
+      "tier": "T2",
+      "effectId": "aegis"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 218,
+      "name": "Battlegear of Wrath",
+      "tier": "T2",
+      "effectId": "reprisal"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 221,
+      "name": "Garb of Thero-shan",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 241,
+      "name": "Shard of the Gods",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 261,
+      "name": "Spirit of Eskhandar",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 281,
+      "name": "Champion's Battlegear",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 282,
+      "name": "Lieutenant Commander's Battlegear",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 301,
+      "name": "Champion's Earthshaker",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 321,
+      "name": "Imperial Plate",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 341,
+      "name": "Champion's Regalia",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 342,
+      "name": "Champion's Raiment",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 343,
+      "name": "Lieutenant Commander's Regalia",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 344,
+      "name": "Lieutenant Commander's Raiment",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 345,
+      "name": "Champion's Threads",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 346,
+      "name": "Lieutenant Commander's Threads",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 347,
+      "name": "Champion's Vestments",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 348,
+      "name": "Lieutenant Commander's Vestments",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 361,
+      "name": "Champion's Pursuit",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 362,
+      "name": "Lieutenant Commander's Pursuit",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 381,
+      "name": "Lieutenant Commander's Sanctuary",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 382,
+      "name": "Champion's Sanctuary",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 383,
+      "name": "Warlord's Battlegear",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 384,
+      "name": "Field Marshal's Battlegear",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 386,
+      "name": "Warlord's Earthshaker",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 387,
+      "name": "Warlord's Regalia",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 388,
+      "name": "Field Marshal's Regalia",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 389,
+      "name": "Field Marshal's Raiment",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 390,
+      "name": "Warlord's Raiment",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 391,
+      "name": "Warlord's Threads",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 392,
+      "name": "Field Marshal's Threads",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 393,
+      "name": "Warlord's Vestments",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 394,
+      "name": "Field Marshal's Vestments",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 395,
+      "name": "Field Marshal's Pursuit",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 396,
+      "name": "Warlord's Pursuit",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 397,
+      "name": "Field Marshal's Sanctuary",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 398,
+      "name": "Warlord's Sanctuary",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 401,
+      "name": "Lieutenant Commander's Aegis",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 402,
+      "name": "Field Marshal's Aegis",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 421,
+      "name": "Bloodvine Garb",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 441,
+      "name": "Primal Batskin",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 442,
+      "name": "Blood Tiger Harness",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 443,
+      "name": "Bloodsoul Embrace",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 444,
+      "name": "The Darksoul",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 461,
+      "name": "The Twin Blades of Hakkari",
+      "tier": null,
+      "effectId": "fury"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 462,
+      "name": "Zanzil's Concentration",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 463,
+      "name": "Primal Blessing",
+      "tier": null,
+      "effectId": "fury"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 464,
+      "name": "Overlord's Resolution",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 465,
+      "name": "Prayer of the Primal",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 466,
+      "name": "Major Mojo Infusion",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 467,
+      "name": "The Highlander's Resolution",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 468,
+      "name": "The Highlander's Resolve",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 469,
+      "name": "The Highlander's Determination",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 470,
+      "name": "The Highlander's Fortitude",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 471,
+      "name": "The Highlander's Purpose",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 472,
+      "name": "The Highlander's Will",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 473,
+      "name": "The Highlander's Intent",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 474,
+      "name": "Vindicator's Battlegear",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 475,
+      "name": "Freethinker's Armor",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 476,
+      "name": "Augur's Regalia",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 477,
+      "name": "Predator's Armor",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 478,
+      "name": "Madcap's Outfit",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 479,
+      "name": "Haruspex's Garb",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 480,
+      "name": "Confessor's Raiment",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 481,
+      "name": "Demoniac's Threads",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 482,
+      "name": "Illusionist's Attire",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 483,
+      "name": "The Defiler's Determination",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 484,
+      "name": "The Defiler's Fortitude",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 485,
+      "name": "The Defiler's Intent",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 486,
+      "name": "The Defiler's Purpose",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 487,
+      "name": "The Defiler's Resolution",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 488,
+      "name": "The Defiler's Will",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 489,
+      "name": "Black Dragon Mail",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 490,
+      "name": "Green Dragon Mail",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 491,
+      "name": "Blue Dragon Mail",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 492,
+      "name": "Twilight Trappings",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 493,
+      "name": "Genesis Raiment",
+      "tier": "T2.5",
+      "effectId": "vitality"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 494,
+      "name": "Symbols of Unending Life",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 495,
+      "name": "Battlegear of Unyielding Strength",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 496,
+      "name": "Conqueror's Battlegear",
+      "tier": "T2.5",
+      "effectId": "bulwark"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 497,
+      "name": "Deathdealer's Embrace",
+      "tier": "T2.5",
+      "effectId": "onslaught"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 498,
+      "name": "Emblems of Veiled Shadows",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 499,
+      "name": "Doomcaller's Attire",
+      "tier": "T2.5",
+      "effectId": "leech"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 500,
+      "name": "Implements of Unspoken Names",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 501,
+      "name": "Stormcaller's Garb",
+      "tier": "T2.5",
+      "effectId": "focus"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 502,
+      "name": "Gift of the Gathering Storm",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 503,
+      "name": "Enigma Vestments",
+      "tier": "T2.5",
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 504,
+      "name": "Trappings of Vaulted Secrets",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 505,
+      "name": "Avenger's Battlegear",
+      "tier": "T2.5",
+      "effectId": "bulwark"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 506,
+      "name": "Battlegear of Eternal Justice",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 507,
+      "name": "Garments of the Oracle",
+      "tier": "T2.5",
+      "effectId": "freedom"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 508,
+      "name": "Finery of Infinite Wisdom",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 509,
+      "name": "Striker's Garb",
+      "tier": "T2.5",
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 510,
+      "name": "Trappings of the Unseen Path",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 511,
+      "name": "Battlegear of Heroism",
+      "tier": "T0.5",
+      "effectId": "bulwark"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 512,
+      "name": "Darkmantle Armor",
+      "tier": "T0.5",
+      "effectId": "onslaught"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 513,
+      "name": "Feralheart Raiment",
+      "tier": "T0.5",
+      "effectId": "vitality"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 514,
+      "name": "Vestments of the Virtuous",
+      "tier": "T0.5",
+      "effectId": "freedom"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 515,
+      "name": "Beastmaster Armor",
+      "tier": "T0.5",
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 516,
+      "name": "Soulforge Armor",
+      "tier": "T0.5",
+      "effectId": "aegis"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 517,
+      "name": "Sorcerer's Regalia",
+      "tier": "T0.5",
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 518,
+      "name": "Deathmist Raiment",
+      "tier": "T0.5",
+      "effectId": "leech"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 519,
+      "name": "The Five Thunders",
+      "tier": "T0.5",
+      "effectId": "focus"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 520,
+      "name": "Ironweave Battlesuit",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 521,
+      "name": "Dreamwalker Raiment",
+      "tier": "T3",
+      "effectId": "vitality"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 522,
+      "name": "Champion's Guard",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 523,
+      "name": "Dreadnaught's Battlegear",
+      "tier": "T3",
+      "effectId": "reprisal"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 524,
+      "name": "Bonescythe Armor",
+      "tier": "T3",
+      "effectId": "onslaught"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 525,
+      "name": "Vestments of Faith",
+      "tier": "T3",
+      "effectId": "freedom"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 526,
+      "name": "Frostfire Regalia",
+      "tier": "T3",
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 527,
+      "name": "The Earthshatterer",
+      "tier": "T3",
+      "effectId": "focus"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 528,
+      "name": "Redemption Armor",
+      "tier": "T3",
+      "effectId": "aegis"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 529,
+      "name": "Plagueheart Raiment",
+      "tier": "T3",
+      "effectId": "leech"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 530,
+      "name": "Cryptstalker Armor",
+      "tier": "T3",
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 533,
+      "name": "Battlegear of Undead Slaying",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 534,
+      "name": "Undead Slayer's Armor",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 535,
+      "name": "Garb of the Undead Slayer",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 536,
+      "name": "Regalia of Undead Cleansing",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 537,
+      "name": "Champion's Battlearmor",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 538,
+      "name": "Champion's Stormcaller",
+      "tier": null,
+      "effectId": "focus"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 539,
+      "name": "Champion's Refuge",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 540,
+      "name": "Champion's Investiture",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 541,
+      "name": "Champion's Dreadgear",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 542,
+      "name": "Champion's Arcanum",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 543,
+      "name": "Champion's Pursuance",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 544,
+      "name": "Lieutenant Commander's Redoubt",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 545,
+      "name": "Lieutenant Commander's Battlearmor",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 546,
+      "name": "Lieutenant Commander's Arcanum",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 547,
+      "name": "Lieutenant Commander's Dreadgear",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 548,
+      "name": "Lieutenant Commander's Guard",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 549,
+      "name": "Lieutenant Commander's Investiture",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 550,
+      "name": "Lieutenant Commander's Pursuance",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 551,
+      "name": "Lieutenant Commander's Refuge",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 552,
+      "name": "Wrath of Spellfire",
+      "tier": "T2",
+      "effectId": "reprisal"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 553,
+      "name": "Shadow's Embrace",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 554,
+      "name": "Primal Mooncloth",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 555,
+      "name": "Netherweave Vestments",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 556,
+      "name": "Imbued Netherweave",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 557,
+      "name": "Soulcloth Embrace",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 558,
+      "name": "Arcanoweave Vestments",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 559,
+      "name": "Spellstrike Infusion",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 560,
+      "name": "Fel Iron Plate",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 561,
+      "name": "Fel Iron Chain",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 562,
+      "name": "Adamantite Battlegear",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 563,
+      "name": "Enchanted Adamantite Armor",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 564,
+      "name": "Flame Guard",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 565,
+      "name": "Khorium Ward",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 566,
+      "name": "Burning Rage",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 567,
+      "name": "Gladiator's Battlegear",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 568,
+      "name": "Gladiator's Dreadgear",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 569,
+      "name": "Faith in Felsteel",
+      "tier": "T3",
+      "effectId": "freedom"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 570,
+      "name": "The Unyielding",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 571,
+      "name": "Whitemend Wisdom",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 572,
+      "name": "Battlecast Garb",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 573,
+      "name": "Fel Skin",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 574,
+      "name": "Strength of the Clefthoof",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 575,
+      "name": "Felstalker Armor",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 576,
+      "name": "Fury of the Nether",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 577,
+      "name": "Gladiator's Vestments",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 578,
+      "name": "Gladiator's Earthshaker",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 579,
+      "name": "Gladiator's Regalia",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 580,
+      "name": "Gladiator's Thunderfist",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 581,
+      "name": "Gladiator's Raiment",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 582,
+      "name": "Gladiator's Aegis",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 583,
+      "name": "Gladiator's Vindication",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 584,
+      "name": "Gladiator's Sanctuary",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 585,
+      "name": "Gladiator's Wildhide",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 586,
+      "name": "Gladiator's Pursuit",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 587,
+      "name": "High Warlord's Aegis",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 588,
+      "name": "High Warlord's Battlegear",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 589,
+      "name": "Grand Marshal's Aegis",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 590,
+      "name": "Grand Marshal's Battlegear",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 591,
+      "name": "Grand Marshal's Dreadgear",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 592,
+      "name": "High Warlord's Dreadgear",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 593,
+      "name": "Grand Marshal's Earthshaker",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 594,
+      "name": "High Warlord's Earthshaker",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 595,
+      "name": "Grand Marshal's Pursuit",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 596,
+      "name": "High Warlord's Pursuit",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 597,
+      "name": "Grand Marshal's Raiment",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 598,
+      "name": "High Warlord's Raiment",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 599,
+      "name": "Grand Marshal's Regalia",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 600,
+      "name": "High Warlord's Regalia",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 601,
+      "name": "Grand Marshal's Sanctuary",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 602,
+      "name": "High Warlord's Sanctuary",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 603,
+      "name": "Grand Marshal's Thunderfist",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 604,
+      "name": "High Warlord's Thunderfist",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 605,
+      "name": "Grand Marshal's Vestments",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 606,
+      "name": "High Warlord's Vestments",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 607,
+      "name": "Grand Marshal's Vindication",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 608,
+      "name": "High Warlord's Vindication",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 609,
+      "name": "Grand Marshal's Wildhide",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 610,
+      "name": "High Warlord's Wildhide",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 611,
+      "name": "Felscale Armor",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 612,
+      "name": "Scaled Draenic Armor",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 613,
+      "name": "Thick Draenic Armor",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 614,
+      "name": "Wild Draenish Armor",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 615,
+      "name": "Gladiator's Felshroud",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 616,
+      "name": "Netherscale Armor",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 617,
+      "name": "Netherstrike Armor",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 618,
+      "name": "Windhawk Armor",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 619,
+      "name": "Primal Intent",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 620,
+      "name": "Assassination Armor",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 621,
+      "name": "Netherblade",
+      "tier": "T4",
+      "effectId": "onslaught"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 622,
+      "name": "Deathmantle",
+      "tier": "T5",
+      "effectId": "onslaught"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 623,
+      "name": "Righteous Armor",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 624,
+      "name": "Justicar Raiment",
+      "tier": "T4",
+      "effectId": "aegis"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 625,
+      "name": "Justicar Armor",
+      "tier": "T4",
+      "effectId": "aegis"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 626,
+      "name": "Justicar Battlegear",
+      "tier": "T4",
+      "effectId": "aegis"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 627,
+      "name": "Crystalforge Raiment",
+      "tier": "T5",
+      "effectId": "aegis"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 628,
+      "name": "Crystalforge Armor",
+      "tier": "T5",
+      "effectId": "aegis"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 629,
+      "name": "Crystalforge Battlegear",
+      "tier": "T5",
+      "effectId": "aegis"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 630,
+      "name": "Tidefury Raiment",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 631,
+      "name": "Cyclone Raiment",
+      "tier": "T4",
+      "effectId": "focus"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 632,
+      "name": "Cyclone Regalia",
+      "tier": "T4",
+      "effectId": "focus"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 633,
+      "name": "Cyclone Harness",
+      "tier": "T4",
+      "effectId": "focus"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 634,
+      "name": "Cataclysm Raiment",
+      "tier": "T5",
+      "effectId": "focus"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 635,
+      "name": "Cataclysm Regalia",
+      "tier": "T5",
+      "effectId": "focus"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 636,
+      "name": "Cataclysm Harness",
+      "tier": "T5",
+      "effectId": "focus"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 637,
+      "name": "Moonglade Raiment",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 638,
+      "name": "Malorne Raiment",
+      "tier": "T4",
+      "effectId": "vitality"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 639,
+      "name": "Malorne Regalia",
+      "tier": "T4",
+      "effectId": "vitality"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 640,
+      "name": "Malorne Harness",
+      "tier": "T4",
+      "effectId": "vitality"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 641,
+      "name": "Nordrassil Harness",
+      "tier": "T5",
+      "effectId": "vitality"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 642,
+      "name": "Nordrassil Raiment",
+      "tier": "T5",
+      "effectId": "vitality"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 643,
+      "name": "Nordrassil Regalia",
+      "tier": "T5",
+      "effectId": "vitality"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 644,
+      "name": "Oblivion Raiment",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 645,
+      "name": "Voidheart Raiment",
+      "tier": "T4",
+      "effectId": "leech"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 646,
+      "name": "Corruptor Raiment",
+      "tier": "T5",
+      "effectId": "leech"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 647,
+      "name": "Incanter's Regalia",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 648,
+      "name": "Aldor Regalia",
+      "tier": "T4",
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 649,
+      "name": "Tirisfal Regalia",
+      "tier": "T5",
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 650,
+      "name": "Beast Lord Armor",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 651,
+      "name": "Demon Stalker Armor",
+      "tier": "T4",
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 652,
+      "name": "Rift Stalker Armor",
+      "tier": "T5",
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 653,
+      "name": "Bold Armor",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 654,
+      "name": "Warbringer Armor",
+      "tier": "T4",
+      "effectId": "bulwark"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 655,
+      "name": "Warbringer Battlegear",
+      "tier": "T4",
+      "effectId": "bulwark"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 656,
+      "name": "Destroyer Armor",
+      "tier": "T5",
+      "effectId": "bulwark"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 657,
+      "name": "Destroyer Battlegear",
+      "tier": "T5",
+      "effectId": "bulwark"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 658,
+      "name": "Mana-Etched Regalia",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 659,
+      "name": "Wastewalker Armor",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 660,
+      "name": "Desolation Battlegear",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 661,
+      "name": "Doomplate Battlegear",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 662,
+      "name": "Hallowed Raiment",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 663,
+      "name": "Incarnate Raiment",
+      "tier": "T4",
+      "effectId": "freedom"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 664,
+      "name": "Incarnate Regalia",
+      "tier": "T4",
+      "effectId": "freedom"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 665,
+      "name": "Avatar Raiment",
+      "tier": "T5",
+      "effectId": "freedom"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 666,
+      "name": "Avatar Regalia",
+      "tier": "T5",
+      "effectId": "freedom"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 667,
+      "name": "The Twin Stars",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 668,
+      "name": "Slayer's Armor",
+      "tier": "T6",
+      "effectId": "onslaught"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 669,
+      "name": "Gronnstalker's Armor",
+      "tier": "T6",
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 670,
+      "name": "Malefic Raiment",
+      "tier": "T6",
+      "effectId": "leech"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 671,
+      "name": "Tempest Regalia",
+      "tier": "T6",
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 672,
+      "name": "Onslaught Battlegear",
+      "tier": "T6",
+      "effectId": "reprisal"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 673,
+      "name": "Onslaught Armor",
+      "tier": "T6",
+      "effectId": "reprisal"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 674,
+      "name": "Absolution Regalia",
+      "tier": "T6",
+      "effectId": "freedom"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 675,
+      "name": "Vestments of Absolution",
+      "tier": "T6",
+      "effectId": "freedom"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 676,
+      "name": "Thunderheart Harness",
+      "tier": "T6",
+      "effectId": "vitality"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 677,
+      "name": "Thunderheart Regalia",
+      "tier": "T6",
+      "effectId": "vitality"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 678,
+      "name": "Thunderheart Raiment",
+      "tier": "T6",
+      "effectId": "vitality"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 679,
+      "name": "Lightbringer Armor",
+      "tier": "T6",
+      "effectId": "aegis"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 680,
+      "name": "Lightbringer Battlegear",
+      "tier": "T6",
+      "effectId": "aegis"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 681,
+      "name": "Lightbringer Raiment",
+      "tier": "T6",
+      "effectId": "aegis"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 682,
+      "name": "Skyshatter Harness",
+      "tier": "T6",
+      "effectId": "focus"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 683,
+      "name": "Skyshatter Raiment",
+      "tier": "T6",
+      "effectId": "focus"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 684,
+      "name": "Skyshatter Regalia",
+      "tier": "T6",
+      "effectId": "focus"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 685,
+      "name": "Gladiator's Refuge",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 686,
+      "name": "Gladiator's Wartide",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 687,
+      "name": "Gladiator's Investiture",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 688,
+      "name": "Grand Marshal's Refuge",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 689,
+      "name": "High Warlord's Refuge",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 690,
+      "name": "Gladiator's Redemption",
+      "tier": null,
+      "effectId": "aegis"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 691,
+      "name": "Grand Marshal's Investiture",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 692,
+      "name": "High Warlord's Investiture",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 693,
+      "name": "Grand Marshal's Redemption",
+      "tier": null,
+      "effectId": "aegis"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 694,
+      "name": "High Warlord's Redemption",
+      "tier": null,
+      "effectId": "aegis"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 695,
+      "name": "Grand Marshal's Wartide",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 696,
+      "name": "High Warlord's Wartide",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 697,
+      "name": "Champion's Redoubt",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 698,
+      "name": "Warlord's Aegis",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 699,
+      "name": "The Twin Blades of Azzinoth",
+      "tier": null,
+      "effectId": "fury"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 717,
+      "name": "Field Marshal's Earthshaker",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 718,
+      "name": "Lieutenant Commander's Earthshaker",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 719,
+      "name": "The Fists of Fury",
+      "tier": null,
+      "effectId": "fury"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 737,
+      "name": "Latro's Flurry",
+      "tier": null,
+      "effectId": "fury"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 738,
+      "name": "Dreadweave Battlegear",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 739,
+      "name": "Mooncloth Battlegear",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 740,
+      "name": "Satin Battlegear",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 741,
+      "name": "Evoker's Silk Battlegear",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 742,
+      "name": "Dragonhide Battlegear",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 743,
+      "name": "Wyrmhide Battlegear",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 744,
+      "name": "Kodohide Battlegear",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 745,
+      "name": "Opportunist's Battlegear",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 746,
+      "name": "Seer's Mail Battlegear",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 747,
+      "name": "Seer's Ringmail Battlegear",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 748,
+      "name": "Seer's Linked Battlegear",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 749,
+      "name": "Stalker's Chain Battlegear",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 750,
+      "name": "Savage Plate Battlegear",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 751,
+      "name": "Crusader's Ornamented Battlegear",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "tbc",
+      "sourceSetId": 752,
+      "name": "Crusader's Scaled Battlegear",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 1,
+      "name": "The Gladiator",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 41,
+      "name": "Dal'Rend's Arms",
+      "tier": null,
+      "effectId": "fury"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 65,
+      "name": "Spider's Kiss",
+      "tier": null,
+      "effectId": "fury"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 81,
+      "name": "The Postmaster",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 121,
+      "name": "Cadaverous Garb",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 122,
+      "name": "Necropile Raiment",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 123,
+      "name": "Bloodmail Regalia",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 124,
+      "name": "Deathbone Guardian",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 141,
+      "name": "Volcanic Armor",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 142,
+      "name": "Stormshroud Armor",
+      "tier": null,
+      "effectId": "focus"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 143,
+      "name": "Devilsaur Armor",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 144,
+      "name": "Ironfeather Armor",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 161,
+      "name": "Defias Leather",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 162,
+      "name": "Embrace of the Viper",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 163,
+      "name": "Chain of the Scarlet Crusade",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 181,
+      "name": "Magister's Regalia",
+      "tier": "T0",
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 182,
+      "name": "Vestments of the Devout",
+      "tier": "T0",
+      "effectId": "freedom"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 183,
+      "name": "Dreadmist Raiment",
+      "tier": "T0",
+      "effectId": "leech"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 184,
+      "name": "Shadowcraft Armor",
+      "tier": "T0",
+      "effectId": "onslaught"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 185,
+      "name": "Wildheart Raiment",
+      "tier": "T0",
+      "effectId": "vitality"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 186,
+      "name": "Beaststalker Armor",
+      "tier": "T0",
+      "effectId": "precision"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 187,
+      "name": "The Elements",
+      "tier": "T0",
+      "effectId": "focus"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 188,
+      "name": "Lightforge Armor",
+      "tier": "T0",
+      "effectId": "aegis"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 189,
+      "name": "Battlegear of Valor",
+      "tier": "T0",
+      "effectId": "bulwark"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 201,
+      "name": "Arcanist Regalia",
+      "tier": "T1",
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 202,
+      "name": "Vestments of Prophecy",
+      "tier": "T1",
+      "effectId": "freedom"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 203,
+      "name": "Felheart Raiment",
+      "tier": "T1",
+      "effectId": "leech"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 204,
+      "name": "Nightslayer Armor",
+      "tier": "T1",
+      "effectId": "onslaught"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 205,
+      "name": "Cenarion Raiment",
+      "tier": "T1",
+      "effectId": "vitality"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 206,
+      "name": "Giantstalker Armor",
+      "tier": "T1",
+      "effectId": "precision"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 207,
+      "name": "The Earthfury",
+      "tier": "T1",
+      "effectId": "focus"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 208,
+      "name": "Lawbringer Armor",
+      "tier": "T1",
+      "effectId": "aegis"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 209,
+      "name": "Battlegear of Might",
+      "tier": "T1",
+      "effectId": "reprisal"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 210,
+      "name": "Netherwind Regalia",
+      "tier": "T2",
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 211,
+      "name": "Vestments of Transcendence",
+      "tier": "T2",
+      "effectId": "freedom"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 212,
+      "name": "Nemesis Raiment",
+      "tier": "T2",
+      "effectId": "leech"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 213,
+      "name": "Bloodfang Armor",
+      "tier": "T2",
+      "effectId": "onslaught"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 214,
+      "name": "Stormrage Raiment",
+      "tier": "T2",
+      "effectId": "vitality"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 215,
+      "name": "Dragonstalker Armor",
+      "tier": "T2",
+      "effectId": "precision"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 216,
+      "name": "The Ten Storms",
+      "tier": "T2",
+      "effectId": "focus"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 217,
+      "name": "Judgement Armor",
+      "tier": "T2",
+      "effectId": "aegis"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 218,
+      "name": "Battlegear of Wrath",
+      "tier": "T2",
+      "effectId": "reprisal"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 221,
+      "name": "Garb of Thero-shan",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 241,
+      "name": "Shard of the Gods",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 261,
+      "name": "Spirit of Eskhandar",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 281,
+      "name": "Champion's Battlegear",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 282,
+      "name": "Lieutenant Commander's Battlegear",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 301,
+      "name": "Champion's Earthshaker",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 321,
+      "name": "Imperial Plate",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 341,
+      "name": "Champion's Regalia",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 342,
+      "name": "Champion's Raiment",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 343,
+      "name": "Lieutenant Commander's Regalia",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 344,
+      "name": "Lieutenant Commander's Raiment",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 345,
+      "name": "Champion's Threads",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 346,
+      "name": "Lieutenant Commander's Threads",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 347,
+      "name": "Champion's Vestments",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 348,
+      "name": "Lieutenant Commander's Vestments",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 361,
+      "name": "Champion's Pursuit",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 362,
+      "name": "Lieutenant Commander's Pursuit",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 381,
+      "name": "Lieutenant Commander's Sanctuary",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 382,
+      "name": "Champion's Sanctuary",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 383,
+      "name": "Warlord's Battlegear",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 384,
+      "name": "Field Marshal's Battlegear",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 386,
+      "name": "Warlord's Earthshaker",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 387,
+      "name": "Warlord's Regalia",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 388,
+      "name": "Field Marshal's Regalia",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 389,
+      "name": "Field Marshal's Raiment",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 390,
+      "name": "Warlord's Raiment",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 391,
+      "name": "Warlord's Threads",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 392,
+      "name": "Field Marshal's Threads",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 393,
+      "name": "Warlord's Vestments",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 394,
+      "name": "Field Marshal's Vestments",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 395,
+      "name": "Field Marshal's Pursuit",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 396,
+      "name": "Warlord's Pursuit",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 397,
+      "name": "Field Marshal's Sanctuary",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 398,
+      "name": "Warlord's Sanctuary",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 401,
+      "name": "Lieutenant Commander's Aegis",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 402,
+      "name": "Field Marshal's Aegis",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 421,
+      "name": "Bloodvine Garb",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 441,
+      "name": "Primal Batskin",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 442,
+      "name": "Blood Tiger Harness",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 443,
+      "name": "Bloodsoul Embrace",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 444,
+      "name": "The Darksoul",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 461,
+      "name": "The Twin Blades of Hakkari",
+      "tier": null,
+      "effectId": "fury"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 462,
+      "name": "Zanzil's Concentration",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 463,
+      "name": "Primal Blessing",
+      "tier": null,
+      "effectId": "fury"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 464,
+      "name": "Overlord's Resolution",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 465,
+      "name": "Prayer of the Primal",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 466,
+      "name": "Major Mojo Infusion",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 467,
+      "name": "The Highlander's Resolution",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 468,
+      "name": "The Highlander's Resolve",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 469,
+      "name": "The Highlander's Determination",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 470,
+      "name": "The Highlander's Fortitude",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 471,
+      "name": "The Highlander's Purpose",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 472,
+      "name": "The Highlander's Will",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 473,
+      "name": "The Highlander's Intent",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 474,
+      "name": "Vindicator's Battlegear",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 475,
+      "name": "Freethinker's Armor",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 476,
+      "name": "Augur's Regalia",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 477,
+      "name": "Predator's Armor",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 478,
+      "name": "Madcap's Outfit",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 479,
+      "name": "Haruspex's Garb",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 480,
+      "name": "Confessor's Raiment",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 481,
+      "name": "Demoniac's Threads",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 482,
+      "name": "Illusionist's Attire",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 483,
+      "name": "The Defiler's Determination",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 484,
+      "name": "The Defiler's Fortitude",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 485,
+      "name": "The Defiler's Intent",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 486,
+      "name": "The Defiler's Purpose",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 487,
+      "name": "The Defiler's Resolution",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 488,
+      "name": "The Defiler's Will",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 489,
+      "name": "Black Dragon Mail",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 490,
+      "name": "Green Dragon Mail",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 491,
+      "name": "Blue Dragon Mail",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 492,
+      "name": "Twilight Trappings",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 493,
+      "name": "Genesis Raiment",
+      "tier": "T2.5",
+      "effectId": "vitality"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 494,
+      "name": "Symbols of Unending Life",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 495,
+      "name": "Battlegear of Unyielding Strength",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 496,
+      "name": "Conqueror's Battlegear",
+      "tier": "T2.5",
+      "effectId": "bulwark"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 497,
+      "name": "Deathdealer's Embrace",
+      "tier": "T2.5",
+      "effectId": "onslaught"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 498,
+      "name": "Emblems of Veiled Shadows",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 499,
+      "name": "Doomcaller's Attire",
+      "tier": "T2.5",
+      "effectId": "leech"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 500,
+      "name": "Implements of Unspoken Names",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 501,
+      "name": "Stormcaller's Garb",
+      "tier": "T2.5",
+      "effectId": "focus"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 502,
+      "name": "Gift of the Gathering Storm",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 503,
+      "name": "Enigma Vestments",
+      "tier": "T2.5",
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 504,
+      "name": "Trappings of Vaulted Secrets",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 505,
+      "name": "Avenger's Battlegear",
+      "tier": "T2.5",
+      "effectId": "bulwark"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 506,
+      "name": "Battlegear of Eternal Justice",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 507,
+      "name": "Garments of the Oracle",
+      "tier": "T2.5",
+      "effectId": "freedom"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 508,
+      "name": "Finery of Infinite Wisdom",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 509,
+      "name": "Striker's Garb",
+      "tier": "T2.5",
+      "effectId": "precision"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 510,
+      "name": "Trappings of the Unseen Path",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 511,
+      "name": "Battlegear of Heroism",
+      "tier": "T0.5",
+      "effectId": "bulwark"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 512,
+      "name": "Darkmantle Armor",
+      "tier": "T0.5",
+      "effectId": "onslaught"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 513,
+      "name": "Feralheart Raiment",
+      "tier": "T0.5",
+      "effectId": "vitality"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 514,
+      "name": "Vestments of the Virtuous",
+      "tier": "T0.5",
+      "effectId": "freedom"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 515,
+      "name": "Beastmaster Armor",
+      "tier": "T0.5",
+      "effectId": "precision"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 516,
+      "name": "Soulforge Armor",
+      "tier": "T0.5",
+      "effectId": "aegis"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 517,
+      "name": "Sorcerer's Regalia",
+      "tier": "T0.5",
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 518,
+      "name": "Deathmist Raiment",
+      "tier": "T0.5",
+      "effectId": "leech"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 519,
+      "name": "The Five Thunders",
+      "tier": "T0.5",
+      "effectId": "focus"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 520,
+      "name": "Ironweave Battlesuit",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 521,
+      "name": "Dreamwalker Raiment",
+      "tier": "T3",
+      "effectId": "vitality"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 522,
+      "name": "Champion's Guard",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 523,
+      "name": "Dreadnaught's Battlegear",
+      "tier": "T3",
+      "effectId": "reprisal"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 524,
+      "name": "Bonescythe Armor",
+      "tier": "T3",
+      "effectId": "onslaught"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 525,
+      "name": "Vestments of Faith",
+      "tier": "T3",
+      "effectId": "freedom"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 526,
+      "name": "Frostfire Regalia",
+      "tier": "T3",
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 527,
+      "name": "The Earthshatterer",
+      "tier": "T3",
+      "effectId": "focus"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 528,
+      "name": "Redemption Armor",
+      "tier": "T3",
+      "effectId": "aegis"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 529,
+      "name": "Plagueheart Raiment",
+      "tier": "T3",
+      "effectId": "leech"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 530,
+      "name": "Cryptstalker Armor",
+      "tier": "T3",
+      "effectId": "precision"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 533,
+      "name": "Battlegear of Undead Slaying",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 534,
+      "name": "Undead Slayer's Armor",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 535,
+      "name": "Garb of the Undead Slayer",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 536,
+      "name": "Regalia of Undead Cleansing",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 537,
+      "name": "Champion's Battlearmor",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 538,
+      "name": "Champion's Stormcaller",
+      "tier": null,
+      "effectId": "focus"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 539,
+      "name": "Champion's Refuge",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 540,
+      "name": "Champion's Investiture",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 541,
+      "name": "Champion's Dreadgear",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 542,
+      "name": "Champion's Arcanum",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 543,
+      "name": "Champion's Pursuance",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 544,
+      "name": "Lieutenant Commander's Redoubt",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 545,
+      "name": "Lieutenant Commander's Battlearmor",
+      "tier": null,
+      "effectId": "bulwark"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 546,
+      "name": "Lieutenant Commander's Arcanum",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 547,
+      "name": "Lieutenant Commander's Dreadgear",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 548,
+      "name": "Lieutenant Commander's Guard",
+      "tier": null,
+      "effectId": "celerity"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 549,
+      "name": "Lieutenant Commander's Investiture",
+      "tier": null,
+      "effectId": "dread"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 550,
+      "name": "Lieutenant Commander's Pursuance",
+      "tier": null,
+      "effectId": "precision"
+    },
+    {
+      "era": "vanilla",
+      "sourceSetId": 551,
+      "name": "Lieutenant Commander's Refuge",
+      "tier": null,
+      "effectId": "celerity"
+    }
+  ]
+}

@@ -4,7 +4,7 @@ using ScrollsAndSlots.Game.Core;
 internal static class ModeAudit
 {
     // Fixed synthetic profiles, no live save, scene, listener or external state.
-    public static int Run(string root, string? output)
+    public static int Run(string root, string? output, int? onlyParty = null)
     {
         GameContent content = GameContentLoader.Load(root);
         DateTimeOffset date = new(2026, 9, 5, 12, 0, 0, TimeSpan.Zero);
@@ -19,7 +19,7 @@ internal static class ModeAudit
             ["gnome-female-mage-water", "gnome-female-mage-fire", "gnome-female-mage-dark", "dwarf-male-priest-light", "dwarf-female-priest-water"]
         ];
         var results = new List<ModeResult>();
-        foreach (var (members, index) in rosters.Select((x, i) => (x, i)))
+        foreach (var (members, index) in rosters.Select((x, i) => (x, i)).Where(x => onlyParty is null || x.i + 1 == onlyParty))
         {
             var summons = members.Select((id, i) => OwnedSummonRules.Create(content, id, "audit-" + i) with
             { CurrentGrade = 6, Level = 60, Awakened = true,
@@ -50,7 +50,7 @@ internal static class ModeAudit
         var uncleared = combinations.Where(x => x.All(row => row.wins == 0)).Select(x => x.Key).ToArray();
         var coverage = new { combinations = combinations.Length, battles = results.Sum(x => x.trials), uncleared };
         string json = JsonSerializer.Serialize(new { contentFingerprint = content.Fingerprint, coverage,
-            assumptions = "Eight max-level, awakened, fully skilled parties. Parties 1-7 use ordinary generated Rare 6-star +12 gear. Party 8 selects each item from 96 legal Legendary rolls with Onslaught/Reprisal sets, without gems/grinds/account upgrades. Five auto seeds, boss focus (essences and tower clear supports), September 2026 rotation. Party 5 intentionally uses two owned Lapis-mapped members where allowed. Losses identify balance/composition questions; this tests every floor in one monthly rotation, not every rotation or manual strategy.", results }, new JsonSerializerOptions { WriteIndented = true });
+            assumptions = "Max-level, awakened, fully skilled parties (eight in the full run; --mode-party-audit selects one). Parties 1-7 use ordinary generated Rare 6-star +12 gear. Party 8 selects each item from 96 legal Legendary rolls with four Onslaught and two Reprisal core pieces, without gems/grinds/account upgrades. Five auto seeds, boss focus (essences and tower clear supports), September 2026 rotation. Party 5 intentionally uses two owned Lapis-mapped members where allowed. Losses identify balance/composition questions; this tests every floor in one monthly rotation, not every rotation or manual strategy.", results }, new JsonSerializerOptions { WriteIndented = true });
         if (output is not null) File.WriteAllText(Path.GetFullPath(output), json + Environment.NewLine);
         if (output is null) Console.WriteLine(json);
         else Console.WriteLine(JsonSerializer.Serialize(coverage));
@@ -72,8 +72,8 @@ internal static class ModeAudit
             {
                 var old = profile.Inventory.Single(x => x.Id == id);
                 var definition = content.Items[old.DefinitionId];
-                string set = setPieces < 8 ? "onslaught" : "reprisal";
-                setPieces += old.OccupiesBothHands ? 2 : 1;
+                string set = setPieces < 4 ? "onslaught" : "reprisal";
+                if (RuneEquipment.IsCore(old.Slot)) setPieces++;
                 var candidates = new List<ItemInstance>();
                 for (int trial = 0; trial < 96; trial++)
                 {

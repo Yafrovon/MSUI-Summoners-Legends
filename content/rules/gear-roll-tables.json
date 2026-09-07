@@ -18,7 +18,14 @@
   "slots": {
     "head": {
       "allowedMainStats": [
-        "hit"
+        "attackPower",
+        "attackPowerPercent",
+        "hitPoints",
+        "hitPointsPercent",
+        "defense",
+        "defensePercent",
+        "critRate",
+        "critDamage"
       ],
       "allowedSubstats": [
         "attackPower",
@@ -36,7 +43,14 @@
     },
     "shoulder": {
       "allowedMainStats": [
-        "defense"
+        "attackPower",
+        "attackPowerPercent",
+        "hitPoints",
+        "hitPointsPercent",
+        "defense",
+        "defensePercent",
+        "hit",
+        "resistance"
       ],
       "allowedSubstats": [
         "attackPower",
@@ -54,11 +68,9 @@
     },
     "chest": {
       "allowedMainStats": [
-        "hitPoints"
+        "defense"
       ],
       "allowedSubstats": [
-        "attackPower",
-        "attackPowerPercent",
         "hitPoints",
         "hitPointsPercent",
         "defense",
@@ -99,8 +111,6 @@
         "attackPowerPercent",
         "hitPoints",
         "hitPointsPercent",
-        "defense",
-        "defensePercent",
         "speed",
         "critRate",
         "critDamage",
@@ -148,7 +158,13 @@
     },
     "feet": {
       "allowedMainStats": [
-        "defense"
+        "attackPower",
+        "attackPowerPercent",
+        "hitPoints",
+        "hitPointsPercent",
+        "defense",
+        "defensePercent",
+        "speed"
       ],
       "allowedSubstats": [
         "attackPower",
@@ -343,28 +359,28 @@
   "stats": {
     "attackPower": {
       "initialMinByStars": [
+        1,
         2,
         3,
         4,
-        5,
-        6,
-        8
+        8,
+        10
       ],
       "initialMaxByStars": [
         4,
         5,
-        6,
         8,
         10,
-        12
+        15,
+        20
       ],
       "mainBaseByStars": [
-        12,
-        18,
-        25,
-        33,
-        42,
-        52
+        3,
+        5,
+        7,
+        10,
+        15,
+        22
       ],
       "mainUpgradeByStars": [
         2,
@@ -373,6 +389,14 @@
         5,
         6,
         7
+      ],
+      "mainMaximumByStars": [
+        54,
+        74,
+        93,
+        112,
+        135,
+        160
       ]
     },
     "attackPowerPercent": {
@@ -380,25 +404,25 @@
         1,
         1,
         2,
-        2,
         3,
-        3
+        4,
+        5
       ],
       "initialMaxByStars": [
         2,
         3,
-        3,
-        4,
-        4,
-        5
+        5,
+        6,
+        7,
+        8
       ],
       "mainBaseByStars": [
-        3,
+        1,
+        2,
+        4,
         5,
-        7,
-        9,
-        11,
-        14
+        8,
+        11
       ],
       "mainUpgradeByStars": [
         1,
@@ -407,32 +431,40 @@
         1,
         1,
         2
+      ],
+      "mainMaximumByStars": [
+        18,
+        20,
+        38,
+        43,
+        51,
+        63
       ]
     },
     "hitPoints": {
       "initialMinByStars": [
-        12,
-        18,
-        25,
-        33,
-        42,
-        52
+        15,
+        30,
+        45,
+        60,
+        90,
+        135
       ],
       "initialMaxByStars": [
-        20,
-        28,
-        38,
-        50,
-        64,
-        80
+        60,
+        105,
+        165,
+        225,
+        300,
+        375
       ],
       "mainBaseByStars": [
-        80,
-        120,
-        170,
-        230,
-        300,
-        380
+        40,
+        70,
+        100,
+        160,
+        270,
+        360
       ],
       "mainUpgradeByStars": [
         10,
@@ -441,6 +473,14 @@
         28,
         36,
         46
+      ],
+      "mainMaximumByStars": [
+        804,
+        1092,
+        1380,
+        1704,
+        2088,
+        2448
       ]
     },
     "hitPointsPercent": {
@@ -448,25 +488,25 @@
         1,
         1,
         2,
-        2,
         3,
-        3
+        4,
+        5
       ],
       "initialMaxByStars": [
         2,
         3,
-        3,
-        4,
-        4,
-        5
+        5,
+        6,
+        7,
+        8
       ],
       "mainBaseByStars": [
-        3,
+        1,
+        2,
+        4,
         5,
-        7,
-        9,
-        11,
-        14
+        8,
+        11
       ],
       "mainUpgradeByStars": [
         1,
@@ -475,32 +515,40 @@
         1,
         1,
         2
+      ],
+      "mainMaximumByStars": [
+        18,
+        20,
+        38,
+        43,
+        51,
+        63
       ]
     },
     "defense": {
       "initialMinByStars": [
+        1,
         2,
         3,
         4,
-        5,
-        6,
-        8
+        8,
+        10
       ],
       "initialMaxByStars": [
         4,
         5,
-        6,
         8,
         10,
-        12
+        15,
+        20
       ],
       "mainBaseByStars": [
+        3,
+        5,
+        7,
         10,
         15,
-        21,
-        28,
-        36,
-        45
+        22
       ],
       "mainUpgradeByStars": [
         2,
@@ -509,6 +557,14 @@
         4,
         5,
         6
+      ],
+      "mainMaximumByStars": [
+        54,
+        74,
+        93,
+        112,
+        135,
+        160
       ]
     },
     "defensePercent": {
@@ -516,25 +572,25 @@
         1,
         1,
         2,
-        2,
         3,
-        3
+        4,
+        5
       ],
       "initialMaxByStars": [
         2,
         3,
-        3,
-        4,
-        4,
-        5
+        5,
+        6,
+        7,
+        8
       ],
       "mainBaseByStars": [
-        3,
+        1,
+        2,
+        4,
         5,
-        7,
-        9,
-        11,
-        14
+        8,
+        11
       ],
       "mainUpgradeByStars": [
         1,
@@ -543,6 +599,14 @@
         1,
         1,
         2
+      ],
+      "mainMaximumByStars": [
+        18,
+        20,
+        38,
+        43,
+        51,
+        63
       ]
     },
     "speed": {
@@ -551,24 +615,24 @@
         1,
         1,
         2,
-        2,
-        2
+        3,
+        4
       ],
       "initialMaxByStars": [
-        2,
-        2,
-        3,
-        3,
-        4,
-        5
-      ],
-      "mainBaseByStars": [
+        1,
         2,
         3,
         4,
         5,
-        6,
-        8
+        6
+      ],
+      "mainBaseByStars": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7
       ],
       "mainUpgradeByStars": [
         1,
@@ -577,66 +641,82 @@
         1,
         1,
         1
+      ],
+      "mainMaximumByStars": [
+        18,
+        19,
+        25,
+        30,
+        39,
+        42
       ]
     },
     "critRate": {
       "initialMinByStars": [
         1,
         1,
-        2,
-        2,
-        3,
-        3
-      ],
-      "initialMaxByStars": [
-        2,
-        3,
-        3,
-        4,
-        4,
-        5
-      ],
-      "mainBaseByStars": [
-        3,
-        5,
-        7,
-        9,
-        11,
-        14
-      ],
-      "mainUpgradeByStars": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        2
-      ]
-    },
-    "critDamage": {
-      "initialMinByStars": [
         1,
         2,
-        2,
-        3,
         3,
         4
       ],
       "initialMaxByStars": [
+        2,
         3,
         3,
-        4,
         4,
         5,
         6
       ],
       "mainBaseByStars": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      "mainUpgradeByStars": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "mainMaximumByStars": [
+        18,
+        20,
+        37,
+        41,
+        47,
+        58
+      ]
+    },
+    "critDamage": {
+      "initialMinByStars": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        4
+      ],
+      "initialMaxByStars": [
+        2,
+        3,
+        4,
+        5,
+        5,
+        7
+      ],
+      "mainBaseByStars": [
+        2,
+        3,
         4,
         6,
         8,
-        10,
-        13,
-        16
+        11
       ],
       "mainUpgradeByStars": [
         1,
@@ -645,6 +725,14 @@
         2,
         2,
         2
+      ],
+      "mainMaximumByStars": [
+        20,
+        37,
+        43,
+        58,
+        65,
+        80
       ]
     },
     "hit": {
@@ -654,23 +742,23 @@
         2,
         2,
         3,
-        3
+        4
       ],
       "initialMaxByStars": [
         2,
         3,
-        3,
         4,
-        4,
-        5
-      ],
-      "mainBaseByStars": [
-        3,
         5,
         7,
+        8
+      ],
+      "mainBaseByStars": [
+        1,
+        2,
+        4,
+        6,
         9,
-        11,
-        14
+        12
       ],
       "mainUpgradeByStars": [
         1,
@@ -679,6 +767,14 @@
         1,
         1,
         2
+      ],
+      "mainMaximumByStars": [
+        18,
+        20,
+        38,
+        44,
+        51,
+        64
       ]
     },
     "resistance": {
@@ -688,23 +784,23 @@
         2,
         2,
         3,
-        3
+        4
       ],
       "initialMaxByStars": [
         2,
         3,
-        3,
         4,
-        4,
-        5
-      ],
-      "mainBaseByStars": [
-        3,
         5,
         7,
+        8
+      ],
+      "mainBaseByStars": [
+        1,
+        2,
+        4,
+        6,
         9,
-        11,
-        14
+        12
       ],
       "mainUpgradeByStars": [
         1,
@@ -713,6 +809,14 @@
         1,
         1,
         2
+      ],
+      "mainMaximumByStars": [
+        18,
+        20,
+        38,
+        44,
+        51,
+        64
       ]
     }
   }
