@@ -2,13 +2,31 @@
 
 # SuperUI-War
 
-**Scrolls & Slots** is a turn-based collector RPG for Windows and Android. Build a party from 100 families and five elements, equip six glyphs, and progress through 40 campaign regions, 20 dungeons with twelve floors each and seven raids.
+SuperUI-War is a turn-based collector RPG for Windows and Android. Build a party from 100 families across five elements, equip six glyphs and take on 40 campaign regions, 20 dungeons and seven raids.
 
-[Install on another PC](INSTALL-AGENT.md) · [Product specification](docs/PRODUCT-SPEC.md) · [Verification](docs/VERIFICATION.md) · [Tool guide](tools/README.md)
+## Start here
 
-## Build on a new Windows PC
+Use a **Windows PC** to build either version. You'll need your own **World of Warcraft Vanilla 1.12.1** `Data` folder containing files like `base.MPQ` and `model.MPQ`. The included extractor reads them locally.
 
-The repository includes the game, the original ability paintings and launcher artwork, visual effects, shaders, balance tables, local extractor and build recipes. You supply a Vanilla **1.12.1** client. The builder reads your local MPQs and generates private media on your PC. You can build with this checkout alone, without an Azeroth Quest checkout, a database server or a previous installation.
+[Manual Windows setup](#manual-windows-setup) · [Android setup](#android) · [Play](#play) · [Troubleshooting](INSTALL-AGENT.md#troubleshooting)
+
+> [!TIP]
+> **Using Codex or another AI coding assistant? [Go straight to the AI install guide →](INSTALL-AGENT.md)**
+>
+> Use an assistant that can run commands on your PC and access this repository. Copy the prompt below and replace the example folder with yours. Share the path and keep the MPQ files on your PC.
+
+```text
+Install SuperUI-War on this Windows PC. Use the existing project folder
+or clone https://github.com/Yafrovon/SuperUI-War.git from main.
+Read INSTALL-AGENT.md in the project root and follow it.
+My Vanilla 1.12.1 Data folder is D:\Games\Vanilla\Data.
+Build the game, verify it launches and tell me which file to open.
+Keep my client data local and preserve existing saves.
+```
+
+For Android, add “Also build and verify the Android debug APK.” The [Android instructions](#android) cover installing the APK and its game data on your phone.
+
+## Manual Windows setup
 
 ### 1. Install the tools
 
@@ -24,24 +42,32 @@ Open the .NET editor once and install its matching export templates through **Ed
 
 ### 2. Clone and build
 
-Use the branch containing this README. The following commands target the rebuild branch once published. From an existing checkout, start at the environment variable.
+Open PowerShell 7 in the folder where you want to keep the project. If you already have the repository, open PowerShell in its root and skip the first two commands.
 
 ```powershell
-git clone --branch war-rebuild https://github.com/Yafrovon/SuperUI-War.git
+git clone https://github.com/Yafrovon/SuperUI-War.git
 Set-Location SuperUI-War
+```
+
+In the same window, change the two paths below to match your Godot executable and Vanilla `Data` folder, then run the block.
+
+```powershell
 $env:GODOT_CONSOLE = 'C:\Tools\Godot\Godot_v4.6.3-stable_mono_win64_console.exe'
+$client = 'D:\Games\Vanilla\Data'
 python -m venv .venv
 $env:Path = "$PWD\.venv\Scripts;$env:Path"
 python -m pip install -r requirements.txt
 git config core.hooksPath .githooks
-.\tools\build-game.ps1 -ClientData 'D:\Games\Vanilla\Data'
+.\tools\build-game.ps1 -ClientData $client
 ```
 
-Replace both example paths with your own. Set `GODOT_CONSOLE` and prepend the venv to `Path` again in a new shell. A `godot` command on PATH also works if it points to the matching .NET editor.
+The first build can take several minutes. It extracts your game data, checks the maps, renders portraits, builds the Windows app and opens the Journal off screen. Look for **`LIBRARY PASS`** to confirm the game loaded.
 
-The command tests the game rules, builds the extractor, compiles client assets, checks camp geometry, imports Godot, renders local portraits, exports the game and runs the Journal test. Keep a working graphics driver available. The off-screen portrait pass requires a GPU viewport. Progress and per-stage logs are in `_work/extracted/logs`. Use `-Jobs 1` to reduce concurrent world builds or `-Rebuild` to regenerate cached assets.
+Keep a graphical Windows session available for portrait rendering. If a step fails, see [Troubleshooting](INSTALL-AGENT.md#troubleshooting). Extraction logs are in `_work/extracted/logs`. Use `-Jobs 1` to reduce memory use or `-Rebuild` to regenerate cached assets.
 
-### 3. Play
+## Play
+
+Double-click `ScrollsAndSlots.exe` in `builds\windows` or run the command below from the project folder. **Scrolls & Slots** is the working title you'll see in the window and on Android. It's the same game.
 
 ```powershell
 .\builds\windows\ScrollsAndSlots.exe
@@ -55,15 +81,25 @@ In **Journal**, select a portrait and element, then drag the 3D model to turn it
 
 ## Android
 
-Install a JDK 17, Android SDK with build tools and platform tools, the .NET Android workload and the Godot .NET export templates. Set `JAVA_HOME` and `ANDROID_HOME` and configure the Java and Android SDK paths and a debug keystore in Godot's Android export settings. Keep keys and passwords local.
+Start with [Manual Windows setup](#manual-windows-setup). Install JDK 17, the Android SDK with build tools and platform tools, and the .NET Android workload. [Configure the Android SDK and signing key](INSTALL-AGENT.md#5-optional-android-build), then run this in the same PowerShell window. You can use this command in place of the Windows build command to build both at once.
 
 ```powershell
-.\tools\build-game.ps1 -ClientData 'D:\Games\Vanilla\Data' -Android
+.\tools\build-game.ps1 -ClientData $client -Android
 ```
 
-This produces `builds/android/superui-war-debug.apk` and checks the media archive. For a connected, authorized arm64 device, run `.\tools\deploy-android.ps1` to install the debug APK and stream the separately prepared media into private app storage. Reinstalling just the APK on a new device leaves it without the client data.
+This produces `builds/android/superui-war-debug.apk`. **The APK needs the local game data too.** Connect one arm64 Android device over USB, authorize USB debugging and run the following command to install both the app and its data.
 
-## What belongs in Git
+```powershell
+.\tools\deploy-android.ps1
+```
+
+## Development
+
+[Product specification](docs/PRODUCT-SPEC.md) · [Verification](docs/VERIFICATION.md) · [Tool guide](tools/README.md)
+
+For another build in a new PowerShell window, set `GODOT_CONSOLE`, `$client` and the virtual environment's `Path` again. A `godot` command on PATH also works if it points to the matching .NET editor.
+
+### What belongs in Git
 
 | Included | Generated or kept locally |
 | --- | --- |

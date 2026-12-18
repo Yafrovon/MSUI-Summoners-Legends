@@ -1,10 +1,27 @@
-# Install SuperUI-War on a new PC
+# SuperUI-War installation guide for AI assistants
 
-Use this runbook from the checkout root in **PowerShell 7.3+ on Windows x64**. The goal is a working Windows client and verified local media. Android packaging is optional. Keep the user's saves, installed game, MPQs and signing credentials intact.
+**For players** — Open the SuperUI-War folder in Codex or another AI coding assistant on your Windows PC. Paste this prompt with your own folder path. Keep the MPQ files on your PC.
+
+```text
+Follow INSTALL-AGENT.md to install and verify SuperUI-War on Windows.
+My Vanilla 1.12.1 Data folder is D:\Games\Vanilla\Data.
+Keep my files local, preserve my saves and show me how to launch the game.
+```
+
+If you haven't downloaded the project yet, use the [prompt that includes the repository address](README.md#start-here). For a manual install, [follow the Windows instructions](README.md#manual-windows-setup).
+
+**For the assistant** — Build and verify SuperUI-War in **PowerShell 7.3+ on Windows x64**. Preserve the player's saves, installed game, MPQs and signing credentials. Build Android only when requested.
+
+If the project is already open, use its root directory and keep any local changes. For a new installation, run these commands from a writable parent folder using the player's existing GitHub access.
+
+```powershell
+git clone https://github.com/Yafrovon/SuperUI-War.git
+Set-Location SuperUI-War
+```
 
 ## 1. Identify the checkout and inputs
 
-- Use the revision containing `tools/build-game.ps1`, `tools/extract.py` and `godot/art/abilities/abilities-20.png`. The previous desktop alpha uses a different content pipeline. Do not run its authoring scripts against this project.
+- Verify that `tools/build-game.ps1`, `tools/extract.py` and `godot/art/abilities/abilities-20.png` exist. The current build is on `main`. If the checkout predates these files, preserve local work and use a separate checkout of `main`.
 - Get the user's own **Vanilla 1.12.1** Data directory outside the checkout. Use the directory that directly contains `base.MPQ`, `dbc.MPQ`, `model.MPQ`, `texture.MPQ`, `terrain.MPQ`, `wmo.MPQ`, sound and patch archives. Use a consistent client set. The tested local client included patches through `patch-6.MPQ`. Different patches can change appearances or omit assets.
 - Do not obtain client archives from Git, a previous pack, a private server or a download mirror. No sibling source repository, SQL import or remote service is required for this build.
 - Install Git, the .NET **9 SDK**, Python 3.12 x64, Godot **4.6.3 .NET** and its matching export templates. Keep the full Godot distribution, including the GodotSharp directory. A graphical Windows session is needed for the off-screen render tests. Use a short path such as `C:\src\SuperUI-War`.
@@ -85,6 +102,10 @@ $env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk"
 ```
 
 The signed arm64 debug APK is `builds/android/superui-war-debug.apk`. The build validates the APK contents and runs `deploy-android.ps1 -CheckOnly` to check hashes and archive construction. It does not install anything on a phone. When deployment is requested, connect a single authorized device and run `.\tools\deploy-android.ps1`. The script streams only the listed private media to the app over USB. Keep the APK and client-derived files out of GitHub releases.
+
+## Finish the installation
+
+Report the checks that passed and give the player the full path to `builds\windows\ScrollsAndSlots.exe`. Explain that the launcher displays the game's working title, **Scrolls & Slots**. If the build failed, identify the failing step and log. For Android, distinguish a verified APK from a working install on a phone. Installation requires no commits or pushes.
 
 ## Troubleshooting
 
