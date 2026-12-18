@@ -14,6 +14,7 @@ import sys
 
 ROOT=Path(__file__).resolve().parents[1]
 ART_PATHS={'godot/icon.png',*(f'godot/art/abilities/abilities-{i:02}.png' for i in range(21))}
+SCREENSHOTS={f'docs/screenshots/{name}.png' for name in ('senjin-village','collection','shadowfang-keep','molten-core')}
 APPROVED=json.loads((ROOT/'scripts/approved-art.json').read_bytes())
 ALLOWED={'.cs','.csproj','.sln','.json','.jsonl','.md','.py','.ps1','.mjs','.js','.css','.html',
          '.uid','.godot','.tscn','.gdshader','.gdshaderinc','.cfg','.config','.svg','.yml','.yaml','.txt','.sh','.csv','.tsv'}
@@ -31,7 +32,7 @@ def violations(name, data, mode='100644'):
     if any(p.lower() in PRIVATE_PARTS for p in path.parts): reasons.append('local/private/generated directory')
     if name.startswith(('docs/qa/','docs/data/','tools/game-atlas/dist/','tools/game-atlas/qa/','Scrolls & Slots')):
         reasons.append('local visual/reference export')
-    if name in ART_PATHS:
+    if name in ART_PATHS or name in SCREENSHOTS:
         if not data.startswith(b'\x89PNG\r\n\x1a\n') or hashlib.sha256(data).hexdigest() not in APPROVED.get(name,[]):
             reasons.append('unreviewed image in a project artwork slot')
         return reasons
@@ -62,9 +63,9 @@ def main():
         if stage!='0': raise ValueError('Resolve index conflicts before publishing.')
         entries.append((oid,name.decode('utf-8'),mode))
     present={name for _,name,_ in entries}
-    for name in sorted(ART_PATHS):
-        if name not in present or name+'.import' not in present:
-            print('Missing project art or importer: '+name,file=sys.stderr)
+    for name in sorted(ART_PATHS | SCREENSHOTS):
+        if name not in present or (name in ART_PATHS and name+'.import' not in present):
+            print('Missing reviewed image or importer: '+name,file=sys.stderr)
             return 1
     if git('show',':scripts/approved-art.json') != (ROOT/'scripts/approved-art.json').read_bytes().replace(b'\r\n',b'\n'):
         print('Review and stage the approved art manifest before checking the index.',file=sys.stderr)

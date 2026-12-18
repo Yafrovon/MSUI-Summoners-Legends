@@ -13,6 +13,15 @@ class BoundaryTests(unittest.TestCase):
             self.assertEqual([], violations(name,(root/name).read_bytes()))
             self.assertTrue(violations(name,b'\x89PNG\r\n\x1a\nprivate texture'))
 
+    def test_readme_screenshots(self):
+        readme=(root/'README.md').read_text(encoding='utf-8')
+        for name in guard['SCREENSHOTS']:
+            image=(root/name).read_bytes()
+            self.assertIn(f']({name})]({name})',readme)
+            self.assertEqual([],violations(name,image))
+            self.assertTrue(violations(name,image+b'changed'))
+            self.assertTrue(violations('docs/screenshots/private.png',image))
+
     def test_renamed_media(self):
         for magic in (b'MPQ\x1a', b'BLP2', b'WDBC', b'glTF', b'RIFF', b'\x89PNG', b'SQLite format 3'):
             self.assertTrue(violations('content/war/table.txt',magic+b'payload'))

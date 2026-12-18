@@ -8,7 +8,7 @@ SuperUI-War is a turn-based collector RPG for Windows and Android. Build a party
 
 Use a **Windows PC** to build either version. You'll need your own **World of Warcraft Vanilla 1.12.1** `Data` folder containing files like `base.MPQ` and `model.MPQ`. The included extractor reads them locally.
 
-[Manual Windows setup](#manual-windows-setup) · [Android setup](#android) · [Play](#play) · [Troubleshooting](INSTALL-AGENT.md#troubleshooting)
+[Screenshots](#screenshots) · [Manual Windows setup](#manual-windows-setup) · [Android setup](#android) · [Play](#play) · [Troubleshooting](INSTALL-AGENT.md#troubleshooting)
 
 > [!TIP]
 > **Using Codex or another AI coding assistant? [Go straight to the AI install guide →](INSTALL-AGENT.md)**
@@ -25,6 +25,16 @@ Keep my client data local and preserve existing saves.
 ```
 
 For Android, add “Also build and verify the Android debug APK.” The [Android instructions](#android) cover installing the APK and its game data on your phone.
+
+## Screenshots
+
+Select a screenshot to open the full-size Windows capture.
+
+| Sen’jin Village | Collection Journal |
+| :---: | :---: |
+| [![Allies roaming between the summoning fountain, roster and glyph stations at camp](docs/screenshots/senjin-village.png)](docs/screenshots/senjin-village.png) | [![Tideward in raid armor with Water abilities, leader skill and passive](docs/screenshots/collection.png)](docs/screenshots/collection.png) |
+| **Shadowfang Keep · B12** | **Molten Core · Final wave** |
+| [![A five-member party facing Fenrus and the worgen in the third wave](docs/screenshots/shadowfang-keep.png)](docs/screenshots/shadowfang-keep.png) | [![The party faces Ragnaros and two guards surrounded by lava](docs/screenshots/molten-core.png)](docs/screenshots/molten-core.png) |
 
 ## Manual Windows setup
 
@@ -105,7 +115,7 @@ For another build in a new PowerShell window, set `GODOT_CONSOLE`, `$client` and
 | --- | --- |
 | [Rules and combat](src/Game.Core/War), [content tables](content/war), [effects](godot/scripts) and [shaders](godot/shaders) | MPQs, raw DBCs, extracted textures, models, sounds, fonts and terrain |
 | [21 original ability sheets](godot/art/abilities), [application icon](godot/icon.png), icon assignments and import settings | Original client UI and item icons, character portraits and the optional private icon catalog |
-| [Extractor code and recipes](tools/extractor), [tests](tests) and build tools | `_work/`, `builds/`, `outputs/`, saves, screenshots, videos, signing material and local configuration |
+| [Extractor code and recipes](tools/extractor), [tests](tests), build tools and [reviewed README screenshots](docs/screenshots) | `_work/`, `builds/`, `outputs/`, saves, other captures, videos, signing material and local configuration |
 
 The Git guard checks staged bytes, including artwork hashes. Run `python scripts/repository-guard.py --history` before sharing a branch. [INSTALL-AGENT.md](INSTALL-AGENT.md) covers asset-free validation, cache repair, source updates and the handoff checklist.
 

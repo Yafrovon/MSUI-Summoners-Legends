@@ -121,7 +121,7 @@ Report the checks that passed and give the player the full path to `builds\windo
 
 ## Publishing boundary
 
-Keep [ability sheets](godot/art/abilities), `godot/icon.png`, import settings, game definitions, shader code, effect parameters, recipes and tests in Git. Keep all client media, conversions, generated packs, databases, saves, credentials, screenshots and local outputs private. Avoid putting raw data in source files, compressed archives or Git LFS.
+Keep [ability sheets](godot/art/abilities), `godot/icon.png`, import settings, game definitions, shader code, effect parameters, recipes and tests in Git. Only the four reviewed [README screenshots](docs/screenshots) belong in Git. Keep other captures, client media, conversions, generated packs, databases, saves, credentials and local outputs private. Avoid putting raw data in source files, compressed archives or Git LFS.
 
 The pre-commit and pre-push hooks run the repository guard and game data checks. A PNG is accepted only at a reviewed path with an approved SHA-256. After reviewing original replacement art, append its digest to the corresponding list in `scripts/approved-art.json` and retain previous reviewed hashes for history checks. Never approve extracted art. Regenerate derived launcher sizes by exporting each platform from the same source PNG.
 
