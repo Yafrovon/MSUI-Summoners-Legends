@@ -1,6 +1,5 @@
 using Godot;
 using ScrollsAndSlots.Game.Core;
-using ScrollsAndSlots.M0.World;
 
 namespace ScrollsAndSlots.M0;
 
@@ -11,10 +10,6 @@ public enum GameView
     Campaign,
     Battle,
     Gear,
-    Shrine,
-    Activities,
-    Coop,
-    Services,
 }
 
 /// <summary>
@@ -31,10 +26,7 @@ public partial class GameApp : Control
     private readonly List<Control> _overlay = [];
     private readonly List<ItemInstance> _inventory = [];
     private GameCanvas _canvas = null!;
-    private WorldStage? _world;
     private GameContent _content = null!;
-    private FrameXmlUi? _frameXmlUi;
-    private SpellVariantIcons? _spellIcons;
     private ZoneDefinition _zone = null!;
     private GameView _view;
     private GameDifficulty _difficulty = GameDifficulty.Normal;
@@ -45,16 +37,11 @@ public partial class GameApp : Control
     private ItemInstance? _reward;
     private string? _capturePath;
     private string? _fatalError;
-    private bool _battleRevealPending;
 
     public override void _Ready()
     {
         SetProcess(true);
-        // The scene sets this too, but a full-rect Control defaults to STOP and
-        // would consume every pointer event before the 3D world's
-        // _UnhandledInput ever runs. Buttons are picked independently.
-        MouseFilter = MouseFilterEnum.Ignore;
-        DisplayServer.WindowSetTitle("SuperUI Summoner's Legends");
+        DisplayServer.WindowSetTitle("Scrolls & Slots — Northshire Prototype");
         _canvas = new GameCanvas
         {
             Name = "PaintedWorld",
@@ -64,7 +51,7 @@ public partial class GameApp : Control
         _canvas.HubClick += OnHubClick;
         AddChild(_canvas);
 
-        string[] arguments = LiveQaArguments(OS.GetCmdlineUserArgs());
+        string[] arguments = OS.GetCmdlineUserArgs();
         _capturePath = ReadArgument(arguments, "--capture-game");
         if (_capturePath is not null && !Path.IsPathFullyQualified(_capturePath))
         {
@@ -76,16 +63,7 @@ public partial class GameApp : Control
             string contentRoot = ResolveContentRoot(arguments);
             _content = GameContentLoader.Load(contentRoot);
             _zone = _content.Zone("elwynn-northshire");
-            _frameXmlUi = FrameXmlUi.Load(ReadArgument(arguments, "--ui-pack") ?? Path.Combine(DefaultPacksRoot(), "vanilla-ui"), out string? uiError);
-            if (_frameXmlUi is null) GD.PrintErr($"FrameXML UI pack unavailable: {uiError}");
-            else Theme = new Theme { DefaultFont = _frameXmlUi.Font };
-            _spellIcons = SpellVariantIcons.Load(ReadArgument(arguments, "--spell-icons-pack") ?? Path.Combine(DefaultPacksRoot(), "vanilla-spell-icons"), _content, out string? spellIconError);
-            if (_spellIcons is null) GD.PrintErr($"Spell icon pack unavailable: {spellIconError}");
-            LoadProfile(arguments);
-            LoadBattlePreferences();
-            LoadGraphicsPreferences();
-            if (_frameXmlUi is not null) { _audio = new GameAudio(); AddChild(_audio); _audio.Initialize(_frameXmlUi.Pack, _profilePath); }
-            BuildWorld(arguments);
+            BuildDemoInventory();
         }
         catch (Exception exception) when (exception is IOException or InvalidDataException or InvalidOperationException)
         {
@@ -93,104 +71,39 @@ public partial class GameApp : Control
         }
 
         _difficulty = ParseDifficulty(ReadArgument(arguments, "--difficulty"));
-        if (int.TryParse(ReadArgument(arguments, "--stage"), out int stage) && stage >= 1 && _zone is not null && stage <= _zone.Stages.Count)
+        if (int.TryParse(ReadArgument(arguments, "--stage"), out int stage) && stage is >= 1 and <= 18)
             _selectedStage = stage;
 
         string requestedView = ReadArgument(arguments, "--screen") ?? "start";
         ShowView(ParseView(requestedView), runBattle: requestedView.Equals("battle", StringComparison.OrdinalIgnoreCase));
 
-        InitializeLiveQa(arguments);
-
         if (_capturePath is not null)
             CaptureWhenSettled(_capturePath);
     }
 
-    /// <summary>
-    /// The 3D world loads from two PackBuilder outputs: the zone's region
-    /// slice and the character proof. Command line, environment, then the
-    /// repository's ignored _work/packs directory are tried in that order.
-    /// </summary>
-    private void BuildWorld(string[] arguments)
+    private void BuildDemoInventory()
     {
-        string packsRoot = DefaultPacksRoot();
-        string regionPack = ReadArgument(arguments, "--region-pack")
-            ?? System.Environment.GetEnvironmentVariable("SCROLLS_SLOTS_REGION_PACK")
-            ?? Path.Combine(packsRoot, _zone.Id);
-        string unitPack = ReadArgument(arguments, "--pack")
-            ?? System.Environment.GetEnvironmentVariable("SCROLLS_SLOTS_PACK")
-            ?? Path.Combine(packsRoot, "vanilla-human-male");
-        string creaturePack = ReadArgument(arguments, "--creature-pack")
-            ?? System.Environment.GetEnvironmentVariable("SCROLLS_SLOTS_CREATURE_PACK")
-            ?? Path.Combine(packsRoot, "northshire-creatures");
-
-        EnsureWorldMap(arguments);
-        _world = new WorldStage { Name = "World", Visible = false };
-        AddChild(_world);
-        MoveChild(_world, 0);
-        _world.SetCameraOverride(
-            ReadFloatArgument(arguments, "--cam-distance"),
-            ReadFloatArgument(arguments, "--cam-yaw"),
-            ReadFloatArgument(arguments, "--cam-pitch"));
-        _world.Initialize(_content, _zone, Path.GetFullPath(regionPack), Path.GetFullPath(unitPack), Path.GetFullPath(creaturePack));
-        _world.RefugeServiceSelected += service => { if (service == "shop") OpenHourlyMarket(); else ShowView(service switch { "shrine" => GameView.Shrine, "gear" => GameView.Gear, "activities" => GameView.Activities, _ => GameView.Services }); };
-        _world.BattleUnitSelected += id =>
+        _inventory.Clear();
+        for (int stageNumber = 1; stageNumber <= 17; stageNumber++)
         {
-            if (_view != GameView.Battle || _autoEncounter || _world.LiveBusy || _coopPending ||
-                _profile.ActiveEncounter is null || _chosenSkill is not { } choice ||
-                _armedBattleSkill != choice.SkillId || !PrivateLocalTurn(choice.ActorId)) return;
-            BattleChoice? legal = EncounterActions.Replay(_profile, _content).Choices()
-                .FirstOrDefault(x => x.ActorId == choice.ActorId && x.SkillId == choice.SkillId && x.TargetIds.Contains(id));
-            if (legal is not null) EncounterCommand(new BattleCommand(false, legal.ActorId, legal.SkillId, id));
-        };
-        _world.SummonSelected += index =>
-        {
-            OwnedSummon[] active = RefugeRoster();
-            if (_view != GameView.Hub || index < 0 || index >= active.Length) return;
-            _selectedSummon = _profile.Summons.ToList().FindIndex(x => x.Id == active[index].Id);
-            if (_view == GameView.Hub) ShowView(GameView.Hub);
-        };
-        GD.Print($"World: {_world.StatusText.Replace('\n', ' ')}");
+            StageDefinition stage = _zone.Stages.Single(x => x.Number == stageNumber);
+            ItemInstance item = LootGenerator.RollStageDrop(
+                _content, _zone, stage, GameDifficulty.Normal, (ulong)(73_000 + stageNumber * 131));
+            if (stageNumber == 1)
+            {
+                for (ulong seed = 1; item.Quality != ItemQuality.Common && seed < 500; seed++)
+                    item = LootGenerator.RollStageDrop(_content, _zone, stage, GameDifficulty.Normal, seed);
+                item = ItemUpgrader.UpgradeTo(item, _content.GearRules.MaximumUpgradeLevel, _content.GearRules);
+            }
+            _inventory.Add(item);
+        }
     }
-
-    /// <summary>
-    /// Packs live beside the repository on a desktop checkout; on a device
-    /// (or any install without that directory) they live under user://packs,
-    /// which is where tools/deploy-android.ps1 copies them.
-    /// </summary>
-    internal static string DefaultPacksRoot()
-    {
-        string beside = Path.GetFullPath(Path.Combine(ProjectSettings.GlobalizePath("res://"), "..", "_work", "packs"));
-        if (Directory.Exists(beside)) return beside;
-        return ProjectSettings.GlobalizePath("user://packs");
-    }
-
-    private bool WorldActive => _world?.IsReady == true;
 
     private void ShowView(GameView view, bool runBattle = false)
     {
-        if (_profileRecovery is not null) { BuildProfileRecovery(); return; }
-        if (_fatalError is null && _profile is not null)
-        {
-            if (_profile.ActiveEncounter is null && view == GameView.Battle && (runBattle || _profile.LastEncounter is null))
-            { _repeatRemaining = 0; _autoEncounter = false; StartEncounter(null, _zone.Id, _difficulty, _selectedStage); return; }
-            if (_profile.ActiveEncounter is not null || view == GameView.Battle && _profile.LastEncounter is not null)
-            {
-                _view = GameView.Battle; ClearOverlay(); _canvas.View = GameView.Battle;
-                _canvas.WorldActive = WorldActive; _battleRevealPending = false;
-                if (WorldActive) AddWorldEffects();
-                BuildEncounterRoom();
-                if (_profileMessage is not null) AddLabel(_profileMessage, new Rect2(300, 680, 680, 25), 12, Gold);
-                _canvas.QueueRedraw(); return;
-            }
-        }
-        if (!_homeViewLoading && WorldActive && _profile is not null && view is GameView.Hub or GameView.Gear &&
-            _world!.Region?.RegionId != _profile.HomeZoneId)
-        { _ = ShowHomeViewAsync(view); return; }
-        if (_profile is not null && _profile.Summons.Count == 0 && view is GameView.Hub or GameView.Gear) view = GameView.Gear;
         _view = view;
         ClearOverlay();
         _canvas.View = view;
-        _canvas.WorldActive = WorldActive;
         _canvas.SelectedSummon = _selectedSummon;
         _canvas.StageNumber = _selectedStage;
         _canvas.Difficulty = _difficulty;
@@ -201,137 +114,158 @@ public partial class GameApp : Control
             return;
         }
 
-        if (_world is not null && WorldActive)
-        {
-            if (view is GameView.Hub or GameView.Gear) _world.TravelTo(_content.Zone(_profile!.HomeZoneId), DefaultPacksRoot());
-            SetWorldRoster(view);
-            _world.SelectSummon(view == GameView.Gear ? 0 : Array.FindIndex(RefugeRoster(), x => x.Id == SelectedOwned.Id));
-            switch (view)
-            {
-                case GameView.Hub: _world.ShowHub(); break;
-                case GameView.Gear: _world.ShowMonster(0); break;
-                case GameView.Shrine: _world.ShowHub(); _world.ShowRefuge(_content, _profile!, DefaultPacksRoot()); _world.FocusSummonhenge(); break;
-                case GameView.Battle:
-                    if (runBattle || _battle is null)
-                    {
-                        if (!ResolveBattle()) { ShowView(GameView.Campaign); return; }
-                        _world.BeginBattle(_zone.Stages.Single(x => x.Number == _selectedStage), _battle!);
-                    }
-                    else if (!_world.BattlePlaying)
-                    {
-                        _world.ShowStage(_selectedStage);
-                    }
-                    break;
-                default: _world.HideWorld(); break;
-            }
-        }
-
-        if (view != GameView.Start && WorldActive) AddWorldEffects();
-        if (view is not GameView.Start and not GameView.Battle and not GameView.Hub) BuildTopNavigation();
+        if (view != GameView.Start) BuildTopNavigation();
         switch (view)
         {
             case GameView.Start: BuildStart(); break;
-            case GameView.Hub: BuildHubIsland(); break;
-            case GameView.Campaign: BuildScenarioMap(); break;
+            case GameView.Hub: BuildHub(); break;
+            case GameView.Campaign: BuildCampaign(); break;
             case GameView.Battle:
-                if ((_battle is null || (runBattle && !WorldActive)) && !ResolveBattle())
-                { ShowView(GameView.Campaign); return; }
+                if (runBattle || _battle is null) ResolveBattle();
                 BuildBattle();
                 break;
-            case GameView.Gear: BuildRoster(); break;
-            case GameView.Shrine: BuildShrine(); break;
-            case GameView.Activities: BuildActivities(); break;
-            case GameView.Coop: BuildCoopLobby(); break;
-            case GameView.Services: BuildAccountServices(); break;
+            case GameView.Gear: BuildGear(); break;
         }
-        if (_profileMessage is not null)
-            AddLabel(_profileMessage, new Rect2(300, 680, 600, 30), 13, Gold, align: HorizontalAlignment.Center);
         _canvas.QueueRedraw();
     }
 
     private void BuildStart()
     {
-        if (_frameXmlUi is null)
-        {
-            AddLabel("The classic login assets could not be loaded.", new Rect2(240, 230, 800, 60), 24, Gold, align: HorizontalAlignment.Center);
-            AddLabel("Rebuild the vanilla UI pack to continue.", new Rect2(240, 300, 800, 40), 18, Parchment, align: HorizontalAlignment.Center);
-            return;
-        }
-        AddOverlay(_frameXmlUi.LoginBackground());
-        // MSUIClient's glue layout is measured at 768px high. Keep its art and one local Play control.
-        const float scale = 720f / 768f;
-        void Artwork(string role, Rect2 rect) => AddOverlay(new TextureRect {
-            Texture = _frameXmlUi.LoginArtwork(role), Position = rect.Position, Size = rect.Size,
-            ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.Scale,
-            MouseFilter = Control.MouseFilterEnum.Ignore });
-        Artwork("login-logo", new Rect2(3 * scale, 7 * scale, 256 * scale, 128 * scale));
-        Artwork("login-blizzard", new Rect2(640 - 50 * scale, 720 - 108 * scale, 100 * scale, 100 * scale));
-        var play = AddButton("Play", new Rect2(640 - 115 * scale, 505 * scale, 230 * scale, 45 * scale * 1.086f), () => ShowView(GameView.Hub));
-        play.AddThemeFontSizeOverride("font_size", 22);
+        AddLabel("SCROLLS & SLOTS", new Rect2(70, 80, 700, 80), 54, Parchment, bold: true);
+        AddLabel("THE NORTHSHIRE CHRONICLE", new Rect2(75, 146, 500, 34), 17, Gold, bold: true);
+        AddLabel("A summons RPG in a living Azeroth-inspired world", new Rect2(75, 186, 550, 34), 20, new Color("#d7d2c3"));
+
+        PanelContainer card = AddPanel(new Rect2(70, 380, 510, 265), new Color("#151922e8"), new Color("#b98b47"), 2, 14);
+        AddLabel("Your foothold begins here", new Rect2(102, 410, 430, 35), 24, Parchment, bold: true);
+        AddLabel("Gather five elemental summons, move through your\nNorthshire refuge, then push from Normal into Hard.",
+            new Rect2(102, 458, 445, 64), 15, new Color("#c8c7c1"));
+        AddButton("ENTER NORTHSHIRE", new Rect2(102, 548, 270, 58), () => ShowView(GameView.Hub), accent: true);
+        AddLabel("DESKTOP FIRST\nDATA-DRIVEN PROTOTYPE", new Rect2(390, 553, 160, 51), 10, Muted,
+            align: HorizontalAlignment.Center);
+        card.MoveToFront();
+        foreach (Control control in _overlay.Where(x => x != card)) control.MoveToFront();
+
+        AddLabel("v0.1 playable slice", new Rect2(1090, 672, 150, 22), 12, new Color("#dbd5c4"));
     }
 
     private void BuildTopNavigation()
     {
         AddPanel(new Rect2(0, 0, 1280, 76), new Color("#121720f4"), new Color("#8e6e3d"), 1, 0);
-        AddLabel("SUPERUI\nSUMMONER'S LEGENDS", new Rect2(25, 10, 260, 52), 17, Gold, bold: true, align: HorizontalAlignment.Center);
-        AddNav("HUB", 300, GameView.Hub);
-        AddNav("CAMPAIGN", 440, GameView.Campaign);
-        AddNav("MONSTERS", 580, GameView.Gear);
-        AddNav("SUMMONS", 720, GameView.Shrine);
-        AddNav("ACTIVITIES", 860, GameView.Activities);
-        AddResources(new Rect2(1010, 7, 250, 30), [("gold", $"{_profile.Gold:N0} gold")], 14);
-        AddResources(new Rect2(1010, 39, 250, 30), [("aether-shard", $"{_profile.Materials.GetValueOrDefault("aether-shard"):N0} shards")], 14);
+        AddLabel("SCROLLS & SLOTS", new Rect2(30, 17, 245, 38), 24, Parchment, bold: true);
+        AddLabel("NORTHSHIRE", new Rect2(282, 23, 72, 26), 10, Gold, bold: true);
+        AddNav("HUB", 365, GameView.Hub);
+        AddNav("CAMPAIGN", 485, GameView.Campaign);
+        AddNav("ROSTER / GEAR", 645, GameView.Gear);
+        AddButton("ASSET LAB", new Rect2(1080, 17, 165, 42), OpenAssetLab, ghost: true);
     }
 
     private void AddNav(string label, float x, GameView target)
     {
         bool active = _view == target || (target == GameView.Campaign && _view == GameView.Battle);
-        AddButton(label, new Rect2(x, 17, 130, 42), () => ShowView(target),
+        AddButton(label, new Rect2(x, 17, target == GameView.Gear ? 170 : 130, 42), () => ShowView(target),
             accent: active, ghost: !active);
     }
 
-    /// <summary>True when the build is running on a touchscreen device.</summary>
-    private static bool Touch => DisplayServer.IsTouchscreenAvailable();
-
-    private static string CameraHelp => Touch
-        ? "one finger orbits, pinch zooms"
-        : "right-drag orbits, wheel zooms";
-
-    private static string PointerHelp => Touch
-        ? "Tap a summon, then tap the ground to move them.  One finger orbits, pinch zooms, two fingers pan."
-        : "Click a summon, then click the ground to move them.  Right-drag orbits, wheel zooms, WASD pans.";
-
-    private bool ResolveBattle()
+    private void BuildHub()
     {
-        try
+        AddLabel("NORTHSHIRE REFUGE", new Rect2(36, 96, 500, 46), 31, new Color("#fff6df"), bold: true);
+        AddLabel("Click a summon, then click the grass to move them", new Rect2(38, 137, 510, 28), 15, new Color("#eee5cd"));
+
+        AddPanel(new Rect2(947, 96, 305, 588), new Color("#171c25ed"), new Color("#b48a4b"), 1, 12);
+        CombatUnitTemplate summon = _content.StarterTeam[_selectedSummon];
+        Color element = GameCanvas.ElementColor(summon.Element);
+        AddLabel("SELECTED SUMMON", new Rect2(978, 125, 240, 24), 12, Gold, bold: true);
+        AddLabel(summon.DisplayName, new Rect2(978, 154, 245, 36), 22, Parchment, bold: true);
+        AddLabel(summon.Element.ToString().ToUpperInvariant(), new Rect2(978, 195, 170, 28), 15, element, bold: true);
+        AddLabel($"HP  {summon.Stats.MaxHealth}\nATK {summon.Stats.Attack}\nDEF {summon.Stats.Defense}\nSPD {summon.Stats.Speed}",
+            new Rect2(978, 242, 245, 118), 16, new Color("#d4d3cb"));
+        AddPanel(new Rect2(973, 376, 253, 85), new Color("#202734"), new Color("#566273"), 1, 8);
+        AddLabel("HUMAN MODEL", new Rect2(991, 390, 210, 18), 11, Muted, bold: true);
+        AddLabel("Natural skin & hair\nElement colors armor only", new Rect2(991, 413, 215, 42), 14, new Color("#f0eadb"));
+        AddButton("OPEN CAMPAIGN", new Rect2(978, 493, 245, 51), () => ShowView(GameView.Campaign), accent: true);
+        AddButton("MANAGE GEAR", new Rect2(978, 557, 245, 51), () => ShowView(GameView.Gear));
+        AddLabel("Prototype hub boundary", new Rect2(1010, 642, 190, 22), 12, Muted);
+    }
+
+    private void BuildCampaign()
+    {
+        AddLabel(_zone.DisplayName.ToUpperInvariant(), new Rect2(42, 93, 460, 40), 29, Parchment, bold: true);
+        AddLabel("18-stage scenario  •  three waves per gear stage  •  named boss finale",
+            new Rect2(44, 134, 670, 28), 15, Muted);
+        AddDifficultyButton(GameDifficulty.Normal, 735);
+        AddDifficultyButton(GameDifficulty.Hard, 850);
+        AddButton("HELL — LATER", new Rect2(965, 103, 140, 42), () => { }, ghost: true, disabled: true);
+
+        for (int index = 0; index < _zone.Stages.Count; index++)
         {
-            StageRewardTransaction transaction = ProfileActions.FightStage(_profile, _content, _zone.Id, _difficulty, _selectedStage);
-            CommitProfile(transaction.Profile);
-            _battle = transaction.Battle;
-            _reward = transaction.Item;
-            _profileMessage = _battle.Victory ? $"+{transaction.Gold} gold • +{transaction.ExperiencePerParticipant} EXP per participant" : "Defeat — improve your team and try again.";
-            return true;
+            StageDefinition stage = _zone.Stages[index];
+            int column = index % 6;
+            int row = index / 6;
+            float x = 42 + column * 151;
+            float y = 188 + row * 143;
+            string label = stage.Kind == StageKind.Boss
+                ? $"18  •  BOSS\n{BossName(stage).ToUpperInvariant()}"
+                : $"{stage.Number:00}\n{PrettySlot(stage.TargetSlot!.Value)}";
+            int stageNumber = stage.Number;
+            AddButton(label, new Rect2(x, y, 133, 91), () =>
+            {
+                _selectedStage = stageNumber;
+                ShowView(GameView.Campaign);
+            }, accent: _selectedStage == stage.Number,
+               danger: stage.Kind == StageKind.Boss && _selectedStage != stage.Number);
+            AddLabel(stage.Kind == StageKind.Boss ? "1 boss wave" : "3 waves",
+                new Rect2(x, y + 96, 133, 20), 11, stage.Kind == StageKind.Boss ? new Color("#e58a69") : Muted,
+                align: HorizontalAlignment.Center);
         }
-        catch (Exception error) when (error is IOException or InvalidDataException or InvalidOperationException or OverflowException or UnauthorizedAccessException)
+
+        StageDefinition selected = _zone.Stages.Single(x => x.Number == _selectedStage);
+        AddPanel(new Rect2(960, 176, 292, 505), new Color("#171c25ed"), new Color("#a17a43"), 1, 12);
+        AddLabel(selected.Kind == StageKind.Boss ? "NAMED ZONE BOSS" : "SELECTED STAGE",
+            new Rect2(988, 203, 235, 22), 12, selected.Kind == StageKind.Boss ? new Color("#ef9672") : Gold, bold: true);
+        AddLabel(selected.Kind == StageKind.Boss ? $"18 — {BossName(selected).ToUpperInvariant()}" : $"{selected.Number:00} — {PrettySlot(selected.TargetSlot!.Value)}",
+            new Rect2(988, 235, 235, 38), 22, Parchment, bold: true);
+        AddLabel(selected.Kind == StageKind.Boss
+                ? "One boss wave\nBroad two-per-slot loot pool"
+                : "Three combat waves\nTargeted gear-slot drop",
+            new Rect2(988, 290, 235, 62), 15, new Color("#d2d0c6"));
+        AddLabel($"MODE\n{_difficulty.ToString().ToUpperInvariant()}", new Rect2(988, 372, 105, 54), 12, Muted, bold: true);
+        string lootBand = selected.Kind == StageKind.Boss && _difficulty == GameDifficulty.Normal
+            ? "GREEN+\nrare BLUE"
+            : _difficulty == GameDifficulty.Normal ? "mostly WHITE\nsome GREEN" : "stronger rolls";
+        AddLabel($"DROP BAND\n{lootBand}", new Rect2(1110, 372, 116, 68), 12, Muted, bold: true);
+        AddButton(selected.Kind == StageKind.Boss ? $"CHALLENGE {BossName(selected).ToUpperInvariant()}" : "BEGIN 3 WAVES",
+            new Rect2(988, 478, 236, 56), () => ShowView(GameView.Battle, runBattle: true), accent: true);
+        AddLabel("Stage 1–17 map exactly to the\n17 paper-doll gear slots.", new Rect2(988, 561, 238, 48), 13, Muted);
+        AddLabel(_difficulty == GameDifficulty.Hard ? "Hard preview enabled" : "Clear Normal → unlock Hard",
+            new Rect2(988, 632, 238, 21), 12, Gold);
+    }
+
+    private void AddDifficultyButton(GameDifficulty difficulty, float x)
+    {
+        AddButton(difficulty.ToString().ToUpperInvariant(), new Rect2(x, 103, 105, 42), () =>
         {
-            _profileMessage = error.Message;
-            GD.PrintErr($"Battle transaction rejected: {error}");
-            return false;
-        }
+            _difficulty = difficulty;
+            ShowView(GameView.Campaign);
+        }, accent: _difficulty == difficulty, ghost: _difficulty != difficulty);
+    }
+
+    private void ResolveBattle()
+    {
+        StageDefinition stage = _zone.Stages.Single(x => x.Number == _selectedStage);
+        ulong seed = 2_026_090_400UL + (ulong)_selectedStage * 97UL + (ulong)_difficulty * 10_003UL;
+        _battle = StageCombatSimulator.Simulate(_content.StarterTeam, stage, _content.Difficulty(_difficulty), seed);
+        _reward = _battle.Victory
+            ? LootGenerator.RollStageDrop(_content, _zone, stage, _difficulty, seed)
+            : null;
+        if (_reward is not null && _inventory.All(x => x.Id != _reward.Id)) _inventory.Add(_reward);
     }
 
     private void BuildBattle()
     {
-        if (_battle is null) throw new InvalidOperationException("A battle result is required.");
         StageDefinition stage = _zone.Stages.Single(x => x.Number == _selectedStage);
-        if (WorldActive && _world!.BattlePlaying)
-        {
-            BuildBattleInProgress(stage);
-            return;
-        }
         AddLabel(stage.Kind == StageKind.Boss ? $"{BossName(stage).ToUpperInvariant()} — BOSS WAVE" : $"STAGE {stage.Number:00} — {PrettySlot(stage.TargetSlot!.Value)}",
             new Rect2(35, 96, 560, 38), 27, Parchment, bold: true);
-        AddLabel($"{_difficulty.ToString().ToUpperInvariant()}  •  TEAM {_profile.Team.Count}",
+        AddLabel($"{_difficulty.ToString().ToUpperInvariant()}  •  deterministic combat seed {_battle!.Seed}",
             new Rect2(37, 136, 560, 25), 13, Muted);
 
         int waveCount = stage.WaveCount;
@@ -363,40 +297,70 @@ public partial class GameApp : Control
                 : string.Join("\n", _reward.Substats.Select(PrettyStat));
             AddLabel(substats, new Rect2(936, 444, 245, 70), 12, Muted);
         }
-        AddButton("VIEW GEAR", new Rect2(916, 552, 287, 52), () => ShowView(GameView.Gear), accent: true);
+        AddButton("CLAIM & VIEW GEAR", new Rect2(916, 552, 287, 52), () => ShowView(GameView.Gear), accent: true);
         AddButton("BACK TO CAMPAIGN", new Rect2(916, 614, 287, 38), () => ShowView(GameView.Campaign), ghost: true);
     }
 
-    /// <summary>The fight is still being replayed in 3D; the result stays sealed until it ends.</summary>
-    private void BuildBattleInProgress(StageDefinition stage)
+    private void BuildGear()
     {
-        AddLabel(stage.Kind == StageKind.Boss ? $"{BossName(stage).ToUpperInvariant()} — BOSS WAVE" : $"STAGE {stage.Number:00} — {PrettySlot(stage.TargetSlot!.Value)}",
-            new Rect2(35, 96, 560, 38), 27, Parchment, bold: true);
-        AddLabel($"{_difficulty.ToString().ToUpperInvariant()}  •  TEAM {_profile.Team.Count}  •  {CameraHelp}",
-            new Rect2(37, 136, 700, 25), 13, Muted);
-        AddPanel(new Rect2(886, 103, 350, 120), new Color("#171c25f2"), new Color("#b58b4c"), 1, 12);
-        AddLabel("FIGHTING", new Rect2(917, 128, 286, 36), 26, Gold, bold: true, align: HorizontalAlignment.Center);
-        AddLabel(stage.Kind == StageKind.Boss ? "one boss wave" : $"{stage.WaveCount} waves of {stage.EnemyCountPerWave}",
-            new Rect2(917, 172, 286, 25), 14, Muted, align: HorizontalAlignment.Center);
-        AddButton("SKIP TO RESULT", new Rect2(916, 236, 320, 40), () =>
-        {
-            _world!.HideWorld();
-            _world.ShowStage(_selectedStage);
-            ShowView(GameView.Battle);
-        }, ghost: true);
-        _battleRevealPending = true;
-    }
+        AddLabel("ROSTER / GEAR", new Rect2(36, 94, 360, 40), 29, Parchment, bold: true);
+        AddLabel("17 paper-doll slots  •  wearer element controls armor color", new Rect2(38, 135, 570, 24), 14, Muted);
 
-    public override void _Process(double delta)
-    {
-        UpdateAudioContext();
-        PollPrivateRaid();
-        if (!GraphicsOptionsOpen && !AudioOptionsOpen) TickEncounter(delta);
-        if (!GraphicsOptionsOpen && !AudioOptionsOpen && _battleRevealPending && _view == GameView.Battle && WorldActive && !_world!.BattlePlaying)
+        AddPanel(new Rect2(30, 176, 310, 500), new Color("#171c2555"), new Color("#856a42"), 1, 12);
+        CombatUnitTemplate summon = _content.StarterTeam[_selectedSummon];
+        AddLabel(summon.DisplayName, new Rect2(55, 199, 260, 32), 20, Parchment, bold: true, align: HorizontalAlignment.Center);
+        AddLabel($"{summon.Element.ToString().ToUpperInvariant()} ARMOR", new Rect2(55, 235, 260, 22), 13,
+            GameCanvas.ElementColor(summon.Element), bold: true, align: HorizontalAlignment.Center);
+        AddLabel("Natural human skin / hair", new Rect2(55, 472, 260, 22), 12, Muted, align: HorizontalAlignment.Center);
+        for (int index = 0; index < _content.StarterTeam.Count; index++)
         {
-            _battleRevealPending = false;
-            ShowView(GameView.Battle);
+            int summonIndex = index;
+            AddButton(_content.StarterTeam[index].Element.ToString()[..1],
+                new Rect2(52 + index * 53, 508, 43, 38), () =>
+                {
+                    _selectedSummon = summonIndex;
+                    ShowView(GameView.Gear);
+                }, accent: _selectedSummon == index);
         }
+        AddLabel("Armor adopts the selected wearer's type.\nItems never recolor the human model.",
+            new Rect2(55, 565, 260, 55), 13, new Color("#d8d4c8"), align: HorizontalAlignment.Center);
+
+        for (int index = 0; index < GearSlots.All.Count; index++)
+        {
+            int itemIndex = index;
+            int column = index % 2;
+            int row = index / 2;
+            float x = 363 + column * 206;
+            float y = 176 + row * 55;
+            ItemInstance item = _inventory.FirstOrDefault(x => x.Slot == GearSlots.All[index]) ?? _inventory[0];
+            string level = item.UpgradeLevel > 0 ? $"+{item.UpgradeLevel}" : "+0";
+            AddButton($"{PrettySlot(GearSlots.All[index])}\n{item.Quality} {level}", new Rect2(x, y, 190, 47), () =>
+            {
+                _selectedItem = _inventory.IndexOf(item);
+                ShowView(GameView.Gear);
+            }, accent: _inventory[_selectedItem].Id == item.Id);
+        }
+
+        ItemInstance selected = _inventory[Math.Clamp(_selectedItem, 0, _inventory.Count - 1)];
+        ItemDefinition definition = _content.Items[selected.DefinitionId];
+        Color selectedQuality = QualityColor(selected.Quality);
+        AddPanel(new Rect2(782, 176, 470, 500), new Color("#171c25f2"), selectedQuality, 2, 12);
+        AddLabel($"{selected.Quality.ToString().ToUpperInvariant()}  •  {Stars(selected.Stars)}",
+            new Rect2(815, 207, 400, 24), 13, selectedQuality, bold: true);
+        AddLabel(definition.DisplayName, new Rect2(815, 243, 400, 55), 23, Parchment, bold: true);
+        AddLabel($"{PrettySlot(selected.Slot)}   +{selected.UpgradeLevel} / +{_content.GearRules.MaximumUpgradeLevel}",
+            new Rect2(815, 308, 400, 29), 16, new Color("#ded8c9"));
+        AddLabel("MAIN STAT", new Rect2(815, 363, 150, 20), 11, Gold, bold: true);
+        AddLabel(PrettyStat(selected.MainStat), new Rect2(815, 388, 370, 27), 18, Parchment, bold: true);
+        AddLabel("SUBSTATS", new Rect2(815, 438, 150, 20), 11, Gold, bold: true);
+        string selectedSubs = selected.Substats.Count == 0
+            ? "No starting substats"
+            : string.Join("   •   ", selected.Substats.Select(PrettyStat));
+        AddLabel(selectedSubs, new Rect2(815, 465, 395, 60), 14, new Color("#d4d1c8"));
+        AddPanel(new Rect2(810, 548, 414, 90), new Color("#242a34"), new Color("#626b76"), 1, 8);
+        AddLabel($"ALL QUALITY TIERS UPGRADE TO +{_content.GearRules.MaximumUpgradeLevel}", new Rect2(830, 562, 375, 22), 13, new Color("#e9c575"), bold: true);
+        AddLabel($"White/Common gear gains a substat at {Milestones()}.\nIf {_content.GearRules.MaximumSubstats} exist, the milestone improves one instead.",
+            new Rect2(830, 589, 375, 44), 12, new Color("#d8d5cb"));
     }
 
     private void BuildFatalError()
@@ -411,10 +375,9 @@ public partial class GameApp : Control
 
     private void OnHubClick(Vector2 point)
     {
-        if (WorldActive) return;
         if (_view != GameView.Hub || point.X > 930 || point.Y < 76) return;
         int hit = _canvas.FindSummonAt(point);
-        if (hit >= 0 && hit < _profile.Summons.Count)
+        if (hit >= 0)
         {
             _selectedSummon = hit;
             ShowView(GameView.Hub);
@@ -440,15 +403,8 @@ public partial class GameApp : Control
             CornerRadiusBottomLeft = radius,
             CornerRadiusBottomRight = radius,
         };
-        if (_graphics.SquareUi) { style.CornerRadiusTopLeft=0;style.CornerRadiusTopRight=0;style.CornerRadiusBottomLeft=0;style.CornerRadiusBottomRight=0; }
         var panel = new PanelContainer { Position = rect.Position, Size = rect.Size, MouseFilter = MouseFilterEnum.Ignore };
         panel.AddThemeStyleboxOverride("panel", style);
-        if (_frameXmlUi is not null && !_graphics.SquareUi)
-        {
-            Control artwork = _frameXmlUi.Panel();
-            panel.AddChild(artwork);
-            artwork.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
-        }
         AddOverlay(panel);
         return panel;
     }
@@ -488,22 +444,19 @@ public partial class GameApp : Control
             Disabled = disabled,
             FocusMode = FocusModeEnum.None,
         };
-        button.AddThemeFontSizeOverride("font_size", rect.Size.Y >= 46 ? 18 : rect.Size.Y >= 36 ? 16 : 14);
+        button.AddThemeFontSizeOverride("font_size", rect.Size.Y > 70 ? 14 : 13);
         button.AddThemeColorOverride("font_color", disabled ? new Color("#757b83") : Parchment);
         button.AddThemeColorOverride("font_hover_color", Colors.White);
         button.AddThemeStyleboxOverride("normal", ButtonStyle(fill, border));
         button.AddThemeStyleboxOverride("hover", ButtonStyle(fill.Lightened(0.12f), border.Lightened(0.15f)));
         button.AddThemeStyleboxOverride("pressed", ButtonStyle(fill.Darkened(0.12f), Gold));
         button.AddThemeStyleboxOverride("disabled", ButtonStyle(new Color("#20242b"), new Color("#3c424b")));
-        _frameXmlUi?.Apply(button);
-        if (_graphics.SquareUi) ApplySquareButton(button);
         button.Pressed += action;
         AddOverlay(button);
         return button;
     }
 
-    private StyleBox ButtonStyle(Color fill, Color border) => _frameXmlUi is not null
-        ? _frameXmlUi.Button() : new StyleBoxFlat
+    private static StyleBoxFlat ButtonStyle(Color fill, Color border) => new()
     {
         BgColor = fill,
         BorderColor = border,
@@ -525,8 +478,6 @@ public partial class GameApp : Control
     {
         AddChild(control);
         _overlay.Add(control);
-        QueueItemDecoration();
-        QueueAudioButtons();
     }
 
     private void ClearOverlay()
@@ -563,17 +514,8 @@ public partial class GameApp : Control
         string? requested = ReadArgument(arguments, "--content");
         if (!string.IsNullOrWhiteSpace(requested)) return Path.GetFullPath(requested);
         string project = ProjectSettings.GlobalizePath("res://");
-        string beside = Path.GetFullPath(Path.Combine(project, "..", "content"));
-        // A device install has no repository beside it; the deploy script
-        // copies the content directory next to the packs under user://.
-        return Directory.Exists(beside) ? beside : ProjectSettings.GlobalizePath("user://content");
+        return Path.GetFullPath(Path.Combine(project, "..", "content"));
     }
-
-    private static float? ReadFloatArgument(string[] arguments, string name) =>
-        float.TryParse(ReadArgument(arguments, name), System.Globalization.NumberStyles.Float,
-            System.Globalization.CultureInfo.InvariantCulture, out float value)
-            ? value
-            : null;
 
     private static string? ReadArgument(string[] arguments, string name)
     {
@@ -592,7 +534,7 @@ public partial class GameApp : Control
     };
 
     private static GameDifficulty ParseDifficulty(string? value) =>
-        Enum.TryParse(value, true, out GameDifficulty parsed) && Enum.IsDefined(parsed)
+        Enum.TryParse(value, true, out GameDifficulty parsed) && parsed != GameDifficulty.Hell
             ? parsed
             : GameDifficulty.Normal;
 

@@ -1,0 +1,101 @@
+# Family|leader|activity|stat|percent|passive|trigger
+Human Warrior|Hold the Line|Global|DEF|12|Last Bastion|Once per battle, survive a strike below half HP to gain a 15% max HP shield.
+Human Wizard|Arcane Thesis|Dungeon|ATK|18|Static Lock|Signature empties the attack bar of each slowed target.
+Troll Magi|Blood Pact|Arena|ATK|18|Venom Pact|Deal 25% more damage to poisoned targets.
+Riverpaw Gnoll|Trail Leader|Campaign|SPD|12|Cull|Deal one third more damage to foes below half HP.
+Dire Wolf|Pack Pace|Global|SPD|8||
+Kobold Miner|Deep Delver|Dungeon|DEF|20||
+Murloc Tidecaller|High Tide|Global|ATK|10||
+Forest Bear|Winter Hide|Global|DEF|12|Cornered|Below half HP, add half DEF to each damaging strike.
+Mine Spider|Silk Snare|Tower|SPD|12||
+Orc Raider|War March|Raid|SPD|12||
+Storm Harpy|Sky Patrol|Arena|SPD|12|Disarray|Signature has an 80% chance to weaken each foe for two turns.
+Bone Guard|Bone Wall|Tower|DEF|20|Ossify|Signature adds DEF as shield per foe, capped at half max HP.
+Feral Worgen|Blood Moon|Global|SPD|8||
+Wind Spirit|Fair Winds|Sanctuary|SPD|12||
+Felhound Keeper|Fell Command|Dungeon|ATK|18||
+Dreadlord|Dark Decree|Arena|DEF|20||
+Dragon Guardian|Dragonflight|Raid|ATK|18||
+Naga Siren|Song of Depths|Global|DEF|12||
+Jungle Stalker|Ambush|Campaign|ATK|18|Second Wind|A signature kill grants 45% attack bar.
+Ogre Brute|Iron Grip|Raid|DEF|20||
+Thorn Satyr|Wild Oath|World|ATK|18|Siphon|Signature heals self by 1/12 max HP per target.
+Sunscale Raptor|Sun Chaser|World|SPD|12||
+Defias Bandit|Cutpurse|Dungeon|SPD|12||
+Scarlet Inquisitor|Judgment|Tower|ATK|18||
+Bristleback|Charge leader|Campaign|SPD|12||
+Reef Crab|Breakwater|Dungeon|DEF|20||
+Stone Basilisk|Granite skin|Tower|DEF|20||
+Carrion Kite|Scavenger|Campaign|SPD|12||
+Centaur Skirmisher|Hunting band|Arena|SPD|12||
+Marsh Crocolisk|River ambush|Dungeon|ATK|18||
+Grove Dryad|Grove keeper|Global|SPD|8||
+Timbermaw|Winter camp|Sanctuary|DEF|20||
+Lost Banshee|Lamentation|Tower|SPD|12||
+Jungle Silverback|Troop elder|World|DEF|20||
+Brine Hydra|Undertow|Dungeon|ATK|18||
+Treant|Ancient oath|Raid|DEF|20||
+Grave Ghoul|Feeding frenzy|Campaign|ATK|18||
+Quillboar Scout|Briar herd|Campaign|SPD|12||
+Highland Wyvern|Thermal lift|Raid|SPD|12||
+Harvest Reaper|Field marshal|Campaign|ATK|18||
+Clockwork Walker|Gear train|Arena|DEF|20||
+Granite Watcher|Vault door|Dungeon|DEF|20||
+Cliff Giant|Mountain pass|World|DEF|20||
+Cloud Serpent|Storm chase|Sanctuary|SPD|12||
+Reef Turtle|High water|Global|DEF|12||
+Forest Grell|Hidden paths|Tower|SPD|12||
+Stone Gargoyle|Watch from above|Dungeon|ATK|18||
+Glade Keeper|Cenarius’ favor|Global|SPD|8||
+Hive Wasp|Swarm signal|World|SPD|12||
+Hive Sentinel|Hardened brood|Raid|DEF|20||
+Sand Scarab|Shifting sands|Campaign|DEF|20||
+Swarm Gladiator|Coliseum|Arena|ATK|18||
+Hive Oracle|Whispered order|Tower|SPD|12||
+Winged Battleguard|Royal guard|Raid|DEF|20||
+Dune Scorpid|Sand hunter|Campaign|ATK|18||
+Plains Kodo|Herd instinct|Global|DEF|12||
+Thunder Lizard|Thunderhead|World|ATK|18||
+Spineback|Thick plates|Arena|DEF|20||
+Alchemist Slime|Potent mixture|Dungeon|ATK|18||
+Hive Grub|Brood call|Sanctuary|ATK|18||
+Tunnel Worm|Excavator|Tower|DEF|20||
+Deep Snapper|Anchor line|Dungeon|DEF|20||
+Grove Hippogryph|First flight|Raid|SPD|12||
+Cave Bat|Night flight|Tower|SPD|12||
+Cinder Imp|Kindle|Sanctuary|ATK|18||
+Briar Champion|Razorfen line|Arena|ATK|18||
+Veil Dancer|Forbidden court|Arena|SPD|12||
+Plague Hound|Hunt by scent|Campaign|ATK|18||
+Wandering Shade|Second sight|Tower|SPD|12||
+Restless Spirit|Guiding lights|Sanctuary|SPD|12||
+Stitched Horror|Stitched hide|Tower|DEF|20||
+Crypt Weaver|Catacombs|Dungeon|SPD|12||
+Plague Walker|Pestilence|Campaign|ATK|18||
+Risen Watchman|Grave shift|Campaign|DEF|20||
+Hatchling|Nest warmth|Campaign|ATK|18||
+Peak Drake|Brood flight|Raid|ATK|18||
+Scale Warden|Dragon wall|Raid|DEF|20||
+Flame Channeler|Dragon fire|Sanctuary|ATK|18||
+Tempest|Storm overpass|Arena|SPD|12||
+Earth Warden|Rooted stance|Dungeon|DEF|20||
+Sapling|New growth|Campaign|DEF|20||
+Ancient Protector|Old growth|Global|DEF|12||
+Thorn Lasher|Overgrowth|Sanctuary|SPD|12||
+Bog Giant|Marsh patrol|World|DEF|20||
+Plainstrider|Trailblazer|Campaign|SPD|12||
+Moon Owl|Moon watch|Tower|SPD|12||
+Frostsaber|Winter hunt|Dungeon|SPD|12||
+Laughing Hyena|Pack tactics|Campaign|ATK|18||
+Jungle Tiger|Lord of beasts|World|ATK|18||
+Sea Serpent|Deep current|Raid|SPD|12||
+Reef Myrmidon|Tide guard|Arena|DEF|20||
+Flamewalker|Living magma|Raid|ATK|18||
+Alpine Wendigo|Glacier|World|DEF|20||
+Cave Trogg|Delver|Dungeon|DEF|20||
+Berserker|War drums|Arena|ATK|18||
+Corsair|Black sails|Dungeon|ATK|18||
+Sun Priest|Sunwell|Sanctuary|DEF|20||
+Farstrider|Far sight|Tower|ATK|18||
+Spellbinder|Arcane insight|Global|ATK|10||
+Spellbreaker|Ward captains|Arena|DEF|20||

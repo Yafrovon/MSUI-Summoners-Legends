@@ -1,0 +1,41 @@
+# Name|map|native family|set|six encounters and boss
+Elwynn Forest|elwynn|3|Fortitude|Northshire Vineyards;Echo Ridge Mine;Goldshire Outskirts;Fargodeep Mine;Crystal Lake;Brackwell Patch;Hogger
+Durotar|durotar|21|Precision|Valley of Trials;Sarkoth Ridge;Sen'jin;Echo Isles;Razor Hill;Skull Rock;Gazz'uz
+Dun Morogh|dunmorogh|7|Bulwark|Coldridge;Iceflow Lake;Frostmane Hold;Kharanos;Amberstill;Gol'Bolar;Vagash
+Teldrassil|teldrassil|8|Insight|Shadowglen;Dolanaar;Starbreeze;Ban'ethil;Oracle Glade;Gnarlpine Hold;Ursal
+Mulgore|mulgore|4|Resolve|Red Cloud Mesa;Brambleblade;Bloodhoof;Stonebull;Thunderhorn;Venture Mine;Arra'chea
+Tirisfal Glades|tirisfal|11|Haste|Deathknell;Solliden;Brill;Agamand Mills;Garren's Haunt;Balnir Farm;Captain Perrine
+Westfall|westfall|22|Wrath|Furlbrow Farm;Jangolode;Saldean Farm;Sentinel Hill;Longshore;Moonbrook;Old Murk-Eye
+Darkshore|darkshore|6|Ruin|Auberdine;Bashal'Aran;Ameth'Aran;Cliffspring;Grove of the Ancients;Blackwood;Shadowclaw
+Loch Modan|lochmodan|19|Bloodthirst|Thelsamar;Stonesplinter;Silver Stream;Ironband;Farstrider Lodge;Stonewrought Dam;Chok'sul
+Silverpine Forest|silverpine|12|Retribution|The Sepulcher;Fenris Isle;Deep Elem;Ambermill;Pyrewood;Greymane Wall;Son of Arugal
+The Barrens|barrens|21|Frenzy|Far Watch;Crossroads;Forgotten Pools;Ratchet;Wailing Oasis;Camp Taurajo;Echeyakee
+Redridge Mountains|redridge|9|Sanctuary|Three Corners;Lakeshire;Alther's Mill;Lake Everstill;Galardell;Stonewatch;Tharil'zun
+Stonetalon Mountains|stonetalonmountains|10|Aegis|Webwinder;Windshear;Sun Rock Retreat;Boulderslide;Charred Vale;Stonetalon Peak;Gerenzo
+Duskwood|duskwood|11|Dominion|Darkshire;Tranquil Gardens;Yorgen Farm;Twilight Grove;Raven Hill;Rotting Orchard;Stitches
+Ashenvale|ashenvale|20|Fortitude|Maestra's Post;Astranaar;Iris Lake;Raynewood;Splintertree;Demon Fall;Sharptalon
+Wetlands|wetlands|6|Precision|Menethil;Bluegill Marsh;Whelgar;Greenwarden;Dun Modr;Grim Batol;Sarltooth
+Hillsbrad Foothills|hilsbrad|4|Bulwark|Southshore;Fields;Tarren Mill;Darrow Hill;Durnholde;Purgation Isle;Yowler
+Thousand Needles|thousandneedles|10|Insight|Great Lift;Darkcloud;Freewind;Highperch;Mirage Raceway;Shimmering Flats;Arikara
+Alterac Mountains|alterac|19|Resolve|Chillwind Point;Gallows' Corner;Crushridge;Dalaran Crater;Strahnbrad;Ruins of Alterac;Mug'thol
+Arathi Highlands|arathi|21|Haste|Refuge Pointe;Northfold;Circle of Stone;Hammerfall;Boulderfist;Stromgarde;Fozruk
+Desolace|desolace|20|Wrath|Nijel's Point;Kodo Graveyard;Kolkar Village;Magram;Shadowprey;Mannoroc;Khan Dez'hepah
+Stranglethorn Vale|stranglethorn|18|Ruin|Rebel Camp;Nesingwary;Kurzen;Grom'gol;Gurubashi Arena;Booty Bay;King Bangalash
+Dustwallow Marsh|dustwallow|8|Bloodthirst|Shady Rest;Brackenwall;Theramore;Wyrmbog;Lost Point;Alcaz;Overlord Mok'Morokk
+Badlands|badlands|19|Retribution|Kargath;Dustbelch;Agmond's End;Hammertoe;Camp Cagg;Lethlor Ravine;Zaricotl
+Swamp of Sorrows|swampofsorrows|6|Frenzy|Misty Valley;Harborage;Stonard;Fallow Sanctuary;Pool of Tears;Misty Reed;Somnus
+Feralas|feralas|7|Sanctuary|Feathermoon;Isle of Dread;High Wilderness;Camp Mojache;Twin Colossals;Dream Bough;Shalzaru
+Tanaris|tanaris|5|Aegis|Gadgetzan;Waterspring;Steamwheedle;Lost Rigger;Gaping Chasm;Dunemaul;Caliph Scorpidsting
+The Hinterlands|hinterlands|21|Dominion|Aerie Peak;Quel'Danil;Shadra'Alor;Revantusk;Skulk Rock;Jintha'Alor;Shadra
+Searing Gorge|searinggorge|19|Fortitude|Thorium Point;Dustfire;Grimesilt;Cauldron;Slag Pit;Blackrock Pass;Overseer Maltorius
+Azshara|aszhara|20|Precision|Talrendis;Haldarr;Eldarath;Ravencrest;Valormok;Bay of Storms;Azuregos
+Blasted Lands|blastedlands|9|Bulwark|Nethergarde;Dreadmaul;Garrison;Tainted Scar;Altar of Storms;Dark Portal;Teremus
+Un'Goro Crater|ungorocrater|21|Insight|Marshal's Refuge;Fungal Rock;Marshlands;Terror Run;Slithering Scar;Fire Plume;King Mosh
+Felwood|felwood|20|Resolve|Emerald Sanctuary;Jadefire;Jaedenar;Bloodvenom;Irontree;Felpaw;Xavathras
+Burning Steppes|burningsteppes|9|Haste|Morgan's Vigil;Dreadmaul Rock;Terror Wing;Blackrock Stronghold;Flame Crest;Thaurissan;Volchan
+Western Plaguelands|westernplaguelands|11|Wrath|Chillwind;Felstone;Dalson's Tears;Writhing Haunt;Gahrron's Withering;Andorhal;Araj
+Deadwind Pass|deadwindpass|12|Ruin|Ariden's Camp;Deadman's Crossing;Sleeping Gorge;Vice;Deadwind Ravine;Karazhan Crypt;Ogre Mage
+Moonglade|moonglade|7|Bloodthirst|Timbermaw;Lake Elune'ara;Nighthaven;Shrine of Remulos;Stormrage Barrow;Lunar Shore;Omen
+Winterspring|winterspring|7|Retribution|Frostfire;Everlook;Ice Thistle;Frostsaber Rock;Mazthoril;Darkwhisper;Ursius
+Silithus|silithus|8|Frenzy|Cenarion Hold;Twilight Base;Hive'Ashi;Hive'Zora;Hive'Regal;Scarab Wall;Emissary Roman'khan
+Eastern Plaguelands|easternplaguelands|11|Sanctuary|Darrowshire;Corin's Crossing;Light's Hope;Northdale;Tyr's Hand;Plaguewood;Baron Rivendare

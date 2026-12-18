@@ -59,7 +59,7 @@ public enum GameDifficulty
 {
     Normal,
     Hard,
-    Heroic,
+    Hell,
 }
 
 public enum ItemQuality
@@ -105,129 +105,6 @@ public enum StageKind
     Boss,
 }
 
-/// <summary>How a skill or a weapon's auto-attack reaches its target on the world stage.</summary>
-public enum SkillDelivery
-{
-    Melee,
-    Ranged,
-    Spell,
-}
-
-public enum SkillTargetScope
-{
-    SingleEnemy,
-    AllEnemies,
-    RandomEnemy,
-    Self,
-    SingleAlly,
-    AllAllies,
-    RandomAlly,
-}
-
-public enum DamageStat
-{
-    Attack,
-    MaxHealth,
-    Defense,
-    Speed,
-}
-
-public enum EffectApplyTo
-{
-    Target,
-    Self,
-    CasterTeam,
-    EnemyTeam,
-}
-
-public enum EffectPolarity
-{
-    Beneficial,
-    Harmful,
-}
-
-public enum EffectMagnitudeUnit
-{
-    None,
-    Percent,
-    Count,
-    Flat,
-}
-
-/// <summary>The Summoners War effect vocabulary the rules engine switches on. Closed by design.</summary>
-public enum EffectBehavior
-{
-    AttackUp,
-    AttackDown,
-    DefenseUp,
-    DefenseDown,
-    SpeedUp,
-    SpeedDown,
-    CritRateUp,
-    CritRateDown,
-    CritDamageUp,
-    GlancingRateUp,
-    Immunity,
-    Endure,
-    Invincibility,
-    Shield,
-    ReflectDamage,
-    Counterattack,
-    RecoveryOverTime,
-    ContinuousDamage,
-    DelayedBomb,
-    HealBlock,
-    Brand,
-    Oblivion,
-    Seal,
-    Silence,
-    Provoke,
-    Stun,
-    Freeze,
-    Sleep,
-    AttackBarIncrease,
-    AttackBarDecrease,
-    AttackBarAbsorb,
-    StripBeneficial,
-    StealBeneficial,
-    Cleanse,
-    Revive,
-    Heal,
-}
-
-/// <summary>The stats a leader skill may raise for the team it leads.</summary>
-public enum LeaderSkillStat
-{
-    Attack,
-    MaxHealth,
-    Defense,
-    Speed,
-    CritRate,
-    Hit,
-    Resistance,
-}
-
-/// <summary>Who a leader skill's bonus reaches: the whole team, or only the leader's own element.</summary>
-public enum LeaderSkillCondition
-{
-    AllAllies,
-    SameElement,
-}
-
-public enum FamilyArchetype
-{
-    Attack,
-    Defense,
-    Hp,
-    Support,
-}
-
-public enum FamilySourceKind
-{
-    Creature,
-    PlayerClass,
-}
-
 /// <summary>
 /// Rendering chooses one of these from the wearer. Items deliberately do not own an element.
 /// </summary>
@@ -261,12 +138,7 @@ public sealed record ItemDefinition
     public required string DisplayName { get; init; }
     public GearSlot Slot { get; init; }
     public bool OccupiesBothHands { get; init; }
-    public SkillDelivery? Delivery { get; init; }
-    public int? SourceItemEntry { get; init; }
-    public string? Source { get; init; }
     public ItemVisualMetadata? Visual { get; init; }
-    public string? GearSetId { get; init; }
-    public EquipmentAcquisition? Acquisition { get; init; }
 }
 
 /// <summary>
@@ -275,7 +147,6 @@ public sealed record ItemDefinition
 /// </summary>
 public sealed record ItemVisualMetadata
 {
-    public int? InventoryType { get; init; }
     public int? DisplayId { get; init; }
     public string? SourceEra { get; init; }
     public string? ArmorClass { get; init; }

@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Skill icon assignments</title>
+<style>*{box-sizing:border-box}body{background:#081524;color:#e6f3fc;font:14px system-ui;margin:28px}h1{font:30px Georgia;color:#ffe4aa}p{color:#b5c6d5}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:10px}article{background:#162b3e;border:1px solid #29455e;border-radius:9px;text-align:center;padding:9px 4px}strong{color:#f5d495;font-size:16px}section{display:flex;justify-content:space-around}figure{margin:10px 0 0;width:33%;font-size:13px}img{border-radius:7px;border:1px solid #877353}a{color:#81d7d4}</style>
+<style>main{grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr))}figure{width:20%}section{gap:5px;justify-content:flex-start}figcaption{overflow-wrap:anywhere}</style>
+<h1>Spellbook &nbsp; / &nbsp; Skill icons</h1><p>Basic attack, second skill, signature, leader and optional passive in each row. The five schools share a family’s artwork. <a href="index.html">Browse the full catalog</a> · <a href="compare.html">Compare signatures</a></p><main></main>
+<style>
+button{background:#203f56;border:1px solid #42607e;color:#aef0e9;border-radius:7px;font:inherit;padding:7px 9px;cursor:pointer}
+button:hover,button:focus-visible{background:#2b536d;color:white}
+figure button{padding:0 0 4px;width:58px;margin:auto;font-size:12px;display:block;border-color:#67bbb9}
+figure button img{display:block;margin:1px auto 3px}
+dialog{background:#102133;border:1px solid #5c819e;padding:15px;color:#e6f3fc;border-radius:12px;width:min(95vw,1010px)}
+dialog::backdrop{background:#040a14dc}
+video{width:100%;display:block;max-height:70vh;background:#000;margin:13px 0}
+header,nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between}
+nav span{margin-left:auto;color:#b5c6d5}figcaption{margin-top:5px}
+</style>
+<dialog id="viewer">
+<header><strong id="cast"></strong><button id="close">Close</button></header>
+<video id="movie" preload="metadata" playsinline src="../review/kept/Spell-Workshop-v4.mp4"></video>
+<nav><button id="previous">‹ Previous</button><button id="advance">Next ›</button><button id="replay">Replay</button>
+<button id="speed">1× speed</button><button id="audio">Mute</button><span id="counter"></span></nav>
+</dialog>
+<script src="catalog.js"></script><script src="usage.js"></script><script>
+// Fixed chapter order in the v3 movie, 128 frames per cast at 60 fps.
+const chapters=/*CHAPTERS*/[];
+const viewer=document.querySelector('#viewer'),video=document.querySelector('#movie'),$=id=>document.getElementById(id);
+let selected=0,frame=0;
+function play(n){
+ selected=(n+chapters.length)%chapters.length;
+ if(!viewer.open)viewer.showModal();
+ $('cast').textContent=chapters[selected];$('counter').textContent=(selected+1)+' / '+chapters.length;
+ cancelAnimationFrame(frame);
+ const start=128*selected/60,end=start+127/60;
+ video.currentTime=start;
+ video.play().catch(e=>{if(e.name!=='AbortError')$('counter').textContent=e.message});
+ function update(){
+   if(!video.seeking && video.currentTime>=end){video.currentTime=start;if(video.paused)video.play()}
+   frame=requestAnimationFrame(update)
+ }
+ frame=requestAnimationFrame(update)
+}
+$('close').onclick=()=>viewer.close();
+viewer.onclose=()=>{video.pause();cancelAnimationFrame(frame)};
+$('speed').onclick=()=>{video.playbackRate=video.playbackRate===1?.5:1;$('speed').textContent=video.playbackRate===1?'1× speed':'½ speed'};
+$('audio').onclick=()=>{video.muted=!video.muted;$('audio').textContent=video.muted?'Unmute':'Mute'};
+$('replay').onclick=()=>play(selected);$('previous').onclick=()=>play(selected-1);$('advance').onclick=()=>play(selected+1);
+const addChapters=[];
+let cards={};for(let [key,[label]] of Object.entries(USAGE)){
+let [name,...rest]=label.split(" • "),skill=rest.join(" • "),r=ICONS.find(x=>x.key===key);
+if(!cards[name]){let a=document.createElement("article");let n=document.createElement("strong");n.textContent=name;a.append(n);cards[name]=document.createElement("section");a.append(cards[name]);document.querySelector('main').append(a)}
+let f=document.createElement("figure");let i=new Image(54,54);i.src="art/"+r.file;i.title=r.name+" / "+r.tags.join(", ");let text=document.createElement("figcaption");text.textContent=skill;f.append(i,text);cards[name].append(f);
+let n=chapters.indexOf(skill);
+if(n>=0&&(skill!=='Sunder'||name==='Human Warrior')&&(skill!=='Nova'||name==='Human Wizard')){
+ addChapters.push(()=>{let b=document.createElement('button');b.ariaLabel='Watch '+skill;b.onclick=()=>play(n);i.replaceWith(b);b.append(i,'▶ Cast')})
+}}
+function enable(){for(const add of addChapters.splice(0))add()}
+if(video.readyState>=1)enable();else video.onloadedmetadata=enable;
+</script>

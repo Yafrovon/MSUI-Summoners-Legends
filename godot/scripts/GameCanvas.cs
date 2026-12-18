@@ -16,35 +16,7 @@ public partial class GameCanvas : Control
     ];
 
     public event Action<Vector2>? HubClick;
-
-    private GameView _view = GameView.Start;
-    private bool _worldActive;
-
-    public GameView View
-    {
-        get => _view;
-        set { _view = value; RefreshMouseFilter(); }
-    }
-
-    /// <summary>
-    /// True when a 3D world is rendering behind this canvas. Hub and battle
-    /// then paint nothing and let pointer input fall through to the world.
-    /// </summary>
-    public bool WorldActive
-    {
-        get => _worldActive;
-        set { _worldActive = value; RefreshMouseFilter(); }
-    }
-
-    private bool WorldShowing => WorldActive && View is GameView.Hub or GameView.Battle or GameView.Gear;
-
-    /// <summary>
-    /// Falling through takes Ignore, not Pass: a Pass control is still picked as
-    /// the mouse focus, and the viewport marks the event handled either way, so
-    /// _UnhandledInput in the 3D world would never see it.
-    /// </summary>
-    private void RefreshMouseFilter() =>
-        MouseFilter = WorldShowing ? MouseFilterEnum.Ignore : MouseFilterEnum.Pass;
+    public GameView View { get; set; } = GameView.Start;
     public int SelectedSummon { get; set; }
     public int StageNumber { get; set; } = 1;
     public GameDifficulty Difficulty { get; set; } = GameDifficulty.Normal;
@@ -66,7 +38,6 @@ public partial class GameCanvas : Control
 
     public override void _GuiInput(InputEvent @event)
     {
-        if (WorldShowing) return;
         if (@event is not InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left } mouse) return;
         HubClick?.Invoke(mouse.Position);
         AcceptEvent();
@@ -90,10 +61,9 @@ public partial class GameCanvas : Control
 
     public override void _Draw()
     {
-        if (WorldShowing) return;
         switch (View)
         {
-            case GameView.Start: DrawRect(new Rect2(Vector2.Zero, Size), new Color("#09070a")); break;
+            case GameView.Start: DrawStartLandscape(); break;
             case GameView.Hub: DrawHub(); break;
             case GameView.Campaign: DrawCampaignMap(); break;
             case GameView.Battle: DrawBattlefield(); break;

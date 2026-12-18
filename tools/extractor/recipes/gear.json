@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "cloth-shoulder-01",
+      "displayName": "Runewoven Pauldrons",
+      "slot": "shoulder",
+      "occupiesBothHands": false,
+      "visual": {
+        "displayId": 30586,
+        "sourceEra": "vanilla",
+        "armorClass": "Cloth",
+        "weaponClass": null,
+        "setId": null
+      }
+    },
+    {
+      "id": "elwynn-main-hand-01",
+      "displayName": "Defias Rapier",
+      "slot": "mainHand",
+      "occupiesBothHands": false,
+      "visual": {
+        "displayId": 20114,
+        "sourceEra": "vanilla",
+        "armorClass": null,
+        "weaponClass": "Sword1H",
+        "setId": null
+      }
+    },
+    {
+      "id": "elwynn-off-hand-01",
+      "displayName": "Militia Buckler",
+      "slot": "offHand",
+      "occupiesBothHands": false,
+      "visual": {
+        "displayId": 2632,
+        "sourceEra": "vanilla",
+        "armorClass": "Shield",
+        "weaponClass": null,
+        "setId": null
+      }
+    },
+    {
+      "id": "plate-shoulder-01",
+      "displayName": "Warplate Pauldrons",
+      "slot": "shoulder",
+      "occupiesBothHands": false,
+      "visual": {
+        "displayId": 31024,
+        "sourceEra": "vanilla",
+        "armorClass": "Plate",
+        "weaponClass": null,
+        "setId": null
+      }
+    },
+    {
+      "visual": {
+        "displayId": 31309,
+        "setId": null,
+        "armorClass": null,
+        "weaponClass": "Sword1H",
+        "sourceEra": "vanilla",
+        "inventoryType": 13
+      },
+      "occupiesBothHands": false,
+      "id": "db-18832-0",
+      "displayName": "Brutality Blade",
+      "slot": "mainHand"
+    },
+    {
+      "visual": {
+        "displayId": 31960,
+        "setId": null,
+        "armorClass": null,
+        "weaponClass": "Staff",
+        "sourceEra": "vanilla",
+        "inventoryType": 17
+      },
+      "occupiesBothHands": true,
+      "id": "db-19356-0",
+      "displayName": "Staff of the Shadow Flame",
+      "slot": "mainHand"
+    },
+    {
+      "visual": {
+        "displayId": 32000,
+        "setId": null,
+        "armorClass": null,
+        "weaponClass": "Sword2H",
+        "sourceEra": "vanilla",
+        "inventoryType": 17
+      },
+      "occupiesBothHands": true,
+      "id": "db-19364-0",
+      "displayName": "Ashkandi, Greatsword of the Brotherhood",
+      "slot": "mainHand"
+    }
+  ]
+}

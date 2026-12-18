@@ -17,11 +17,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\WowFormats\WowFormats.csproj" />
-    <ProjectReference Include="..\Game.Core\Game.Core.csproj" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <InternalsVisibleTo Include="PackBuilder.Tests" />
   </ItemGroup>
 
   <ItemGroup>

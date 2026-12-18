@@ -1,0 +1,17 @@
+# Signature effects for the additional families
+Tempo|Advance each ally's attack bar by 10%.
+Grace|Grant all allies regeneration for two turns.
+Shelter|Add a shield worth 8% of the caster's max HP to each ally.
+Stagger|Drain 20% of each target's attack bar.
+Rupture|60% chance to break defense for two turns.
+Mire|60% chance to slow for two turns.
+Blunt|60% chance to weaken attack for two turns.
+Blight|60% chance to block healing for two turns.
+Venom|60% chance to poison for two turns.
+Seal|60% chance to silence for two turns.
+Knock|35% chance to stun for one turn.
+Rush|Advance the caster's attack bar by 20%.
+Siphon|Restore 12% of the caster's max HP.
+Armor|Raise the caster's defense for two turns.
+Shell|Gain a shield worth 12% of the caster's max HP.
+Frenzy|Raise the caster's critical rate for two turns.

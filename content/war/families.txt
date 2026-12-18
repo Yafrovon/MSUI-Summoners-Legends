@@ -1,0 +1,101 @@
+# Family|base awakened trophy|natural stars|role|basic|second|signature
+Human Warrior|10151 10291 10324|3|Guard|Sunder|Rally|Worldsplitter
+Human Wizard|10129 10211 10232|4|Mage|Spark|Nova|Stormfront
+Troll Magi|10171 10357 10434|4|Hex|Hex|Blight|Eclipse
+Riverpaw Gnoll|10642 10789 10791|2|Hunter|Rend|Pounce|Pack hunt
+Dire Wolf|10209 11412 11414|2|Hunter|Fang|Howl|Moon rush
+Kobold Miner|10911 10912 139|1|Guard|Sunder|Dig|Cave in
+Murloc Tidecaller|1079 1773 1005|2|Healer|Spark|Mend|Rain song
+Forest Bear|1006 1007 1082|3|Guard|Rend|Guard|Earthquake
+Mine Spider|1087 1088 1157|1|Hex|Hex|Web|Venom rain
+Orc Raider|6033 10038 10186|3|Hunter|Fang|Rally|Blade storm
+Storm Harpy|10282 10869 10870|3|Mage|Spark|Gust|Midnight fan
+Bone Guard|1019 11078 11369|2|Guard|Sunder|Guard|Last stand
+Feral Worgen|1098 11179 11181|3|Hunter|Rend|Howl|Wild hunt
+Wind Spirit|10315 1068 1070|4|Healer|Spark|Mend|Vesper choir
+Felhound Keeper|14255 5047 5048|4|Hex|Hex|Blight|Doom
+Dreadlord|10543 10691 10543|5|Hex|Hex|Web|Nightfall
+Dragon Guardian|10007 11460 11380|5|Mage|Spark|Nova|Starfall
+Naga Siren|11259 11260 11261|4|Healer|Spark|Mend|Tide of life
+Jungle Stalker|1043 1055 1056|3|Hunter|Fang|Pounce|Moonstring
+Ogre Brute|1045 1051 10169|3|Guard|Sunder|Dig|Avalanche
+Thorn Satyr|10032 10035 1013|3|Hex|Hex|Blight|Soul harvest
+Sunscale Raptor|11315 11316 11317|2|Hunter|Fang|Gust|Stampede
+Defias Bandit|5035 2357 2342|2|Hunter|Rend|Pounce|Crosscut
+Scarlet Inquisitor|2471 2338 2361|3|Hex|Hex|Nova|Purging flame
+Bristleback|193 3026 8869|2|Hunter|Rend|Pounce|Tusk charge
+Reef Crab|342 981 1307|2|Guard|Rend|Guard|Tidal clamp
+Stone Basilisk|141 4906 11713|3|Hex|Hex|Web|Petrifying gaze
+Carrion Kite|388 490 507|2|Hunter|Fang|Gust|Carrion dive
+Centaur Skirmisher|172 9419 9435|3|Hunter|Fang|Rally|Outrider volley
+Marsh Crocolisk|807 925 2850|2|Hunter|Fang|Pounce|Death roll
+Grove Dryad|876 2722 11714|4|Healer|Spark|Mend|Spring garden
+Timbermaw|897 2000 6798|3|Guard|Rend|Guard|Totem stomp
+Lost Banshee|915 10690 10698|4|Hex|Hex|Nova|Mourning cry
+Jungle Silverback|838 3186 8841|3|Guard|Sunder|Dig|Drumbeat
+Brine Hydra|1092 4872 10897|4|Mage|Spark|Nova|Three currents
+Treant|1988 2078 10621|3|Guard|Sunder|Guard|Root wall
+Grave Ghoul|137 519 569|2|Hunter|Rend|Howl|Grave feast
+Quillboar Scout|1218 6078 6124|2|Hunter|Rend|Pounce|Quill ambush
+Highland Wyvern|295 11011 11012|3|Hunter|Fang|Gust|Stinger dive
+Harvest Reaper|367 378 548|3|Hunter|Rend|Pounce|Reaping blades
+Clockwork Walker|5926 6891 6915|4|Guard|Sunder|Dig|Siege pattern
+Granite Watcher|473 2695 8395|3|Guard|Sunder|Dig|Rampart
+Cliff Giant|1918 8269 12309|4|Guard|Sunder|Guard|Rockslide
+Cloud Serpent|1336 2702 3006|3|Mage|Spark|Gust|Forked current
+Reef Turtle|1244 4829 5126|2|Guard|Rend|Guard|Safe harbor
+Forest Grell|568 2452 7554|2|Hex|Hex|Web|Tangle trap
+Stone Gargoyle|7533 7534 7854|3|Hunter|Fang|Howl|Midnight swoop
+Glade Keeper|150 2725 12350|5|Healer|Spark|Mend|Emerald dream
+Hive Wasp|92 11088 15335|2|Hunter|Fang|Pounce|Hive frenzy
+Hive Sentinel|3195 11084 11099|4|Guard|Rend|Guard|Chitin vault
+Sand Scarab|7470 11093 15464|2|Guard|Sunder|Dig|Burrow
+Swarm Gladiator|15340 15376 15738|4|Hunter|Fang|Rally|Glass crescent
+Hive Oracle|15345 15360 15740|5|Hex|Hex|Blight|Hundred eyes
+Winged Battleguard|15354 15465 15583|4|Guard|Sunder|Rally|Amber blades
+Dune Scorpid|2414 2729 10983|2|Hex|Hex|Blight|Scorpion venom
+Plains Kodo|1230 1232 10914|3|Guard|Sunder|Dig|Prairie thunder
+Thunder Lizard|1532 2179 5289|4|Mage|Spark|Gust|Walking storm
+Spineback|8509 8510 13209|3|Guard|Sunder|Dig|Spinal ridge
+Alchemist Slime|358 470 681|2|Hex|Hex|Blight|Vitriol
+Hive Grub|7571 7898 12346|1|Hex|Hex|Blight|Hatch
+Tunnel Worm|7549 12335 15386|2|Guard|Sunder|Dig|Deep breach
+Deep Snapper|1246 1818 11371|3|Guard|Sunder|Guard|Twin claws
+Grove Hippogryph|3210 6756 10891|4|Healer|Spark|Mend|Spirit feathers
+Cave Bat|1954 4735 7894|2|Hunter|Fang|Gust|Sonar
+Cinder Imp|4449 7552 10815|2|Mage|Spark|Nova|Kindling
+Briar Champion|4644 6104 11383|3|Guard|Sunder|Rally|Razor axe
+Veil Dancer|159 2737 10925|4|Hex|Hex|Web|Enthrall
+Plague Hound|3916 8180 15964|2|Hunter|Fang|Howl|Rabid bite
+Wandering Shade|4629 4870 10553|3|Hex|Hex|Web|Shadow prison
+Restless Spirit|146 10701 10771|3|Healer|Spark|Mend|Homeward lights
+Stitched Horror|1061 10006 15961|4|Guard|Sunder|Dig|Meat hook
+Crypt Weaver|3004 6841 7845|3|Hex|Hex|Web|Cocoon
+Plague Walker|1200 1201 1202|1|Hex|Hex|Blight|Last breath
+Risen Watchman|7550 9784 9789|1|Guard|Sunder|Guard|Bone splinters
+Hatchling|387 621 14720|2|Mage|Spark|Nova|Hatching fire
+Peak Drake|6369 6373 9806|4|Mage|Spark|Nova|Sky fire
+Scale Warden|6760 8310 10116|4|Guard|Sunder|Rally|Brood bulwark
+Flame Channeler|6761 7863 8249|3|Mage|Spark|Nova|Cinder wheel
+Tempest|5327 5490 8714|4|Mage|Spark|Gust|Updraft
+Earth Warden|171 8550 11712|3|Guard|Sunder|Dig|Bedrock
+Sapling|5927 12236 12238|2|Healer|Spark|Mend|Green shoots
+Ancient Protector|2429 12929 13489|5|Guard|Rend|Guard|Forest fortress
+Thorn Lasher|8172 12348 13172|2|Hex|Hex|Blight|Briar bloom
+Bog Giant|168 1084 3386|3|Guard|Rend|Guard|Quagmire
+Plainstrider|38 1220 1961|1|Hunter|Fang|Gust|Fleet kick
+Moon Owl|4615 6212 6299|3|Healer|Spark|Mend|Wingbeat
+Frostsaber|9954 9956 10054|4|Hunter|Fang|Pounce|Winter pounce
+Laughing Hyena|1534 2710 2726|2|Hunter|Rend|Howl|Pack cackle
+Jungle Tiger|320 748 11448|3|Hunter|Fang|Howl|Tiger rush
+Sea Serpent|4305 4317 15182|3|Mage|Spark|Gust|Riptide
+Reef Myrmidon|4036 4763 4922|3|Guard|Sunder|Rally|Trident surge
+Flamewalker|8329 13030 13032|4|Hex|Hex|Nova|Lava spouts
+Alpine Wendigo|929 3206 3208|3|Guard|Rend|Guard|Snow squall
+Cave Trogg|160 976 11609|2|Guard|Sunder|Dig|Cavern roar
+Berserker|7709 8390 14832|4|Hunter|Fang|Rally|Berserk
+Corsair|797 1279 4429|3|Hunter|Rend|Pounce|Broadside
+Sun Priest|7922 10199 11164|4|Healer|Spark|Mend|Sanctuary
+Farstrider|4244 6630 10379|3|Hunter|Fang|Rally|Star volley
+Spellbinder|2240 11069 11163|4|Mage|Spark|Nova|Mirror cage
+Spellbreaker|4245 9752 14394|4|Guard|Sunder|Rally|Spell reflection

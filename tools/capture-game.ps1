@@ -1,9 +1,8 @@
 param(
-    [ValidateSet("start", "hub", "campaign", "battle", "gear")][string]$Screen = "start",
-    [ValidateRange(1, 18)][int]$Stage = 1,
+    [ValidateSet("start", "hub", "campaign", "atlas", "journal", "preview", "battle", "gear", "glyphs", "roster", "summon", "modes", "chronicle")][string]$Screen = "start",
+    [ValidateRange(1, 7)][int]$Stage = 1,
     [ValidateSet("Normal", "Hard", "Heroic")][string]$Difficulty = "Normal",
     [string]$Output = "_work\screenshots\game-start.png",
-    [string]$ContentPath,
     [switch]$Headless
 )
 
@@ -27,7 +26,7 @@ if ($Headless) {
     # no readable texture. Keep hardware rendering but place its deterministic
     # capture window well off-screen instead.
     Write-Host "Using off-screen render-window capture (Godot headless has no readable viewport)."
-    $arguments += @("--position", "-32000,-32000")
+    $arguments += @("--position", "-32000,-32000","--audio-driver","Dummy")
 }
 $arguments += @(
     "--path", $script:GodotProject,
@@ -35,10 +34,6 @@ $arguments += @(
     "--", "--screen", $Screen, "--stage", $Stage, "--difficulty", $Difficulty,
     "--capture-game", $capture
 )
-if ($ContentPath) {
-    $content = (Resolve-Path -LiteralPath $ContentPath -ErrorAction Stop).Path
-    $arguments += @("--content", $content)
-}
 
 $godot = Resolve-GodotConsole
 Use-WorkspaceGodotUserDirectory

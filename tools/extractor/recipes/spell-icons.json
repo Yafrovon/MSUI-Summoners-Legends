@@ -1,0 +1,313 @@
+{
+  "schemaVersion": 1,
+  "icons": [
+    {
+      "spellId": 17,
+      "sourcePath": "Interface\\Icons\\Spell_Holy_PowerWordShield.blp"
+    },
+    {
+      "spellId": 53,
+      "sourcePath": "Interface\\Icons\\Ability_BackStab.blp"
+    },
+    {
+      "spellId": 75,
+      "sourcePath": "Interface\\Icons\\Ability_Marksmanship.blp"
+    },
+    {
+      "spellId": 78,
+      "sourcePath": "Interface\\Icons\\Ability_Rogue_Ambush.blp"
+    },
+    {
+      "spellId": 99,
+      "sourcePath": "Interface\\Icons\\Ability_Druid_DemoralizingRoar.blp"
+    },
+    {
+      "spellId": 116,
+      "sourcePath": "Interface\\Icons\\Spell_Frost_FrostBolt02.blp"
+    },
+    {
+      "spellId": 122,
+      "sourcePath": "Interface\\Icons\\Spell_Frost_FrostNova.blp"
+    },
+    {
+      "spellId": 133,
+      "sourcePath": "Interface\\Icons\\Spell_Fire_FlameBolt.blp"
+    },
+    {
+      "spellId": 172,
+      "sourcePath": "Interface\\Icons\\Spell_Shadow_AbominationExplosion.blp"
+    },
+    {
+      "spellId": 403,
+      "sourcePath": "Interface\\Icons\\Spell_Nature_Lightning.blp"
+    },
+    {
+      "spellId": 408,
+      "sourcePath": "Interface\\Icons\\Ability_Rogue_KidneyShot.blp"
+    },
+    {
+      "spellId": 527,
+      "sourcePath": "Interface\\Icons\\Spell_Holy_DispelMagic.blp"
+    },
+    {
+      "spellId": 585,
+      "sourcePath": "Interface\\Icons\\Spell_Holy_HolySmite.blp"
+    },
+    {
+      "spellId": 596,
+      "sourcePath": "Interface\\Icons\\Spell_Holy_PrayerOfHealing02.blp"
+    },
+    {
+      "spellId": 635,
+      "sourcePath": "Interface\\Icons\\Spell_Holy_HolyBolt.blp"
+    },
+    {
+      "spellId": 686,
+      "sourcePath": "Interface\\Icons\\Spell_Shadow_ShadowBolt.blp"
+    },
+    {
+      "spellId": 703,
+      "sourcePath": "Interface\\Icons\\Ability_Rogue_Garrote.blp"
+    },
+    {
+      "spellId": 740,
+      "sourcePath": "Interface\\Icons\\Spell_Nature_Tranquility.blp"
+    },
+    {
+      "spellId": 770,
+      "sourcePath": "Interface\\Icons\\Spell_Nature_FaerieFire.blp"
+    },
+    {
+      "spellId": 772,
+      "sourcePath": "Interface\\Icons\\Ability_Gouge.blp"
+    },
+    {
+      "spellId": 779,
+      "sourcePath": "Interface\\Icons\\INV_Misc_MonsterClaw_03.blp"
+    },
+    {
+      "spellId": 853,
+      "sourcePath": "Interface\\Icons\\Spell_Holy_SealOfMight.blp"
+    },
+    {
+      "spellId": 871,
+      "sourcePath": "Interface\\Icons\\Ability_Warrior_ShieldWall.blp"
+    },
+    {
+      "spellId": 921,
+      "sourcePath": "Interface\\Icons\\INV_Misc_Bag_11.blp"
+    },
+    {
+      "spellId": 974,
+      "sourcePath": "Interface\\Icons\\Spell_Fire_SealOfFire.blp"
+    },
+    {
+      "spellId": 1022,
+      "sourcePath": "Interface\\Icons\\Spell_Holy_SealOfProtection.blp"
+    },
+    {
+      "spellId": 1064,
+      "sourcePath": "Interface\\Icons\\Spell_Nature_HealingWaveGreater.blp"
+    },
+    {
+      "spellId": 1082,
+      "sourcePath": "Interface\\Icons\\Ability_Druid_Rake.blp"
+    },
+    {
+      "spellId": 1449,
+      "sourcePath": "Interface\\Icons\\Spell_Nature_WispSplode.blp"
+    },
+    {
+      "spellId": 1463,
+      "sourcePath": "Interface\\Icons\\Spell_Shadow_DetectLesserInvisibility.blp"
+    },
+    {
+      "spellId": 1752,
+      "sourcePath": "Interface\\Icons\\Spell_Shadow_RitualOfSacrifice.blp"
+    },
+    {
+      "spellId": 1822,
+      "sourcePath": "Interface\\Icons\\Ability_Druid_Disembowel.blp"
+    },
+    {
+      "spellId": 1978,
+      "sourcePath": "Interface\\Icons\\Ability_Hunter_Quickshot.blp"
+    },
+    {
+      "spellId": 2098,
+      "sourcePath": "Interface\\Icons\\Ability_Rogue_Eviscerate.blp"
+    },
+    {
+      "spellId": 2139,
+      "sourcePath": "Interface\\Icons\\Spell_Frost_IceShock.blp"
+    },
+    {
+      "spellId": 2577,
+      "sourcePath": "Interface\\Icons\\Spell_Nature_Earthquake.blp"
+    },
+    {
+      "spellId": 2812,
+      "sourcePath": "Interface\\Icons\\Spell_Holy_Excorcism.blp"
+    },
+    {
+      "spellId": 2983,
+      "sourcePath": "Interface\\Icons\\Ability_Rogue_Sprint.blp"
+    },
+    {
+      "spellId": 3147,
+      "sourcePath": "Interface\\Icons\\Ability_GhoulFrenzy.blp"
+    },
+    {
+      "spellId": 4102,
+      "sourcePath": "Interface\\Icons\\Spell_Shadow_VampiricAura.blp"
+    },
+    {
+      "spellId": 4149,
+      "sourcePath": "Interface\\Icons\\Ability_Devour.blp"
+    },
+    {
+      "spellId": 4164,
+      "sourcePath": "Interface\\Icons\\Ability_GolemStormBolt.blp"
+    },
+    {
+      "spellId": 5118,
+      "sourcePath": "Interface\\Icons\\Ability_Mount_JungleTiger.blp"
+    },
+    {
+      "spellId": 5143,
+      "sourcePath": "Interface\\Icons\\Spell_Nature_StarFall.blp"
+    },
+    {
+      "spellId": 5171,
+      "sourcePath": "Interface\\Icons\\Ability_Rogue_SliceDice.blp"
+    },
+    {
+      "spellId": 5176,
+      "sourcePath": "Interface\\Icons\\Spell_Nature_AbolishMagic.blp"
+    },
+    {
+      "spellId": 5217,
+      "sourcePath": "Interface\\Icons\\Ability_Mount_JungleTiger.blp"
+    },
+    {
+      "spellId": 5277,
+      "sourcePath": "Interface\\Icons\\Spell_Shadow_ShadowWard.blp"
+    },
+    {
+      "spellId": 5568,
+      "sourcePath": "Interface\\Icons\\Spell_Nature_NaturesWrath.blp"
+    },
+    {
+      "spellId": 5740,
+      "sourcePath": "Interface\\Icons\\Spell_Shadow_RainOfFire.blp"
+    },
+    {
+      "spellId": 6016,
+      "sourcePath": "Interface\\Icons\\Spell_Shadow_VampiricAura.blp"
+    },
+    {
+      "spellId": 6343,
+      "sourcePath": "Interface\\Icons\\Spell_Nature_ThunderClap.blp"
+    },
+    {
+      "spellId": 6510,
+      "sourcePath": "Interface\\Icons\\INV_Misc_Ammo_Gunpowder_02.blp"
+    },
+    {
+      "spellId": 6673,
+      "sourcePath": "Interface\\Icons\\Ability_Warrior_BattleShout.blp"
+    },
+    {
+      "spellId": 6730,
+      "sourcePath": "Interface\\Icons\\INV_Gauntlets_05.blp"
+    },
+    {
+      "spellId": 6789,
+      "sourcePath": "Interface\\Icons\\Spell_Shadow_DeathCoil.blp"
+    },
+    {
+      "spellId": 7272,
+      "sourcePath": "Interface\\Icons\\Ability_Hibernation.blp"
+    },
+    {
+      "spellId": 7328,
+      "sourcePath": "Interface\\Icons\\Spell_Holy_Resurrection.blp"
+    },
+    {
+      "spellId": 7367,
+      "sourcePath": "Interface\\Icons\\Spell_Shadow_CallofBone.blp"
+    },
+    {
+      "spellId": 7386,
+      "sourcePath": "Interface\\Icons\\Ability_Warrior_Sunder.blp"
+    },
+    {
+      "spellId": 8042,
+      "sourcePath": "Interface\\Icons\\Spell_Nature_EarthShock.blp"
+    },
+    {
+      "spellId": 8647,
+      "sourcePath": "Interface\\Icons\\Ability_Warrior_Riposte.blp"
+    },
+    {
+      "spellId": 8676,
+      "sourcePath": "Interface\\Icons\\Ability_Rogue_Ambush.blp"
+    },
+    {
+      "spellId": 8715,
+      "sourcePath": "Interface\\Icons\\Ability_Devour.blp"
+    },
+    {
+      "spellId": 9005,
+      "sourcePath": "Interface\\Icons\\Ability_Druid_SupriseAttack.blp"
+    },
+    {
+      "spellId": 11366,
+      "sourcePath": "Interface\\Icons\\Spell_Fire_Fireball02.blp"
+    },
+    {
+      "spellId": 11426,
+      "sourcePath": "Interface\\Icons\\Spell_Ice_Lament.blp"
+    },
+    {
+      "spellId": 12292,
+      "sourcePath": "Interface\\Icons\\Ability_Rogue_SliceDice.blp"
+    },
+    {
+      "spellId": 12294,
+      "sourcePath": "Interface\\Icons\\Ability_Warrior_SavageBlow.blp"
+    },
+    {
+      "spellId": 13877,
+      "sourcePath": "Interface\\Icons\\Ability_Warrior_PunishingBlow.blp"
+    },
+    {
+      "spellId": 19263,
+      "sourcePath": "Interface\\Icons\\Ability_Whirlwind.blp"
+    },
+    {
+      "spellId": 20154,
+      "sourcePath": "Interface\\Icons\\Ability_ThunderBolt.blp"
+    },
+    {
+      "spellId": 20230,
+      "sourcePath": "Interface\\Icons\\Ability_Warrior_Challange.blp"
+    },
+    {
+      "spellId": 20271,
+      "sourcePath": "Interface\\Icons\\Spell_Holy_RighteousFury.blp"
+    },
+    {
+      "spellId": 22568,
+      "sourcePath": "Interface\\Icons\\Ability_Druid_FerociousBite.blp"
+    },
+    {
+      "spellId": 22812,
+      "sourcePath": "Interface\\Icons\\Spell_Nature_StoneClawTotem.blp"
+    },
+    {
+      "spellId": 26573,
+      "sourcePath": "Interface\\Icons\\Spell_Holy_InnerFire.blp"
+    }
+  ]
+}

@@ -1,6 +1,0 @@
-# Local generated output contains owner-only client art.
-dist/
-qa/
-server*.log
-server.pid
-*.tmp

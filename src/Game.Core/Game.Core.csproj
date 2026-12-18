@@ -8,4 +8,8 @@
     <AssemblyName>ScrollsAndSlots.Game.Core</AssemblyName>
     <RootNamespace>ScrollsAndSlots.Game.Core</RootNamespace>
   </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../../content/war/*.txt" LogicalName="War.%(Filename)" />
+    <EmbeddedResource Include="../../content/war/glyphs.json" LogicalName="War.glyphs" />
+  </ItemGroup>
 </Project>

@@ -50,15 +50,14 @@ public static class LootGenerator
             band = difficultyRules.RegularDrops;
         }
 
-        if (!candidatesBySlot.TryGetValue(slot, out IReadOnlyList<string>? candidates) || candidates.Count == 0)
-            throw new InvalidDataException($"Loot pool '{poolId}' does not have candidates for '{slot}'.");
-        var sourced = EquipmentLoot.Campaign(content, zone, slot);
-        string definitionId = sourced.Count > 0 ? sourced[random.NextInt(sourced.Count)].Id : candidates[random.NextInt(candidates.Count)];
+        if (!candidatesBySlot.TryGetValue(slot, out IReadOnlyList<string>? candidates) || candidates.Count != 2)
+            throw new InvalidDataException($"Loot pool '{poolId}' does not have two candidates for '{slot}'.");
+        string definitionId = candidates[random.NextInt(candidates.Count)];
         ItemDefinition definition = content.Items[definitionId];
         ItemQuality quality = RollQuality(band, random);
         int stars = random.NextInt(band.MinStars, checked(band.MaxStars + 1));
         ulong itemSeed = random.NextUInt64();
-        return GearSystems.AddRollProperties(ItemRoller.Roll(definition, stars, quality, itemSeed, content.GearRules), content);
+        return ItemRoller.Roll(definition, stars, quality, itemSeed, content.GearRules);
     }
 
     private static ItemQuality RollQuality(DropBand band, DeterministicRng random)

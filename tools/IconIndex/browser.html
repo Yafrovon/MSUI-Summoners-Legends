@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>War • Icon library</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.45 system-ui;margin:0;color:#e8edf3;background:#0b131e}header,main,footer{max-width:1650px;margin:auto;padding:24px 4vw}header{background:linear-gradient(120deg,#1a2c40,#101b26);border-bottom:1px solid #475164}h1{font:32px Georgia;margin:0 0 5px;color:#f1d19a}a{color:#e9c58b;margin-right:1em}p,small{color:#a6b8c9}#filters,nav{display:flex;flex-wrap:wrap;gap:9px;align-items:center}nav{margin-bottom:18px}input,select,button{font:inherit;border-radius:6px;color:inherit;border:1px solid #40546a;background:#142538;padding:10px}input{flex:1;min-width:230px}button{cursor:pointer}button:hover,button:focus{border-color:#f2c077;background:#263951}button:disabled{opacity:.4}#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(153px,1fr));gap:10px}#list button{display:grid;justify-items:center;align-content:start;gap:7px;min-height:164px;overflow-wrap:anywhere;font-size:13px}img{border:1px solid #95784d;border-radius:8px;background:#070d14}#list span{color:#83d8c9;font-size:12px}dialog{max-width:min(625px,95vw);background:#132333;color:inherit;border-radius:12px;border:1px solid #98805b;overflow-wrap:anywhere;padding:28px}dialog::backdrop{background:#020710c9}dialog img{float:left;margin-right:16px}dialog p{clear:both;padding-top:10px}strong{color:#9ce5dc}#totals{margin-right:auto}footer{border-top:1px solid #334758}#exit{float:right}</style>
+<header><h1>War &nbsp;/&nbsp; Icon library</h1><p id="intro"></p><div id="filters"><input id="q" type="search" aria-label="Search" placeholder="Skill, asset, family, spell ID or tag"><select id="cat"></select><select id="tag"></select><select id="hue"></select><select id="lib"></select><select id="used"><option value="">Any assignment</option><option>Assigned</option><option>Available</option></select><button id="clear">Reset</button></div></header>
+<main><nav><b id="totals"></b><a href="picks.html">Skill assignments</a><button id="prev">Previous</button><button id="next">Next</button></nav><div id="list"></div></main>
+<footer><a href="icons.csv">Icon table</a><a href="sources.csv">Source files</a><a href="assignments.csv">Assignments</a><a href="missing.txt">Unresolved spell references</a><p>Search matches all words. Selected skills have reviewed tags. Other tags come from asset and spell names. Color is measured from pixels. Each card groups identical RGBA art at the same resolution. Some different encodings or recolors look alike. Select a card for its uses and aliases.</p></footer>
+<dialog id="card"><button id="exit">Close</button><div id="detail"></div></dialog>
+<script src="catalog.js"></script><script src="usage.js"></script><script>
+const el=id=>document.getElementById(id),rows=window.ICONS,usage=window.USAGE,fields=['cat','tag','hue','lib','used'],size=96;
+let page=0,match=[];
+for(let [id,k,t] of [['cat','category','All categories'],['tag','tags','All tags'],['hue','colors','All colors'],['lib','clients','All libraries']]){
+ let select=el(id);select.ariaLabel=t;select.add(new Option(t,''));for(let v of [...new Set(rows.flatMap(x=>x[k]))].sort())select.add(new Option(v,v))
+}
+const num=n=>n.toLocaleString('en-US'),node=(tag,s)=>{let n=document.createElement(tag);n.textContent=s;return n};
+function pic(x,w){let im=new Image(w,w);im.src='art/'+x.file;im.alt=x.name;return im}
+function openIcon(x){
+ let box=el('detail');box.replaceChildren(pic(x,96),node('h2',x.name),node('strong',x.size+'   /   '+x.colors+'   /   '+x.key));
+ for(let [t,v] of [['Assignments',usage[x.key]||['Unassigned']],[x.tagSource+' tags',x.tags],['Libraries',x.clients],['Spells',x.spells],['Spell IDs',x.ids],['Aliases',x.names]]){
+ if(!v.length)continue;let p=node('p','');p.append(node('strong',t+'  '),document.createTextNode(v.join(' · ')));box.append(p)}
+ el('card').showModal()
+}
+function show(){
+ el('totals').textContent=num(match.length)+' results   /   Page '+(page+1)+' of '+Math.max(1,Math.ceil(match.length/size));
+ el('prev').disabled=!page;el('next').disabled=(page+1)*size>=match.length;el('list').replaceChildren();
+ for(let x of match.slice(page*size,(page+1)*size)){
+ let b=node('button','');b.append(pic(x,64),node('b',x.name),node('small',x.tags.slice(0,4).join(' · ')));if(usage[x.key])b.append(node('span',usage[x.key][0]));b.onclick=()=>openIcon(x);el('list').append(b)}
+}
+function filter(){let [c,t,h,l,u]=fields.map(id=>el(id).value),words=el('q').value.toLowerCase().trim().split(/\s+/);
+ match=rows.filter(x=>(!c||x.category==c)&&(!t||x.tags.includes(t))&&(!h||x.colors==h)&&(!l||x.clients.includes(l))&&(!u||Boolean(usage[x.key])==(u=='Assigned'))&&words.every(w=>x.search.includes(w)));page=0;show()}
+for(let x of rows)x.search=[x.key,x.names,x.spells,x.ids,x.tags,x.colors,usage[x.key]].join(' ').toLowerCase();
+el('intro').textContent=num(rows.length)+' distinct images   •   '+num(rows.reduce((s,x)=>s+x.count,0))+' source records   •   '+num(Object.keys(usage).length)+' assigned icons';
+el('q').oninput=filter;for(let id of fields)el(id).onchange=filter;
+el('clear').onclick=()=>{for(let id of ['q',...fields])el(id).value='';filter()};
+el('exit').onclick=()=>el('card').close();el('next').onclick=()=>{page++;show()};el('prev').onclick=()=>{page--;show()};filter();
+</script></html>

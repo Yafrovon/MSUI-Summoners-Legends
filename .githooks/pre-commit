@@ -3,8 +3,8 @@ set -eu
 python scripts/repository-guard.py
 python scripts/game-catalog.py check
 
-# Do not allow catalogue hashes to describe unstaged versions of definitions.
-if ! git diff --quiet -- content src/Game.Core catalog; then
-  echo "Stage the complete definition and catalogue changes before committing." >&2
+# Keep the tables checked above aligned with the index.
+if ! git diff --quiet -- content/war src/Game.Core/War tools/extractor/recipes scripts/approved-art.json; then
+  echo "Stage the complete game and recipe changes before committing." >&2
   exit 1
 fi

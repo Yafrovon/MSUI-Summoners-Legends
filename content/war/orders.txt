@@ -1,0 +1,77 @@
+# Family|awakened stem|shared kit|opening|finish|effect|raid|source rig
+Bristleback|tusk|3|Fang|Quake|Knock|0|Boar
+Reef Crab|pincer|7|Fang|Tide|Stagger|4|Crab
+Stone Basilisk|gaze|15|Lance|Shard|Knock|2|Basilisk
+Carrion Kite|beak|21|Wing|Talons|Siphon|5|CarrionBird
+Centaur Skirmisher|arrow|9|Spear|Rain|Stagger|3|Centaur
+Marsh Crocolisk|jaw|18|Fang|Vortex|Rupture|4|Crocodile
+Grove Dryad|bloom|13|Root|Petals|Grace|4|Dryad
+Timbermaw|hide|7|Hammer|Crown|Armor|4|Furbolg
+Lost Banshee|wail|23|Echo|Void|Seal|6|Banshee
+Jungle Silverback|knuckle|19|Hammer|Quake|Blunt|3|Gorilla
+Brine Hydra|crest|16|Surge|Geyser|Stagger|5|Hydra
+Treant|bark|11|Root|Crown|Shell|4|Ent
+Grave Ghoul|maw|12|Rift|Talons|Siphon|6|Ghoul
+Quillboar Scout|quill|3|Spear|Talons|Venom|3|QuillBoar
+Highland Wyvern|sting|21|Wing|Burst|Venom|1|Wyvern
+Harvest Reaper|sickle|22|Orbit|Sweep|Rupture|2|GolemHarvest
+Clockwork Walker|cog|5|Orbit|Rain|Knock|2|GnomeSpiderTank
+Granite Watcher|crag|19|Hammer|Shard|Shell|2|GolemStone
+Cliff Giant|peak|11|Rain|Quake|Armor|0|MountainGiant
+Cloud Serpent|coil|10|Coil|Spark|Stagger|3|WindSerpent
+Reef Turtle|shell|7|Surge|Shell|Armor|5|SeaTurtle
+Forest Grell|trick|8|Root|Chains|Mire|4|Grell
+Stone Gargoyle|spire|4|Wing|Shard|Rupture|6|Gargoyle
+Glade Keeper|grove|17|Star|Petals|Tempo|4|KeeperOfTheGrove
+Hive Wasp|buzz|18|Wing|Scars|Rush|5|SilithidWasp
+Hive Sentinel|carapace|7|Root|Shell|Shell|5|SilithidTank
+Sand Scarab|husk|5|Rift|Quake|Blunt|5|SilithidScarab
+Swarm Gladiator|edge|9|Spear|Sweep|Frenzy|5|QuirajGladiator
+Hive Oracle|omen|2|Star|Void|Seal|5|QuirajProphet
+Winged Battleguard|guard|0|Wing|Crown|Armor|5|BattleGuard
+Dune Scorpid|barb|20|Coil|Burst|Venom|5|Scorpion
+Plains Kodo|horn|19|Hammer|Spark|Knock|3|KodoBeast
+Thunder Lizard|bolt|10|Lance|Quake|Stagger|3|ThunderLizard
+Spineback|spine|5|Thorn|Quake|Shell|3|Diemetradon
+Alchemist Slime|ooze|14|Surge|Burst|Blight|6|Slime
+Hive Grub|molt|20|Rift|Burst|Venom|5|Larva
+Tunnel Worm|burrow|5|Fang|Geyser|Knock|5|Worm
+Deep Snapper|clamp|11|Fang|Chains|Rupture|4|Lobstrok
+Grove Hippogryph|pinion|13|Wing|Petals|Shelter|4|Hippogryph
+Cave Bat|echo|21|Echo|Tide|Stagger|6|FelBat
+Cinder Imp|coal|1|Rain|Burst|Blight|0|Imp
+Briar Champion|cleaver|0|Hammer|Sweep|Rupture|3|QuillBoarWarrior
+Veil Dancer|kiss|15|Echo|Chains|Seal|0|Succubus
+Plague Hound|snarl|4|Fang|Scars|Venom|6|DarkHound
+Wandering Shade|mist|8|Rift|Chains|Seal|6|Shade
+Restless Spirit|hymn|6|Echo|Petals|Grace|6|Ghost
+Stitched Horror|stitch|19|Spear|Chains|Blight|6|FleshGolem
+Crypt Weaver|web|8|Thorn|Chains|Mire|6|CryptFiend
+Plague Walker|rot|14|Rift|Void|Blight|6|Zombie
+Risen Watchman|rattle|11|Rain|Shard|Shell|6|SkeletonNaked
+Hatchling|spark|16|Star|Burst|Rush|1|DragonWhelp
+Peak Drake|soar|16|Wing|Rain|Blunt|1|Drake
+Scale Warden|plate|0|Rune|Crown|Armor|1|DragonSpawnArmored
+Flame Channeler|flare|1|Orbit|Burst|Blight|1|DragonSpawnCaster
+Tempest|gale|10|Spiral|Spark|Stagger|2|AirElemental
+Earth Warden|rock|5|Rune|Quake|Shell|0|ElementalEarth
+Sapling|bud|17|Thorn|Petals|Grace|4|ForceofNature
+Ancient Protector|oak|7|Root|Shard|Armor|4|AncientProtector
+Thorn Lasher|vine|2|Thorn|Burst|Venom|4|Lasher
+Bog Giant|reed|7|Root|Tide|Mire|4|BogBeast
+Plainstrider|step|21|Echo|Sweep|Rush|3|TallStrider
+Moon Owl|feather|13|Wing|Tide|Tempo|4|Owl
+Frostsaber|frost|18|Fang|Shard|Knock|1|FrostSabre
+Laughing Hyena|grin|12|Echo|Talons|Frenzy|3|Hyena
+Jungle Tiger|stripe|4|Fang|Sweep|Frenzy|3|Tiger
+Sea Serpent|surf|10|Coil|Tide|Mire|4|Serpent
+Reef Myrmidon|trident|0|Spear|Geyser|Blunt|4|NagaMale
+Flamewalker|ember|23|Rain|Geyser|Blight|0|SalamanderMale
+Alpine Wendigo|snow|7|Hammer|Vortex|Blunt|1|Wendigo
+Cave Trogg|stone|19|Echo|Quake|Knock|2|Troglodyte
+Berserker|rage|9|Rift|Sweep|Frenzy|3|TrollDire
+Corsair|sail|22|Rain|Scars|Rupture|3|HumanMalePirateCaptain
+Sun Priest|light|6|Rune|Petals|Shelter|1|HighElfFemale_Priest
+Farstrider|aim|9|Star|Rain|Rupture|1|HighElfMale_Hunter
+Spellbinder|rune|1|Rune|Chains|Seal|1|HighElfFemale_Mage
+Spellbreaker|aegis|0|Rune|Sweep|Armor|1|HighElfMale_Warrior

@@ -1,7 +1,0 @@
-{
-  "schemaVersion": 1,
-  "description": "Authored icon substitutions keep four skills on each character visually distinct. Source Spell.dbc records remain unchanged.",
-  "icons": {
-    "75": "Interface\\Icons\\Ability_Marksmanship"
-  }
-}

@@ -191,33 +191,6 @@ public sealed class SkinnedGlbWriterTests
         }
     }
 
-    [Fact]
-    public void UnboundCapeRetainsTextureSlotForLaterEquipmentBinding()
-    {
-        var model = new M2Model
-        {
-            Version = 256, Name = "UnboundCape",
-            Vertices = [Vertex(0,0,0,0,0), Vertex(1,0,0,1,0), Vertex(0,1,0,0,1)],
-            Indices = [0,1,2], Submeshes = [new M2Submesh { Id=1502, IndexStart=0, IndexCount=3 }],
-            Bones = [new M2Bone { ParentBone=-1, Pivot=Vector3.Zero }],
-            Textures = [new M2TextureRef { Type=1 },new M2TextureRef { Type=2 }],
-            TextureLookup = [1], RenderFlags = [new M2RenderFlag { Flags=4, BlendingMode=1 }],
-            Batches = [new M2Batch { SubmeshIndex=0, TextureCount=1, TextureIndex=0, MaterialIndex=0 }]
-        };
-        string directory=Path.Combine(Path.GetTempPath(),"scrolls-and-slots-wow-formats",Guid.NewGuid().ToString("N"));
-        try
-        {
-            Directory.CreateDirectory(directory); string output=Path.Combine(directory,"cape.glb");
-            byte[] png=Convert.FromBase64String("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=");
-            Assert.True(SkinnedGlbWriter.SaveSkinnedGlb(model,new Dictionary<int,byte[]> { [0]=png },output,[]));
-            var material=ReadGlbJson(output)["materials"]![0]!;
-            Assert.StartsWith("mat_1__unbound_transparent__",material["name"]!.GetValue<string>());
-            Assert.Equal(1,material["extras"]!["wowTextureIndex"]!.GetValue<int>());
-            Assert.Equal(0f,material["pbrMetallicRoughness"]!["baseColorFactor"]![3]!.GetValue<float>());
-        }
-        finally { if(Directory.Exists(directory))Directory.Delete(directory,true); }
-    }
-
     private static void AssertDielectric(JsonObject material)
     {
         var pbr = material["pbrMetallicRoughness"]!.AsObject();

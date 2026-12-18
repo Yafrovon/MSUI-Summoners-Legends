@@ -1,0 +1,1094 @@
+{
+  "1000needlesbridge": [
+    "kalimdor",
+    "36,42"
+  ],
+  "abandonedorcmagetower": [
+    "kalimdor",
+    "37,29"
+  ],
+  "aerietree01": [
+    "azeroth-full",
+    "35,30"
+  ],
+  "aerietrollcityampatheater": [
+    "azeroth-full",
+    "39,32"
+  ],
+  "aerietrollcityarena": [
+    "azeroth-full",
+    "39,32"
+  ],
+  "ahn_qiraj_columnd": [
+    "kalimdor",
+    "28,47"
+  ],
+  "altarofstorms": [
+    "azeroth-full",
+    "33,46"
+  ],
+  "alteracdirtbase": [
+    "kalimdor",
+    "40,39"
+  ],
+  "alteracgrassbase2": [
+    "azeroth-full",
+    "30,32"
+  ],
+  "alteracgrasshighlight02": [
+    "azeroth-full",
+    "31,33"
+  ],
+  "alteracrockbase": [
+    "azeroth-full",
+    "30,30"
+  ],
+  "alteracrockroadbase": [
+    "azeroth-full",
+    "31,33"
+  ],
+  "alteracrubblebase": [
+    "azeroth-full",
+    "30,30"
+  ],
+  "alteractree01": [
+    "azeroth-full",
+    "31,33"
+  ],
+  "andorhalabandoned_inn": [
+    "azeroth-full",
+    "34,29"
+  ],
+  "anvilmar": [
+    "azeroth-full",
+    "31,43"
+  ],
+  "arathihighlandsdirt": [
+    "azeroth-full",
+    "34,35"
+  ],
+  "arathihighlandsgrassbase": [
+    "azeroth-full",
+    "34,35"
+  ],
+  "arathistonebridge02": [
+    "azeroth-full",
+    "36,35"
+  ],
+  "ashenvalegreencrack": [
+    "kalimdor",
+    "37,28"
+  ],
+  "ashenvaleroad": [
+    "azeroth-full",
+    "35,34"
+  ],
+  "ashtree01": [
+    "azeroth-full",
+    "34,46"
+  ],
+  "ashzaradirt": [
+    "kalimdor",
+    "38,27"
+  ],
+  "ashzaragrass": [
+    "kalimdor",
+    "38,27"
+  ],
+  "azr_tree01": [
+    "kalimdor",
+    "39,25"
+  ],
+  "azrclassicalelfruin02": [
+    "kalimdor",
+    "32,22"
+  ],
+  "azrclassicalelfruin08": [
+    "kalimdor",
+    "39,25"
+  ],
+  "azsharaoutpost": [
+    "kalimdor",
+    "39,25"
+  ],
+  "badlandsdirt": [
+    "azeroth-full",
+    "35,44"
+  ],
+  "badlandsgrass2": [
+    "azeroth-full",
+    "35,44"
+  ],
+  "badlandspalmtree01": [
+    "azeroth-full",
+    "31,55"
+  ],
+  "badlandstree01": [
+    "azeroth-full",
+    "36,44"
+  ],
+  "barn": [
+    "azeroth-full",
+    "31,50"
+  ],
+  "barrensbasegrass": [
+    "kalimdor",
+    "34,32"
+  ],
+  "barrensroad01": [
+    "kalimdor",
+    "34,32"
+  ],
+  "barrenstree01": [
+    "kalimdor",
+    "34,32"
+  ],
+  "blackrockorcbarracks": [
+    "kalimdor",
+    "28,32"
+  ],
+  "blackrockorcblacksmith": [
+    "kalimdor",
+    "30,35"
+  ],
+  "blackrockorcfortress": [
+    "azeroth-full",
+    "34,46"
+  ],
+  "blackrockorchut": [
+    "kalimdor",
+    "28,32"
+  ],
+  "blackrockorckennel": [
+    "kalimdor",
+    "30,35"
+  ],
+  "blackrockorctower": [
+    "azeroth-full",
+    "36,48"
+  ],
+  "blastedlandsblastedtree01": [
+    "azeroth-full",
+    "36,52"
+  ],
+  "blastedlandsdirt01": [
+    "azeroth-full",
+    "36,52"
+  ],
+  "blastedlandsroad": [
+    "azeroth-full",
+    "36,52"
+  ],
+  "bootybay_house2": [
+    "azeroth-full",
+    "31,58"
+  ],
+  "bootybay_warehouse": [
+    "kalimdor",
+    "39,33"
+  ],
+  "burningmidtree01": [
+    "azeroth-full",
+    "34,29"
+  ],
+  "burningsteppestree01": [
+    "azeroth-full",
+    "32,42"
+  ],
+  "burningsteppsash01": [
+    "azeroth-full",
+    "33,46"
+  ],
+  "burningsteppsashcracks": [
+    "azeroth-full",
+    "33,46"
+  ],
+  "burningsteppsbrick01": [
+    "azeroth-full",
+    "36,44"
+  ],
+  "burningsteppsspireroad01": [
+    "azeroth-full",
+    "33,46"
+  ],
+  "centaurhorn": [
+    "kalimdor",
+    "26,34"
+  ],
+  "centaurtent02": [
+    "kalimdor",
+    "26,34"
+  ],
+  "centaurtent03": [
+    "kalimdor",
+    "26,34"
+  ],
+  "centaurtentcommand": [
+    "kalimdor",
+    "26,34"
+  ],
+  "classicalelfruin01": [
+    "azeroth-full",
+    "39,30"
+  ],
+  "classicalelfruin02": [
+    "azeroth-full",
+    "39,30"
+  ],
+  "classicalelfruin03": [
+    "azeroth-full",
+    "39,30"
+  ],
+  "classicalelfruin05": [
+    "azeroth-full",
+    "39,30"
+  ],
+  "classicalelftemple": [
+    "kalimdor",
+    "41,25"
+  ],
+  "classicalelftemple2": [
+    "kalimdor",
+    "43,25"
+  ],
+  "corruptbarrowdensoneroom": [
+    "kalimdor",
+    "32,22"
+  ],
+  "crashedzippelin": [
+    "azeroth-full",
+    "36,36"
+  ],
+  "crossroadsbridge": [
+    "kalimdor",
+    "37,28"
+  ],
+  "darkironcrane": [
+    "azeroth-full",
+    "34,43"
+  ],
+  "darkirontower": [
+    "azeroth-full",
+    "34,44"
+  ],
+  "darkportal": [
+    "azeroth-full",
+    "37,54"
+  ],
+  "darkshorebridge02": [
+    "kalimdor",
+    "32,18"
+  ],
+  "darkshoredocks01": [
+    "azeroth-full",
+    "31,52"
+  ],
+  "darkshoregrass": [
+    "kalimdor",
+    "32,18"
+  ],
+  "darkshoresand": [
+    "kalimdor",
+    "32,18"
+  ],
+  "darkshoretree01": [
+    "kalimdor",
+    "32,18"
+  ],
+  "deadwindpassdirt": [
+    "azeroth-full",
+    "35,52"
+  ],
+  "deadwindpassmidtree01": [
+    "azeroth-full",
+    "35,52"
+  ],
+  "desolacebridge01": [
+    "kalimdor",
+    "30,35"
+  ],
+  "desolacegrass01": [
+    "kalimdor",
+    "28,32"
+  ],
+  "desolacesand01": [
+    "kalimdor",
+    "26,34"
+  ],
+  "dsnightelfinn": [
+    "kalimdor",
+    "36,16"
+  ],
+  "dsnightelfmoonwell": [
+    "kalimdor",
+    "30,44"
+  ],
+  "durotarcliffrock01": [
+    "kalimdor",
+    "39,32"
+  ],
+  "durotardirt": [
+    "kalimdor",
+    "39,32"
+  ],
+  "durotarroad": [
+    "kalimdor",
+    "39,32"
+  ],
+  "duskwallowdirt": [
+    "kalimdor",
+    "36,39"
+  ],
+  "duskwallowstoneroad": [
+    "kalimdor",
+    "36,39"
+  ],
+  "duskwood_inn": [
+    "azeroth-full",
+    "28,32"
+  ],
+  "duskwood_magetower": [
+    "azeroth-full",
+    "34,35"
+  ],
+  "duskwood_townhall": [
+    "azeroth-full",
+    "30,32"
+  ],
+  "duskwoodabandoned_barn": [
+    "azeroth-full",
+    "29,28"
+  ],
+  "duskwoodabandoned_blacksmith": [
+    "azeroth-full",
+    "29,28"
+  ],
+  "duskwoodabandoned_human_farm": [
+    "azeroth-full",
+    "28,28"
+  ],
+  "duskwoodabandoned_lumbermill": [
+    "azeroth-full",
+    "30,32"
+  ],
+  "duskwoodchapel": [
+    "azeroth-full",
+    "28,28"
+  ],
+  "duskwoodchasmbridge": [
+    "azeroth-full",
+    "29,30"
+  ],
+  "duskwoodcobblestone": [
+    "azeroth-full",
+    "31,52"
+  ],
+  "duskwoodcoveredbridge": [
+    "azeroth-full",
+    "30,27"
+  ],
+  "duskwooddirt": [
+    "azeroth-full",
+    "31,50"
+  ],
+  "duskwoodgrassbase": [
+    "azeroth-full",
+    "30,50"
+  ],
+  "duskwoodtreespookless01": [
+    "azeroth-full",
+    "31,52"
+  ],
+  "dustwallowtree01": [
+    "kalimdor",
+    "41,25"
+  ],
+  "dwarven_griffonaviary": [
+    "azeroth-full",
+    "35,31"
+  ],
+  "dwarven_guardtower": [
+    "azeroth-full",
+    "36,42"
+  ],
+  "dwarven_snowstable": [
+    "azeroth-full",
+    "34,42"
+  ],
+  "dwarven_snowtower": [
+    "azeroth-full",
+    "36,42"
+  ],
+  "dwarven_stable": [
+    "azeroth-full",
+    "33,39"
+  ],
+  "dwarvendam01": [
+    "azeroth-full",
+    "37,40"
+  ],
+  "dwarvendock01": [
+    "azeroth-full",
+    "37,41"
+  ],
+  "dwarvensentinel01": [
+    "azeroth-full",
+    "36,42"
+  ],
+  "eastplagueddeadgrass": [
+    "kalimdor",
+    "28,34"
+  ],
+  "eastplaguedroadbase": [
+    "azeroth-full",
+    "38,25"
+  ],
+  "elvendestroyerwreckfront": [
+    "azeroth-full",
+    "28,52"
+  ],
+  "elventowersilithus01": [
+    "kalimdor",
+    "30,44"
+  ],
+  "elwynndirtbase": [
+    "azeroth-full",
+    "30,26"
+  ],
+  "elwynngrassbase": [
+    "azeroth-full",
+    "28,52"
+  ],
+  "elwynnlionbridge": [
+    "azeroth-full",
+    "30,50"
+  ],
+  "elwynntreemid01": [
+    "azeroth-full",
+    "30,50"
+  ],
+  "elwynnwidebridge": [
+    "azeroth-full",
+    "30,50"
+  ],
+  "excavationplatform01": [
+    "azeroth-full",
+    "39,42"
+  ],
+  "felwooddirt": [
+    "kalimdor",
+    "31,28"
+  ],
+  "felwoodroad": [
+    "kalimdor",
+    "34,24"
+  ],
+  "felwoodtree01": [
+    "kalimdor",
+    "32,22"
+  ],
+  "feralasbrush": [
+    "kalimdor",
+    "31,41"
+  ],
+  "feralasgrass": [
+    "kalimdor",
+    "35,31"
+  ],
+  "feralasroad": [
+    "kalimdor",
+    "33,40"
+  ],
+  "feralastree01": [
+    "azeroth-full",
+    "34,53"
+  ],
+  "goblinhut": [
+    "kalimdor",
+    "31,30"
+  ],
+  "goblinlab": [
+    "kalimdor",
+    "39,33"
+  ],
+  "huruinedbuilding_collapsed": [
+    "azeroth-full",
+    "35,52"
+  ],
+  "huruinedbuildingsbig01": [
+    "azeroth-full",
+    "34,29"
+  ],
+  "huruinedbuildingsbig02": [
+    "azeroth-full",
+    "34,29"
+  ],
+  "huruinedbuildingsbig03": [
+    "azeroth-full",
+    "34,29"
+  ],
+  "huruinedbuildingsmed01": [
+    "azeroth-full",
+    "34,29"
+  ],
+  "huruinedbuildingsmed02": [
+    "azeroth-full",
+    "34,29"
+  ],
+  "hyjalgrassbase": [
+    "kalimdor",
+    "32,36"
+  ],
+  "ironforgesnow01solid": [
+    "azeroth-full",
+    "31,43"
+  ],
+  "ironforgesnow03ripple": [
+    "azeroth-full",
+    "31,43"
+  ],
+  "ironforgesnowtree01": [
+    "azeroth-full",
+    "31,43"
+  ],
+  "kalidarferns": [
+    "kalimdor",
+    "29,13"
+  ],
+  "kalidarroad": [
+    "kalimdor",
+    "29,13"
+  ],
+  "kalidartree01": [
+    "kalimdor",
+    "29,13"
+  ],
+  "lochmodandirt": [
+    "azeroth-full",
+    "36,42"
+  ],
+  "lochmodangrassbase": [
+    "azeroth-full",
+    "36,42"
+  ],
+  "md_volcanicden": [
+    "kalimdor",
+    "34,45"
+  ],
+  "mini-hive_a": [
+    "kalimdor",
+    "30,44"
+  ],
+  "mini-hive_b": [
+    "kalimdor",
+    "31,41"
+  ],
+  "mini-hive_d": [
+    "kalimdor",
+    "30,44"
+  ],
+  "moonbrook_blacksmith": [
+    "azeroth-full",
+    "29,52"
+  ],
+  "moongladebridge": [
+    "kalimdor",
+    "36,17"
+  ],
+  "moongladetree01": [
+    "kalimdor",
+    "36,16"
+  ],
+  "mud_hovel": [
+    "azeroth-full",
+    "35,31"
+  ],
+  "mullgorebasegrass": [
+    "kalimdor",
+    "32,34"
+  ],
+  "mullgoreroad01": [
+    "kalimdor",
+    "32,34"
+  ],
+  "mullgoretree01": [
+    "kalimdor",
+    "32,34"
+  ],
+  "nagapagoda01": [
+    "kalimdor",
+    "41,27"
+  ],
+  "newwinterspringmidtree01": [
+    "kalimdor",
+    "38,16"
+  ],
+  "nightelf2story": [
+    "kalimdor",
+    "31,13"
+  ],
+  "nightelfabbey": [
+    "kalimdor",
+    "30,12"
+  ],
+  "nightelfdruidtower": [
+    "kalimdor",
+    "29,13"
+  ],
+  "nightelfhunterslodge": [
+    "azeroth-full",
+    "39,42"
+  ],
+  "nightelfinn": [
+    "kalimdor",
+    "29,31"
+  ],
+  "nightelfmoonwell": [
+    "kalimdor",
+    "33,40"
+  ],
+  "nightelfmoonwelldefiled": [
+    "kalimdor",
+    "32,22"
+  ],
+  "nightelfmoonwellornate": [
+    "kalimdor",
+    "29,31"
+  ],
+  "nightelfoutpost": [
+    "kalimdor",
+    "29,31"
+  ],
+  "nightelfoutpost_b": [
+    "kalimdor",
+    "31,45"
+  ],
+  "nightelfoutpost_silithus": [
+    "kalimdor",
+    "30,44"
+  ],
+  "nightelfsmallhouse": [
+    "azeroth-full",
+    "40,25"
+  ],
+  "nsabbey": [
+    "azeroth-full",
+    "32,48"
+  ],
+  "orcbarracks": [
+    "kalimdor",
+    "40,31"
+  ],
+  "orcfortress": [
+    "kalimdor",
+    "38,27"
+  ],
+  "orchut": [
+    "kalimdor",
+    "35,30"
+  ],
+  "orcmedium": [
+    "azeroth-full",
+    "35,44"
+  ],
+  "orctower": [
+    "azeroth-full",
+    "31,55"
+  ],
+  "orczeppelinhouse": [
+    "azeroth-full",
+    "31,55"
+  ],
+  "outergateenterance": [
+    "kalimdor",
+    "28,47"
+  ],
+  "outlandorctower01": [
+    "azeroth-full",
+    "38,53"
+  ],
+  "pirateship": [
+    "kalimdor",
+    "42,47"
+  ],
+  "plagueblockade": [
+    "azeroth-full",
+    "40,25"
+  ],
+  "plaguedfallentree01": [
+    "azeroth-full",
+    "41,27"
+  ],
+  "plaguelandtree01": [
+    "azeroth-full",
+    "38,25"
+  ],
+  "ratchet_dock": [
+    "kalimdor",
+    "39,33"
+  ],
+  "ratchet_inn": [
+    "kalimdor",
+    "39,33"
+  ],
+  "redridge_blacksmith": [
+    "azeroth-full",
+    "34,26"
+  ],
+  "redridge_humantwostory": [
+    "azeroth-full",
+    "34,26"
+  ],
+  "redridge_magetower": [
+    "azeroth-full",
+    "34,26"
+  ],
+  "redridge_stable": [
+    "azeroth-full",
+    "32,48"
+  ],
+  "redridgedamagedbridge": [
+    "azeroth-full",
+    "36,49"
+  ],
+  "redridgedirtbase": [
+    "azeroth-full",
+    "36,48"
+  ],
+  "redridgedocks01": [
+    "azeroth-full",
+    "35,35"
+  ],
+  "redridgegrassdirtbase": [
+    "azeroth-full",
+    "36,48"
+  ],
+  "redridgetreemid01": [
+    "azeroth-full",
+    "36,48"
+  ],
+  "scarlet_monestary": [
+    "azeroth-full",
+    "33,26"
+  ],
+  "searinggorgescaffold": [
+    "azeroth-full",
+    "34,44"
+  ],
+  "shipwreck_a": [
+    "azeroth-full",
+    "35,35"
+  ],
+  "silithissand01": [
+    "kalimdor",
+    "28,47"
+  ],
+  "silithissanddetail": [
+    "kalimdor",
+    "28,47"
+  ],
+  "silverpinegrass": [
+    "azeroth-full",
+    "28,29"
+  ],
+  "silverpineroad": [
+    "azeroth-full",
+    "28,32"
+  ],
+  "silverpinetree01": [
+    "azeroth-full",
+    "28,29"
+  ],
+  "slaughterhouse": [
+    "azeroth-full",
+    "38,25"
+  ],
+  "snow_blacksmith": [
+    "azeroth-full",
+    "32,42"
+  ],
+  "snow_hovel": [
+    "azeroth-full",
+    "34,42"
+  ],
+  "snow_inn": [
+    "azeroth-full",
+    "32,42"
+  ],
+  "stable": [
+    "azeroth-full",
+    "31,50"
+  ],
+  "stonetalongrass": [
+    "kalimdor",
+    "29,31"
+  ],
+  "stonetalonsand": [
+    "kalimdor",
+    "29,31"
+  ],
+  "stonetalonwheelplatform": [
+    "kalimdor",
+    "31,28"
+  ],
+  "stonetree01": [
+    "kalimdor",
+    "31,28"
+  ],
+  "stranglethorncobblestoneroad": [
+    "azeroth-full",
+    "31,58"
+  ],
+  "stranglethorndirt03": [
+    "azeroth-full",
+    "29,53"
+  ],
+  "stranglethorngrass": [
+    "azeroth-full",
+    "29,53"
+  ],
+  "stranglethorntree01": [
+    "azeroth-full",
+    "29,53"
+  ],
+  "stromguard": [
+    "azeroth-full",
+    "35,34"
+  ],
+  "swampbridge01": [
+    "azeroth-full",
+    "29,53"
+  ],
+  "swampdock01": [
+    "azeroth-full",
+    "32,53"
+  ],
+  "swamporcblacksmith": [
+    "azeroth-full",
+    "38,51"
+  ],
+  "swamporctower": [
+    "azeroth-full",
+    "33,54"
+  ],
+  "swampsorrowsdirt02": [
+    "azeroth-full",
+    "39,49"
+  ],
+  "swampsorrowsstoneroad07": [
+    "azeroth-full",
+    "36,51"
+  ],
+  "swampsorrowtree01": [
+    "azeroth-full",
+    "36,51"
+  ],
+  "swamptrollburrow": [
+    "azeroth-full",
+    "38,51"
+  ],
+  "tanarisruins09": [
+    "kalimdor",
+    "36,43"
+  ],
+  "tanarissandbase01": [
+    "kalimdor",
+    "36,43"
+  ],
+  "tanarissandstones": [
+    "kalimdor",
+    "36,43"
+  ],
+  "tanarisshipyard": [
+    "kalimdor",
+    "42,47"
+  ],
+  "taurenbridge01": [
+    "kalimdor",
+    "28,34"
+  ],
+  "taurendruidtent": [
+    "kalimdor",
+    "32,34"
+  ],
+  "taurenhuntertent": [
+    "kalimdor",
+    "32,34"
+  ],
+  "taurenhuta": [
+    "kalimdor",
+    "28,34"
+  ],
+  "taurenlonghouse": [
+    "kalimdor",
+    "32,36"
+  ],
+  "taurentallhut": [
+    "kalimdor",
+    "32,36"
+  ],
+  "taurentent01": [
+    "azeroth-full",
+    "36,48"
+  ],
+  "taurentepee": [
+    "kalimdor",
+    "28,34"
+  ],
+  "theramoredocks": [
+    "kalimdor",
+    "40,39"
+  ],
+  "thousandneedlesdirt": [
+    "kalimdor",
+    "33,40"
+  ],
+  "thousandneedleselevator": [
+    "kalimdor",
+    "36,42"
+  ],
+  "thousandneedlessaltflats": [
+    "kalimdor",
+    "37,44"
+  ],
+  "tirigardekeep01": [
+    "kalimdor",
+    "41,32"
+  ],
+  "tirisfalgladetree01": [
+    "azeroth-full",
+    "34,26"
+  ],
+  "tirisfallgrass01": [
+    "azeroth-full",
+    "28,28"
+  ],
+  "tirisfallstoneroad01": [
+    "azeroth-full",
+    "28,28"
+  ],
+  "townhall": [
+    "azeroth-full",
+    "31,33"
+  ],
+  "trollbridge": [
+    "kalimdor",
+    "37,44"
+  ],
+  "trollhut01": [
+    "azeroth-full",
+    "34,53"
+  ],
+  "trollhut_desert": [
+    "azeroth-full",
+    "32,42"
+  ],
+  "trollshop01": [
+    "azeroth-full",
+    "29,53"
+  ],
+  "undeadziggurat": [
+    "azeroth-full",
+    "38,25"
+  ],
+  "uthershrine": [
+    "azeroth-full",
+    "35,30"
+  ],
+  "westfall_barn": [
+    "azeroth-full",
+    "28,52"
+  ],
+  "westfall_guardtower": [
+    "azeroth-full",
+    "34,26"
+  ],
+  "westfall_human_farm": [
+    "azeroth-full",
+    "29,53"
+  ],
+  "westfall_lumbermill": [
+    "azeroth-full",
+    "29,52"
+  ],
+  "westfalldirtbase": [
+    "azeroth-full",
+    "28,52"
+  ],
+  "westfallgrainsilo01": [
+    "azeroth-full",
+    "30,26"
+  ],
+  "westfallgrassbase": [
+    "azeroth-full",
+    "28,52"
+  ],
+  "westfalltree01": [
+    "azeroth-full",
+    "28,52"
+  ],
+  "westplaguedbasedirt": [
+    "azeroth-full",
+    "34,26"
+  ],
+  "westplaguedgrass01": [
+    "azeroth-full",
+    "34,26"
+  ],
+  "wet_inn": [
+    "azeroth-full",
+    "37,42"
+  ],
+  "wet_tavern": [
+    "azeroth-full",
+    "36,36"
+  ],
+  "wetland_blacksmith": [
+    "azeroth-full",
+    "35,31"
+  ],
+  "wetlands_grimbatol": [
+    "azeroth-full",
+    "38,39"
+  ],
+  "wetlandsfootbridge01": [
+    "azeroth-full",
+    "33,32"
+  ],
+  "wetlandsgrassdark01": [
+    "azeroth-full",
+    "33,39"
+  ],
+  "wetlandshumandock01": [
+    "azeroth-full",
+    "28,53"
+  ],
+  "wetlandsroad01": [
+    "azeroth-full",
+    "33,39"
+  ],
+  "wetlandtree01": [
+    "azeroth-full",
+    "36,36"
+  ],
+  "winterspringdirt": [
+    "kalimdor",
+    "40,19"
+  ],
+  "winterspringfrostsaberrock": [
+    "kalimdor",
+    "38,16"
+  ],
+  "winterspringrockbridge": [
+    "kalimdor",
+    "40,21"
+  ],
+  "winterspringsnowripple": [
+    "kalimdor",
+    "38,16"
+  ],
+  "zulgurubentrance": [
+    "azeroth-full",
+    "33,54"
+  ]
+}

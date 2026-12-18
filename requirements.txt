@@ -1,0 +1,3 @@
+# Local MPQ preparation and map verification. Tested on Python 3.12.
+numpy>=2.1,<3
+Pillow>=11,<14

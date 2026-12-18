@@ -19,6 +19,6 @@
     { "number": 15, "kind": "regular", "targetSlot": "trinket2", "waveCount": 3, "enemyCountPerWave": 3, "powerOffset": 28 },
     { "number": 16, "kind": "regular", "targetSlot": "mainHand", "waveCount": 3, "enemyCountPerWave": 3, "powerOffset": 30 },
     { "number": 17, "kind": "regular", "targetSlot": "offHand", "waveCount": 3, "enemyCountPerWave": 3, "powerOffset": 32 },
-    { "number": 18, "kind": "boss", "targetSlot": null, "waveCount": 1, "enemyCountPerWave": 3, "powerOffset": 58 }
+    { "number": 18, "kind": "boss", "targetSlot": null, "waveCount": 1, "enemyCountPerWave": 1, "powerOffset": 40 }
   ]
 }

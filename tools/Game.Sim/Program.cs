@@ -1,21 +1,23 @@
 using ScrollsAndSlots.Game.Core;
+if(args.FirstOrDefault()=="--roles"){
+    var rows=from kind in Enumerable.Range(0,War.Book.Families.Length)
+        from school in Enum.GetValues<War.School>()
+        let member=new War.Ally{Kind=kind,School=school,Awakened=true,Stars=6,Level=60}
+        let actor=War.Fighter.Create(member,[])
+        select new {Family=member.Family.Name,School=school.ToString(),member.Name,
+            actor.Category,actor.Job,Build=actor.Build.ToString(),actor.Max,actor.Atk,actor.Def,actor.Speed,
+            Gift=new {actor.Gift.Slot,actor.Gift.Change},
+            Skills=Enumerable.Range(0,3).Select(i=>new {Name=actor.Skill(i),Stat=actor.StatLabel(i),
+                Formula=actor.Formula(i),Effect=actor.Describe(i),Motion=actor.Motion(i),
+                Rule=i==0?actor.Skill(0):i==1?actor.Second.ToString():actor.Signature.ToString(),
+                Extra=i==2?actor.Bonus:"",Key=actor.Icon(i),Art=War.Book.Artwork[actor.Icon(i)]})};
+    File.WriteAllText(args[1],System.Text.Json.JsonSerializer.Serialize(rows));
+    return 0;
+}
+if(args.FirstOrDefault()=="--ladder")return Ladder.Run(int.Parse(args[1]),int.Parse(args[2]),args[3]);
+if(args.FirstOrDefault()=="--expedition")return Expedition.Play();
 
-if (args.Length == 4 && args[0] == "--mode-party-audit" && int.TryParse(args[3], out int auditParty) && auditParty is >= 1 and <= 8) return ModeAudit.Run(args[1], args[2], auditParty);
-if (args.Length == 4 && args[0] == "--rune-guide-audit") return RuneGuideAudit.Run(args[1], args[2], args[3]);
-if (args.Length == 3 && args[0] == "--rune-balance-probe") return RuneBalanceProbe.Run(args[1],args[2]);
-if (args.Length > 0 && args[0] == "--rune-planned-audit") return RuneCombatAudit.Run(args.Length > 1 ? args[1] : "content", args.Length > 2 ? args[2] : "_work/rune-planned-audit", planned: true);
-if (args.Length > 0 && args[0] == "--rune-starter-audit") return RuneCombatAudit.Run(args.Length > 1 ? args[1] : "content", args.Length > 2 ? args[2] : "_work/rune-starter-audit", starterOnly: true);
-if (args.Length > 0 && args[0] == "--rune-combat-audit") return RuneCombatAudit.Run(args.Length > 1 ? args[1] : "content", args.Length > 2 ? args[2] : "_work/rune-audit");
-if (args.Length == 3 && args[0] == "--presentation-timing-audit") return PresentationTiming.Inspect(args[1], args[2]);
-if (args.Length > 0 && args[0] == "--validate-owner-qa") return OwnerQaProfiles.Run(args.Length > 1 ? args[1] : "content", null);
-if (args.Length == 3 && args[0] == "--write-owner-qa") return OwnerQaProfiles.Run(args[1], args[2]);
-if (args.Length > 0 && args[0] == "--content-audit") return ContentAudit.Run(args.Length > 1 ? args[1] : "content", args.Length > 2 ? args[2] : null);
-if (args.Length > 0 && args[0] == "--export-schemas") return SchemaExport.Run(args.Length > 1 ? args[1] : "content/schemas");
-if (args.Length > 0 && args[0] == "--inventory-audit") return InventoryAudit.Run(args.Length > 1 ? args[1] : "content", args.Length > 2 ? args[2] : null);
-if (args.Length > 0 && args[0] == "--early-gear-audit") return EarlyGearPacingAudit.Run(args.Length > 1 ? args[1] : "content", args.Length > 2 ? args[2] : null);
-if (args.Length > 0 && args[0] == "--pacing-audit") return PacingAudit.Run(args.Length > 1 ? args[1] : "content", args.Length > 2 ? args[2] : null);
-if (args.Length > 0 && args[0] == "--mode-audit") return ModeAudit.Run(args.Length > 1 ? args[1] : "content", args.Length > 2 ? args[2] : null);
-if (args.Length > 0 && args[0] == "--alpha-audit") return AlphaAudit.Run(args.Length > 1 ? args[1] : "content", args.Length > 2 ? args[2] : null);
+if(args.FirstOrDefault()=="--balance")return Balance.Audit(args.Length>1?double.Parse(args[1]):45);
 
 string contentRoot = args.Length > 0
     ? Path.GetFullPath(args[0])

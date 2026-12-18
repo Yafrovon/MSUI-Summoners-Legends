@@ -35,12 +35,10 @@ public sealed class ItemDisplayInfoTable
     public int Count => _rows.Count;
     public IReadOnlyCollection<ItemDisplayInfoRow> All => _rows.Values;
 
-    public static ItemDisplayInfoTable Parse(byte[] data, bool allowTbc = false)
+    public static ItemDisplayInfoTable Parse(byte[] data)
     {
         DbcFile dbc = DbcFile.Parse(data, "ItemDisplayInfo.dbc");
-        bool tbc = allowTbc && dbc.FieldCount == 25 && dbc.RecordSize == 100;
-        int shift = tbc ? 1 : 0;
-        if (!tbc && (dbc.FieldCount != ExpectedFields || dbc.RecordSize != ExpectedRecordSize))
+        if (dbc.FieldCount != ExpectedFields || dbc.RecordSize != ExpectedRecordSize)
         {
             throw new InvalidDataException(
                 $"ItemDisplayInfo.dbc must use the vanilla {ExpectedFields}-field/" +
@@ -55,7 +53,7 @@ public sealed class ItemDisplayInfoTable
 
             var bodyTextures = new string[8];
             for (int texture = 0; texture < bodyTextures.Length; texture++)
-                bodyTextures[texture] = dbc.GetString(rowIndex, 14 + shift + texture);
+                bodyTextures[texture] = dbc.GetString(rowIndex, 14 + texture);
 
             table._rows.TryAdd(id, new ItemDisplayInfoRow
             {
@@ -66,11 +64,11 @@ public sealed class ItemDisplayInfoTable
                 ModelTexture2 = dbc.GetString(rowIndex, 4),
                 InventoryIcon = dbc.GetString(rowIndex, 5),
                 GeosetGroup =
-                    [dbc.GetInt(rowIndex, 6 + shift), dbc.GetInt(rowIndex, 7 + shift), dbc.GetInt(rowIndex, 8 + shift)],
-                HelmetGeosetVis1 = dbc.GetUInt(rowIndex, 12 + shift),
-                HelmetGeosetVis2 = dbc.GetUInt(rowIndex, 13 + shift),
+                    [dbc.GetInt(rowIndex, 6), dbc.GetInt(rowIndex, 7), dbc.GetInt(rowIndex, 8)],
+                HelmetGeosetVis1 = dbc.GetUInt(rowIndex, 12),
+                HelmetGeosetVis2 = dbc.GetUInt(rowIndex, 13),
                 BodyTextures = bodyTextures,
-                ItemVisualId = dbc.GetUInt(rowIndex, 22 + shift),
+                ItemVisualId = dbc.GetUInt(rowIndex, 22),
             });
         }
 

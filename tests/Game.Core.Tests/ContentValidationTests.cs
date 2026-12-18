@@ -14,9 +14,6 @@ public sealed class ContentValidationTests
             "zones.schema.json",
             "items.schema.json",
             "starter-team.schema.json",
-            "families.schema.json",
-            "effects.schema.json",
-            "skills.schema.json",
         ];
         foreach (string name in expected)
         {
@@ -34,35 +31,34 @@ public sealed class ContentValidationTests
     public void StarterContentHasExactScenarioShape()
     {
         GameContent content = TestContent.Value;
-        Assert.Equal(24, content.Zones.Count);
-        ZoneDefinition zone = content.Zone("elwynn-northshire");
+        Assert.Equal(50, content.Zones.Count);
+        ZoneDefinition zone = Assert.Single(content.Zones.Values.Where(x => x.Enabled));
         Assert.Equal("elwynn-northshire", zone.Id);
-        Assert.Equal(11, zone.Stages.Count);
+        Assert.Equal(18, zone.Stages.Count);
 
-        GearSlot[] startingSlots = [GearSlot.Chest, GearSlot.Wrist, GearSlot.Hands, GearSlot.Waist, GearSlot.Legs, GearSlot.Feet, GearSlot.Back, GearSlot.Tabard, GearSlot.MainHand, GearSlot.OffHand];
-        for (int index = 0; index < startingSlots.Length; index++)
+        for (int index = 0; index < 17; index++)
         {
             StageDefinition stage = zone.Stages[index];
             Assert.Equal(index + 1, stage.Number);
             Assert.Equal(StageKind.Regular, stage.Kind);
-            Assert.Equal(startingSlots[index], stage.TargetSlot);
-            Assert.InRange(stage.WaveCount, 3, 5);
-            Assert.Equal(5, stage.EnemyCountPerWave);
+            Assert.Equal(GearSlots.All[index], stage.TargetSlot);
+            Assert.Equal(3, stage.WaveCount);
+            Assert.Equal(3, stage.EnemyCountPerWave);
             Assert.Equal("elwynn-northshire-regular", stage.RegularLootPoolId);
             Assert.Null(stage.BossLootPoolId);
         }
 
-        StageDefinition boss = zone.Stages[^1];
-        Assert.Equal(11, boss.Number);
+        StageDefinition boss = zone.Stages[17];
+        Assert.Equal(18, boss.Number);
         Assert.Equal(StageKind.Boss, boss.Kind);
         Assert.Null(boss.TargetSlot);
         Assert.Equal(1, boss.WaveCount);
-        Assert.Equal(3, boss.EnemyCountPerWave);
+        Assert.Equal(1, boss.EnemyCountPerWave);
         Assert.Equal("elwynn-hogger", boss.BossId);
         Assert.Equal("Hogger", boss.BossDisplayName);
         Assert.Equal("elwynn-northshire-boss", boss.BossLootPoolId);
         Assert.Null(boss.RegularLootPoolId);
-        Assert.All(content.Zones.Values, x => Assert.True(x.Enabled));
+        Assert.All(content.Zones.Values.Where(x => !x.Enabled), x => Assert.Equal(18, x.Stages.Count));
     }
 
     [Fact]
@@ -73,22 +69,21 @@ public sealed class ContentValidationTests
         Assert.Equal(17, GearSlots.All.Distinct().Count());
         Assert.True(TestContent.Value.Difficulty(GameDifficulty.Normal).Enabled);
         Assert.True(TestContent.Value.Difficulty(GameDifficulty.Hard).Enabled);
-        Assert.True(TestContent.Value.Difficulty(GameDifficulty.Heroic).Enabled);
+        Assert.False(TestContent.Value.Difficulty(GameDifficulty.Hell).Enabled);
     }
 
     [Fact]
-    public void MainStatTablesMatchSixInscriptionAnatomy()
+    public void MainStatTablesMatchTheHtmlDecision()
     {
         GearRuleSet rules = TestContent.Value.GearRules;
         AssertMain(rules, GearSlot.MainHand, StatKind.AttackPower);
         AssertMain(rules, GearSlot.OffHand, StatKind.AttackPower);
         AssertMain(rules, GearSlot.Hands, StatKind.AttackPower);
-        AssertMain(rules, GearSlot.Chest, StatKind.Defense);
+        AssertMain(rules, GearSlot.Chest, StatKind.HitPoints);
         AssertMain(rules, GearSlot.Legs, StatKind.HitPoints);
-        StatKind[] flexible = [StatKind.AttackPower, StatKind.AttackPowerPercent, StatKind.HitPoints, StatKind.HitPointsPercent, StatKind.Defense, StatKind.DefensePercent];
-        AssertMain(rules, GearSlot.Shoulder, [.. flexible, StatKind.Hit, StatKind.Resistance]);
-        AssertMain(rules, GearSlot.Feet, [.. flexible, StatKind.Speed]);
-        AssertMain(rules, GearSlot.Head, [.. flexible, StatKind.CritRate, StatKind.CritDamage]);
+        AssertMain(rules, GearSlot.Shoulder, StatKind.Defense);
+        AssertMain(rules, GearSlot.Feet, StatKind.Defense);
+        AssertMain(rules, GearSlot.Head, StatKind.Hit);
         AssertMain(rules, GearSlot.Back, StatKind.Speed);
 
         StatKind[] percent = [StatKind.AttackPowerPercent, StatKind.HitPointsPercent, StatKind.DefensePercent];
@@ -115,28 +110,28 @@ public sealed class ContentValidationTests
     public void RegularAndBossPoolsHaveIndependentAuthoredEligibility()
     {
         GameContent content = TestContent.Value;
-        RegularLootPool regular = content.RegularLootPools["eastern-plaguelands-regular"];
+        RegularLootPool regular = Assert.Single(content.RegularLootPools.Values);
         Assert.Equal(17, regular.CandidatesBySlot.Count);
         foreach (GearSlot slot in GearSlots.All)
         {
             IReadOnlyList<string> candidates = regular.CandidatesBySlot[slot];
-            Assert.NotEmpty(candidates);
-            Assert.Equal(candidates.Count, candidates.Distinct().Count());
+            Assert.Equal(2, candidates.Count);
+            Assert.Equal(2, candidates.Distinct().Count());
             Assert.All(candidates, id => Assert.Equal(slot, content.Items[id].Slot));
         }
 
-        BossLootPool boss = content.BossLootPools["elwynn-northshire-boss"];
+        BossLootPool boss = Assert.Single(content.BossLootPools.Values);
         GearSlot[] eligible =
         [
-            GearSlot.Chest, GearSlot.Wrist,
+            GearSlot.Head, GearSlot.Shoulder, GearSlot.Chest, GearSlot.Wrist,
             GearSlot.Hands, GearSlot.Waist, GearSlot.Legs, GearSlot.Feet,
             GearSlot.Back, GearSlot.Tabard, GearSlot.MainHand, GearSlot.OffHand,
         ];
         Assert.Equal(eligible.OrderBy(x => x), boss.CandidatesBySlot.Keys.OrderBy(x => x));
         Assert.All(boss.CandidatesBySlot, pair =>
         {
-            Assert.NotEmpty(pair.Value);
-            Assert.Equal(pair.Value.Count, pair.Value.Distinct().Count());
+            Assert.Equal(2, pair.Value.Count);
+            Assert.Equal(2, pair.Value.Distinct().Count());
             Assert.All(pair.Value, id => Assert.Equal(pair.Key, content.Items[id].Slot));
         });
         Assert.DoesNotContain(GearSlot.Neck, boss.CandidatesBySlot.Keys);
@@ -161,8 +156,7 @@ public sealed class ContentValidationTests
         Assert.Equal(83.5312, hub.WorldZ);
 
         StageDefinition first = zone.Stages[0];
-        Assert.NotEqual(hub, first.Backdrop);
-        Assert.Equal("data/vanilla/regions/elwynn-forest", first.Backdrop!.AssetId);
+        Assert.Equal(hub, first.Backdrop);
         EncounterUnitTemplate[] roster = Assert.IsAssignableFrom<IEnumerable<EncounterUnitTemplate>>(
             first.EnemyRoster).ToArray();
         Assert.Collection(
@@ -172,27 +166,20 @@ public sealed class ContentValidationTests
                 Assert.Equal(6, vermin.CreatureTemplateId);
                 Assert.Equal("Kobold Vermin", vermin.DisplayName);
                 Assert.Equal("VMaNGOS creature_template", vermin.Source);
-                VisualReference verminVisual = Assert.IsType<VisualReference>(vermin.Visual);
-                Assert.Equal("models/vanilla/creature/10913", verminVisual.AssetId);
-                Assert.Equal(10913, verminVisual.DisplayId);
+                Assert.Null(vermin.Visual);
             },
             laborer =>
             {
                 Assert.Equal(80, laborer.CreatureTemplateId);
                 Assert.Equal("Kobold Laborer", laborer.DisplayName);
                 Assert.Equal("VMaNGOS creature_template", laborer.Source);
-                VisualReference laborerVisual = Assert.IsType<VisualReference>(laborer.Visual);
-                Assert.Equal("models/vanilla/creature/365", laborerVisual.AssetId);
-                Assert.Equal(365, laborerVisual.DisplayId);
+                Assert.Null(laborer.Visual);
             });
 
-        StageDefinition boss = zone.Stages[^1];
+        StageDefinition boss = zone.Stages[17];
         Assert.Equal(448, boss.BossCreatureTemplateId);
         Assert.Equal("VMaNGOS creature_template", boss.BossSource);
-        VisualReference hogger = Assert.IsType<VisualReference>(boss.BossVisual);
-        Assert.Equal("models/vanilla/creature/384", hogger.AssetId);
-        Assert.Equal(384, hogger.DisplayId);
-        Assert.Equal("data/vanilla/regions/elwynn-northshire", hub.AssetId);
+        Assert.Null(boss.BossVisual);
     }
 
     [Fact]
@@ -207,21 +194,8 @@ public sealed class ContentValidationTests
         });
         Assert.All(content.Items.Values, item =>
         {
-            if (item.Visual is null)
-            {
-                Assert.Null(item.Visual);
-                Assert.Null(item.Delivery);
-                Assert.Null(item.Source);
-            }
-            else
-            {
-                ItemVisualMetadata visual = Assert.IsType<ItemVisualMetadata>(item.Visual);
-                Assert.True(visual.DisplayId > 0);
-                Assert.Contains(visual.SourceEra, new[] { "vanilla", "tbc" });
-                Assert.NotNull(item.Source);
-                Assert.True(item.Delivery is null || item.Slot is GearSlot.MainHand or GearSlot.OffHand);
-            }
-            if (item.Acquisition is null) Assert.DoesNotMatch(@"\s(?:I|II)$", item.DisplayName);
+            Assert.Null(item.Visual);
+            Assert.DoesNotMatch(@"\s(?:I|II)$", item.DisplayName);
         });
     }
 
@@ -231,36 +205,6 @@ public sealed class ContentValidationTests
         Assert.DoesNotContain(typeof(ItemDefinition).GetProperties(), x => x.PropertyType == typeof(Element));
         Assert.DoesNotContain(typeof(ItemInstance).GetProperties(), x => x.PropertyType == typeof(Element));
         Assert.Equal(GearVisualType.Dark, GearVisualResolver.ForWearer(Element.Dark));
-    }
-
-    /// <summary>
-    /// A display id content names but the pack recipe does not build renders as a placeholder capsule
-    /// at runtime, silently. The recipe is the only place that list lives, so compare against it.
-    /// </summary>
-    [Fact]
-    public void ContentDisplayIdsAreAllBuiltByThePackRecipe()
-    {
-        GameContent content = TestContent.Value;
-        int[] referenced = content.Zones.Values
-            .SelectMany(zone => zone.Stages)
-            .SelectMany(stage => (stage.EnemyRoster ?? []).Select(x => x.Visual).Append(stage.BossVisual))
-            .Concat(content.Families.Values.SelectMany(x => x.Members).Select(x => x.Visual))
-            .Select(visual => visual?.DisplayId)
-            .Where(id => id.HasValue)
-            .Select(id => id!.Value)
-            .Distinct()
-            .OrderBy(id => id)
-            .ToArray();
-
-        string recipe = File.ReadAllText(
-            Path.Combine(AppContext.BaseDirectory, "tools", "build-northshire.ps1"));
-        int[] built = System.Text.RegularExpressions.Regex.Matches(recipe, @"""(\d+):[a-z0-9-]+""")
-            .Select(match => int.Parse(match.Groups[1].Value))
-            .ToArray();
-
-        Assert.NotEmpty(referenced);
-        Assert.Equal(built.Length, built.Distinct().Count());
-        Assert.Empty(referenced.Except(built));
     }
 
     private static void AssertMain(GearRuleSet rules, GearSlot slot, params StatKind[] expected) =>

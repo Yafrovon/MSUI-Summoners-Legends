@@ -1,0 +1,568 @@
+using Godot;
+using War;
+namespace ScrollsAndSlots;
+
+public partial class WarGame
+{
+    Battle? fight;
+    bool paused,suspended;
+    float delay,contact;
+    int focusId;
+    ActionLog? pending;
+    string lastMove="";
+    void StartFight()
+    {
+        if(p.Repeat==null)p.SaveParty(trip,editTeam??p.Party(trip));
+        fight=p.Begin(trip,p.Party(trip));Save();
+        delay=.55f;focusId=0;lastMove="";pending=null;
+        ShowWave();
+    }
+    void BeginBatch(bool low)
+    {
+        if(!p.Wins.Contains(trip.Key))return;
+        if((trip.Instance||trip.Scenario)&&p.Bag.Count>=p.Storage){Toast("Bag full. Sell a glyph first.");return;}
+        pending=null;delay=.55f;focusId=0;
+        p.SaveParty(trip,editTeam??p.Party(trip));
+        p.Repeat=new(trip,p.Party(trip),0,0,[],low);
+        fight=null;
+        Save();ReviewBatch();
+    }
+    void ReviewBatch()
+    {
+        if(p.Repeat==null){Home();return;}
+        var b=p.Repeat;
+        trip=b.Trip;
+        if(b.Lost||b.Done>=20 || (b.Trip.Scenario||b.Trip.Instance)&&p.Bag.Count>=p.Storage){Summary();return;}
+        fight??=p.Begin(b.Trip,b.Team);
+        if(b.Low){
+            Reset("low");Engine.MaxFps=15;
+            Fill(0,0,1280,720,new("04070b"));
+            Text("LOW POWER     /     "+trip.Title.ToUpperInvariant(),269,204,742,56,23,Dim,true);
+            Text($"{b.Done}  /  20",343,270,594,102,65,Gold,true);
+            Text($"{b.Gold:N0} gold     •     {b.Drops.Count} glyphs",340,394,600,48,23,Dim,true);
+            Text($"{p.Storage-p.Bag.Count} slots free   /   Wave {fight.Wave} of {trip.Waves}",270,442,740,38,18,Dim,true);
+            Text(string.Join("   •   ",b.Team.Select(id=>p.Unit(id).Name)),38,133,1204,44,19,Dim,true);
+            Button("Wake",397,507,220,59,()=>{p.Repeat=b with{Low=false};Save();ReviewBatch();});
+            Button("Stop",656,507,220,59,Summary);
+            Button("Camp",506,586,270,54,Home);
+        }else {Engine.MaxFps=OS.HasFeature("android")?60:120;ShowWave();}
+    }
+    void Summary()
+    {
+        Engine.MaxFps=OS.HasFeature("android")?60:120;
+        var b=p.Repeat!;
+        string reason=b.Done==20?"Complete":b.Lost?"Defeat":(b.Trip.Instance||b.Trip.Scenario)&&p.Bag.Count>=p.Storage?"Bag full":"Stopped";
+        Reset("summary");Header("Repeat   /   "+reason);
+        Text($"{b.Done} wins     /     {b.Gold:N0} gold     /     {b.Drops.Count} glyphs",100,127,1080,65,31,Gold,true);
+        int n=0;
+        foreach(int id in b.Drops){
+            var g=p.Bag.FirstOrDefault(x=>x.Id==id);
+            if(g==null)continue;
+            ImageAt(GlyphIcon(g.Set),134+n/10*570,212+n%10*38,32,32);
+            Text($"{g.Grade} {g.Set} {g.Slot}   {g.Main.Label()} +{g.Value}",176+n/10*570,209+n%10*38,490,38,19,Quality(g));n++;
+        }
+        fight=null;pending=null;p.Repeat=null;Save();
+        Button("Camp",315,613,302,64,Home);
+        Button("Inspect glyphs",647,613,302,64,Glyphs,true);
+    }
+    void ShowWave()
+    {
+        var b=fight!;
+        if(page is "battle" or "results"&&valley!=null&&!Valley.HasRoute(b.Trip)&&tour!="spells"&&(tour!="clearance"||b.Wave>1))
+            valley.ClearActors(b.Wave>1&&b.Trip.Mode!=Mode.Raid);
+        else{
+            if(b.Wave==1)media.Warm(b.Models());
+            Reset("battle");Scene(b.Trip.Area,cave:b.Trip.Instance||b.Trip.Scenario&&b.Trip.Stage is 2 or 4);
+        }
+        foreach(bool enemy in new[]{false,true}){
+            var units=b.Fighters.Where(x=>x.Enemy==enemy).ToArray();
+            for(int i=0;i<units.Length;i++){
+                var f=units[i];
+                if(valley!.Figures.ContainsKey(f.Id))continue;
+                float height=f.Boss&&b.Trip.Instance?b.Trip.Mode==Mode.Raid?6.12f:5.45f:f.MidBoss?3.95f:f.Boss?2.8f:1.86f;
+                if(enemy)height*=f.Boss&&b.Trip.Instance?1.035f:1.13f;
+                float yaw=.87f;
+                bool final=b.Trip.Instance&&b.Wave==b.Trip.Waves;
+                var position=Formation(enemy,units.Length,i,units[0].Boss||units[0].MidBoss,final);
+                valley!.AddUnit(f.Id,f.Model,f.School,position,(enemy?.16f:3.0f)+yaw,height);
+                if(!f.Alive)valley.Figures[f.Id].Visible=false;
+            }
+        }
+        if(b.Wave>1&&Valley.HasRoute(b.Trip)&&tour is not ("clearance" or "rooms" or "frontier"))valley!.Arrive(.65f);
+        BattleUI();
+    }
+    // Both ranks run down and to the right in camera space. Stagger the
+    // second row between the gaps in the first. The boss sits behind its line.
+    static Vector3 Formation(bool enemy,int count,int i,bool boss,bool final){
+        if(enemy){
+            if(boss&&count<=3)return i switch{
+                0=>new(3.85f,0,-8.1f),1=>new(-.38f,0,-7.69f),_=>new(6.89f,0,-5.02f)};
+            (float lateral,float depth)[] ranks=count switch{
+                2=>[(4.68f,5.31f),(.79f,7.24f)],
+                3=>[(5.83f,5.36f),(2.48f,6.64f),(-1.12f,7.94f)],
+                4=>[(5.94f,4.73f),(3.57f,7.14f),(1.03f,5.98f),(-1.64f,8.05f)],
+                _=>[(6.86f,6.21f),(4.55f,4.29f),(2.66f,7.17f),(.42f,5.62f),(-1.92f,8.05f)]};
+            var mark=ranks[i];
+            return new(mark.lateral,0,-mark.depth);
+        }
+        (float x,float z)[] layout=count switch{
+            1=>[(3.16f,2.87f)],
+            2=>[(4.49f,2.13f),(1.35f,3.53f)],
+            3=>[(5.08f,1.85f),(2.48f,2.83f),(-.13f,3.69f)],
+            4=>[(4.87f,1.03f),(1.62f,2.07f),(3.22f,2.97f),(-.14f,3.76f)],
+            _=>[(4.65f,1.29f),(1.43f,2.13f),(5.98f,2.73f),(2.93f,3.26f),(-.18f,3.73f)]};
+        var (x,z)=layout[i];
+        return new(-x,0,final?z-.45f:z);
+    }
+    static readonly int[] AuraIcons=[6673,871,2983,5171,527,1022,740,99,7386,116,1978,703,122,853,5277,2139,78];
+    void Plates(Battle b){
+        foreach(var f in b.Fighters.Where(f=>f.Alive)){
+            var feet=valley.Camera.UnprojectPosition(valley.Places[f.Id]);
+            bool boss=f.Boss||f.MidBoss;
+            var head=valley.Camera.UnprojectPosition(valley.Places[f.Id]+Vector3.Up*(boss?4.5f:valley.HeadHeight[f.Id]));
+            float x=boss?18:Math.Clamp(head.X-57,1,1164),y=boss?9:Math.Max(85,head.Y-39);
+            bool chosen=f==b.Actor||f.Id==focusId;
+            float w=boss?1244:114,h=boss?44:37;
+            Box(x,y,w,h,"081322e8",chosen?"ffe198":boss?"e1b35e":"84704b",5);
+            float left=x+(boss?237:5),span=w-(boss?249:10),top=y+(boss?8:21);
+            int edge=f.Enemy&&!b.Actor.Enemy?Book.Affinity(b.Actor.School,f.School):0;
+            Text((boss?(f.MidBoss?"MID   ":""):(edge>0?"+ ":edge<0?"− ":""))+f.Name,x+3,y+1,boss?230:w-6,boss?40:19,boss?21:13,boss?Gold:Tint(f.School),true);
+            Fill(left,top,span,boss?20:7,new("453536"));
+            Fill(left,top,span*f.Hp/f.Max,boss?20:7,boss?new("d9962b"):f.Enemy?new("ef6750"):new("85d95d"));
+            Fill(left,top+(boss?24:9),span*Math.Min(f.Bar/1000f,1),boss?5:3,new("52def0"));
+            if(f.Shield>0)Fill(left,top,span*Math.Min(1,(float)f.Shield/f.Max),3,new("fff0ac"));
+            if(boss)Text($"{f.Hp:N0}  /  {f.Max:N0}",left,top-2,span,23,16,Cream,true);
+            int j=0;
+            foreach(var (a,ticks) in f.Effects.OrderByDescending(k=>k.Key)){
+                float u=boss?370+j%4*111:x+j%5*23,v=boss?59+j/4*32:y-24-j/5*23;
+                Box(u,v,boss?109:23,boss?30:23,"0a1623ed",a>=Aura.Weak?"ff5734":"60dfb5",3);
+                ImageAt("source-"+AuraIcons[(int)a],u+2,v+2,boss?26:19,boss?26:19);
+                Text(boss?$"{a} {ticks}":ticks.ToString(),u+(boss?31:9),v+(boss?0:6),boss?77:15,boss?30:17,boss?13:12,Cream);
+                j++;
+            }
+            var ring=valley.Figures[f.Id].GetChild<Node3D>(1);
+            ring.Scale=Vector3.One*(chosen?1.18f:1)*(f.Boss&&b.Trip.Instance?2.5f:f.MidBoss?1.7f:1);
+            if(!f.Enemy)continue;
+            void Target(float px,float py,float width,float height){
+                var target=Put(new Button{Flat=true,FocusMode=FocusModeEnum.None},px,py,width,height);
+                target.Pressed+=()=>{focusId=f.Id;BattleUI();};
+            }
+            Target(x,y,w,h);Target(feet.X-(boss?76:44),head.Y,boss?152:88,Math.Max(50,feet.Y-head.Y));
+        }
+    }
+    void BattleUI()
+    {
+        var b=fight!;
+        Reset("battle",true);
+        bool major=b.Fighters.Any(f=>f.Alive&&(f.Boss||f.MidBoss));
+        int top=major?58:12;
+        Box(18,top,342,65);
+        Text(b.Trip.Title+"   •   "+b.Wave+"/"+b.Trip.Waves,31,top,318,32,18,Gold);
+        var line=Valley.HasRoute(b.Trip)?Valley.Landmark(b.Trip,b.Wave)+"   •   ":"";
+        line+="Turn "+(b.Turns+1);
+        if(b.Trip.Mode==Mode.Raid)line+="   •   Seals "+b.BrokenSeals+"/2";
+        Text(line,31,top+29,318,30,15,Dim);
+        if(b.Trip.MidEncounter(b.Wave))
+            Text(b.Trip.Mode==Mode.Raid?"Each escort blocks 25% damage":"Each escort heals the mid-boss 10% per turn",21,top+67,420,28,16,Gold);
+        else if(b.Trip.Mode==Mode.Dungeon&&b.Wave==4&&b.Trip.Floor>=4)
+            Text(b.Trip.Challenge.Name+(b.Enraged?"   •   Enraged":""),21,top+67,420,28,16,Gold);
+        else if(b.Trip.Mode==Mode.Raid&&b.Wave==5)
+            Text(Battle.RaidPhases[b.Trip.Area-20].Split('•')[0]+(b.Enraged?"  •  Triggered":"  •  At half health"),21,top+67,340,28,16,Gold);
+        if(b.Fatigue>0)Text($"Fatigue   /   Healing −{b.Fatigue*10}%   •   Damage +{b.Fatigue*10}%",375,top+67,515,28,17,Gold);
+        Button("Camp",1162,top,100,45,Back,size:17);
+        Button($"{p.Speed}x",1087,top,68,45,()=>{p.Speed=p.Speed%3+1;Save();BattleUI();},size:17);
+        Button(p.Cinema?"Cuts on":"Cuts off",983,top,98,45,()=>{p.Cinema=!p.Cinema;Save();BattleUI();},size:17);
+        if(p.Repeat is {} repeat){
+            Button("Stop",902,top,76,45,Summary,size:16);
+            Button("Dim",821,top,76,45,()=>{p.Repeat=repeat with{Low=true};Save();ReviewBatch();},size:16);
+            Text($"Repeat {repeat.Done}/20   •   {repeat.Drops.Count} drops",26,top+98,295,28,17,Dim);
+        }
+        Plates(b);
+        if(lastMove!="")Text(lastMove,16,540,330,38,20,Gold);
+        Box(0,590,1280,130,"0c1724f5","bc9153",0);
+        var actor=b.Actor;
+        Text(actor.Name,26,604,270,39,24,Tint(actor.School));
+        Text(actor.Enemy?"Enemy turn":actor.Disabled?"Controlled":"Choose a skill",26,644,274,38,19,Dim);
+        for(int i=0;i<3;i++){
+            int k=i,x=300+i*263;
+            Button("",x,608,251,87,()=>Perform(k),false,actor.Can(i)&&!actor.Enemy&&!actor.Disabled&&p.Repeat==null);
+            Box(x+9,618,64,64,"0a1422",Tint(actor.School).ToHtml(false),5);
+            Ability(actor,i,x+12,621,58);
+            Text(actor.Skill(i),x+80,617,163,40,17,Cream);
+            Text(actor.Cool[i]==0?actor.StatLabel(i):$"{actor.Cool[i]} turns",x+80,656,160,25,15,Gold);
+        }
+        Button(p.Auto||p.Repeat!=null?"Auto on":"Auto",1094,609,162,84,()=>{p.Auto=!p.Auto;Save();BattleUI();},p.Auto,p.Repeat==null);
+    }
+    void Perform(int skill=-1)
+    {
+        if(paused||suspended||fight==null||pending!=null||fight.Finished||fight.Cleared)return;
+        var actor=fight.Actor;
+        pending=fight.Act(skill,actor.Enemy?0:focusId);
+        bool cinematic=p.Cinema&&pending.Hits.Any(h=>h.Critical)&&pending.Skill>=(p.SignatureCutsOnly?2:1);
+        delay=(cinematic?1.55f:pending.Skill==2?1.18f:pending.Skill==1?.86f:.67f)/p.Speed;
+        contact=delay*Valley.Contact(pending.Skill);
+        if(page=="battle"){
+            valley.Strike(actor,pending,delay,cinematic);
+            if(cinematic)FadePanels(delay);
+        }
+    }
+    void FadePanels(float duration)
+    {
+        var tween=ui.CreateTween();
+        tween.TweenProperty(ui,"modulate:a",.05f,duration*.2);
+        tween.TweenInterval(duration*.58);
+        tween.TweenProperty(ui,"modulate:a",1f,duration*.2);
+    }
+    void ShowHit()
+    {
+        if(page!="battle"||pending==null)return;
+        valley.Discharge();
+        lastMove=pending.Name;
+        var caster=fight!.Fighters.Single(a=>a.Id==pending.Actor);
+        if(pending.Hits.Count>0)Cue(pending.Hits.Any(h=>h.Amount<0)?5:(int)caster.School,pending.Skill==2);
+        foreach(var group in pending.Hits.GroupBy(h=>h.Target)){
+            int sum=group.Sum(h=>h.Amount);
+            var f=fight!.Fighters.Single(f=>f.Id==group.Key);
+            var pt=valley.Camera.UnprojectPosition(valley.Places[group.Key]+Vector3.Up*1.35f);
+            var label=Text((sum!=0?Math.Abs(sum)+"  ":"")+string.Join(" ",group.Select(h=>h.Message).Distinct()),pt.X-137,pt.Y-42,274,68,group.Any(h=>h.Critical)?34:25,sum<0?Green:Gold,true);
+            label.CreateTween().TweenProperty(label,"position:y",pt.Y-122,.42);
+            if(!f.Alive)valley.Play(f.Id,"Death");
+            else if(sum>0)valley.Play(f.Id,"CombatWound");
+        }
+    }
+    void UpdateFight(float delta)
+    {
+        if(suspended||paused||fight==null||page!="battle"&&p.Repeat==null)return;
+        if(pending!=null && contact>0 && (contact-=delta)<=0)ShowHit();
+        if((delay-=delta)>0)return;
+        if(pending!=null){
+            pending=null;
+            if(page=="battle")foreach(var f in fight.Fighters){
+                valley.Figures[f.Id].Visible=f.Alive;
+                if(f.Alive)valley.Play(f.Id,"Stand");
+            }
+        }
+        if(fight.Finished){
+            if(fight.Practice){
+                string verdict=fight.Won?"Attackers won":"Defense held";
+                fight=null;Arena();Toast(verdict+"    /    no rating change");return;
+            }
+            var batch=p.Repeat;
+            var result=p.Settle(fight);
+            if(batch==null){scorecard=fight.Party.ToArray();lastTurns=fight.Turns;}
+            fight=null;Save();
+            if(batch==null){Results();return;}
+            if(!result.Win||p.Repeat!.Done==20||((batch.Trip.Scenario||batch.Trip.Instance)&&p.Bag.Count>=p.Storage)){Summary();return;}
+            fight=p.Begin(batch.Trip,batch.Team);delay=.55f;focusId=0;
+            if(page is "battle" or "low")ReviewBatch();
+            return;
+        }
+        if(fight.Cleared){
+            fight.NextWave();focusId=0;delay=.7f;
+            if(page=="battle")ShowWave();
+            else if(page=="low")ReviewBatch();
+            return;
+        }
+        if(page=="battle" && renderedTurn!=fight.Turns){BattleUI();renderedTurn=fight.Turns;}
+        if(fight.Actor.Enemy||fight.Actor.Disabled||p.Auto||p.Repeat!=null)Perform();
+    }
+    int renderedTurn=-1;
+    static string GlyphIcon(Set set)=>"source-"+new[]{22812,5171,871,2139,5277,2983,6673,12294,703,20230,5217,1022,11426,853}[(int)set];
+    static string LootIcon(string name)=>"source-"+(name.ToLowerInvariant() switch{
+        var s when s.Contains("lunar")=>5740,var s when s.Contains("scroll")=>5143,
+        var s when s.Contains("gold")=>921,var s when s.Contains("stone")=>974,
+        var s when s.Contains("shard")=>116,var s when s.Contains("trainer")=>20154,
+        "raid looks"=>19263,_=>7328});
+    Fighter[] scorecard=[];
+    int lastTurns;
+    void Breakdown(){
+        Reset("breakdown",true);Fill(0,0,1280,720,new("04101be6"));
+        Box(32,25,1216,664,"081a29f7");
+        Text(trip.Title+"    /    "+lastTurns+" actions",62,43,954,56,27,Gold);
+        Button("Rewards",1044,40,176,57,Results,true);
+        Text("ALLY",73,112,339,34,16,Dim);
+        string[] labels=["ACTIONS","DAMAGE","HEALING","DEBUFFS","HP LOST","ABSORBED"];
+        for(int i=0;i<labels.Length;i++)Text(labels[i],409+i*134,112,129,34,16,Dim,true);
+        int row=0;
+        foreach(var f in scorecard){
+            int y=151+row*49;
+            Fill(55,y,1172,46,row%2==0?new("152e42"):new("102539"));
+            Ability(f,2,63,y+3,40);
+            string squad=trip.Mode==Mode.Raid?(1+row/3)+"   ":"";
+            Text(squad+f.Name,111,y,164,45,17,Tint(f.School));
+            Text(f.Job,268,y,146,45,15,Cream);
+            int[] stats=[f.Actions,f.Dealt,f.Recovered,f.Debuffs,f.Taken,f.Absorbed];
+            for(int j=0;j<stats.Length;j++)
+                Text(stats[j].ToString("N0"),409+j*134,y,129,45,19,j==2?Green:j==1?Gold:Cream,true);
+            row++;
+        }
+        Text("Direct damage includes counters and excludes overkill. HP lost includes poison. Absorbed counts damage stopped by shields.\nHealing counts HP restored. Regeneration goes to the recipient. Debuffs count successful applications.",68,599,1145,72,16,Dim);
+    }
+    void Results()
+    {
+        Reset("results",true);var r=p.Last!;
+        Fill(0,0,1280,720,new("07121c9f"));
+        Box(251,100,778,525);
+        Button("Battle stats",816,136,185,52,Breakdown,size:17);
+        Text(r.Win?"Victory":"Defeat",277,126,725,72,49,Gold,true);
+        Text(r.Name+(r.Win&&trip.Scenario?$"    •    Best {p.StarsFor(trip)} / 3 stars":""),270,207,740,52,25,Cream,true);
+        if(r.Win&&p.Records.TryGetValue(trip.Key,out var best))
+            Text($"Best {best.Fastest} actions   /   {best.Streak} consecutive wins",294,586,691,31,16,Green,true);
+        if(r.Win){
+            ImageAt(LootIcon("gold"),447,263,42,42);Text($"+{r.Gold} gold",500,260,160,48,22,Gold);
+            ImageAt("source-585",666,263,42,42);Text($"+{r.Xp} XP",720,260,174,48,22,Green);
+        }else{
+            var stat=p.Records[trip.Key];
+            string advice=stat.LastWave==2&&trip.Mode==Mode.Dungeon?"Focus the escorts to stop mid-boss healing.":
+                stat.LastWave==4&&trip.Mode==Mode.Dungeon&&trip.Floor>=4?trip.Challenge.Hint:
+                "Check speed order, leader bonuses and glyph upgrades.";
+            Text($"Wave {stat.LastWave}   /   "+advice,280,270,720,130,21,Dim,true).AutowrapMode=TextServer.AutowrapMode.WordSmart;
+        }
+        if(r.GlyphId!=0){
+            var g=p.Item(r.GlyphId);
+            Box(288,315,704,86,"081422",Rarity[(int)g.Grade]);
+            ImageAt(GlyphIcon(g.Set),300,324,67,67);
+            Text($"{g.Grade}   {g.Set}   /   Slot {g.Slot}    •    {g.Stars} stars",387,316,595,41,23,Quality(g));
+            Text($"{g.Main.Label()} +{g.Value}    •    {g.Set.Pieces()} pieces grant {Book.SetBenefits[(int)g.Set]}",387,353,593,38,19,Cream);
+        }
+        var extra=r.Win?r.Prize.Split(" • ",StringSplitOptions.RemoveEmptyEntries):[];
+        for(int i=0;i<extra.Length;i++){
+            int x=288+i%3*237,y=407+i/3*48;
+            ImageAt(LootIcon(extra[i]),x,y,42,42);
+            Text(extra[i],x+50,y,185,42,17,Green);
+        }
+        Button("Camp",282,517,150,67,Home);
+        Button("Glyphs",444,517,171,67,()=>{slotFilter=filter=offset=0;glyph=r.GlyphId;Glyphs();});
+        Button("Again",627,517,163,67,()=>Choose(trip));
+        bool next=r.Win&&trip.Mode==Mode.Dungeon&&trip.Floor<12;
+        Button(next?$"B{trip.Floor+1}    ›":trip.Mode==Mode.Dungeon?"Floors":"Continue",802,517,192,67,()=>{
+            if(trip.Mode==Mode.Dungeon){Floors(trip.Area,trip.Floor+(next?1:0));return;}
+            if(trip.Scenario){area=Math.Min(p.Progress[tier]/7,Book.Regions.Length-1);Map();}else Modes();
+        },true);
+    }
+    int audited,formations;
+    int journeyStep;
+    void Tap(string screen,float x,float y)
+    {
+        if(page!=screen)throw new InvalidOperationException($"Step {journeyStep} expected {screen}, reached {page}");
+        Vector2 at=new(x,y);
+        foreach(bool down in new[]{true,false}){
+            using var clickEvent=new InputEventMouseButton{
+                Position=at,GlobalPosition=at,ButtonIndex=MouseButton.Left,Pressed=down,
+                ButtonMask=down?MouseButtonMask.Left:0};
+            GetViewport().PushInput(clickEvent,true);
+        }
+    }
+    ulong previousTick;
+    readonly List<double> intervals=[];
+    long checks;
+    void Tour()
+    {
+        if(tour is "village" or "homes"){VillageTour();return;}
+        if(tour=="library"){LibraryTour();return;}
+        if(tour=="models"){ModelTour();return;}
+        if(tour=="portraits"){PortraitTour();return;}
+        if(tour=="colors"){ArtTour();return;}
+        if(tour=="depths"){DepthTour();return;}
+        if(tour=="frontier"){Frontier();return;}
+        if(tour=="showcase"){TourWorkshop();return;}
+        if(tour=="spellkits"){TourKits();return;}
+        if(tour=="infusion"){
+            paused=true;
+            if(frames==1){
+                trip=new Trip();fight=p.Begin(trip,p.Party(trip));ShowWave();
+                var actor=fight.Fighters.First(f=>f.Kind==0&&!f.Enemy);
+                valley.Strike(actor,new(actor.Id,0,"Sunder",[new(-1,135,"Critical",true)]),1,true);
+            }
+            if(frames is 10 or 17){
+                if(valley.Infused!=(frames==10))throw new InvalidDataException("Infusion timing");
+                using var shot=GetViewport().GetTexture().GetImage();
+                if(shot.SavePng(Path.Combine(Arg("evidence"),$"sunder-{frames}.png"))!=Error.Ok)GetTree().Quit(2);
+            }
+            if(frames==36)Roster();
+            if(frames==50)Prepare();
+            if(frames is 48 or 64){
+                using var shot=GetViewport().GetTexture().GetImage();
+                if(shot.SavePng(Path.Combine(Arg("evidence"),$"traits-{frames}.png"))!=Error.Ok)GetTree().Quit(2);
+            }
+            if(frames==65){GD.Print("INFUSION PASS");GetTree().Quit();}
+            return;
+        }
+        if(tour=="rooms"){
+            paused=true;
+            int step=(frames-1)/12;
+            if(step==12){GD.Print("ROOMS PASS");GetTree().Quit();return;}
+            if((frames-1)%12==0){
+                p.Progress[0]=280;
+                while(p.Units.Count<9)p.Recruit(p.Units.Count,School.Wind);
+                trip=step<3?new Trip():step<7?new Trip(Mode.Dungeon,3):new Trip(Mode.Raid,20);
+                fight=p.Begin(trip,p.Party(trip));
+                while(fight.Wave<step-(step<3?0:step<7?3:7)+1){
+                    foreach(var f in fight.Fighters.Where(x=>x.Enemy))f.Hp=0;
+                    fight.NextWave();
+                }
+                ShowWave();
+                if(step is 3 or 6){
+                    var party=valley.Places.Where(pair=>pair.Key>0).Select(pair=>pair.Value).ToArray();
+                    var foes=valley.Places.Where(pair=>pair.Key<0).Select(pair=>pair.Value).ToArray();
+                    float gap=party.Min(a=>foes.Min(e=>a.DistanceTo(e)));
+                    float Row(Vector3 feet)=>valley.Camera.UnprojectPosition(feet).Y/GetViewportRect().Size.Y;
+                    float lane=party.Min(Row)-foes.Max(Row);
+                    GD.Print($"KEEP SPACING wave={fight.Wave} nearest={gap:F2} lane={lane:P1}");
+                    if(gap<(step==3?9.59f:9.42f)||lane<.17f)
+                        throw new InvalidDataException("Shadowfang formation lost its open approach");
+                }
+                GD.Print($"{trip.Title} {fight.Wave} {valley.CheckSightLines()}");
+            }
+            if(frames%12==0){
+                using var frame=GetViewport().GetTexture().GetImage();
+                if(frame.SavePng(Path.Combine(Arg("evidence"),$"room-{step}.png"))!=Error.Ok)GetTree().Quit(2);
+            }
+            return;
+        }
+        if(tour is "performance" or "farm"){
+            if(frames==1){
+                p.Auto=true;p.Speed=2;trip=new();
+                if(tour=="farm"){
+                    p.Progress[0]=280;
+                    p.Recruit(1,School.Fire);p.Recruit(2,School.Wind);
+                    foreach(var ally in p.Units){
+                        ally.Level=60;ally.Stars=6;ally.Awakened=true;
+                        for(int s=1;s<=6;s++){
+                            var g=Glyph.Drop(new(Mode.Campaign,30,s,2),p.NextId++,(ulong)(100*ally.Id+s));
+                            p.Bag.Add(g);p.Equip(g.Id,ally.Id);int budget=50000;g.Enhance(12,ref budget);
+                        }
+                    }
+                    trip=new Trip(Mode.Dungeon,1,1,2);
+                    p.Wins.Add((trip with{Tier=1}).Key);
+                }
+                StartFight();
+            }
+            if(frames>2){
+                ulong tick=Time.GetTicksUsec();
+                if(previousTick>0)intervals.Add((tick-previousTick)/1000.0);
+                previousTick=tick;
+            }
+            if(page=="results"){
+                GD.Print($"Measured run {p.Battles} {p.Last!.Win} {Time.GetTicksMsec()}ms");
+                if(!p.Last.Win){GetTree().Quit(1);return;}
+                if(p.Battles==3){
+                    intervals.Sort();
+                    double P(double q)=>intervals[(int)((intervals.Count-1)*q)];
+                    GD.Print($"PERF PASS n={intervals.Count} p50={P(.5):F2} p95={P(.95):F2} p99={P(.99):F2} above33={intervals.Count(d=>d>33)} above50={intervals.Count(d=>d>50)} max={intervals.Last():F2} ms");
+                    GetTree().Quit();return;
+                }
+                StartFight();
+            }
+            return;
+        }
+        if(tour=="batch"){
+            if(frames==1){trip=new();p.Speed=3;p.Wins.Add(trip.Key);BeginBatch(true);}
+            if(frames==15){Home();p.Summon(false);}
+            if(frames==28)ReviewBatch();
+            if(page=="summary"){
+                bool valid=p.Batches==1&&p.Battles==20&&p.Bag.Count==29;
+                GD.Print($"BATCH {valid} wins={p.Battles} drops={p.Bag.Count-9}");
+                GetTree().Quit(valid?0:1);
+            }
+            return;
+        }
+        if(tour=="spells"){
+            paused=true;
+            int tick=(frames-1)%60,number=(frames-1)/60;
+            if(number==5){GD.Print("SPELL PASS");GetTree().Quit();return;}
+            if(tick==0){
+                int[] actors=[0,1,1,10,13];
+                p.Progress[0]=280;var a=p.Recruit(actors[number],(School)number);
+                a.Awakened=true;
+                trip=new Trip(Mode.Campaign,new[]{0,1,3,5,2}[number],7);
+                fight=p.Begin(trip,[a.Id,1,3]);ShowWave();
+                var actor=fight.Fighters[0];
+                var hit=Valley.Support(actor,2)?new Hit(actor.Id,-155,"Cleanse"):new Hit(-1,155,"Critical",true);
+                valley.Strike(actor,new(actor.Id,2,actor.Skill(2),[hit]),1.38f,true);
+                FadePanels(1.38f);
+            }
+            if(tick is 13 or 24){
+                using var shot=GetViewport().GetTexture().GetImage();
+                string folder=Path.GetFullPath(Arg("evidence",Path.Combine(media.Root,"..","review","kept")));
+                Directory.CreateDirectory(folder);
+                if(shot.SavePng(Path.Combine(folder,$"spell-{number}-{tick}.png"))!=Error.Ok){
+                    GetTree().Quit(2);return;
+                }
+            }
+            return;
+        }
+        if(tour=="clearance"){
+            // Exercise each formation through a render frame before releasing
+            // its meshes. Building a whole dungeon in one tick skips the GPU
+            // lifetime of every room except the last one.
+            if(frames%2!=0)return;
+            int encounters=Book.Regions.Length*7;
+            Trip[] extras=[new(Mode.World),..Enumerable.Range(0,20).Select(i=>new Trip(Mode.Arena,i)),
+                ..Enumerable.Range(0,5).Select(i=>new Trip(Mode.Sanctuary,i)),
+                ..Enumerable.Range(0,60).Select(i=>new Trip(Mode.Tower,i))];
+            int camps=Book.Camps.Length*5;
+            if(audited>=encounters+Book.Instances.Length+camps+extras.Length){
+                GD.Print($"CLEARANCE PASS {audited} scenes, {formations} formations, {checks} camera and obstacle pairs, {media.TextureLoads} local texture loads");
+                CloseGame();return;
+            }
+            p.Progress=[280,280,280];p.Tower=60;
+            while(p.Units.Count<9)p.Recruit(p.Units.Count,School.Fire);
+            if(audited<camps){
+                p.Camp=audited/5;
+                p.Decorations[p.Camp]=audited%4;
+                p.Layouts[p.Camp]=Enumerable.Range(0,5).Select(i=>new Placement(i,(i+audited)%5)).ToList();
+                Home();
+            }else{
+                int n=audited-camps;
+                int instance=n-encounters;
+                trip=instance<0?new Trip(Mode.Campaign,n/7,n%7+1,2):
+                    instance<Book.Instances.Length?new Trip(Book.Instances[instance].Mode,instance):
+                    extras[instance-Book.Instances.Length];
+                if(fight==null)fight=p.Begin(trip,p.Party(trip));
+                else{
+                    foreach(var f in fight.Fighters.Where(a=>a.Enemy))f.Hp=0;
+                    fight.NextWave();
+                }
+                ShowWave();
+                paused=true;
+            }
+            checks+=valley.CheckSightLines();formations++;
+            if(fight!=null&&fight.Wave<trip.Waves)return;
+            fight=null;audited++;
+            GD.Print($"CHECK {audited}  {trip.Title}  {Time.GetTicksMsec()}ms");
+            return;
+        }
+        if(frames>2000)throw new TimeoutException($"Journey stalled on {page}");
+        if(frames%5!=0)return;
+        switch(journeyStep){
+            case 0:var pt=homeLabels[0].button.Position;Tap("home",pt.X+60,pt.Y+24);break;
+            case 1:Tap("summon",910,227);break;
+            case 2:Tap("summon",335,633);break;
+            case 3:Tap("roster",80,53);break;
+            case 4:Tap("home",1030,655);break;
+            case 5:Tap("map",1065,237);break;
+            case 6:Tap("atlas",130,650);break;
+            case 7:Tap("map",512,338);break;
+            case 8:Tap("party",1002,481);break;
+            case 9:
+                if(page=="battle"&&fight is {} b){
+                    if(pending==null&&delay<=0&&!b.Finished&&!b.Cleared&&!b.Actor.Enemy)
+                        Tap("battle",398+b.Suggest()*263,646);
+                    return;
+                }
+                Tap("results",503,548);break;
+            case 10:Tap("glyphs",1040,450);break;
+            case 11:Tap("glyphs",80,37);break;
+            case 12:Tap("home",150,550);break;
+            case 13:Tap("chronicle",1080,239);break;
+            case 14:
+                p=Profiles.Decode(Profiles.Encode(p));
+                bool ok=p.Summons==1&&p.Last!.Win&&p.Worn(unit).Single().Id==p.Last.GlyphId&&p.Claimed.Contains(1)&&!p.Claim(1);
+                GD.Print($"QA JOURNEY complete {ok}   gold={p.Gold}  drops={p.Bag.Count}");
+                GetTree().Quit(ok?0:1);
+                break;
+        }
+        journeyStep++;
+    }
+}

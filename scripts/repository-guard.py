@@ -5,16 +5,20 @@ No rejected file contents or secret values are printed.
 """
 import argparse
 import io
+import hashlib
+import json
 from pathlib import PurePosixPath, Path
 import re
 import subprocess
 import sys
 
 ROOT=Path(__file__).resolve().parents[1]
+ART_PATHS={'godot/icon.png',*(f'godot/art/abilities/abilities-{i:02}.png' for i in range(21))}
+APPROVED=json.loads((ROOT/'scripts/approved-art.json').read_bytes())
 ALLOWED={'.cs','.csproj','.sln','.json','.jsonl','.md','.py','.ps1','.mjs','.js','.css','.html',
          '.uid','.godot','.tscn','.gdshader','.gdshaderinc','.cfg','.config','.svg','.yml','.yaml','.txt','.sh','.csv','.tsv'}
 NAMES={'LICENSE','.gitignore','.gitattributes','.editorconfig','pre-commit','pre-push'}
-PRIVATE_PARTS={'_work','builds','bin','obj','node_modules','.godot','.mono','.vs','.claude','.codex','.agents','profiles','saves'}
+PRIVATE_PARTS={'.venv','venv','outputs','gamedata','_work','builds','bin','obj','node_modules','.godot','.mono','.vs','.claude','.codex','.agents','profiles','saves'}
 MAGIC=(b'MPQ\x1a',b'MPQ\x1b',b'BLP1',b'BLP2',b'WDBC',b'WDB2',b'MD20',b'MD21',b'glTF',b'RIFF',b'OggS',b'ID3',
        b'\x89PNG',b'\xff\xd8\xff',b'PK\x03\x04',b'\x1f\x8b',b'SQLite format 3',b'MZ',b'\x7fELF')
 SECRETS=[re.compile(p) for p in [r'-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----',
@@ -27,7 +31,14 @@ def violations(name, data, mode='100644'):
     if any(p.lower() in PRIVATE_PARTS for p in path.parts): reasons.append('local/private/generated directory')
     if name.startswith(('docs/qa/','docs/data/','tools/game-atlas/dist/','tools/game-atlas/qa/','Scrolls & Slots')):
         reasons.append('local visual/reference export')
-    if path.name not in NAMES and path.suffix.lower() not in ALLOWED: reasons.append('non-source file type')
+    if name in ART_PATHS:
+        if not data.startswith(b'\x89PNG\r\n\x1a\n') or hashlib.sha256(data).hexdigest() not in APPROVED.get(name,[]):
+            reasons.append('unreviewed image in a project artwork slot')
+        return reasons
+    importer=name.endswith('.import') and name[:-7] in ART_PATHS | {'godot/icon.svg'}
+    if not importer and path.name not in NAMES and path.suffix.lower() not in ALLOWED: reasons.append('non-source file type')
+    if path.name.lower().startswith('chronicle-v') or path.name.lower() in {'machine.json','export_credentials.cfg'}:
+        reasons.append('save or machine-specific configuration')
     if path.name.startswith('.env') or any(x in path.name.lower() for x in ['credentials','keystore','id_rsa','id_ed25519']): reasons.append('credential filename')
     if len(data)>25*1024*1024: reasons.append('source file exceeds 25 MiB review boundary')
     if data.startswith(MAGIC): reasons.append('archive/client/media/database/executable signature')
@@ -50,6 +61,14 @@ def main():
         metadata,name=line.split(b'\t',1);mode,oid,stage=metadata.decode().split()
         if stage!='0': raise ValueError('Resolve index conflicts before publishing.')
         entries.append((oid,name.decode('utf-8'),mode))
+    present={name for _,name,_ in entries}
+    for name in sorted(ART_PATHS):
+        if name not in present or name+'.import' not in present:
+            print('Missing project art or importer: '+name,file=sys.stderr)
+            return 1
+    if git('show',':scripts/approved-art.json') != (ROOT/'scripts/approved-art.json').read_bytes().replace(b'\r\n',b'\n'):
+        print('Review and stage the approved art manifest before checking the index.',file=sys.stderr)
+        return 1
     if args.history:
         for line in git('rev-list','--objects','--all').decode().splitlines():
             oid,_,name=line.partition(' ')
@@ -70,6 +89,6 @@ def main():
         if reasons:failures.append(name+': '+', '.join(reasons))
     if failures:
         print('Repository boundary check failed:\n'+'\n'.join(sorted(set(failures))),file=sys.stderr);return 1
-    print(f'Repository boundary passed: {len(checked)} source/metadata file versions; no prohibited payloads detected.');return 0
+    print(f'Repository boundary passed: {len(checked)} source, metadata and approved art versions; no prohibited payloads detected.');return 0
 
 if __name__=='__main__':sys.exit(main())

@@ -23,16 +23,6 @@ internal static class PackDoctor
             return 0;
         }
 
-        if (arguments.Length == 2 && arguments[0] == "--all")
-        {
-            string root = Path.GetFullPath(arguments[1]);
-            string[] packs = Directory.GetDirectories(root).Where(p => File.Exists(Path.Combine(p, "manifest.json"))).Order(StringComparer.Ordinal).ToArray();
-            if (packs.Length == 0) { Console.Error.WriteLine("No packs found."); return 1; }
-            int failed = 0;
-            foreach (string pack in packs) failed += PrintValidation(PackValidator.Validate(pack, requireModel: false)) == 0 ? 0 : 1;
-            Console.WriteLine($"Verified {packs.Length} packs; {failed} failed."); return failed == 0 ? 0 : 1;
-        }
-
         if (arguments.Length != 1)
         {
             Console.Error.WriteLine("Usage: PackDoctor <pack-directory> | --self-test | --create-smoke-pack <directory>");
@@ -47,7 +37,7 @@ internal static class PackDoctor
         if (result.IsValid)
         {
             Console.WriteLine($"VALID: {result.Manifest!.PackVersion} ({result.Manifest.ContentId})");
-            if (result.SelectedAsset is not null) Console.WriteLine($"Model: {result.SelectedAsset.Id} -> {result.SelectedAssetPath}");
+            Console.WriteLine($"Model: {result.SelectedAsset!.Id} -> {result.SelectedAssetPath}");
             return 0;
         }
 
@@ -116,22 +106,7 @@ internal static class PackDoctor
                     error.Contains("external URI", StringComparison.OrdinalIgnoreCase)),
                 "GLBs with external URIs should be rejected");
 
-            string dataDirectory = Path.Combine(directory, "data-only");
-            Directory.CreateDirectory(dataDirectory);
-            byte[] payload = Encoding.UTF8.GetBytes("{}");
-            string hash = Convert.ToHexStringLower(SHA256.HashData(payload));
-            string dataObject = $"objects/sha256/{hash[..2]}/{hash}.json";
-            Directory.CreateDirectory(Path.GetDirectoryName(Path.Combine(dataDirectory, dataObject))!);
-            File.WriteAllBytes(Path.Combine(dataDirectory, dataObject), payload);
-            var dataPayload = new PackManifest { SchemaVersion = 1, PackVersion = "data-test", Generator = "self-test",
-                Source = new PackSource { Client = "world-of-warcraft", Era = "vanilla", Build = "1.12.1" },
-                Assets = [new PackAsset { Id = "data/test", Kind = "data", MediaType = "application/json", ObjectPath = dataObject, Size = payload.Length, Sha256 = hash }] };
-            var dataManifest = new PackManifest { SchemaVersion = dataPayload.SchemaVersion, PackVersion = dataPayload.PackVersion,
-                Generator = dataPayload.Generator, Source = dataPayload.Source, Assets = dataPayload.Assets, ContentId = PackValidator.ComputeContentId(dataPayload) };
-            File.WriteAllText(Path.Combine(dataDirectory, "manifest.json"), JsonSerializer.Serialize(dataManifest));
-            Require(PackValidator.Validate(dataDirectory, requireModel: false).IsValid, "Data-only packs should validate without requiring a model.");
-            Require(!PackValidator.Validate(dataDirectory).IsValid, "Model-required callers must still reject data-only packs.");
-            Console.WriteLine("PackDoctor self-test passed: valid model/data packs, required-model checks, traversal, malformed/null entries, hash mismatch and external URI rejection.");
+            Console.WriteLine("PackDoctor self-test passed: valid pack, traversal, malformed/null entries, hash mismatch, and external URI rejection.");
             return 0;
         }
         catch (Exception exception)

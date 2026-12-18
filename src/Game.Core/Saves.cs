@@ -7,7 +7,6 @@ namespace ScrollsAndSlots.Game.Core;
 public sealed record GameSaveV1
 {
     public int SchemaVersion { get; init; } = 1;
-    public int RuneGearRevision { get; init; } = 2;
     public required string ProfileId { get; init; }
     public ulong NextSeed { get; init; }
     public IReadOnlyList<ItemInstance> Inventory { get; init; } = [];
@@ -27,7 +26,7 @@ public static class GameSaveService
         PropertyNameCaseInsensitive = false,
         WriteIndented = true,
         UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow,
-        Converters = { new GameDifficultySaveConverter(), new JsonStringEnumConverter(JsonNamingPolicy.CamelCase) },
+        Converters = { new JsonStringEnumConverter(JsonNamingPolicy.CamelCase) },
     };
 
     public static string Serialize(GameSaveV1 save, GameContent content)
@@ -54,12 +53,6 @@ public static class GameSaveService
 
             GameSaveV1 save = JsonSerializer.Deserialize<GameSaveV1>(json, JsonOptions)
                 ?? throw new InvalidDataException("The save is empty.");
-            if (save.Inventory is null) throw new InvalidDataException("Missing inventory.");
-            bool legacy = !document.RootElement.TryGetProperty("runeGearRevision", out _) || save.RuneGearRevision == 1;
-            if (save.RuneGearRevision is not (1 or 2)) throw new InvalidDataException("Unsupported inscription revision.");
-            save = save with { RuneGearRevision = 2, Inventory = save.Inventory.Select(x => legacy
-                ? RuneEquipment.ConvertLegacy(GearMigration.OffHandAttack(x, content, true), content)
-                : GearMigration.OffHandAttack(x, content)).ToArray() };
             Validate(save, content);
             return Normalize(save);
         }
@@ -96,7 +89,6 @@ public static class GameSaveService
     {
         ArgumentNullException.ThrowIfNull(save);
         ArgumentNullException.ThrowIfNull(content);
-        if (save.RuneGearRevision != 2) throw new InvalidDataException("Expected current inscription revision.");
         if (save.SchemaVersion != CurrentSchemaVersion)
             throw new InvalidDataException($"Unsupported save schema {save.SchemaVersion}.");
         if (string.IsNullOrWhiteSpace(save.ProfileId))
