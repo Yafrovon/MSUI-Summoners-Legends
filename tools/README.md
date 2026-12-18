@@ -19,4 +19,4 @@
 
 - `clean-review-captures.ps1` previews eligible disposable images. Use `-Apply` for the scoped three-hour cleanup. See [capture retention](../docs/VERIFICATION.md#capture-retention).
 
-Set `GODOT_CONSOLE` and optionally `GODOT_EDITOR` if the bundled Godot 4.6 Mono binaries are absent. Android export uses Godot's configured templates and requires `ANDROID_HOME` or `ANDROID_SDK_ROOT` plus `JAVA_HOME`.
+Set `GODOT_CONSOLE` to your installed Godot 4.6.3 .NET console executable. Set `GODOT_EDITOR` if you use a separate GUI editor. Android export uses Godot's configured templates and requires `ANDROID_HOME` or `ANDROID_SDK_ROOT` plus `JAVA_HOME`.

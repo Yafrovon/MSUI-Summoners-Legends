@@ -20,7 +20,8 @@ public sealed partial class Media
             Root=ProjectSettings.GlobalizePath("user://war-media");
             return;
         }
-        Root=System.Environment.GetEnvironmentVariable("WAR_MEDIA")??(OS.HasFeature("editor")?ProjectSettings.GlobalizePath("res://../_work/war-media"):
+        var mediaOverride=System.Environment.GetEnvironmentVariable("WAR_MEDIA");
+        Root=!string.IsNullOrWhiteSpace(mediaOverride)?mediaOverride:(OS.HasFeature("editor")?ProjectSettings.GlobalizePath("res://../_work/war-media"):
             Path.GetFullPath(Path.Combine(Path.GetDirectoryName(OS.GetExecutablePath())!,"../../_work/war-media")));
     }
     public string FileName(string name)=>Path.Combine(Root,name);

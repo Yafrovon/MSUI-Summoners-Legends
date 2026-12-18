@@ -4,6 +4,9 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <Deterministic>true</Deterministic>
+    <!-- The local extraction cache hashes this DLL. Unrelated Git commits must leave it stable. -->
+    <EnableSourceLink>false</EnableSourceLink>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <AssemblyName>Arpg.Formats</AssemblyName>
     <RootNamespace>Arpg.Formats</RootNamespace>
   </PropertyGroup>

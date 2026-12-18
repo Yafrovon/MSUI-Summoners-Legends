@@ -10,6 +10,15 @@ $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'common.ps1')
 $client = (Resolve-Path -LiteralPath $ClientData).Path
 $original = @{}
+function Restore-WarVariable([string]$Name) {
+    # SetEnvironmentVariable coerces a missing value to an empty string in
+    # PowerShell. An empty WAR_MEDIA would mask the runtime's default path.
+    if ($null -eq $original[$Name]) {
+        Remove-Item -LiteralPath "Env:$Name" -ErrorAction SilentlyContinue
+    } else {
+        [Environment]::SetEnvironmentVariable($Name,$original[$Name])
+    }
+}
 foreach ($key in 'APPDATA','LOCALAPPDATA','NUGET_PACKAGES','PYTHONUTF8','WAR_MEDIA') {
     $original[$key]=[Environment]::GetEnvironmentVariable($key)
 }
@@ -46,7 +55,7 @@ try {
         & ./tools/verify-war.ps1 -Tours portraits
     } finally {
         foreach ($key in 'APPDATA','LOCALAPPDATA') {
-            [Environment]::SetEnvironmentVariable($key,$original[$key])
+            Restore-WarVariable $key
         }
     }
     & ./tools/export-windows.ps1
@@ -58,6 +67,6 @@ try {
 } finally {
     Pop-Location
     foreach ($key in $original.Keys) {
-        [Environment]::SetEnvironmentVariable($key,$original[$key])
+        Restore-WarVariable $key
     }
 }
