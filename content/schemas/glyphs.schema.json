@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["maxMain","minRoll","campaignRare","instanceLegendary","instanceEpic","instanceSixStar","innatePercent","enhanceGold"],
+  "$defs": {
+    "tiers": {"type":"array","minItems":3,"maxItems":3,"items":{"type":"integer","minimum":0,"maximum":100}},
+    "stats": {
+      "type":"object",
+      "required":["Attack","Defense","Health","Speed","Crit","Damage","Accuracy","Resist"],
+      "propertyNames":{"enum":["ATK","DEF","HP","Attack","Defense","Health","Speed","Crit","Damage","Accuracy","Resist"]},
+      "additionalProperties":{"type":"integer","minimum":1}
+    }
+  },
+  "properties": {
+    "$schema":{"type":"string"},
+    "maxMain":{"allOf":[{"$ref":"#/$defs/stats"},{"required":["ATK","DEF","HP"]}]},
+    "minRoll":{"$ref":"#/$defs/stats"},
+    "campaignRare":{"$ref":"#/$defs/tiers"},
+    "instanceLegendary":{"$ref":"#/$defs/tiers"},
+    "instanceEpic":{"$ref":"#/$defs/tiers"},
+    "instanceSixStar":{"$ref":"#/$defs/tiers"},
+    "innatePercent":{"type":"integer","minimum":0,"maximum":100},
+    "enhanceGold":{"type":"integer","minimum":1}
+  }
+}

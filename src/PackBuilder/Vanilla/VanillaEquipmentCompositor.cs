@@ -29,7 +29,7 @@ internal static class VanillaEquipmentCompositor
     public static IReadOnlyList<EquipmentAtlasLayer> LoadLayers(
         MpqMount mount,
         IReadOnlyList<EquippedDisplay> equipment,
-        IDictionary<string, byte[]> consumedFiles, string sex = "Male", bool allowMissingSourceComponents = false)
+        IDictionary<string, byte[]> consumedFiles)
     {
         var layers = new List<EquipmentAtlasLayer>();
         foreach (EquippedDisplay piece in equipment
@@ -43,10 +43,8 @@ internal static class VanillaEquipmentCompositor
                 string partial = piece.Row.BodyTextures[slot];
                 if (string.IsNullOrWhiteSpace(partial)) continue;
 
-                string path; byte[] bytes;
-                try { (path, bytes) = ReadRequiredLayer(mount, partial, slot, piece.Name, sex); }
-                catch (FileNotFoundException) when (allowMissingSourceComponents)
-                { Console.WriteLine("[gear-source-gap] {0} slot {1}: source component {2} is absent and is ignored by the client.", piece.Name, slot, partial); continue; }
+                (string path, byte[] bytes) = ReadRequiredLayer(
+                    mount, partial, slot, piece.Name);
                 consumedFiles.TryAdd(path, bytes);
                 layers.Add(new EquipmentAtlasLayer(piece.Name, slot, path, bytes));
                 Console.WriteLine(
@@ -97,7 +95,7 @@ internal static class VanillaEquipmentCompositor
         MpqMount mount,
         string partial,
         int textureSlot,
-        string pieceName, string sex)
+        string pieceName)
     {
         string stem = partial.Replace('/', '\\').TrimStart('\\');
         if (stem.EndsWith(".blp", StringComparison.OrdinalIgnoreCase))
@@ -105,11 +103,10 @@ internal static class VanillaEquipmentCompositor
         string folder = Regions[textureSlot].Folder;
         string[] candidates =
         [
-            $@"Item\TextureComponents\{folder}\{stem}_{(sex == "Female" ? "F" : "M")}.blp",
+            $@"Item\TextureComponents\{folder}\{stem}_M.blp",
             $@"Item\TextureComponents\{folder}\{stem}_U.blp",
             $@"Item\TextureComponents\{folder}\{stem}.blp",
             $"{stem}.blp",
-            $@"Item\TextureComponents\{folder}\{stem}_{(sex == "Female" ? "M" : "F")}.blp",
         ];
 
         foreach (string candidate in candidates)

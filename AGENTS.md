@@ -1,13 +1,20 @@
-# SuperUI-War source workflow
+# SuperUI-War
 
-Read `docs/SOURCE-WORKFLOW.md` before changing authoring, imports, packaging or Git publishing.
+Read [the current product specification](docs/PRODUCT-SPEC.md) and
+[delivery and verification](docs/VERIFICATION.md) before game work.
+For a fresh checkout, packaging or a Git handoff, follow
+[the install guide](INSTALL-AGENT.md). Keep the 21 original ability sheets,
+launcher icon and their import settings under version control. Run
+`python scripts/repository-guard.py --history` against the staged tree
+before publication. Never stage local MPQ data or generated media.
+The September HTML concept and desktop prototype describe older rules.
+Keep decisions, provisional tuning and verified behavior distinct. Update
+the relevant rule and its verification evidence as the game changes.
 
-- `content/` and `src/Game.Core/` are authoritative. `catalog/` is generated with `python scripts/game-catalog.py refresh`; check freshness before committing definitions or gameplay-code changes.
-- Keep item, member, zone and activity IDs stable. Report save/replay compatibility changes explicitly.
-- Never stage MPQs, raw DBCs, extracted textures/models/audio/fonts, compiled packs, screenshots, builds, databases, player profiles, credentials or machine-local configuration. They belong under ignored local paths. Run `python scripts/repository-guard.py` against the actual Git index before publishing; do not bypass the hooks to force assets through.
-- Normal catalogue refresh must not regenerate or overwrite gameplay definitions. Full authoring is an intentional replacement operation; use it only when requested, and review the generated diff. Source equipment generation uses the committed metadata library, not the presence of files on a particular PC.
-- Use `tools/configure-workspace.ps1` for local paths and dependency restore. No new absolute developer-machine paths in build/runtime defaults. Per-PC paths belong in ignored `_work/machine.json`.
-- Source-only validation: `tools/check-source.ps1`. Asset changes also require the appropriate local pack rebuild and integrity checks. Do not claim a clean-machine or live-game result unless actually tested.
-- Local SuperUI-War gameplay QA may use agent-owned instances and isolated profiles. Preserve normal saves and unrelated processes. Server build/install/deployment, process/service control and database/worldstate restore remain owner-operated; this project workflow performs none of those actions.
+Design for touch-first Android and PC together. Preserve saves during
+schema changes. Keep player-provided client data and generated packs local.
+Record simulation, screenshots and measured device performance separately.
 
-Do not include client-derived assets in a GitHub release merely because the repository is private. Ship source and metadata; users extract and compile from their own local client data.
+Take as many QA captures as needed. Follow the [capture retention
+guide](docs/VERIFICATION.md#capture-retention) for disposable frames and
+preserve important evidence outside the cleanup folder.

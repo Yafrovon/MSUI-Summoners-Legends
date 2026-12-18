@@ -1,0 +1,17 @@
+{
+  "$schema": "../schemas/glyphs.schema.json",
+  "maxMain": {
+    "ATK": 160, "DEF": 120, "HP": 2400, "Attack": 63, "Defense": 63,
+    "Health": 63, "Speed": 42, "Crit": 58, "Damage": 80, "Accuracy": 64, "Resist": 64
+  },
+  "minRoll": {
+    "Attack": 6, "Defense": 6, "Health": 6, "Speed": 4,
+    "Crit": 4, "Damage": 5, "Accuracy": 6, "Resist": 6
+  },
+  "campaignRare": [20, 35, 50],
+  "instanceLegendary": [10, 15, 20],
+  "instanceEpic": [35, 40, 45],
+  "instanceSixStar": [25, 65, 100],
+  "innatePercent": 25,
+  "enhanceGold": 10
+}

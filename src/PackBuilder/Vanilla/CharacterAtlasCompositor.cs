@@ -133,12 +133,14 @@ internal static class CharacterAtlasCompositor
                     continue;
                 }
 
-                int inverse = 255 - alpha, backgroundAlpha = destination[destinationIndex + 3];
-                int combined = alpha * 255 + backgroundAlpha * inverse;
-                for (int channel = 0; channel < 3; channel++)
-                    destination[destinationIndex + channel] = (byte)((source[sourceIndex + channel] * alpha * 255 +
-                        destination[destinationIndex + channel] * backgroundAlpha * inverse) / combined);
-                destination[destinationIndex + 3] = (byte)(combined / 255);
+                int inverse = 255 - alpha;
+                destination[destinationIndex] = (byte)(
+                    ((source[sourceIndex] * alpha) + (destination[destinationIndex] * inverse)) / 255);
+                destination[destinationIndex + 1] = (byte)(
+                    ((source[sourceIndex + 1] * alpha) + (destination[destinationIndex + 1] * inverse)) / 255);
+                destination[destinationIndex + 2] = (byte)(
+                    ((source[sourceIndex + 2] * alpha) + (destination[destinationIndex + 2] * inverse)) / 255);
+                destination[destinationIndex + 3] = 255;
             }
         }
     }

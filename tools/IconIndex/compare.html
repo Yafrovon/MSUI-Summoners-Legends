@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signature comparisons · Scrolls &amp; Slots</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:3vw;max-width:1860px;background:#091420;color:#dee7f1;font:16px/1.4 system-ui}
+a{color:#7be2d9} header,nav,section{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+header{justify-content:space-between}h1{font:clamp(26px,3vw,44px) Georgia;color:#ffe0a1;margin:.5rem 0}
+h2{color:#ffe0a1;margin:.8rem 1rem .35rem;font:24px Georgia}p{margin:.4rem 1rem 1.1rem}
+main{display:grid;gap:1rem;grid-template-columns:1fr 1fr;margin:1.25rem 0}
+article{background:#14283b;min-width:0;overflow:hidden;border:1px solid #35506a;border-radius:.8rem}
+button,select{border:1px solid #43647c;border-radius:7px;color:#c6f8ee;background:#1c354a;min-height:46px;font:inherit;padding:.42rem .76rem;cursor:pointer}
+select{min-width:0;max-width:100%;margin:.7rem;width:calc(100% - 1.4rem)}button:hover{background:#275271}
+video{width:100%;display:block;aspect-ratio:16/9;background:#080f17}
+input{flex:1;accent-color:#71e5d4;min-width:150px}output{font-variant-numeric:tabular-nums;color:#a2b7cc}
+#toggle{background:#b3eee0;color:#132537;min-width:90px;font-weight:600}
+footer{color:#9fb6c6;font-size:.93rem;margin-top:1rem} @media(max-width:760px){main{grid-template-columns:1fr}}
+</style>
+<header><h1>Signature comparisons</h1><a href="picks.html">Skill icons</a></header>
+<nav><button id="prev">‹ Previous</button><button id="next">Next ›</button><button id="match">Suggested pairing</button><span id="total"></span></nav>
+<main></main>
+<section><button id="toggle">Play</button><button id="start">Restart</button>
+<select id="rate" style="width:auto;margin:0" aria-label="Speed"><option value=".5">½×</option><option value="1" selected>1×</option><option value="3">3×</option></select>
+<input id="time" type="range" aria-label="Frame" min="0" max="127" value="0"><output></output></section>
+<footer>Compare the approach, silhouette and impact. The second cast starts on the suggested comparison. Choose another family on either side to change the pair. These isolated Workshop casts use one target. Visual review remains open.</footer>
+<script>
+const casts=/*CASTS*/[], $=id=>document.getElementById(id), main=document.querySelector('main');
+let playing=false,frame=0,epoch=0,cycle=0;
+const views=[0,1].map(i=>{
+ const panel=document.createElement('article');main.append(panel);
+ panel.innerHTML='<select aria-label="'+(i?'Comparison':'Primary')+'"></select><video muted playsinline preload="auto" src="../review/kept/Spell-Workshop-v4.mp4"></video><h2></h2><p></p>';
+ const [sel,v,title,note]=panel.children;
+ casts.forEach((row,k)=>sel.add(new Option(row.who,k)));
+ sel.onchange=()=>loadPair(!i);
+ v.onloadedmetadata=()=>seek(frame);
+ v.onerror=()=>{document.querySelector('footer').textContent='The local Spell Workshop v3 reel could not be opened.'};
+ return {sel,v,title,note,offset:0};
+});
+function seek(f){
+ frame=f;
+ $('time').value=f;
+ document.querySelector('output').textContent=String(f+1).padStart(3,'0')+' / 128';
+ for(const a of views)if(a.v.readyState>=1)a.v.currentTime=(a.offset+f+.1)/60;
+}
+function pause(){
+ playing=false;cycle++;$('toggle').textContent='Play';
+ for(const a of views)a.v.pause();
+}
+function loadPair(suggest=true){
+ pause();
+ const i=+views[0].sel.value;
+ if(suggest)views[1].sel.value=casts.findIndex(c=>c.who===casts[i].other);
+ $('total').textContent=(i+1)+' of '+casts.length;
+ for(const a of views){
+   const c=casts[a.sel.value];a.title.textContent=c.skill;a.note.textContent=c.motion;a.offset=c.chapter*128;
+ }
+ seek(0);
+}
+async function play(){
+ playing=true;$('toggle').textContent='Pause';const ticket=++cycle;
+ if(frame>=126)seek(0);
+ for(const a of views)a.v.playbackRate=Number($('rate').value);
+ try{await Promise.all(views.map(a=>a.v.play()))}catch{if(ticket===cycle)pause();return}
+ function run(){
+   if(!playing||ticket!==cycle)return;
+   const a=views[0],b=views[1];
+   const f=Math.max(0,Math.floor(a.v.currentTime*60-a.offset));
+   if(f>=126||b.v.currentTime*60-b.offset>=127){pause();seek(0);play();return}
+   if(!b.v.seeking&&Math.abs(b.v.currentTime*60-b.offset-f)>3)b.v.currentTime=(b.offset+f)/60;
+   frame=f;$('time').value=f;document.querySelector('output').textContent=String(f+1).padStart(3,'0')+' / 128';
+   requestAnimationFrame(run);
+ }
+ run();
+}
+$('prev').onclick=()=>{views[0].sel.value=(+views[0].sel.value+casts.length-1)%casts.length;loadPair()};
+$('next').onclick=()=>{views[0].sel.value=(+views[0].sel.value+1)%casts.length;loadPair()};
+$('match').onclick=()=>loadPair();
+$('toggle').onclick=()=>{if(playing){pause();seek(frame)}else play()};
+$('start').onclick=()=>{pause();seek(0);play()};
+$('time').oninput=()=>{pause();seek(+$('time').value)};
+$('rate').onchange=()=>views.forEach(({v})=>v.playbackRate=+$('rate').value);
+loadPair();
+</script></html>

@@ -1,115 +1,71 @@
 {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scrolls-and-slots.local/schemas/gear-roll-tables.schema.json",
+  "title": "Gear roll tables",
   "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "maximumUpgradeLevel", "maximumSubstats", "upgradeMilestones", "qualityStartingSubstats", "slots", "stats"],
   "properties": {
-    "schemaVersion": {
-      "type": "integer"
-    },
-    "maximumUpgradeLevel": {
-      "type": "integer"
-    },
-    "maximumSubstats": {
-      "type": "integer"
-    },
-    "upgradeMilestones": {
-      "type": "array",
-      "items": {
-        "type": "integer"
-      }
-    },
+    "schemaVersion": { "const": 1 },
+    "maximumUpgradeLevel": { "const": 12 },
+    "maximumSubstats": { "const": 4 },
+    "upgradeMilestones": { "const": [3, 6, 9, 12] },
     "qualityStartingSubstats": {
-      "type": "object",
-      "additionalProperties": {
-        "type": "integer"
+      "type": "object", "additionalProperties": false,
+      "required": ["common", "uncommon", "rare", "epic", "legendary"],
+      "properties": {
+        "common": { "const": 0 }, "uncommon": { "const": 1 }, "rare": { "const": 2 },
+        "epic": { "const": 3 }, "legendary": { "const": 4 }
       }
     },
     "slots": {
       "type": "object",
-      "additionalProperties": {
-        "type": "object",
-        "properties": {
-          "allowedMainStats": {
-            "type": "array",
-            "items": {
-              "enum": [
-                "attackPower",
-                "attackPowerPercent",
-                "hitPoints",
-                "hitPointsPercent",
-                "defense",
-                "defensePercent",
-                "speed",
-                "critRate",
-                "critDamage",
-                "hit",
-                "resistance"
-              ]
-            }
-          },
-          "allowedSubstats": {
-            "type": "array",
-            "items": {
-              "enum": [
-                "attackPower",
-                "attackPowerPercent",
-                "hitPoints",
-                "hitPointsPercent",
-                "defense",
-                "defensePercent",
-                "speed",
-                "critRate",
-                "critDamage",
-                "hit",
-                "resistance"
-              ]
-            }
-          }
-        },
-        "additionalProperties": false
+      "additionalProperties": false,
+      "required": ["head", "shoulder", "chest", "wrist", "hands", "waist", "legs", "feet", "back", "tabard", "neck", "ring1", "ring2", "trinket1", "trinket2", "mainHand", "offHand"],
+      "properties": {
+        "head": { "$ref": "#/$defs/slot" }, "shoulder": { "$ref": "#/$defs/slot" },
+        "chest": { "$ref": "#/$defs/slot" }, "wrist": { "$ref": "#/$defs/slot" },
+        "hands": { "$ref": "#/$defs/slot" }, "waist": { "$ref": "#/$defs/slot" },
+        "legs": { "$ref": "#/$defs/slot" }, "feet": { "$ref": "#/$defs/slot" },
+        "back": { "$ref": "#/$defs/slot" }, "tabard": { "$ref": "#/$defs/slot" },
+        "neck": { "$ref": "#/$defs/slot" }, "ring1": { "$ref": "#/$defs/slot" },
+        "ring2": { "$ref": "#/$defs/slot" }, "trinket1": { "$ref": "#/$defs/slot" },
+        "trinket2": { "$ref": "#/$defs/slot" }, "mainHand": { "$ref": "#/$defs/slot" },
+        "offHand": { "$ref": "#/$defs/slot" }
       }
     },
     "stats": {
       "type": "object",
-      "additionalProperties": {
-        "type": "object",
-        "properties": {
-          "initialMinByStars": {
-            "type": "array",
-            "items": {
-              "type": "integer"
-            }
-          },
-          "initialMaxByStars": {
-            "type": "array",
-            "items": {
-              "type": "integer"
-            }
-          },
-          "mainBaseByStars": {
-            "type": "array",
-            "items": {
-              "type": "integer"
-            }
-          },
-          "mainUpgradeByStars": {
-            "type": "array",
-            "items": {
-              "type": "integer"
-            }
-          },
-          "mainMaximumByStars": {
-            "type": "array",
-            "items": {
-              "type": "integer"
-            }
-          }
-        },
-        "additionalProperties": false
+      "additionalProperties": false,
+      "required": ["attackPower", "attackPowerPercent", "hitPoints", "hitPointsPercent", "defense", "defensePercent", "speed", "critRate", "critDamage", "hit", "resistance"],
+      "properties": {
+        "attackPower": { "$ref": "#/$defs/statTable" }, "attackPowerPercent": { "$ref": "#/$defs/statTable" },
+        "hitPoints": { "$ref": "#/$defs/statTable" }, "hitPointsPercent": { "$ref": "#/$defs/statTable" },
+        "defense": { "$ref": "#/$defs/statTable" }, "defensePercent": { "$ref": "#/$defs/statTable" },
+        "speed": { "$ref": "#/$defs/statTable" }, "critRate": { "$ref": "#/$defs/statTable" },
+        "critDamage": { "$ref": "#/$defs/statTable" }, "hit": { "$ref": "#/$defs/statTable" },
+        "resistance": { "$ref": "#/$defs/statTable" }
       }
     }
   },
-  "additionalProperties": false,
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://scrolls-and-slots.local/schemas/gear-roll-tables.schema.json",
-  "title": "gear-roll-tables",
-  "$comment": "Generated from the serialization contract by Game.Sim --export-schemas. GameContentLoader and profile validators additionally enforce cross-reference, gameplay range and migration constraints."
+  "$defs": {
+    "statName": { "enum": ["attackPower", "attackPowerPercent", "hitPoints", "hitPointsPercent", "defense", "defensePercent", "speed", "critRate", "critDamage", "hit", "resistance"] },
+    "slot": {
+      "type": "object", "additionalProperties": false,
+      "required": ["allowedMainStats", "allowedSubstats"],
+      "properties": {
+        "allowedMainStats": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/statName" } },
+        "allowedSubstats": { "type": "array", "minItems": 4, "uniqueItems": true, "items": { "$ref": "#/$defs/statName" } }
+      }
+    },
+    "sixPositive": { "type": "array", "minItems": 6, "maxItems": 6, "items": { "type": "integer", "minimum": 1 } },
+    "statTable": {
+      "type": "object", "additionalProperties": false,
+      "required": ["initialMinByStars", "initialMaxByStars", "mainBaseByStars", "mainUpgradeByStars"],
+      "properties": {
+        "initialMinByStars": { "$ref": "#/$defs/sixPositive" }, "initialMaxByStars": { "$ref": "#/$defs/sixPositive" },
+        "mainBaseByStars": { "$ref": "#/$defs/sixPositive" }, "mainUpgradeByStars": { "$ref": "#/$defs/sixPositive" }
+      }
+    }
+  }
 }

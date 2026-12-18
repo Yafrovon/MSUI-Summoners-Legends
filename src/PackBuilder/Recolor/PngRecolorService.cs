@@ -4,13 +4,6 @@ namespace ScrollsAndSlots.PackBuilder.Recolor;
 
 public sealed class PngRecolorService
 {
-    public byte[] Recolor(string sourcePath, ScrollsAndSlots.Game.Core.IconRecolorRecipe recipe)
-    {
-        recipe.Validate();
-        DecodedPng decoded = Decode(sourcePath);
-        return EncodeRecolored(decoded, 0, recipe);
-    }
-
     public byte[] Recolor(string sourcePath, uint targetRgb)
     {
         DecodedPng decoded = Decode(sourcePath);
@@ -65,7 +58,7 @@ public sealed class PngRecolorService
         return new DecodedPng(bitmap.Width, bitmap.Height, pixels);
     }
 
-    private static byte[] EncodeRecolored(DecodedPng decoded, uint targetRgb, ScrollsAndSlots.Game.Core.IconRecolorRecipe? recipe = null)
+    private static byte[] EncodeRecolored(DecodedPng decoded, uint targetRgb)
     {
         using SKColorSpace colorSpace = SKColorSpace.CreateSrgb();
         var imageInfo = new SKImageInfo(
@@ -79,8 +72,9 @@ public sealed class PngRecolorService
         {
             for (int x = 0; x < bitmap.Width; x++)
             {
-                Rgba32 pixel = decoded.Pixels[(y * bitmap.Width) + x];
-                Rgba32 mapped = recipe is null ? ElementRecolorer.HueMap(pixel, targetRgb) : ElementRecolorer.ApplyIconRecipe(pixel, recipe);
+                Rgba32 mapped = ElementRecolorer.HueMap(
+                    decoded.Pixels[(y * bitmap.Width) + x],
+                    targetRgb);
                 bitmap.SetPixel(x, y, new SKColor(mapped.R, mapped.G, mapped.B, mapped.A));
             }
         }

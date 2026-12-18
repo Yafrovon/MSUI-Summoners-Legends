@@ -45,7 +45,7 @@ public sealed record PackValidationResult(
     string? SelectedAssetPath,
     IReadOnlyList<string> Errors)
 {
-    public bool IsValid => Errors.Count == 0 && Manifest is not null;
+    public bool IsValid => Errors.Count == 0 && Manifest is not null && SelectedAsset is not null && SelectedAssetPath is not null;
 }
 
 public static class PackValidator
@@ -67,7 +67,7 @@ public static class PackValidator
         Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
     };
 
-    public static PackValidationResult Validate(string packRoot, string? assetId = null, bool verifyHashes = true, bool requireModel = true)
+    public static PackValidationResult Validate(string packRoot, string? assetId = null, bool verifyHashes = true)
     {
         var errors = new List<string>();
         string root;
@@ -126,7 +126,7 @@ public static class PackValidator
         PackAsset[] manifestAssets = manifest.Assets.OfType<PackAsset>().ToArray();
         if (manifestAssets.Length != manifest.Assets.Count)
             errors.Add("assets must not contain null entries.");
-        if (manifestAssets.Length == 0) errors.Add("assets must contain at least one asset.");
+        if (manifestAssets.Length == 0) errors.Add("assets must contain at least one model.");
         var assetIds = new HashSet<string>(StringComparer.Ordinal);
         foreach (var asset in manifestAssets)
         {
@@ -210,14 +210,9 @@ public static class PackValidator
         string? selectedPath = null;
         if (selected is null)
         {
-            // Data-only packs (world maps, content indexes) have nothing to
-            // select; callers that only need the verified manifest say so.
-            if (requireModel || !string.IsNullOrWhiteSpace(assetId))
-            {
-                errors.Add(string.IsNullOrWhiteSpace(assetId)
-                    ? $"No asset has kind '{ModelKind}' and mediaType '{GltfBinaryMediaType}'."
-                    : $"No asset has id '{assetId}'.");
-            }
+            errors.Add(string.IsNullOrWhiteSpace(assetId)
+                ? $"No asset has kind '{ModelKind}' and mediaType '{GltfBinaryMediaType}'."
+                : $"No asset has id '{assetId}'.");
         }
         else if (!IsGltfModel(selected))
         {
@@ -423,10 +418,6 @@ public static class PackValidator
             "model/gltf-binary" => ".glb",
             "image/png" => ".png",
             "application/json" => ".json",
-            "audio/wav" => ".wav",
-            "audio/mpeg" => ".mp3",
-            "audio/ogg" => ".ogg",
-            "font/ttf" => ".ttf",
             _ => string.Empty
         };
         return extension.Length > 0;

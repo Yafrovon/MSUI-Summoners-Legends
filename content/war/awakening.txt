@@ -1,0 +1,101 @@
+# Family|zero based slot|awakened skill change
+Human Warrior|0|Sunder always attempts DEF break.
+Human Wizard|1|Nova gains 25 points of effect chance.
+Troll Magi|1|Blight blocks healing for two turns.
+Riverpaw Gnoll|1|Pounce rises to 260% skill power.
+Dire Wolf|1|Howl adds 15% attack bar to living allies.
+Kobold Miner|1|Dig also grants you a 12% max HP shield.
+Murloc Tidecaller|1|Mend restores 40% of its healing stat.
+Forest Bear|1|Guard adds a shield worth 8% of your HP.
+Mine Spider|1|Web removes 20% attack bar per enemy.
+Orc Raider|1|Rally also grants you two turns of haste.
+Storm Harpy|1|Gust drains 50% attack bar.
+Bone Guard|0|Sunder also restores 6% of your max HP.
+Feral Worgen|0|Rend gains 25 points of effect chance.
+Wind Spirit|1|Mend also clears one debuff before healing.
+Felhound Keeper|1|Blight also removes one positive effect.
+Dreadlord|1|Web puts enemies to sleep for two turns.
+Dragon Guardian|1|Nova rises to 140% skill power.
+Naga Siren|1|Mend grants three turns of immunity.
+Jungle Stalker|0|Fang grants 35% attack bar.
+Ogre Brute|1|Dig rises to 145% skill power.
+Thorn Satyr|0|Hex poisons for three turns.
+Sunscale Raptor|1|Gust slows for two turns.
+Defias Bandit|1|Pounce also steals 20% attack bar.
+Scarlet Inquisitor|1|Nova also attempts heal block for one turn (60%).
+Bristleback|1|Pounce rises to 260% skill power.
+Reef Crab|1|Guard adds a shield worth 8% of your HP.
+Stone Basilisk|1|Web puts enemies to sleep for two turns.
+Carrion Kite|1|Gust slows for two turns.
+Centaur Skirmisher|1|Rally also grants you two turns of haste.
+Marsh Crocolisk|0|Fang grants 35% attack bar.
+Grove Dryad|1|Mend also clears one debuff before healing.
+Timbermaw|1|Guard adds a shield worth 8% of your HP.
+Lost Banshee|1|Nova also attempts heal block for one turn (60%).
+Jungle Silverback|1|Dig rises to 145% skill power.
+Brine Hydra|1|Nova rises to 140% skill power.
+Treant|0|Sunder also restores 6% of your max HP.
+Grave Ghoul|0|Rend gains 25 points of effect chance.
+Quillboar Scout|1|Pounce rises to 260% skill power.
+Highland Wyvern|1|Gust slows for two turns.
+Harvest Reaper|1|Pounce also steals 20% attack bar.
+Clockwork Walker|1|Dig also grants you a 12% max HP shield.
+Granite Watcher|1|Dig rises to 145% skill power.
+Cliff Giant|0|Sunder also restores 6% of your max HP.
+Cloud Serpent|1|Gust drains 50% attack bar.
+Reef Turtle|1|Guard adds a shield worth 8% of your HP.
+Forest Grell|1|Web removes 20% attack bar per enemy.
+Stone Gargoyle|1|Howl adds 15% attack bar to living allies.
+Glade Keeper|1|Mend grants three turns of immunity.
+Hive Wasp|0|Fang grants 35% attack bar.
+Hive Sentinel|1|Guard adds a shield worth 8% of your HP.
+Sand Scarab|1|Dig also grants you a 12% max HP shield.
+Swarm Gladiator|1|Rally also grants you two turns of haste.
+Hive Oracle|1|Blight blocks healing for two turns.
+Winged Battleguard|0|Sunder always attempts DEF break.
+Dune Scorpid|0|Hex poisons for three turns.
+Plains Kodo|1|Dig rises to 145% skill power.
+Thunder Lizard|1|Gust drains 50% attack bar.
+Spineback|1|Dig also grants you a 12% max HP shield.
+Alchemist Slime|1|Blight also removes one positive effect.
+Hive Grub|0|Hex poisons for three turns.
+Tunnel Worm|1|Dig also grants you a 12% max HP shield.
+Deep Snapper|0|Sunder also restores 6% of your max HP.
+Grove Hippogryph|1|Mend also clears one debuff before healing.
+Cave Bat|1|Gust slows for two turns.
+Cinder Imp|1|Nova gains 25 points of effect chance.
+Briar Champion|0|Sunder always attempts DEF break.
+Veil Dancer|1|Web puts enemies to sleep for two turns.
+Plague Hound|1|Howl adds 15% attack bar to living allies.
+Wandering Shade|1|Web removes 20% attack bar per enemy.
+Restless Spirit|1|Mend restores 40% of its healing stat.
+Stitched Horror|1|Dig rises to 145% skill power.
+Crypt Weaver|1|Web removes 20% attack bar per enemy.
+Plague Walker|1|Blight also removes one positive effect.
+Risen Watchman|0|Sunder also restores 6% of your max HP.
+Hatchling|1|Nova rises to 140% skill power.
+Peak Drake|1|Nova rises to 140% skill power.
+Scale Warden|0|Sunder always attempts DEF break.
+Flame Channeler|1|Nova gains 25 points of effect chance.
+Tempest|1|Gust drains 50% attack bar.
+Earth Warden|1|Dig also grants you a 12% max HP shield.
+Sapling|1|Mend grants three turns of immunity.
+Ancient Protector|1|Guard adds a shield worth 8% of your HP.
+Thorn Lasher|1|Blight blocks healing for two turns.
+Bog Giant|1|Guard adds a shield worth 8% of your HP.
+Plainstrider|1|Gust slows for two turns.
+Moon Owl|1|Mend also clears one debuff before healing.
+Frostsaber|0|Fang grants 35% attack bar.
+Laughing Hyena|0|Rend gains 25 points of effect chance.
+Jungle Tiger|1|Howl adds 15% attack bar to living allies.
+Sea Serpent|1|Gust drains 50% attack bar.
+Reef Myrmidon|0|Sunder always attempts DEF break.
+Flamewalker|1|Nova also attempts heal block for one turn (60%).
+Alpine Wendigo|1|Guard adds a shield worth 8% of your HP.
+Cave Trogg|1|Dig rises to 145% skill power.
+Berserker|1|Rally also grants you two turns of haste.
+Corsair|1|Pounce also steals 20% attack bar.
+Sun Priest|1|Mend restores 40% of its healing stat.
+Farstrider|1|Rally also grants you two turns of haste.
+Spellbinder|1|Nova gains 25 points of effect chance.
+Spellbreaker|0|Sunder always attempts DEF break.

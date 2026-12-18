@@ -41,21 +41,21 @@ public sealed class CombatProgressionTests
         AccuracyResistanceRoll replay = StageCombatSimulator.ResolveAccuracyResistance(
             70, attacker, defender, 8675309);
         Assert.Equal(first, replay);
-        Assert.Equal(59.5, first.EffectiveChance);
+        Assert.Equal(85, first.EffectiveChance);
         Assert.InRange(first.Roll, 0, 99);
 
         AccuracyResistanceRoll guaranteed = StageCombatSimulator.ResolveAccuracyResistance(
             95, new CombatStats { Hit = 100 }, new CombatStats(), 1);
         AccuracyResistanceRoll resisted = StageCombatSimulator.ResolveAccuracyResistance(
             5, new CombatStats(), new CombatStats { Resistance = 100 }, 1);
-        Assert.Equal(80.75, guaranteed.EffectiveChance);
-        Assert.Equal(15, guaranteed.ResistanceChance);
+        Assert.Equal(100, guaranteed.EffectiveChance);
+        Assert.True(guaranteed.Success);
         Assert.Equal(0, resisted.EffectiveChance);
         Assert.False(resisted.Success);
     }
 
     [Fact]
-    public void ProgressionUnlocksInOrderAndHardBossUnlocksHeroic()
+    public void ProgressionUnlocksInOrderAndHellRemainsDisabled()
     {
         GameContent content = TestContent.Value;
         var progress = new CampaignProgress();
@@ -64,14 +64,12 @@ public sealed class CombatProgressionTests
         Assert.False(progress.CanEnter(content, zone, GameDifficulty.Normal, 2));
         Assert.False(progress.CanEnter(content, zone, GameDifficulty.Hard, 1));
 
-        for (int stage = 1; stage <= content.Zone(zone).Stages.Count; stage++)
+        for (int stage = 1; stage <= 18; stage++)
         {
             Assert.True(progress.CanEnter(content, zone, GameDifficulty.Normal, stage));
             progress.RecordVictory(content, zone, GameDifficulty.Normal, stage);
         }
         Assert.True(progress.CanEnter(content, zone, GameDifficulty.Hard, 1));
-        Assert.False(progress.CanEnter(content, zone, GameDifficulty.Heroic, 1));
-        foreach (var stage in content.Zone(zone).Stages) progress.RecordVictory(content, zone, GameDifficulty.Hard, stage.Number);
-        Assert.True(progress.CanEnter(content, zone, GameDifficulty.Heroic, 1));
+        Assert.False(progress.CanEnter(content, zone, GameDifficulty.Hell, 1));
     }
 }

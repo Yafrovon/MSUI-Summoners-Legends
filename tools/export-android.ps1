@@ -5,7 +5,7 @@ $ErrorActionPreference = "Stop"
 & (Join-Path $PSScriptRoot "doctor.ps1") -RequireAndroid
 
 if (-not $OutputPath) {
-    $OutputPath = Join-Path $script:RepositoryRoot "builds\android\superui-summoners-legends-debug.apk"
+    $OutputPath = Join-Path $script:RepositoryRoot "builds\android\superui-war-debug.apk"
 }
 $resolvedOutput = [System.IO.Path]::GetFullPath($OutputPath)
 $outputDirectory = Split-Path -Parent $resolvedOutput
@@ -15,6 +15,8 @@ if (Test-Path -LiteralPath $resolvedOutput -PathType Leaf) {
 }
 
 $godot = Resolve-GodotConsole
+. (Join-Path $PSScriptRoot 'launcher-icons.ps1')
+New-AndroidLauncherIcons
 $logPath = Join-Path ([System.IO.Path]::GetTempPath()) ("scrolls-slots-android-export-" + [guid]::NewGuid().ToString("N") + ".log")
 try {
     & $godot --headless --path $script:GodotProject --log-file $logPath --export-debug "Android Debug" $resolvedOutput
@@ -26,6 +28,19 @@ try {
         throw "Godot reported $($engineErrors.Count) export error(s)."
     }
     if (-not (Test-Path -LiteralPath $resolvedOutput -PathType Leaf)) { throw "Godot did not create $resolvedOutput" }
+    $zip = [IO.Compression.ZipFile]::OpenRead($resolvedOutput)
+    try {
+        foreach ($part in 'scenes/Game.tscn.remap','shaders/ability.gdshader','shaders/vfx/fx_surface.gdshaderinc','shaders/vfx/fx_common.gdshaderinc','shaders/infuse.gdshader','shaders/spell_trail.gdshader','.godot/mono/publish/arm64/ScrollsAndSlots.Game.Core.dll') {
+            if (-not $zip.GetEntry("assets/$part")) { throw "Missing APK entry $part" }
+        }
+        foreach ($n in 0..20) {
+            $file = 'abilities-{0:D2}.png' -f $n
+            if (-not $zip.GetEntry("assets/art/abilities/$file.import") -or
+                -not ($zip.Entries.FullName -like "assets/.godot/imported/$file-*.ctex")) {
+                throw "Missing packaged ability sheet $file"
+            }
+        }
+    } finally { $zip.Dispose() }
     Write-Host "Exported: $resolvedOutput"
 }
 finally {

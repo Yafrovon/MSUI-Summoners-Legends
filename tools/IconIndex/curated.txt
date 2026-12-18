@@ -1,0 +1,422 @@
+# Catalog asset|reviewed tags for visual subject and use
+ability_warrior_sunder|strike warrior affliction
+ability_warrior_battleshout|warrior frenzy area
+ability_shockwave|strike axe fracture area
+ability_warrior_defensivestance|guard shield warrior
+ability_warrior_shieldguard|guard warrior survival
+spell_arcane_blast|arcane ranged
+spell_frost_frostnova|water frost control area
+spell_nature_callstorm|wind lightning area
+spell_arcane_arcane01|arcane mage
+spell_nature_lightningoverload|lightning control
+spell_shaman_hex|dark curse control
+spell_shadow_plaguecloud|dark affliction area
+spell_shadow_mindbomb|dark eclipse arcane
+spell_shadow_bloodboil|blood dark frenzy
+spell_nature_nullifypoison|poison affliction
+ability_druid_swipe|strike claw beast
+ability_ambush|strike ambush control
+spell_nature_spiritwolf|beast pack summon
+ability_hunter_pathfinding|travel frenzy
+ability_hunter_killcommand|beast strike
+ability_druid_ferociousbite|strike bite beast
+ability_hunter_pet_wolf|wolf beast howl area
+spell_shaman_feralspirit|wolf beast summon
+ability_druid_dash|travel frenzy beast
+ability_smash|strike hammer
+spell_nature_earthbind|earth control
+ability_warstomp|earth area fracture
+inv_pick_02|earth mining
+spell_frost_chillingbolt|water frost ranged
+spell_nature_healingwavelesser|water support
+spell_nature_riptide|water wave support area
+spell_frost_summonwaterelemental|water summon
+ability_druid_bash|strike claw beast
+spell_nature_skinofearth|earth nature guard
+spell_nature_earthquake|earth fracture area
+ability_druid_demoralizingroar|beast guard
+ability_racial_bearform|beast survival
+ability_creature_poison_01|poison affliction
+ability_ensnare|web control
+spell_nature_acid_01|poison area
+spell_nature_web|web control
+ability_warrior_decisivestrike|warrior strike
+spell_nature_bloodlust|warrior frenzy area
+ability_warrior_bladestorm|warrior blade strike area
+ability_warrior_charge|warrior frenzy travel
+spell_nature_lightningbolt|wind lightning ranged
+spell_nature_cyclone|wind control area
+ability_rogue_fanofknives|blade ranged area
+ability_hunter_pet_windserpent|wind beast
+spell_nature_insectswarm|nature affliction
+ability_warrior_shieldbreak|warrior strike shield
+ability_warrior_shieldwall|guard shield
+ability_warrior_shieldmastery|guard shield area
+spell_shadow_raisedead|bone guard
+inv_misc_bone_01|bone guard
+ability_ghoulfrenzy|strike claw beast
+ability_druid_challangingroar|howl beast frenzy
+ability_hunter_beastwithin|beast claw strike
+spell_shadow_twilight|dark moon
+spell_nature_wispsplode|nature ranged spirit
+spell_holy_healingaura|light support
+spell_holy_prayerofspirit|light spirit support area
+spell_nature_windfury|wind frenzy
+spell_shadow_mindrot|dark affliction
+spell_shadow_creepingplague|dark control
+spell_shadow_ritualofsacrifice|dark curse sacrifice
+ability_hunter_pet_corehound|beast summon
+spell_shadow_shadowwordpain|dark affliction
+spell_shadow_mindtwisting|dark control
+spell_shadow_shadesofdarkness|dark area
+spell_shadow_demonform|dark guard
+spell_fire_firebolt02|fire ranged
+spell_fire_blueflamebreath|fire breath area
+spell_fire_meteorstorm|fire meteor area
+ability_mount_drake_red|dragon travel
+spell_frost_frostshock|water frost ranged
+spell_nature_healingway|nature support
+spell_nature_giftofthewaterspirit|water spirit support area
+spell_frost_manarecharge|water arcane
+ability_hunter_swiftstrike|beast strike
+ability_cheapshot|strike ambush control
+ability_theblackarrow|ranged arrow
+ability_stealth|ambush frenzy
+ability_hunter_rapidkilling|frenzy
+ability_meleedamage|strike sword
+spell_nature_earthshock|earth control
+ability_golemthunderclap|earth rock fracture area
+ability_warrior_disarm|strike guard
+spell_shadow_lifedrain|dark drain affliction
+ability_creature_cursed_04|curse affliction
+spell_shadow_devouringplague|dark drain area
+spell_nature_thorns|nature thorn
+spell_shadow_requiem|dark drain support
+ability_hunter_cobrastrikes|strike beast
+spell_frost_arcticwinds|wind control
+ability_bullrush|beast strike
+ability_mount_raptor|beast travel
+ability_backstab|strike blade rogue
+ability_gouge|strike rogue control
+ability_rogue_slicedice|blade strike rogue
+inv_misc_coin_02|gold rogue
+spell_holy_searinglight|light fire ranged
+spell_holy_holynova|light area
+spell_fire_flameshock|fire area
+spell_holy_righteousfury|light hammer
+ability_rogue_shadowstrikes|blade dark strike
+spell_shadow_blackplague|dark affliction
+spell_shadow_lifedrain02|dark drain area
+spell_shadow_shadowbolt|dark ranged
+spell_shadow_shadowworddominate|dark control chain
+ability_creature_cursed_02|dark beast curse
+spell_nature_rockbiter|earth fist strike
+spell_shaman_lavaburst|earth fire eruption
+spell_nature_earthbindtotem|fire chain control
+spell_fire_fireball02|fire ranged
+spell_shaman_lavaflow|fire lava area
+inv_hammer_unique_sulfuras|fire hammer strike area
+ability_druid_mangle|hunter rend shared
+ability_warrior_bullrush|hunter pounce shared
+ability_hunter_pet_boar|hunter signature fang quake
+ability_druid_primaltenacity|hunter leader spd
+ability_hunter_pet_crab|guard rend shared
+ability_defend|guard guard shared
+ability_druid_typhoon|guard signature fang tide
+ability_shaman_watershield|guard leader def
+spell_shadow_evileye|hex hex shared
+spell_frost_stun|hex web shared
+ability_hunter_pointofnoescape|hex signature lance shard
+spell_nature_stoneskintotem|hex leader def
+ability_piercedamage|hunter fang shared
+ability_druid_galewinds|hunter gust shared
+ability_hunter_pet_vulture|hunter signature wing talons
+ability_rogue_preyontheweak|hunter leader spd
+ability_hunter_aimedshot|hunter fang shared
+ability_hunter_huntingparty|hunter rally shared
+ability_hunter_wildquiver|hunter signature spear rain
+ability_hunter_mastertactitian|hunter leader spd
+ability_hunter_pet_crocolisk|hunter fang shared
+ability_rogue_ambush|hunter pounce shared
+ability_rogue_disembowel|hunter signature fang vortex
+ability_hunter_thrillofthehunt|hunter leader atk
+spell_nature_faeriefire|healer spark shared
+ability_druid_empoweredrejuvination|healer mend shared
+spell_nature_natureblessing|healer signature root petals
+spell_nature_dryaddispelmagic|healer leader spd
+ability_druid_maul|guard rend shared
+ability_hunter_pet_bear|guard guard shared
+spell_nature_tremortotem|guard signature hammer crown
+spell_nature_natureresistancetotem|guard leader def
+spell_shadow_chilltouch|hex hex shared
+spell_shadow_psychicscream|hex nova shared
+spell_ice_lament|hex signature echo void
+spell_shadow_deathsembrace|hex leader spd
+ability_hunter_pet_gorilla|guard sunder shared
+ability_thunderclap|guard dig shared
+spell_nature_thunderclap|guard signature hammer quake
+spell_nature_strength|guard leader def
+spell_frost_frostbolt02|mage spark shared
+spell_frost_chillingblast|mage nova shared
+spell_shaman_tidalwaves|mage signature surge geyser
+ability_druid_aquaticform|mage leader atk
+spell_nature_naturetouchdecay|guard sunder shared
+ability_druid_improvedtreeform|guard guard shared
+ability_druid_forceofnature|guard signature root crown
+spell_nature_natureguardian|guard leader def
+spell_deathknight_gnaw_ghoul|hunter rend shared
+spell_shadow_unholyfrenzy|hunter howl shared
+ability_racial_cannibalize|hunter signature rift talons
+spell_shadow_nightofthedead|hunter leader atk
+ability_hunter_piercingshots|hunter rend shared
+ability_rogue_waylay|hunter pounce shared
+ability_hunter_pet_ravager|hunter signature spear talons
+ability_hunter_huntervswild|hunter leader spd
+ability_poisonsting|hunter fang shared
+ability_druid_flightform|hunter gust shared
+ability_hunter_potentvenom|hunter signature wing burst
+ability_hunter_beastmastery|hunter leader spd
+ability_steelmelee|hunter rend shared
+ability_rogue_dismantle|hunter pounce shared
+ability_whirlwind|hunter signature orbit sweep
+ability_repair|hunter leader atk
+ability_vehicle_siegeenginecannon|guard sunder shared
+ability_vehicle_siegeenginecharge|guard dig shared
+ability_vehicle_demolisherflamecatapult|guard signature orbit rain
+ability_vehicle_shellshieldgenerator|guard leader def
+ability_golemstormbolt|guard sunder shared
+spell_nature_stoneclawtotem|guard dig shared
+ability_vehicle_demolisherram|guard signature hammer shard
+spell_nature_earthelemental_totem|guard leader def
+ability_warrior_devastate|guard sunder shared
+spell_deathknight_iceboundfortitude|guard guard shared
+ability_warrior_shatteringthrow|guard signature rain quake
+spell_nature_unyeildingstamina|guard leader def
+spell_lightning_lightningbolt01|mage spark shared
+ability_druid_cyclone|mage gust shared
+spell_nature_chainlightning|mage signature coil spark
+spell_nature_eyeofthestorm|mage leader spd
+ability_hunter_pet_turtle|guard rend shared
+spell_frost_frostarmor|guard guard shared
+spell_frost_frostward|guard signature surge shell
+spell_nature_preservation|guard leader def
+ability_creature_poison_04|hex hex shared
+spell_nature_drowsy|hex web shared
+spell_nature_stranglevines|hex signature root chains
+spell_nature_invisibilty|hex leader spd
+spell_deathknight_icytalons|hunter fang shared
+spell_shadow_ragingscream|hunter howl shared
+ability_rogue_shadowstep|hunter signature wing shard
+spell_shadow_shadetruesight|hunter leader atk
+spell_nature_naturetouchgrow|healer spark shared
+spell_nature_healingtouch|healer mend shared
+spell_nature_tranquility|healer signature star petals
+spell_nature_giftofthewild|healer leader spd
+ability_poisonarrow|hunter fang shared
+ability_hunter_pet_wasp|hunter pounce shared
+spell_shadow_carrionswarm|hunter signature wing scars
+ability_hunter_ferociousinspiration|hunter leader spd
+ability_hunter_pet_silithid|guard rend shared
+spell_deathknight_bladedarmor|guard guard shared
+ability_warrior_criticalblock|guard signature root shell
+ability_warrior_stalwartprotector|guard leader def
+ability_impalingbolt|guard sunder shared
+ability_rogue_trip|guard dig shared
+spell_nature_slowingtotem|guard signature rift quake
+spell_nature_resistnature|guard leader def
+ability_warrior_cleave|hunter fang shared
+ability_warrior_commandingshout|hunter rally shared
+ability_upgrademoonglaive|hunter signature spear sweep
+ability_warrior_weaponmastery|hunter leader atk
+spell_shadow_mindshear|hex hex shared
+spell_shadow_brainwash|hex blight shared
+spell_shadow_psychichorrors|hex signature star void
+spell_arcane_mindmastery|hex leader spd
+ability_warrior_riposte|guard sunder shared
+ability_warrior_rallyingcry|guard rally shared
+ability_paladin_divinestorm|guard signature wing crown
+ability_paladin_shieldofthetemplar|guard leader def
+ability_hunter_pet_scorpid|hex hex shared
+ability_creature_poison_02|hex blight shared
+ability_rogue_deadlybrew|hex signature coil burst
+spell_nature_slowpoison|hex leader atk
+ability_hunter_pet_rhino|guard sunder shared
+ability_warrior_shockwave|guard dig shared
+spell_shaman_thunderstorm|guard signature hammer spark
+spell_holy_blessingofstamina|guard leader def
+spell_nature_lightning|mage spark shared
+spell_nature_stormreach|mage gust shared
+spell_shaman_stormearthfire|mage signature lance quake
+spell_nature_unrelentingstorm|mage leader atk
+ability_druid_lacerate|guard sunder shared
+ability_physical_taunt|guard dig shared
+spell_shaman_improvedearthshield|guard signature thorn quake
+spell_nature_enchantarmor|guard leader def
+ability_creature_poison_03|hex hex shared
+spell_shadow_contagion|hex blight shared
+spell_nature_corrosivebreath|hex signature surge burst
+spell_nature_nullifydisease|hex leader atk
+ability_creature_poison_05|hex hex shared
+ability_creature_disease_01|hex blight shared
+spell_shadow_seedofdestruction|hex signature rift burst
+spell_nature_poisoncleansingtotem|hex leader atk
+ability_hunter_pet_worm|guard sunder shared
+ability_suffocate|guard dig shared
+spell_fire_volcano|guard signature fang geyser
+spell_nature_strengthofearthtotem02|guard leader def
+ability_dualwield|guard sunder shared
+ability_mage_shattershield|guard guard shared
+spell_frost_chainsofice|guard signature fang chains
+ability_warrior_safeguard|guard leader def
+spell_nature_starfall|healer spark shared
+spell_holy_prayerofhealing02|healer mend shared
+spell_holy_guardianspirit|healer signature wing petals
+spell_magic_featherfall|healer leader spd
+ability_hunter_pet_bat|hunter fang shared
+ability_vehicle_sonicshockwave|hunter gust shared
+spell_shadow_coneofsilence|hunter signature echo tide
+ability_racial_ultravision|hunter leader spd
+spell_fire_firebolt|mage spark shared
+ability_mage_firestarter|mage nova shared
+ability_mage_livingbomb|mage signature rain burst
+ability_warlock_empoweredimp|mage leader atk
+ability_warrior_punishingblow|guard sunder shared
+ability_warrior_endlessrage|guard rally shared
+ability_warrior_titansgrip|guard signature hammer sweep
+ability_warrior_strengthofarms|guard leader atk
+spell_shadow_soothingkiss|hex hex shared
+spell_shadow_charm|hex web shared
+spell_shadow_possession|hex signature echo chains
+spell_shadow_summonsuccubus|hex leader spd
+ability_druid_infectedwound|hunter fang shared
+ability_hunter_beastcall|hunter howl shared
+spell_deathknight_plaguestrike|hunter signature fang scars
+ability_hunter_improvedtracking|hunter leader atk
+ability_warlock_haunt|hex hex shared
+spell_nature_sleep|hex web shared
+spell_shadow_grimward|hex signature rift chains
+spell_shadow_shadowform|hex leader spd
+spell_frost_wisp|healer spark shared
+spell_nature_wispheal|healer mend shared
+spell_shaman_ancestralawakening|healer signature echo petals
+spell_shaman_spiritlink|healer leader spd
+spell_deathknight_butcher|guard sunder shared
+ability_warrior_challange|guard dig shared
+spell_shadow_abominationexplosion|guard signature spear chains
+spell_shadow_unholystrength|guard leader def
+ability_hunter_pet_spider|hex hex shared
+spell_nature_slow|hex web shared
+ability_warlock_everlastingaffliction|hex signature thorn chains
+spell_shadow_scourgebuild|hex leader spd
+ability_creature_disease_02|hex hex shared
+spell_deathknight_bloodplague|hex blight shared
+spell_shadow_corpseexplode|hex signature rift void
+spell_shadow_animatedead|hex leader atk
+spell_deathknight_scourgestrike|guard sunder shared
+spell_shadow_antimagicshell|guard guard shared
+spell_shadow_callofbone|guard signature rain shard
+spell_shadow_skull|guard leader def
+spell_fire_flamebolt|mage spark shared
+spell_fire_immolation|mage nova shared
+spell_fire_burningspeed|mage signature star burst
+ability_hunter_pet_dragonhawk|mage leader atk
+spell_fire_incinerate|mage spark shared
+ability_mage_worldinflames|mage nova shared
+spell_fire_bluerainoffire|mage signature wing rain
+spell_fire_masterofelements|mage leader atk
+ability_warrior_shieldbash|guard sunder shared
+ability_shaman_heroism|guard rally shared
+spell_fire_firearmor|guard signature rune crown
+spell_holy_lastingdefense|guard leader def
+spell_fire_blueflamebolt|mage spark shared
+spell_fire_bluefirenova|mage nova shared
+spell_fire_felflamering|mage signature orbit burst
+spell_fire_elemental_totem|mage leader atk
+ability_thunderbolt|mage spark shared
+ability_mage_netherwindpresence|mage gust shared
+spell_shaman_maelstromweapon|mage signature spiral spark
+spell_nature_lightningshield|mage leader spd
+spell_shaman_earthlivingweapon|guard sunder shared
+spell_nature_agitatingtotem|guard dig shared
+spell_fire_elementaldevastation|guard signature rune quake
+spell_nature_elementalshields|guard leader def
+spell_nature_forceofnature|healer spark shared
+ability_druid_nourish|healer mend shared
+spell_nature_rejuvenation|healer signature thorn petals
+ability_druid_giftoftheearthmother|healer leader def
+spell_nature_natureswrath|guard rend shared
+spell_nature_protectionformnature|guard guard shared
+spell_shaman_giftearthmother|guard signature root shard
+spell_nature_undyingstrength|guard leader def
+ability_creature_poison_06|hex hex shared
+ability_creature_disease_03|hex blight shared
+spell_nature_wispsplodegreen|hex signature thorn burst
+spell_nature_naturesblessing|hex leader spd
+ability_druid_mangle2|guard rend shared
+spell_nature_spiritarmor|guard guard shared
+spell_holiday_tow_spicecloud|guard signature root tide
+spell_nature_guardianward|guard leader def
+ability_kick|hunter fang shared
+ability_rogue_sprint|hunter gust shared
+ability_hunter_pet_tallstrider|hunter signature echo sweep
+spell_nature_swiftness|hunter leader spd
+ability_eyeoftheowl|healer spark shared
+spell_holy_elunesgrace|healer mend shared
+ability_hunter_pet_owl|healer signature wing tide
+spell_nature_moonglow|healer leader spd
+spell_frost_iceclaw|hunter fang shared
+spell_druid_feralchargecat|hunter pounce shared
+ability_mage_coldasice|hunter signature fang shard
+ability_hunter_pet_cat|hunter leader spd
+ability_hunter_pet_hyena|hunter rend shared
+ability_hunter_separationanxiety|hunter howl shared
+ability_hunter_goforthethroat|hunter signature echo talons
+ability_druid_predatoryinstincts|hunter leader atk
+ability_druid_catformattack|hunter fang shared
+ability_druid_tigersroar|hunter howl shared
+ability_druid_ravage|hunter signature fang sweep
+ability_druid_kingofthejungle|hunter leader atk
+spell_frost_iceshock|mage spark shared
+spell_frost_windwalkon|mage gust shared
+spell_frost_summonwaterelemental_2|mage signature coil tide
+ability_hunter_serpentswiftness|mage leader spd
+ability_paladin_hammeroftherighteous|guard sunder shared
+spell_holy_blessingofstrength|guard rally shared
+spell_holy_avengersshield|guard signature spear geyser
+spell_holy_sealofprotection|guard leader def
+ability_shaman_lavalash|hex hex shared
+spell_fire_bluehellfire|hex nova shared
+spell_fire_lavaspawn|hex signature rain geyser
+spell_fire_moltenblood|hex leader atk
+ability_mage_chilledtothebone|guard rend shared
+spell_frost_frostarmor02|guard guard shared
+spell_frost_icestorm|guard signature hammer vortex
+spell_frost_frozencore|guard leader def
+ability_throw|guard sunder shared
+ability_warrior_incite|guard dig shared
+ability_warrior_warcry|guard signature echo quake
+ability_warrior_furiousresolve|guard leader def
+ability_warrior_bloodfrenzy|hunter fang shared
+ability_racial_bloodrage|hunter rally shared
+ability_warrior_rampage|hunter signature rift sweep
+ability_warrior_innerrage|hunter leader atk
+ability_rogue_bladetwisting|hunter rend shared
+ability_rogue_surpriseattack|hunter pounce shared
+ability_rogue_murderspree|hunter signature rain scars
+ability_rogue_honoramongstthieves|hunter leader atk
+spell_holy_holybolt|healer spark shared
+spell_holy_flashheal|healer mend shared
+spell_holy_summonlightwell|healer signature rune petals
+spell_holy_greaterblessingofwisdom|healer leader def
+ability_hunter_steadyshot|hunter fang shared
+ability_hunter_readiness|hunter rally shared
+ability_hunter_longshots|hunter signature star rain
+ability_hunter_eagleeye|hunter leader atk
+ability_mage_arcanebarrage|mage spark shared
+ability_mage_deepfreeze|mage nova shared
+spell_nature_mirrorimage|mage signature rune chains
+spell_holy_arcaneintellect|mage leader atk
+spell_holy_crusaderstrike|guard sunder shared
+ability_paladin_artofwar|guard rally shared
+ability_warrior_shieldreflection|guard signature rune sweep
+spell_holy_spellwarding|guard leader def

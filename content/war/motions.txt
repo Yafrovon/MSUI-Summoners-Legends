@@ -1,0 +1,105 @@
+# Family or encounter display|basic|second|signature|reel index|comparison
+Human Warrior|Infused blade dives diagonally into a fracture.|Three bright spearheads rise over each ally.|A twin crescent axe turns once over the lead target. Faults race outward under every foe.|1|Orc Raider
+Human Wizard|A straight prism trails three braided threads.|A frost seal raises seven outward-pointing shards.|Four charge points braid overhead. Staggered lightning forks strike the floor and spread.|7|Storm Harpy
+Troll Magi|A curved bolt draws four strands into a shell.|Twisting tendrils close over a spinning pool.|A dark moon swallows five streams of light, then releases a descending cut.|11|Felhound Keeper
+Riverpaw Gnoll|Three claw cuts sweep diagonally.|The leap leaves a curved trail and a flat cut.|Two spectral gnolls close from narrow lanes. Three cuts cross the target. Shares pursuit with Dire Wolf.|5|Dire Wolf
+Dire Wolf|A bite fans into three short cuts.|Three sound rings step up to a focal point.|Two spectral wolves run wide. A large sickle rises through the crossing bites. Shares pursuit with Riverpaw Gnoll.|3|Feral Worgen
+Kobold Miner|Low diagonal chop.|Six rocks erupt from a cracked seal.|A swinging light marks three overhead faults. A keystone falls first, followed by the outer pair.|22|Ogre Brute
+Murloc Tidecaller|Three water shots follow descending arcs.|Three ascending ripples surround a healing drop.|Rings spread under each ally. Eleven bright drops rise into a protective bubble.|2|Naga Siren
+Forest Bear|Low diagonal claw swipe.|A shield swells over a ward.|Two paw slams send parallel rows of stone towards the back. The slabs buckle inward.|23|Ogre Brute
+Mine Spider|A small venom shot follows a shallow arc.|Four tendrils close over a spinning pool.|Seven spokes form a sagging web overhead. Droplets gather at the knots and fall out of order.|24|Troll Magi
+Orc Raider|An infused horizontal sweep curls back.|Three rising spearheads. Shared with Human Warrior.|Five coiling wakes carry sweeping blades from the ground to the shoulders.|8|Defias Bandit
+Storm Harpy|A forked bolt connects the caster to the target.|Three winding gusts lift out of a vortex.|Five curved blades fan out, rotate and return to rake the target.|10|Dragon Guardian
+Bone Guard|Four pieces of stone punch through the ground.|A shield swells over a ward.|Six curved ribs rise around the target and release a shockwave.|13|Human Warrior
+Feral Worgen|Three descending claw lines rake the target.|Three rising sound rings. Shared with Dire Wolf.|Three arcing claw trails plunge into diagonal gouges and a finishing sweep.|12|Dire Wolf
+Wind Spirit|A wisp travels in a sine wave and sparks.|A high arc drops into ascending ripples.|Three suns hang in a triangle, converge and open into a four-point star inside a shell.|9|Murloc Tidecaller
+Felhound Keeper|An arcing bolt bursts on contact.|Four tendrils close over a spinning pool.|Three chains climb from the floor. Three fangs snap inward to seal a sphere between them.|25|Dreadlord
+Dreadlord|An arcing bolt bursts on contact.|Four tendrils close over a spinning pool.|Two five-feathered wings unfold and collapse into a black sun. A flat cut bisects the halo.|26|Felhound Keeper
+Dragon Guardian|A glowing ember accelerates through a spiral.|Three broad streams spread into a shockwave.|Three staggered meteors descend onto a radiant mark, fracturing the ground.|18|Human Wizard
+Naga Siren|A pair of bolts spiral around each other.|A low arc and ascending ripples. Shared with Tidecaller.|Two rising tides weave through eight glints and finish in a protective shell.|17|Murloc Tidecaller
+Jungle Stalker|Low diagonal claw swipe.|The leap leaves a curved trail and a flat cut.|Two stars string a crescent bow. Three darts split in flight and pierce a single mark.|27|Sunscale Raptor
+Ogre Brute|A short upheaval throws four pieces of stone.|Six rocks erupt from a cracked seal.|Three falling boulders collide with nine rising spires. Shares ground fracture with Garr.|19|Forest Bear
+Thorn Satyr|An arcing bolt bursts on contact.|Four tendrils close over a spinning pool.|Four thorny vines curl up the target. Their seeds spiral back to a spark at the caster.|28|Felhound Keeper
+Sunscale Raptor|Low diagonal claw swipe.|Three winding gusts lift out of a vortex.|Three bounding tracks leave burning footprints. Three tail sweeps follow at different heights.|29|Jungle Stalker
+Defias Bandit|A compact rising diagonal cut follows the dagger.|A lunge lands in a steep downward stroke.|Twin blades separate above and below the chest. Two cuts form an X before the final thrust.|4|Orc Raider
+Scarlet Inquisitor|An arcing bolt bursts on contact.|A frost seal raises seven outward-pointing shards.|A triangular brand closes. Seven tongues of flame sweep across it, highest in the middle.|30|Troll Magi
+3222|A spectral line crosses the approach and cuts the target.|A rising vortex encloses the victim.|Three strands drain from the target to the caster.|14|Thorn Satyr
+2353|An arched bolt draws in five strands.|Six articulated chains close on each target.|A beam opens a pair of red eyes. Six fangs cut downward.|16|Felhound Keeper
+12110|Four small stone shards rise on impact.|Seven shards surround a column of heat.|Six chains contract as a second shock cracks the ground.|20|Bone Guard
+11121|A large ember corkscrews on approach.|Lava streams from the caster and breaks through the floor.|A spiked hammer strikes the first target. Ground fissures spread under every enemy.|21|Human Warrior
+Bristleback|Three claw cuts sweep diagonally.|The leap leaves a curved trail and a flat cut.|Twin jaws snap from opposite sides. A fault splits into seven rays.|31|Riverpaw Gnoll
+Reef Crab|Low diagonal claw swipe.|A shield swells over a ward.|Twin jaws snap from opposite sides. Three ripples step upward.|32|Bristleback
+Stone Basilisk|An arcing bolt bursts on contact.|Four tendrils close over a spinning pool.|A forked beam leaps between prisms. A shard fan erupts.|33|Dreadlord
+Carrion Kite|Low diagonal claw swipe.|Three winding gusts lift out of a vortex.|Two wings close on a diving arc. Three claws rake downward.|34|Sunscale Raptor
+Centaur Skirmisher|An infused horizontal sweep curls back.|Three rising spearheads. Shared with Human Warrior.|Three lances fly in a staggered fan. Glints rain from a wide arc.|35|Orc Raider
+Marsh Crocolisk|Low diagonal claw swipe.|The leap leaves a curved trail and a flat cut.|Twin jaws snap from opposite sides. Two trails sweep up a funnel.|36|Bristleback
+Grove Dryad|A wisp travels in a sine wave and sparks.|A high arc drops into ascending ripples.|Branching roots rise in six arcs. Eight leaves unfurl.|37|Wind Spirit
+Timbermaw|Low diagonal claw swipe.|A shield swells over a ward.|A stone mallet drops headfirst. A crown of five points flares.|38|Forest Bear
+Lost Banshee|An arcing bolt bursts on contact.|A frost seal raises seven outward-pointing shards.|Two spectral doubles cross paths. A black core pulses inside a halo.|39|Scarlet Inquisitor
+Jungle Silverback|A short upheaval throws four pieces of stone.|Six rocks erupt from a cracked seal.|A stone mallet drops headfirst. A fault splits into seven rays.|40|Timbermaw
+Brine Hydra|A glowing ember accelerates through a spiral.|Three broad streams spread into a shockwave.|A crest rolls up from the ground. A steam jet forks overhead.|41|Dragon Guardian
+Treant|Four pieces of stone punch through the ground.|A shield swells over a ward.|Branching roots rise in six arcs. A crown of five points flares.|42|Grove Dryad
+Grave Ghoul|Three descending claw lines rake the target.|Three rising sound rings. Shared with Dire Wolf.|A violet slit widens into a gate. Three claws rake downward.|43|Feral Worgen
+Quillboar Scout|Three claw cuts sweep diagonally.|The leap leaves a curved trail and a flat cut.|Three lances fly in a staggered fan. Three claws rake downward.|44|Centaur Skirmisher
+Highland Wyvern|Low diagonal claw swipe.|Three winding gusts lift out of a vortex.|Two wings close on a diving arc. A ring shoots out twelve sparks.|45|Carrion Kite
+Harvest Reaper|A compact rising diagonal cut follows the dagger.|A lunge lands in a steep downward stroke.|Four blades orbit, then dive. A low crescent cuts across.|46|Defias Bandit
+Clockwork Walker|Low diagonal chop.|Six rocks erupt from a cracked seal.|Four blades orbit, then dive. Glints rain from a wide arc.|47|Harvest Reaper
+Granite Watcher|A short upheaval throws four pieces of stone.|Six rocks erupt from a cracked seal.|A stone mallet drops headfirst. A shard fan erupts.|48|Timbermaw
+Cliff Giant|Four pieces of stone punch through the ground.|A shield swells over a ward.|Five falling bolts converge. A fault splits into seven rays.|49|Bone Guard
+Cloud Serpent|A forked bolt connects the caster to the target.|Three winding gusts lift out of a vortex.|Two serpentine trails wind inward. Lightning leaps to four poles.|50|Storm Harpy
+Reef Turtle|Low diagonal claw swipe.|A shield swells over a ward.|A crest rolls up from the ground. A bright dome seals shut.|51|Brine Hydra
+Forest Grell|A small venom shot follows a shallow arc.|Four tendrils close over a spinning pool.|Branching roots rise in six arcs. Four hooks pull taut.|52|Grove Dryad
+Stone Gargoyle|A bite fans into three short cuts.|Three sound rings step up to a focal point.|Two wings close on a diving arc. A shard fan erupts.|53|Carrion Kite
+Glade Keeper|A pair of bolts spiral around each other.|A low arc and ascending ripples. Shared with Tidecaller.|A five-point star descends. Eight leaves unfurl.|54|Naga Siren
+Hive Wasp|Low diagonal claw swipe.|The leap leaves a curved trail and a flat cut.|Two wings close on a diving arc. Two cuts cross at chest height.|55|Carrion Kite
+Hive Sentinel|Low diagonal claw swipe.|A shield swells over a ward.|Branching roots rise in six arcs. A bright dome seals shut.|56|Grove Dryad
+Sand Scarab|Low diagonal chop.|Six rocks erupt from a cracked seal.|A violet slit widens into a gate. A fault splits into seven rays.|57|Grave Ghoul
+Swarm Gladiator|An infused horizontal sweep curls back.|Three rising spearheads. Shared with Human Warrior.|Three lances fly in a staggered fan. A low crescent cuts across.|58|Centaur Skirmisher
+Hive Oracle|A curved bolt draws four strands into a shell.|Twisting tendrils close over a spinning pool.|A five-point star descends. A black core pulses inside a halo.|59|Glade Keeper
+Winged Battleguard|Infused blade dives diagonally into a fracture.|Three bright spearheads rise over each ally.|Two wings close on a diving arc. A crown of five points flares.|60|Carrion Kite
+Dune Scorpid|An arcing bolt bursts on contact.|Four tendrils close over a spinning pool.|Two serpentine trails wind inward. A ring shoots out twelve sparks.|61|Cloud Serpent
+Plains Kodo|A short upheaval throws four pieces of stone.|Six rocks erupt from a cracked seal.|A stone mallet drops headfirst. Lightning leaps to four poles.|62|Timbermaw
+Thunder Lizard|A forked bolt connects the caster to the target.|Three winding gusts lift out of a vortex.|A forked beam leaps between prisms. A fault splits into seven rays.|63|Stone Basilisk
+Spineback|Low diagonal chop.|Six rocks erupt from a cracked seal.|A cage of six thorns sprouts. A fault splits into seven rays.|64|Kobold Miner
+Alchemist Slime|An arcing bolt bursts on contact.|Four tendrils close over a spinning pool.|A crest rolls up from the ground. A ring shoots out twelve sparks.|65|Brine Hydra
+Hive Grub|An arcing bolt bursts on contact.|Four tendrils close over a spinning pool.|A violet slit widens into a gate. A ring shoots out twelve sparks.|66|Grave Ghoul
+Tunnel Worm|Low diagonal chop.|Six rocks erupt from a cracked seal.|Twin jaws snap from opposite sides. A steam jet forks overhead.|67|Bristleback
+Deep Snapper|Four pieces of stone punch through the ground.|A shield swells over a ward.|Twin jaws snap from opposite sides. Four hooks pull taut.|68|Bristleback
+Grove Hippogryph|A wisp travels in a sine wave and sparks.|A high arc drops into ascending ripples.|Two wings close on a diving arc. Eight leaves unfurl.|69|Carrion Kite
+Cave Bat|Low diagonal claw swipe.|Three winding gusts lift out of a vortex.|Two spectral doubles cross paths. Three ripples step upward.|70|Lost Banshee
+Cinder Imp|A straight prism trails three braided threads.|A frost seal raises seven outward-pointing shards.|Five falling bolts converge. A ring shoots out twelve sparks.|71|Cliff Giant
+Briar Champion|Infused blade dives diagonally into a fracture.|Three bright spearheads rise over each ally.|A stone mallet drops headfirst. A low crescent cuts across.|72|Timbermaw
+Veil Dancer|An arcing bolt bursts on contact.|Four tendrils close over a spinning pool.|Two spectral doubles cross paths. Four hooks pull taut.|73|Lost Banshee
+Plague Hound|A bite fans into three short cuts.|Three sound rings step up to a focal point.|Twin jaws snap from opposite sides. Two cuts cross at chest height.|74|Bristleback
+Wandering Shade|A small venom shot follows a shallow arc.|Four tendrils close over a spinning pool.|A violet slit widens into a gate. Four hooks pull taut.|75|Grave Ghoul
+Restless Spirit|Three water shots follow descending arcs.|Three ascending ripples surround a healing drop.|Two spectral doubles cross paths. Eight leaves unfurl.|76|Lost Banshee
+Stitched Horror|A short upheaval throws four pieces of stone.|Six rocks erupt from a cracked seal.|Three lances fly in a staggered fan. Four hooks pull taut.|77|Centaur Skirmisher
+Crypt Weaver|A small venom shot follows a shallow arc.|Four tendrils close over a spinning pool.|A cage of six thorns sprouts. Four hooks pull taut.|78|Spineback
+Plague Walker|An arcing bolt bursts on contact.|Four tendrils close over a spinning pool.|A violet slit widens into a gate. A black core pulses inside a halo.|79|Grave Ghoul
+Risen Watchman|Four pieces of stone punch through the ground.|A shield swells over a ward.|Five falling bolts converge. A shard fan erupts.|80|Cliff Giant
+Hatchling|A glowing ember accelerates through a spiral.|Three broad streams spread into a shockwave.|A five-point star descends. A ring shoots out twelve sparks.|81|Glade Keeper
+Peak Drake|A glowing ember accelerates through a spiral.|Three broad streams spread into a shockwave.|Two wings close on a diving arc. Glints rain from a wide arc.|82|Carrion Kite
+Scale Warden|Infused blade dives diagonally into a fracture.|Three bright spearheads rise over each ally.|Two tilted seals align. A crown of five points flares.|83|Human Warrior
+Flame Channeler|A straight prism trails three braided threads.|A frost seal raises seven outward-pointing shards.|Four blades orbit, then dive. A ring shoots out twelve sparks.|84|Harvest Reaper
+Tempest|A forked bolt connects the caster to the target.|Three winding gusts lift out of a vortex.|A rising helix pulls in sparks. Lightning leaps to four poles.|85|Storm Harpy
+Earth Warden|Low diagonal chop.|Six rocks erupt from a cracked seal.|Two tilted seals align. A fault splits into seven rays.|86|Scale Warden
+Sapling|A pair of bolts spiral around each other.|A low arc and ascending ripples. Shared with Tidecaller.|A cage of six thorns sprouts. Eight leaves unfurl.|87|Spineback
+Ancient Protector|Low diagonal claw swipe.|A shield swells over a ward.|Branching roots rise in six arcs. A shard fan erupts.|88|Grove Dryad
+Thorn Lasher|A curved bolt draws four strands into a shell.|Twisting tendrils close over a spinning pool.|A cage of six thorns sprouts. A ring shoots out twelve sparks.|89|Spineback
+Bog Giant|Low diagonal claw swipe.|A shield swells over a ward.|Branching roots rise in six arcs. Three ripples step upward.|90|Grove Dryad
+Plainstrider|Low diagonal claw swipe.|Three winding gusts lift out of a vortex.|Two spectral doubles cross paths. A low crescent cuts across.|91|Lost Banshee
+Moon Owl|A wisp travels in a sine wave and sparks.|A high arc drops into ascending ripples.|Two wings close on a diving arc. Three ripples step upward.|92|Carrion Kite
+Frostsaber|Low diagonal claw swipe.|The leap leaves a curved trail and a flat cut.|Twin jaws snap from opposite sides. A shard fan erupts.|93|Bristleback
+Laughing Hyena|Three descending claw lines rake the target.|Three rising sound rings. Shared with Dire Wolf.|Two spectral doubles cross paths. Three claws rake downward.|94|Lost Banshee
+Jungle Tiger|A bite fans into three short cuts.|Three sound rings step up to a focal point.|Twin jaws snap from opposite sides. A low crescent cuts across.|95|Bristleback
+Sea Serpent|A forked bolt connects the caster to the target.|Three winding gusts lift out of a vortex.|Two serpentine trails wind inward. Three ripples step upward.|96|Cloud Serpent
+Reef Myrmidon|Infused blade dives diagonally into a fracture.|Three bright spearheads rise over each ally.|Three lances fly in a staggered fan. A steam jet forks overhead.|97|Centaur Skirmisher
+Flamewalker|An arcing bolt bursts on contact.|A frost seal raises seven outward-pointing shards.|Five falling bolts converge. A steam jet forks overhead.|98|Cliff Giant
+Alpine Wendigo|Low diagonal claw swipe.|A shield swells over a ward.|A stone mallet drops headfirst. Two trails sweep up a funnel.|99|Timbermaw
+Cave Trogg|A short upheaval throws four pieces of stone.|Six rocks erupt from a cracked seal.|Two spectral doubles cross paths. A fault splits into seven rays.|100|Lost Banshee
+Berserker|An infused horizontal sweep curls back.|Three rising spearheads. Shared with Human Warrior.|A violet slit widens into a gate. A low crescent cuts across.|101|Grave Ghoul
+Corsair|A compact rising diagonal cut follows the dagger.|A lunge lands in a steep downward stroke.|Five falling bolts converge. Two cuts cross at chest height.|102|Cliff Giant
+Sun Priest|Three water shots follow descending arcs.|Three ascending ripples surround a healing drop.|Two tilted seals align. Eight leaves unfurl.|103|Scale Warden
+Farstrider|An infused horizontal sweep curls back.|Three rising spearheads. Shared with Human Warrior.|A five-point star descends. Glints rain from a wide arc.|104|Glade Keeper
+Spellbinder|A straight prism trails three braided threads.|A frost seal raises seven outward-pointing shards.|Two tilted seals align. Four hooks pull taut.|105|Scale Warden
+Spellbreaker|Infused blade dives diagonally into a fracture.|Three bright spearheads rise over each ally.|Two tilted seals align. A low crescent cuts across.|106|Scale Warden

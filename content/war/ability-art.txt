@@ -1,0 +1,422 @@
+# Zero-based tile|fallback key|family or boss|ability|art direction
+0|ability_warrior_sunder|Human Warrior|Sunder|Steel sword cutting a blue shield in two
+1|ability_warrior_battleshout|Human Warrior|Rally|Golden roaring lion war banner in wind
+2|ability_shockwave|Human Warrior|Worldsplitter|Colossal blade cleaving volcanic ground with a white hot fissure
+3|spell_arcane_blast|Human Wizard|Spark|Blue comet from wizard fingers
+4|spell_frost_frostnova|Human Wizard|Nova|Icy violet snowflake nova
+5|spell_nature_callstorm|Human Wizard|Stormfront|Lightning tornado under dark blue cloud
+6|spell_shaman_hex|Troll Magi|Hex|Cursed green voodoo fetish with tusks
+7|spell_shadow_plaguecloud|Troll Magi|Blight|Purple poison bubbling skull cloud
+8|spell_shadow_mindbomb|Troll Magi|Eclipse|Dark eclipsed sun with magenta corona
+9|ability_druid_swipe|Riverpaw Gnoll|Rend|Bloody triple gnoll talon gash
+10|ability_ambush|Riverpaw Gnoll|Pounce|Leaping fierce brown hyena claws
+11|spell_nature_spiritwolf|Riverpaw Gnoll|Pack hunt|Twin brown hyena pack faces roaring gold
+12|ability_druid_ferociousbite|Dire Wolf|Fang|Open white wolf jaws from front dripping crimson
+13|ability_hunter_pet_wolf|Dire Wolf|Howl|Blue wolf howling under moon
+14|spell_shaman_feralspirit|Dire Wolf|Moon rush|White wolf face streaking forward trailing cyan lightning
+15|ability_smash|Kobold Miner|Sunder|Iron miner pickaxe impact golden sparks
+16|spell_nature_earthbind|Kobold Miner|Dig|Crooked shovel digging brown dirt
+17|ability_warstomp|Kobold Miner|Cave in|Red falling rocks on snapped wooden mine beams
+18|spell_frost_chillingbolt|Murloc Tidecaller|Spark|Teal webbed fingers firing bubble bolt
+19|spell_nature_healingwavelesser|Murloc Tidecaller|Mend|Cupped fins around glowing green water droplet
+20|spell_nature_riptide|Murloc Tidecaller|Rain song|Singing turquoise fish shaman in silver rain
+21|ability_druid_bash|Forest Bear|Rend|Brown bear paw swiping orange
+22|spell_nature_skinofearth|Forest Bear|Guard|Armored bear guarding behind leafy green shield
+23|spell_nature_earthquake|Forest Bear|Earthquake|Bear paw slamming splitting earth
+24|ability_creature_poison_01|Mine Spider|Hex|Green spider fangs dripping venom
+25|ability_ensnare|Mine Spider|Web|Silver radial spiderweb on purple
+26|spell_nature_acid_01|Mine Spider|Venom rain|Violet spider showering green poison drops
+27|ability_warrior_decisivestrike|Orc Raider|Fang|Orc axe striking red speed arc
+28|spell_nature_bloodlust|Orc Raider|Rally|Brutal tusked orc blowing a bronze war horn
+29|ability_warrior_bladestorm|Orc Raider|Blade storm|Spinning crimson twin axes vortex
+30|spell_nature_lightningbolt|Storm Harpy|Spark|Charged golden harpy claw
+31|spell_nature_cyclone|Storm Harpy|Gust|Turquoise gust curved feather
+32|ability_rogue_fanofknives|Storm Harpy|Midnight fan|Black and violet crescent fan of sharpened feathers
+33|ability_warrior_shieldbreak|Bone Guard|Sunder|Bone mace cracking violet shield
+34|ability_warrior_shieldwall|Bone Guard|Guard|Ivory ribcage shield wreathed in blue
+35|ability_warrior_shieldmastery|Bone Guard|Last stand|Defiant skeletal knight blazing with ghost fire
+36|ability_ghoulfrenzy|Feral Worgen|Rend|Black werewolf hand swipes crimson
+37|ability_druid_challangingroar|Feral Worgen|Howl|Black werewolf howling into eclipse
+38|ability_hunter_beastwithin|Feral Worgen|Wild hunt|Black werewolf lunging through dark green pines
+39|spell_nature_wispsplode|Wind Spirit|Spark|Wispy hand launching gold star
+40|spell_holy_healingaura|Wind Spirit|Mend|Green healing wind spiral
+41|spell_holy_prayerofspirit|Wind Spirit|Vesper choir|Pair of shining golden angel wings around a bell
+42|spell_shadow_mindrot|Felhound Keeper|Hex|Horned demon dog green curse
+43|spell_shadow_creepingplague|Felhound Keeper|Blight|Toxic green smoke claw
+44|spell_shadow_ritualofsacrifice|Felhound Keeper|Doom|Black hellhound beneath falling green meteor
+45|spell_shadow_shadowwordpain|Dreadlord|Hex|Purple vampiric horned skull
+46|spell_shadow_mindtwisting|Dreadlord|Web|Demonic chained bat web
+47|spell_shadow_shadesofdarkness|Dreadlord|Nightfall|Spread infernal bat wings obscuring crimson moon
+48|spell_fire_firebolt02|Dragon Guardian|Spark|Blue dragon claw casting pale orb
+49|spell_fire_blueflamebreath|Dragon Guardian|Nova|Dragon ice crystal nova
+50|spell_fire_meteorstorm|Dragon Guardian|Starfall|Falling starlight comets against dark blue
+51|spell_frost_frostshock|Naga Siren|Spark|Siren's violet lightning pearl
+52|spell_nature_healingway|Naga Siren|Mend|Green healing conch shell underwater
+53|spell_nature_giftofthewaterspirit|Naga Siren|Tide of life|Azure wave with radiant pink pearl heart
+54|ability_hunter_swiftstrike|Jungle Stalker|Fang|Leopard fangs with gold glow
+55|ability_cheapshot|Jungle Stalker|Pounce|Black jungle cat leaping
+56|ability_theblackarrow|Jungle Stalker|Moonstring|Glowing silver bow with jade arrowhead beneath moon
+57|ability_meleedamage|Ogre Brute|Sunder|Ogre club smashing stone
+58|spell_nature_earthshock|Ogre Brute|Dig|Massive green fist breaking ground
+59|ability_golemthunderclap|Ogre Brute|Avalanche|Avalanche of icy boulders
+60|spell_shadow_lifedrain|Thorn Satyr|Hex|Ram horn curse smoking violet
+61|ability_creature_cursed_04|Thorn Satyr|Blight|Infected thorny brambles lime
+62|spell_shadow_devouringplague|Thorn Satyr|Soul harvest|Golden sickle harvesting a soul
+63|ability_hunter_cobrastrikes|Sunscale Raptor|Fang|Red raptor snout biting
+64|spell_frost_arcticwinds|Sunscale Raptor|Gust|Yellow feather cutting wind
+65|ability_bullrush|Sunscale Raptor|Stampede|Group of charging orange dinosaurs through dust
+66|ability_backstab|Defias Bandit|Rend|Masked red bandit with bloody dagger
+67|ability_gouge|Defias Bandit|Pounce|Knife plunges in gold flash
+68|ability_rogue_slicedice|Defias Bandit|Crosscut|Two crossed curved daggers in red
+69|spell_holy_searinglight|Scarlet Inquisitor|Hex|Red hood stern inquisitor glowing eyes
+70|spell_holy_holynova|Scarlet Inquisitor|Nova|Red spiked energy nova
+71|spell_fire_flameshock|Scarlet Inquisitor|Purging flame|Sacred ivory flame in burning golden chalice
+72|ability_druid_mangle|Bristleback|Rend|Boar tusk ripping hide
+73|ability_warrior_bullrush|Bristleback|Pounce|Brown boar charging diagonally
+74|ability_hunter_pet_boar|Bristleback|Tusk charge|Spiked armored red war boar front view
+75|ability_hunter_pet_crab|Reef Crab|Rend|Blue crab claw pinching
+76|ability_defend|Reef Crab|Guard|Sea shell shield with blue aura
+77|ability_druid_typhoon|Reef Crab|Tidal clamp|Pair of colossal pincers closing around ocean wave
+78|spell_shadow_evileye|Stone Basilisk|Hex|Green reptile eye firing gold curse
+79|spell_frost_stun|Stone Basilisk|Web|Petrified chain web
+80|ability_hunter_pointofnoescape|Stone Basilisk|Petrifying gaze|Gray snarling basilisk face glowing green eyes
+81|ability_piercedamage|Carrion Kite|Fang|Hooked vulture beak
+82|ability_druid_galewinds|Carrion Kite|Gust|Gray vulture wing spinning wind
+83|ability_hunter_pet_vulture|Carrion Kite|Carrion dive|Vulture diving from red sky
+84|ability_hunter_aimedshot|Centaur Skirmisher|Fang|Centaur spearhead with gold flare
+85|ability_hunter_huntingparty|Centaur Skirmisher|Rally|Horse mane battle standard
+86|ability_hunter_wildquiver|Centaur Skirmisher|Outrider volley|Volley of arrows over dusty plains
+87|ability_hunter_pet_crocolisk|Marsh Crocolisk|Fang|Crocodile jaws erupting from marsh
+88|ability_rogue_ambush|Marsh Crocolisk|Pounce|Green claws leaping in spray
+89|ability_rogue_disembowel|Marsh Crocolisk|Death roll|Spinning green crocodile tail in vortex
+90|spell_nature_faeriefire|Grove Dryad|Spark|Leaf wand casting yellow firefly
+91|ability_druid_empoweredrejuvination|Grove Dryad|Mend|Luminous green flower cradled by vines
+92|spell_nature_natureblessing|Grove Dryad|Spring garden|Wild pink garden blooming in sun
+93|ability_druid_maul|Timbermaw|Rend|Furred claw swinging tribal club
+94|ability_hunter_pet_bear|Timbermaw|Guard|Wooden shield with painted teal paw symbol
+95|spell_nature_tremortotem|Timbermaw|Totem stomp|Carved roaring bear totem striking ground
+96|spell_shadow_chilltouch|Lost Banshee|Hex|White ghost curse in teal fire
+97|spell_shadow_psychicscream|Lost Banshee|Nova|Expanding purple ghostly shockwave
+98|spell_ice_lament|Lost Banshee|Mourning cry|Screaming female banshee ghost face
+99|ability_hunter_pet_gorilla|Jungle Silverback|Sunder|Gorilla fist breaking bronze shield
+100|ability_thunderclap|Jungle Silverback|Dig|Great ape tearing up red dirt
+101|spell_nature_thunderclap|Jungle Silverback|Drumbeat|Roaring silverback gorilla beating its chest
+102|spell_frost_frostbolt02|Brine Hydra|Spark|Teal lizard mouth firing water bolt
+103|spell_frost_chillingblast|Brine Hydra|Nova|Salty blue water explosion
+104|spell_shaman_tidalwaves|Brine Hydra|Three currents|Three hydra dragon heads breathing turquoise streams
+105|spell_nature_naturetouchdecay|Treant|Sunder|Twisted branch smashing armor
+106|ability_druid_improvedtreeform|Treant|Guard|Green shield with bark face
+107|ability_druid_forceofnature|Treant|Root wall|Jungle tree roots forming defensive wall
+108|spell_deathknight_gnaw_ghoul|Grave Ghoul|Rend|Long undead talons shredding cloth
+109|spell_shadow_unholyfrenzy|Grave Ghoul|Howl|Ghoul shrieking with toxic breath
+110|ability_racial_cannibalize|Grave Ghoul|Grave feast|Skull eating a purple spirit
+111|ability_hunter_piercingshots|Quillboar Scout|Rend|Bloody wild boar quill
+112|ability_rogue_waylay|Quillboar Scout|Pounce|Boar jumping through brush
+113|ability_hunter_pet_ravager|Quillboar Scout|Quill ambush|Fan of glinting brown and pearl quills
+114|ability_poisonsting|Highland Wyvern|Fang|Gold wyvern teeth
+115|ability_druid_flightform|Highland Wyvern|Gust|Ochre windswept dragon wing
+116|ability_hunter_potentvenom|Highland Wyvern|Stinger dive|Purple scorpion stinger diving down
+117|ability_steelmelee|Harvest Reaper|Rend|Rusty mechanical scythe
+118|ability_rogue_dismantle|Harvest Reaper|Pounce|Sharp gear leaping in orange sparks
+119|ability_whirlwind|Harvest Reaper|Reaping blades|Trio of spinning steel circular saws
+120|ability_vehicle_siegeenginecannon|Clockwork Walker|Sunder|Brass piston crushing armor
+121|ability_vehicle_siegeenginecharge|Clockwork Walker|Dig|Rotating bronze drill digging
+122|ability_vehicle_demolisherflamecatapult|Clockwork Walker|Siege pattern|Blue and gold cannon firing
+123|ability_golemstormbolt|Granite Watcher|Sunder|Rock fist hitting shield
+124|spell_nature_stoneclawtotem|Granite Watcher|Dig|Stone pillar piercing soil
+125|ability_vehicle_demolisherram|Granite Watcher|Rampart|Battlement with blue glowing runes
+126|ability_warrior_devastate|Cliff Giant|Sunder|Granite hammer breaking armor
+127|spell_deathknight_iceboundfortitude|Cliff Giant|Guard|Rocky hand guarding orange ember
+128|ability_warrior_shatteringthrow|Cliff Giant|Rockslide|Giant boulders raining from red cliffs
+129|spell_lightning_lightningbolt01|Cloud Serpent|Spark|White whiskered serpent launching lightning
+130|ability_druid_cyclone|Cloud Serpent|Gust|Cyan swirling clouds
+131|spell_nature_chainlightning|Cloud Serpent|Forked current|Forked blue and white chain lightning
+132|ability_hunter_pet_turtle|Reef Turtle|Rend|Snapping turtle beak
+133|spell_frost_frostarmor|Reef Turtle|Guard|Green turtle shell shield
+134|spell_frost_frostward|Reef Turtle|Safe harbor|Turquoise waves around tiny sheltered island
+135|ability_creature_poison_04|Forest Grell|Hex|Green goblin imp curse eyes
+136|spell_nature_drowsy|Forest Grell|Web|Thorny web of foliage
+137|spell_nature_stranglevines|Forest Grell|Tangle trap|Emerald snapping vine trap
+138|spell_deathknight_icytalons|Stone Gargoyle|Fang|Winged stone gargoyle fang
+139|spell_shadow_ragingscream|Stone Gargoyle|Howl|Screaming gargoyle head with purple moonlight
+140|ability_rogue_shadowstep|Stone Gargoyle|Midnight swoop|Black gargoyle diving with scarlet wings
+141|spell_nature_naturetouchgrow|Glade Keeper|Spark|Antler staff casting green spark
+142|spell_nature_healingtouch|Glade Keeper|Mend|Two golden leaves around healing light
+143|spell_nature_tranquility|Glade Keeper|Emerald dream|Sleeping green stag with glowing branches
+144|ability_poisonarrow|Hive Wasp|Fang|Giant yellow insect mandibles
+145|ability_hunter_pet_wasp|Hive Wasp|Pounce|Furious wasp with stinger thrusting forward
+146|spell_shadow_carrionswarm|Hive Wasp|Hive frenzy|Three angry swarming hornets
+147|ability_hunter_pet_silithid|Hive Sentinel|Rend|Sharp obsidian beetle claw ripping armor
+148|spell_deathknight_bladedarmor|Hive Sentinel|Guard|Emerald dome of beetle armor
+149|ability_warrior_criticalblock|Hive Sentinel|Chitin vault|Colossal obsidian beetle guarding a golden hive
+150|ability_impalingbolt|Sand Scarab|Sunder|Gold scarab crashing shield
+151|ability_rogue_trip|Sand Scarab|Dig|Blue scarab burrowing in sand
+152|spell_nature_slowingtotem|Sand Scarab|Burrow|Scarab erupting in desert dust
+153|ability_warrior_cleave|Swarm Gladiator|Fang|Razor chitin arm striking
+154|ability_warrior_commandingshout|Swarm Gladiator|Rally|Bronze insect gladiator shouting in red
+155|ability_upgrademoonglaive|Swarm Gladiator|Glass crescent|Pair of glistening crystal crescent glaives
+156|spell_shadow_mindshear|Hive Oracle|Hex|Violet compound eye casting a curse
+157|spell_shadow_brainwash|Hive Oracle|Blight|Green pollen cloud from hive
+158|spell_shadow_psychichorrors|Hive Oracle|Hundred eyes|Cluster of floating eyes on purple
+159|ability_warrior_riposte|Winged Battleguard|Sunder|Chitin lance cracking shield
+160|ability_warrior_rallyingcry|Winged Battleguard|Rally|Proud gold wasp soldier with banner
+161|ability_paladin_divinestorm|Winged Battleguard|Amber blades|Two amber swords crossed over insect wings
+162|ability_hunter_pet_scorpid|Dune Scorpid|Hex|Scorpion tail dripping green curse
+163|ability_creature_poison_02|Dune Scorpid|Blight|Black scorpion in toxic dark cloud
+164|ability_rogue_deadlybrew|Dune Scorpid|Scorpion venom|Huge glowing poison droplet cradled by scorpion pincers
+165|ability_hunter_pet_rhino|Plains Kodo|Sunder|Gray rhino horn breaking wood
+166|ability_warrior_shockwave|Plains Kodo|Dig|Massive elephantine foot pounding the earth
+167|spell_shaman_thunderstorm|Plains Kodo|Prairie thunder|Horned buffalo charging in golden thunder
+168|spell_nature_lightning|Thunder Lizard|Spark|Electric blue reptile jaws
+169|spell_nature_stormreach|Thunder Lizard|Gust|Orange frill lizard spitting wind
+170|spell_shaman_stormearthfire|Thunder Lizard|Walking storm|Horned lizard surrounded with thunderbolts
+171|ability_druid_lacerate|Spineback|Sunder|Red dinosaur tail with spikes crushing armor
+172|ability_physical_taunt|Spineback|Dig|Tusks plowing sand
+173|spell_shaman_improvedearthshield|Spineback|Spinal ridge|Row of jagged amber spines bursting out of earth
+174|ability_creature_poison_03|Alchemist Slime|Hex|Bubbling green slime with eyes
+175|spell_shadow_contagion|Alchemist Slime|Blight|Fuming purple flask
+176|spell_nature_corrosivebreath|Alchemist Slime|Vitriol|Flask spilling luminous acid
+177|ability_creature_poison_05|Hive Grub|Hex|White grub mouth cursing
+178|ability_creature_disease_01|Hive Grub|Blight|Squirming grubs in green bile
+179|spell_shadow_seedofdestruction|Hive Grub|Hatch|Larva bursting out of glowing egg
+180|ability_hunter_pet_worm|Tunnel Worm|Sunder|Sandworm maws shredding metal
+181|ability_suffocate|Tunnel Worm|Dig|Spiral tunnel rubble
+182|spell_fire_volcano|Tunnel Worm|Deep breach|Giant red worm bursting out of rock
+183|ability_dualwield|Deep Snapper|Sunder|Sapphire lobster claw smashing shield
+184|ability_mage_shattershield|Deep Snapper|Guard|Blue plated shell guarding glowing pearl
+185|spell_frost_chainsofice|Deep Snapper|Twin claws|Two huge scarlet pincers snapping
+186|spell_nature_starfall|Grove Hippogryph|Spark|Jade feather firing gold bolt
+187|spell_holy_prayerofhealing02|Grove Hippogryph|Mend|Green wings around glowing heart
+188|spell_holy_guardianspirit|Grove Hippogryph|Spirit feathers|Three luminous spirit feathers
+189|ability_hunter_pet_bat|Cave Bat|Fang|Black bat fangs closeup
+190|ability_vehicle_sonicshockwave|Cave Bat|Gust|Flapping purple bat wings
+191|spell_shadow_coneofsilence|Cave Bat|Sonar|Bat head emitting concentric sonic rings
+192|spell_fire_firebolt|Cinder Imp|Spark|Red claw shooting orange spark
+193|ability_mage_firestarter|Cinder Imp|Nova|Burst of fire shards
+194|ability_mage_livingbomb|Cinder Imp|Kindling|Red imp blowing wildfire
+195|ability_warrior_punishingblow|Briar Champion|Sunder|Thorny axe splitting shield
+196|ability_warrior_endlessrage|Briar Champion|Rally|Thorned warrior with green banner
+197|ability_warrior_titansgrip|Briar Champion|Razor axe|Blood red double axe swinging
+198|spell_shadow_soothingkiss|Veil Dancer|Hex|Violet veil and hypnotic eyes
+199|spell_shadow_charm|Veil Dancer|Web|Curling purple ribbons
+200|spell_shadow_possession|Veil Dancer|Enthrall|Ghostly dancer with pink heart charm
+201|ability_druid_infectedwound|Plague Hound|Fang|Sickly dog biting
+202|ability_hunter_beastcall|Plague Hound|Howl|Green hound howling fumes
+203|spell_deathknight_plaguestrike|Plague Hound|Rabid bite|Snarling zombie dog with glowing teeth
+204|ability_warlock_haunt|Wandering Shade|Hex|Black ghost hand casting purple eye curse
+205|spell_nature_sleep|Wandering Shade|Web|Dark chains web
+206|spell_shadow_grimward|Wandering Shade|Shadow prison|Hooded shade behind purple bars
+207|spell_frost_wisp|Restless Spirit|Spark|Pale spirit ball with comet tail
+208|spell_nature_wispheal|Restless Spirit|Mend|Healing green wisps circling
+209|spell_shaman_ancestralawakening|Restless Spirit|Homeward lights|Golden lantern and trail of souls
+210|spell_deathknight_butcher|Stitched Horror|Sunder|Sewn undead hand with cleaver
+211|ability_warrior_challange|Stitched Horror|Dig|Rusty digging hook
+212|spell_shadow_abominationexplosion|Stitched Horror|Meat hook|Butcher hook on flying chain
+213|ability_hunter_pet_spider|Crypt Weaver|Hex|Black spider biting skull
+214|spell_nature_slow|Crypt Weaver|Web|Spiderweb of green energy
+215|ability_warlock_everlastingaffliction|Crypt Weaver|Cocoon|Ivory spider silk cocoon
+216|ability_creature_disease_02|Plague Walker|Hex|Green rotting bandaged hand
+217|spell_deathknight_bloodplague|Plague Walker|Blight|Green zombie head in plague cloud
+218|spell_shadow_corpseexplode|Plague Walker|Last breath|Dying skull exhaling toxic vapor
+219|spell_deathknight_scourgestrike|Risen Watchman|Sunder|Skeletal guard sword cracking helm
+220|spell_shadow_antimagicshell|Risen Watchman|Guard|Polished skull shield
+221|spell_shadow_callofbone|Risen Watchman|Bone splinters|Sharp bone fragments flying
+222|spell_fire_flamebolt|Hatchling|Spark|Tiny red dragon spark
+223|spell_fire_immolation|Hatchling|Nova|Fireburst hatching eggshell
+224|spell_fire_burningspeed|Hatchling|Hatching fire|Baby dragon emerging from burning egg
+225|spell_fire_incinerate|Peak Drake|Spark|Gold drake lightning mouth
+226|ability_mage_worldinflames|Peak Drake|Nova|Ice shockwave on mountain
+227|spell_fire_bluerainoffire|Peak Drake|Sky fire|Dragon flying over snowy peaks breathing fire
+228|ability_warrior_shieldbash|Scale Warden|Sunder|Shield cracked by scale hammer
+229|ability_shaman_heroism|Scale Warden|Rally|Green dragon battle banner
+230|spell_fire_firearmor|Scale Warden|Brood bulwark|Dragon wings shielding eggs
+231|spell_fire_blueflamebolt|Flame Channeler|Spark|Flame from robed hand
+232|spell_fire_bluefirenova|Flame Channeler|Nova|Glowing orange starburst
+233|spell_fire_felflamering|Flame Channeler|Cinder wheel|Spinning wheel of raging fire
+234|ability_thunderbolt|Tempest|Spark|Electric blue tornado spark
+235|ability_mage_netherwindpresence|Tempest|Gust|White wind blast
+236|spell_shaman_maelstromweapon|Tempest|Updraft|Blue elemental ascending inside cyclone
+237|spell_shaman_earthlivingweapon|Earth Warden|Sunder|Earthen gauntlet hitting steel
+238|spell_nature_agitatingtotem|Earth Warden|Dig|Boulders churned up
+239|spell_fire_elementaldevastation|Earth Warden|Bedrock|Quaking pillars of dark obsidian
+240|spell_nature_forceofnature|Sapling|Spark|Glowing seed with light trail
+241|ability_druid_nourish|Sapling|Mend|Smiling sapling surrounded by green sparkles
+242|spell_nature_rejuvenation|Sapling|Green shoots|Emerald sprouts bursting through soil
+243|spell_nature_natureswrath|Ancient Protector|Rend|Massive wooden claws ripping
+244|spell_nature_protectionformnature|Ancient Protector|Guard|Ancient glowing oak shield
+245|spell_shaman_giftearthmother|Ancient Protector|Forest fortress|Towering tree with a face and huge roots
+246|ability_creature_poison_06|Thorn Lasher|Hex|Purple thorn whip casting curse
+247|ability_creature_disease_03|Thorn Lasher|Blight|Sickly green wilted bud
+248|spell_nature_wispsplodegreen|Thorn Lasher|Briar bloom|Monstrous red carnivorous flower blooming
+249|ability_druid_mangle2|Bog Giant|Rend|Mossy claws scratching
+250|spell_nature_spiritarmor|Bog Giant|Guard|Green mud shield
+251|spell_holiday_tow_spicecloud|Bog Giant|Quagmire|Great swamp hand pulling into whirlpool
+252|ability_kick|Plainstrider|Fang|Ostrich beak striking
+253|ability_rogue_sprint|Plainstrider|Gust|Pink feathered wind
+254|ability_hunter_pet_tallstrider|Plainstrider|Fleet kick|Eagle talons kicking forward
+255|ability_eyeoftheowl|Moon Owl|Spark|Crescent shaped magic spark
+256|spell_holy_elunesgrace|Moon Owl|Mend|Snowy white owl wings around jade moon
+257|ability_hunter_pet_owl|Moon Owl|Wingbeat|Owl wingbeat shower of white feathers
+258|spell_frost_iceclaw|Frostsaber|Fang|Ice blue sabertooth fangs
+259|spell_druid_feralchargecat|Frostsaber|Pounce|Crouching snow tiger in snow
+260|ability_mage_coldasice|Frostsaber|Winter pounce|Huge frost tiger charging through ice
+261|ability_hunter_pet_hyena|Laughing Hyena|Rend|Hyena red claw marks
+262|ability_hunter_separationanxiety|Laughing Hyena|Howl|Spotted hyena laughing
+263|ability_hunter_goforthethroat|Laughing Hyena|Pack cackle|Trio of cackling hyena ghosts
+264|ability_druid_catformattack|Jungle Tiger|Fang|Tiger jaws roaring
+265|ability_druid_tigersroar|Jungle Tiger|Howl|Gold black stripe tiger head howling
+266|ability_druid_ravage|Jungle Tiger|Tiger rush|Tiger dashing through jungle
+267|spell_frost_iceshock|Sea Serpent|Spark|Turquoise dragon spitting water
+268|spell_frost_windwalkon|Sea Serpent|Gust|Cresting wave with fin
+269|spell_frost_summonwaterelemental_2|Sea Serpent|Riptide|Sea serpent coiling in maelstrom
+270|ability_paladin_hammeroftherighteous|Reef Myrmidon|Sunder|Trident cracking armor
+271|spell_holy_blessingofstrength|Reef Myrmidon|Rally|Sea warrior with seashell horn
+272|spell_holy_avengersshield|Reef Myrmidon|Trident surge|Golden trident rising out of giant wave
+273|ability_shaman_lavalash|Flamewalker|Hex|Lava serpent evil eye
+274|spell_fire_bluehellfire|Flamewalker|Nova|Magma nova
+275|spell_fire_lavaspawn|Flamewalker|Lava spouts|Volcano spewing lava
+276|ability_mage_chilledtothebone|Alpine Wendigo|Rend|White ape tearing claws
+277|spell_frost_frostarmor02|Alpine Wendigo|Guard|Frozen horned beast guarding
+278|spell_frost_icestorm|Alpine Wendigo|Snow squall|Icy horned yeti roaring blizzard
+279|ability_throw|Cave Trogg|Sunder|Club crushing rusty helmet
+280|ability_warrior_incite|Cave Trogg|Dig|Bone pick digging
+281|ability_warrior_warcry|Cave Trogg|Cavern roar|Roaring cave ape amid stalactites
+282|ability_warrior_bloodfrenzy|Berserker|Fang|Serrated cleaver red impact
+283|ability_racial_bloodrage|Berserker|Rally|Red berserker shouting with fire aura
+284|ability_warrior_rampage|Berserker|Berserk|Crazed warrior with twin axes in red mist
+285|ability_rogue_bladetwisting|Corsair|Rend|Cutlass slicing ropes
+286|ability_rogue_surpriseattack|Corsair|Pounce|Masked pirate lunging
+287|ability_rogue_murderspree|Corsair|Broadside|Pirate cannon firing from ship
+288|spell_holy_holybolt|Sun Priest|Spark|Sun staff shooting a golden bolt
+289|spell_holy_flashheal|Sun Priest|Mend|Glowing hands healing small sun
+290|spell_holy_summonlightwell|Sun Priest|Sanctuary|Brilliant golden temple with white light rays
+291|ability_hunter_steadyshot|Farstrider|Fang|Silver arrowhead piercing red
+292|ability_hunter_readiness|Farstrider|Rally|Green archer with golden elven banner
+293|ability_hunter_longshots|Farstrider|Star volley|Volley of glowing purple arrows raining from stars
+294|ability_mage_arcanebarrage|Spellbinder|Spark|Arcane violet missile
+295|ability_mage_deepfreeze|Spellbinder|Nova|Cyan crystal explosion
+296|spell_nature_mirrorimage|Spellbinder|Mirror cage|Cage of magical mirrors surrounding violet orb
+297|spell_holy_crusaderstrike|Spellbreaker|Sunder|Gilded sword slashing mage shield
+298|ability_paladin_artofwar|Spellbreaker|Rally|Brilliant blue flared war horn
+299|ability_warrior_shieldreflection|Spellbreaker|Spell reflection|Imposing gold shield reflecting purple magic
+300|ability_rogue_shadowstrikes|Baron Silverlaine|Spectral Cut|Spectral noble's blue cutlass
+301|spell_shadow_blackplague|Baron Silverlaine|Veil of Shadow|Purple black royal veil with eyes
+302|spell_shadow_lifedrain02|Baron Silverlaine|Haunted Feast|Blue vampire fangs siphoning red light
+303|spell_shadow_shadowbolt|Archmage Arugal|Void Bolt|Violet shadow bolt from wizard
+304|spell_shadow_shadowworddominate|Archmage Arugal|Shadow Bind|Chains of purple shadow binding
+305|ability_creature_cursed_02|Archmage Arugal|Arugal’s Curse|Enormous glowing purple wolf curse under crimson moon
+306|spell_nature_rockbiter|Garr|Stone Fist|Stone elemental fist punching
+307|spell_shaman_lavaburst|Garr|Eruption|Fiery volcanic eruption
+308|spell_nature_earthbindtotem|Garr|Magma Shackles|Rock shackles glowing hot
+309|spell_fire_fireball02|Ragnaros|Magma Blast|Blazing magma projectile
+310|spell_shaman_lavaflow|Ragnaros|Lava Surge|Wall of lava
+311|inv_hammer_unique_sulfuras|Ragnaros|Sulfuras|Legendary flaming orange warhammer with spikes
+312|ability_warrior_defensivestance|Human Warrior|Hold the Line|Golden fortress shield
+313|spell_arcane_arcane01|Human Wizard|Arcane Thesis|Open glowing wizard book
+314|spell_shadow_bloodboil|Troll Magi|Blood Pact|Red blood drop surrounded by tusks
+315|ability_hunter_pathfinding|Riverpaw Gnoll|Trail Leader|Scarred hyena paw print
+316|ability_druid_dash|Dire Wolf|Pack Pace|Golden wolf pack silhouettes
+317|inv_pick_02|Kobold Miner|Deep Delver|Miner lantern
+318|spell_frost_summonwaterelemental|Murloc Tidecaller|High Tide|Tribal fin totem
+319|ability_druid_demoralizingroar|Forest Bear|Winter Hide|Brown bear roaring
+320|spell_nature_web|Mine Spider|Silk Snare|Silvery spider jewel
+321|ability_warrior_charge|Orc Raider|War March|Crossed orc axes
+322|ability_hunter_pet_windserpent|Storm Harpy|Sky Patrol|Golden feathered crown
+323|spell_shadow_raisedead|Bone Guard|Bone Wall|Ivory skull rampart
+324|spell_shadow_twilight|Feral Worgen|Blood Moon|Red blood moon with claw marks
+325|spell_nature_windfury|Wind Spirit|Fair Winds|Feathered gold wind spiral
+326|ability_hunter_pet_corehound|Felhound Keeper|Fell Command|Green demonic collar
+327|spell_shadow_demonform|Dreadlord|Dark Decree|Horned shadow crown
+328|ability_mount_drake_red|Dragon Guardian|Dragonflight|Silver flying dragon
+329|spell_frost_manarecharge|Naga Siren|Song of Depths|Siren enchanted blue conch
+330|ability_stealth|Jungle Stalker|Ambush|Jaguar yellow eyes in jungle
+331|ability_warrior_disarm|Ogre Brute|Iron Grip|Iron giant gauntlet fist
+332|spell_nature_thorns|Thorn Satyr|Wild Oath|Purple thorny ram horn banner
+333|ability_mount_raptor|Sunscale Raptor|Sun Chaser|Stylized orange sun beside raptor
+334|inv_misc_coin_02|Defias Bandit|Cutpurse|Dagger piercing gold coin bag
+335|spell_holy_righteousfury|Scarlet Inquisitor|Judgment|Holy scales of justice
+336|ability_druid_primaltenacity|Bristleback|Charge leader|Spiked tusks and banner
+337|ability_shaman_watershield|Reef Crab|Breakwater|Sea wall breaking waves
+338|spell_nature_stoneskintotem|Stone Basilisk|Granite skin|Stone basilisk skin scales
+339|ability_rogue_preyontheweak|Carrion Kite|Scavenger|Vulture talons gripping a bone
+340|ability_hunter_mastertactitian|Centaur Skirmisher|Hunting band|Three centaur spears
+341|ability_hunter_thrillofthehunt|Marsh Crocolisk|River ambush|Crocodile eyes in swamp
+342|spell_nature_dryaddispelmagic|Grove Dryad|Grove keeper|Living green twig crown
+343|spell_nature_natureresistancetotem|Timbermaw|Winter camp|Bear totem in snow
+344|spell_shadow_deathsembrace|Lost Banshee|Lamentation|Ghostly crying blue mask
+345|spell_nature_strength|Jungle Silverback|Troop elder|Silver gorilla tribal crest
+346|ability_druid_aquaticform|Brine Hydra|Undertow|Hydra wave whirlpool
+347|spell_nature_natureguardian|Treant|Ancient oath|Ancient glowing oak rings
+348|spell_shadow_nightofthedead|Grave Ghoul|Feeding frenzy|Fanged ghoul jaw on skull
+349|ability_hunter_huntervswild|Quillboar Scout|Briar herd|Red banner with spiky thorns
+350|ability_hunter_beastmastery|Highland Wyvern|Thermal lift|Wyvern rising on hot air
+351|ability_repair|Harvest Reaper|Field marshal|Crimson officer helmet with golden wheat
+352|ability_vehicle_shellshieldgenerator|Clockwork Walker|Gear train|Brass gear train
+353|spell_nature_earthelemental_totem|Granite Watcher|Vault door|Door of a stone vault
+354|spell_nature_unyeildingstamina|Cliff Giant|Mountain pass|Snowy peak and sun
+355|spell_nature_eyeofthestorm|Cloud Serpent|Storm chase|Storm serpent crest
+356|spell_nature_preservation|Reef Turtle|High water|Emerald turtle above wave
+357|spell_nature_invisibilty|Forest Grell|Hidden paths|Twisting green forest path
+358|spell_shadow_shadetruesight|Stone Gargoyle|Watch from above|Winged demon watching from parapet
+359|spell_nature_giftofthewild|Glade Keeper|Cenarius’ favor|Golden antlers with vibrant green vines
+360|ability_hunter_ferociousinspiration|Hive Wasp|Swarm signal|Golden hive alarm bell
+361|ability_warrior_stalwartprotector|Hive Sentinel|Hardened brood|Black beetle shield
+362|spell_nature_resistnature|Sand Scarab|Shifting sands|Hourglass with sand
+363|ability_warrior_weaponmastery|Swarm Gladiator|Coliseum|Golden gladiator helmet
+364|spell_arcane_mindmastery|Hive Oracle|Whispered order|Purple insect oracle mask
+365|ability_paladin_shieldofthetemplar|Winged Battleguard|Royal guard|Amber crown with crossed blades
+366|spell_nature_slowpoison|Dune Scorpid|Sand hunter|Scorpion tail on desert sun
+367|spell_holy_blessingofstamina|Plains Kodo|Herd instinct|Herd of rhino horns
+368|spell_nature_unrelentingstorm|Thunder Lizard|Thunderhead|Lightning thunderhead
+369|spell_nature_enchantarmor|Spineback|Thick plates|Red and gold heavy scales
+370|spell_nature_nullifydisease|Alchemist Slime|Potent mixture|Purple and green potions
+371|spell_nature_poisoncleansingtotem|Hive Grub|Brood call|Egg sac symphony
+372|spell_nature_strengthofearthtotem02|Tunnel Worm|Excavator|Dirt excavation claw
+373|ability_warrior_safeguard|Deep Snapper|Anchor line|Anchor wrapped in rope
+374|spell_magic_featherfall|Grove Hippogryph|First flight|Eagle chick taking first flight
+375|ability_racial_ultravision|Cave Bat|Night flight|Black bat in crescent
+376|ability_warlock_empoweredimp|Cinder Imp|Kindle|Burning kindling sticks
+377|ability_warrior_strengthofarms|Briar Champion|Razorfen line|Crude axe palisade
+378|spell_shadow_summonsuccubus|Veil Dancer|Forbidden court|Violet masquerade mask
+379|ability_hunter_improvedtracking|Plague Hound|Hunt by scent|Hound nose following tracks
+380|spell_shadow_shadowform|Wandering Shade|Second sight|Ghost eyes and third eye
+381|spell_shaman_spiritlink|Restless Spirit|Guiding lights|Three holy lantern lights
+382|spell_shadow_unholystrength|Stitched Horror|Stitched hide|Stitched leather breastplate
+383|spell_shadow_scourgebuild|Crypt Weaver|Catacombs|Haunted crypt arch
+384|spell_shadow_animatedead|Plague Walker|Pestilence|Green pestilent skull
+385|spell_shadow_skull|Risen Watchman|Grave shift|Crossed shovels over grave
+386|ability_hunter_pet_dragonhawk|Hatchling|Nest warmth|Burning dragon egg in nest
+387|spell_fire_masterofelements|Peak Drake|Brood flight|Dragon winged crest
+388|spell_holy_lastingdefense|Scale Warden|Dragon wall|Scaled fortress wall
+389|spell_fire_elemental_totem|Flame Channeler|Dragon fire|Fire dragon breath
+390|spell_nature_lightningshield|Tempest|Storm overpass|Lightning above cloud arch
+391|spell_nature_elementalshields|Earth Warden|Rooted stance|Tree roots crushing rock
+392|ability_druid_giftoftheearthmother|Sapling|New growth|Green growing sprout
+393|spell_nature_undyingstrength|Ancient Protector|Old growth|Ancient tree trunk rings
+394|spell_nature_naturesblessing|Thorn Lasher|Overgrowth|Overgrown vines and flower
+395|spell_nature_guardianward|Bog Giant|Marsh patrol|Marsh giant with spear
+396|spell_nature_swiftness|Plainstrider|Trailblazer|Golden running bird tracks
+397|spell_nature_moonglow|Moon Owl|Moon watch|Owl watching moon
+398|ability_hunter_pet_cat|Frostsaber|Winter hunt|Ice blue tiger claw
+399|ability_druid_predatoryinstincts|Laughing Hyena|Pack tactics|Two golden spotted hyena heads
+400|ability_druid_kingofthejungle|Jungle Tiger|Lord of beasts|Tiger head with crown
+401|ability_hunter_serpentswiftness|Sea Serpent|Deep current|Sea dragon deep current
+402|spell_holy_sealofprotection|Reef Myrmidon|Tide guard|Trident in silver shield
+403|spell_fire_moltenblood|Flamewalker|Living magma|Bubbling red magma
+404|spell_frost_frozencore|Alpine Wendigo|Glacier|Blue glacier
+405|ability_warrior_furiousresolve|Cave Trogg|Delver|Mine headlamp in cave
+406|ability_warrior_innerrage|Berserker|War drums|Two red tribal war drums
+407|ability_rogue_honoramongstthieves|Corsair|Black sails|Pirate ship with black sails
+408|spell_holy_greaterblessingofwisdom|Sun Priest|Sunwell|Sacred golden fountain
+409|ability_hunter_eagleeye|Farstrider|Far sight|Eagle eye and arrow
+410|spell_holy_arcaneintellect|Spellbinder|Arcane insight|Arcane eye between violet book pages
+411|spell_holy_spellwarding|Spellbreaker|Ward captains|Crossed blue swords with shield
+412|ability_warrior_shieldguard|Human Warrior|Last Bastion|Last battered steel blue tower shield glowing
+413|spell_nature_lightningoverload|Human Wizard|Static Lock|Bright lightning surrounding chains
+414|spell_nature_nullifypoison|Troll Magi|Venom Pact|Green poison drop over demonic jaws
+415|ability_hunter_killcommand|Riverpaw Gnoll|Cull|Sharp bloody axe in motion
+416|ability_racial_bearform|Forest Bear|Cornered|Cornered snarling bear
+417|spell_nature_insectswarm|Storm Harpy|Disarray|Hurricane of golden feathers
+418|inv_misc_bone_01|Bone Guard|Ossify|Militant bone plate armor glowing
+419|ability_hunter_rapidkilling|Jungle Stalker|Second Wind|Green crescent energy around sprinting panther
+420|spell_shadow_requiem|Thorn Satyr|Siphon|Glowing life energy stolen by thorny vines

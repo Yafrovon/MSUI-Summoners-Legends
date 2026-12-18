@@ -1,0 +1,107 @@
+# Install SuperUI-War on a new PC
+
+Use this runbook from the checkout root in **PowerShell 7.3+ on Windows x64**. The goal is a working Windows client and verified local media. Android packaging is optional. Keep the user's saves, installed game, MPQs and signing credentials intact.
+
+## 1. Identify the checkout and inputs
+
+- Use the revision containing `tools/build-game.ps1`, `tools/extract.py` and `godot/art/abilities/abilities-20.png`. The previous desktop alpha uses a different content pipeline. Do not run its authoring scripts against this project.
+- Get the user's own **Vanilla 1.12.1** Data directory outside the checkout. Use the directory that directly contains `base.MPQ`, `dbc.MPQ`, `model.MPQ`, `texture.MPQ`, `terrain.MPQ`, `wmo.MPQ`, sound and patch archives. Use a consistent client set. The tested local client included patches through `patch-6.MPQ`. Different patches can change appearances or omit assets.
+- Do not obtain client archives from Git, a previous pack, a private server or a download mirror. No sibling source repository, SQL import or remote service is required for this build.
+- Install Git, the .NET **9 SDK**, Python 3.12 x64, Godot **4.6.3 .NET** and its matching export templates. Keep the full Godot distribution, including the GodotSharp directory. A graphical Windows session is needed for the off-screen render tests. Use a short path such as `C:\src\SuperUI-War`.
+- If user data is unavailable, run the source checks below and report that playable media still needs the Data folder. Leave any existing working media intact.
+
+## 2. Configure the shell
+
+Replace the two paths in this example. The environment variables here only affect the current shell. Keep the venv local.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$client = 'D:\Games\Vanilla\Data'
+$env:GODOT_CONSOLE = 'C:\Tools\Godot\Godot_v4.6.3-stable_mono_win64_console.exe'
+git status --short --branch
+git config core.hooksPath .githooks
+dotnet --list-sdks
+& $env:GODOT_CONSOLE --version
+python --version
+if (!(Test-Path .venv\Scripts\python.exe)) { python -m venv .venv }
+$env:Path = "$PWD\.venv\Scripts;$env:Path"
+python -m pip install -r requirements.txt
+.\tools\doctor.ps1
+```
+
+Use `GODOT_EDITOR` to select a separate GUI editor if desired. The console is sufficient for the build. Install templates from the .NET editor's **Manage Export Templates** dialog under the same Windows account as the build.
+
+For a persistent per-checkout fallback, save the full path of your trusted Godot console executable on one line in `_work/godot-console.txt`. Explicit environment variables and the `godot` command on PATH take precedence.
+
+## 3. Run source checks
+
+These run without MPQs or an installed game. In a Git checkout the first command checks the index and reachable history. Run it again after staging changes. Treat any failure or nonzero exit code as a failed check.
+
+```powershell
+python scripts/repository-guard.py --history
+python scripts/game-catalog.py check
+python -m unittest discover -s tests/workflow -v
+dotnet test ScrollsAndSlots.sln
+dotnet build tools/extractor/Arpg.PackBuilder -c Release
+dotnet build godot/ScrollsAndSlots.M0.csproj
+```
+
+The Godot client and the private extractor have separate project files outside the main solution. NuGet and pip need network access for packages missing from local caches.
+
+## 4. Build the game
+
+```powershell
+.\tools\build-game.ps1 -ClientData $client
+```
+
+For more parallelism, add `-Jobs 4`. Use `-Jobs 1` on a memory-constrained machine. The script defaults to two concurrent worlds. The first run can take several minutes. Avoid overlapping builds in the same checkout.
+
+| Phase | Input | Success check |
+| --- | --- | --- |
+| Extract | Local archives and [selectors](tools/extractor/recipes) | `_work/extracted/logs` contains successful stages for interface, gear, 487 displays, maps and 28 worlds. |
+| Assemble | Compiled packs and map tiles | `_work/war-media/manifest.sha256` lists actor models, gear, textures, UI, sound, floor and scenery data. |
+| Check maps | Local terrain and placements | `MAP SOURCE PASS` after twelve home comparisons. |
+| Import and render | Godot .NET and a graphics viewport | `PORTRAITS PASS 100` and a local `family-portraits.png` in the media manifest. |
+| Export and playtest | Windows templates and the prepared media | `builds/windows/ScrollsAndSlots.exe`, its PCK and data directory, then `LIBRARY PASS` in `_work/review/release-library.log`. |
+
+For broader verification, run the following from the same shell. These tests use isolated profiles.
+
+```powershell
+.\tools\verify-war.ps1 -Release -Tours full,homes,rooms,clearance
+.\tools\verify-war.ps1 -Release -Tours models,colors,spellkits,depths
+```
+
+Use `./builds/windows/ScrollsAndSlots.exe` for normal play. The editor and release client use `WAR_MEDIA` when it is set. Remove that variable from the current shell if it points at another checkout. Keep `user://chronicle-v2.json` and its backup out of Git. Verification must never use the player's profile as a test fixture.
+
+## 5. Optional Android build
+
+Install the Android SDK and platform tools, compatible build tools, **JDK 17**, the .NET Android workload and matching Godot .NET templates. Configure Godot's Android SDK, Java and debug signing settings on the PC. Use a private debug keystore. For an existing installation, keep its signing key so the package can update in place.
+
+```powershell
+$env:JAVA_HOME = 'C:\Tools\jdk-17'
+$env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk"
+.\tools\doctor.ps1 -RequireAndroid
+.\tools\build-game.ps1 -ClientData $client -Android
+```
+
+The signed arm64 debug APK is `builds/android/superui-war-debug.apk`. The build validates the APK contents and runs `deploy-android.ps1 -CheckOnly` to check hashes and archive construction. It does not install anything on a phone. When deployment is requested, connect a single authorized device and run `.\tools\deploy-android.ps1`. The script streams only the listed private media to the app over USB. Keep the APK and client-derived files out of GitHub releases.
+
+## Troubleshooting
+
+| Symptom | Action |
+| --- | --- |
+| Godot SDK or template missing | Verify the .NET edition, version and template installation. Run `tools/import-godot.ps1` in a separate PowerShell session if diagnosing imports. |
+| An extraction stage fails | Inspect the named file under `_work/extracted/logs`. Check the Data folder and available space. Re-run the build to resume. |
+| An asset hash, tile or model is missing | Check local patches. Use `-Rebuild` to regenerate the packs and encounter cache. Avoid mixing client versions. |
+| A portrait is missing or a family changed | Regenerate the local sheet with `./tools/verify-war.ps1 -Tours portraits` after updating the media. For Android, redeploy the media. |
+| The game reports a missing art pack | Check the executable location, `WAR_MEDIA`, `friz.ttf` and the manifest. On Android deploy the private files alongside the APK. |
+| A model lacks a weapon | Inspect `_work/npc-recipes/audit.json` for a missing mesh or socket before changing its recipe. |
+| Previous build tools reference another checkout | Use this branch's `tools/build-game.ps1`. The icon catalog and older Asset Lab are optional tools. |
+
+## Publishing boundary
+
+Keep [ability sheets](godot/art/abilities), `godot/icon.png`, import settings, game definitions, shader code, effect parameters, recipes and tests in Git. Keep all client media, conversions, generated packs, databases, saves, credentials, screenshots and local outputs private. Avoid putting raw data in source files, compressed archives or Git LFS.
+
+The pre-commit and pre-push hooks run the repository guard and game data checks. A PNG is accepted only at a reviewed path with an approved SHA-256. After reviewing original replacement art, append its digest to the corresponding list in `scripts/approved-art.json` and retain previous reviewed hashes for history checks. Never approve extracted art. Regenerate derived launcher sizes by exporting each platform from the same source PNG.
+
+Check `git diff --cached --stat`, `git diff --cached --check` and `python scripts/repository-guard.py --history`. Report the exact revision and checks run, distinguishing source validation, local Windows execution, APK packaging and on-device testing. Preparing a local commit does not publish it.

@@ -24,23 +24,6 @@ public static class ElementRecolorer
         return new Rgba32(red, green, blue, source.A);
     }
 
-    public static Rgba32 ApplyIconRecipe(Rgba32 source, ScrollsAndSlots.Game.Core.IconRecolorRecipe recipe)
-    {
-        uint target = ScrollsAndSlots.Game.Core.IconRecolorRecipe.ParseColor(recipe.TargetColor);
-        RgbToHsl(source.R, source.G, source.B, out float hue, out float saturation, out float lightness);
-        double degrees = hue * 360;
-        bool selected = recipe.HueMin <= recipe.HueMax
-            ? degrees >= recipe.HueMin && degrees <= recipe.HueMax
-            : degrees >= recipe.HueMin || degrees <= recipe.HueMax;
-        if (source.A == 0 || recipe.Strength == 0 || !selected || (recipe.PreserveNeutralPixels && saturation <= recipe.NeutralSaturationThreshold)) return source;
-        RgbToHsl((byte)(target >> 16), (byte)(target >> 8), (byte)target, out float targetHue, out float targetSaturation, out _);
-        float mappedSaturation = saturation <= recipe.NeutralSaturationThreshold ? targetSaturation : saturation;
-        HslToRgb(targetHue, (float)Math.Clamp(mappedSaturation * recipe.SaturationMultiplier, 0, 1),
-            (float)Math.Clamp(lightness * recipe.LightnessMultiplier, 0, 1), out byte r, out byte g, out byte b);
-        byte Blend(byte original, byte mapped) => (byte)Math.Clamp(Math.Round(original + (mapped - original) * recipe.Strength, MidpointRounding.AwayFromZero), 0, 255);
-        return new Rgba32(Blend(source.R, r), Blend(source.G, g), Blend(source.B, b), source.A);
-    }
-
     private static void RgbToHsl(
         byte red,
         byte green,

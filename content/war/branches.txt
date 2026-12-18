@@ -1,0 +1,102 @@
+# Family|Fire Water Wind Light Dark (each pair selects S2 then S3, 0 means family original)|original signature rule|alternates in painting order, S2 first, then S3 (rule:name:motif)
+# Keep rows and moves in painting order. First alternate = sheet 12, cell 0. See PRODUCT-SPEC U2.
+Human Warrior|00 10 01 12 20|Break|Bash:Shield Bash:Spiked steel kite shield smashing sideways in a burst|Mark:Challenge:Black gauntlet pointing outward through a red target|Execute:Kingslayer:Long royal sword piercing a golden crown|Bastion:Last Rampart:Three tower shields above a fortress wall
+Human Wizard|00 10 21 02 11|Storm|Drain:Spellsteal:Blue hand stealing a spiral from a tome|Volley:Arcane Missiles:Three purple crystal missiles shooting right|Prison:Time Stop:Frozen hourglass enclosed by clock hands|Meteor:Star Crash:Giant burning shooting star over crags
+Troll Magi|10 01 21 12 00|Seal|Plague:Bad Mojo:Grinning shrunken head with glowing eyes|Strip:Mask Splitter:Shattered wooden voodoo mask|DrainLife:Blood Rite:Crimson blood orb inside curved tusks|Snare:Spirit Cage:Ghostly skull inside bamboo spikes
+Riverpaw Gnoll|00 11 01 22 10|Frenzy|Rip:Hamstring:Serrated rusty hand axe with torn cloth|Roar:War Yip:Snarling spotted hyena barking to sky|Execute:Bone Picker:Hyena fangs crunching a skull|Ambush:Brush Raid:Pair of yellow eyes with slashes in thicket
+Dire Wolf|10 01 00 21 12|Storm|Rip:Throat Grip:Open wolf jaws on a torn collar|Mark:Alpha Call:Howling wolf face inside a target ring|Ambush:Pack Ambush:Three wolves bursting out of mist|DrainLife:Night Feast:Crimson dripping fangs under the moon
+Kobold Miner|01 10 21 02 00|Break|Bash:Pick Blow:Mining pick smashing a helmet|Shield:Candle Ward:Bright candle in iron cage|Meteor:Rock Toss:Large flying boulder in sparks|Prison:Buried Alive:Two panicked eyes between falling stones
+Murloc Tidecaller|10 00 11 02 21|Renew|Pulse:Tide Rush:Turquoise wave curling into an arrow|Purify:Salt Wash:Sea spray washing a pearl|Haven:Bubble Reef:A dome above a coral reef|Revive:Life Current:Winged fish rising through a shaft of light
+Forest Bear|00 01 21 02 10|Break|Bash:Paw Slam:Massive bear paw striking ground|Roar:Deep Growl:Roaring grizzly with gold breath|DrainLife:Savage Maul:Five crimson bear claw marks|Bastion:Den Keeper:Mother bear protecting a cub
+Mine Spider|01 10 00 21 12|Venom|Plague:Egg Burst:Cracked green egg sac leaking venom|Drain:Silk Siphon:Thick cocoon draining glowing energy|Prison:Silk Tomb:Wrapped victim bound in white silk|Execute:Widow Kiss:Black widow fangs and red hourglass
+Orc Raider|00 10 21 01 12|Frenzy|Rip:Hooked Axe:Bloody hooked cleaver with iron chain|Roar:Siege Horn:Huge brass horn over war camp|Ambush:Wolf Rush:Armored wolf leaping under a blade|Execute:Headtaker:Heavy double axe falling on a horned helm
+Storm Harpy|21 10 00 11 02|Storm|Volley:Quill Storm:Pointed flight feathers hurtling down|Drain:Wind Theft:Hooked bird claw stealing a whirlpool|Snare:Thunder Nest:Glowing sparking eggs in a thorn nest|Prison:Siren Shriek:Screaming bird radiating circles
+Bone Guard|10 00 01 22 11|Freeze|Mark:Grave Threat:Skull inside a grave marker sigil|Bash:Skull Bash:Skull mace slamming into a shield|Execute:Marrow Split:Snapping curved bone in sparks|Bastion:Bone Citadel:Fortress of skulls and ribs
+Feral Worgen|01 10 20 02 00|Frenzy|Rip:Ravage:Purple claws ripping fur cloak|Drain:Manhunter:Glowing wolf eyes trailing ghost fire|Ambush:Fang Rush:Werewolf charging from shadow|DrainLife:Full Moon:Huge red moon above black fangs
+Wind Spirit|10 01 21 00 12|Revive|Purify:Clear Skies:Sun on white parted clouds|Pulse:Fair Wind:Two wind spirals lifting leaves|Renew:Zephyr Hymn:Green musical harp of air with wings|Haven:Quiet Eye:Eye at center of sheltering tornado
+Felhound Keeper|10 20 01 11 02|Seal|Strip:Spell Eater:Dog jaws breaking a glowing crystal|Mark:Hunt Order:Flaming paw on a black target|DrainLife:Soul Leech:Green tongues pulling out a spirit|Prison:Kennel Lock:Tusks and chains locking a kennel
+Dreadlord|01 10 21 12 00|Seal|Drain:Mind Thief:Demonic purple hand gripping a glowing brain|Plague:Carrion Breath:Horned mouth spewing black bats|Snare:Bat Swarm:Vortex of flying red bats|Bastion:Black Mantle:Horned helm with two enclosing bat wings
+Dragon Guardian|00 01 10 22 11|Break|Volley:Scale Volley:Blazing dragon scales flying as arrows|Mark:Drake Call:Snarling dragon in a golden ring|Meteor:Comet Lance:Blazing spear piercing a planet|Prison:Frozen Crown:Blue crown locked inside giant ice shard
+Naga Siren|01 00 11 12 20|Renew|Purify:Pearl Song:Open shell radiating light beams|Pulse:Surf Dance:Cresting waves with golden music notes|Haven:Ocean Veil:Spherical water shield with mermaid scales|Revive:Drowned Call:Pale hand rising above sea surface
+Jungle Stalker|01 10 00 21 12|Frenzy|Mark:Stalk:Green cat eyes peering through broad leaves|Rip:Rake:Three bloody curved claw scratches|Ambush:Canopy Leap:Spotted cat leaping down from branches|DrainLife:Night Prowl:Purple stalking panther trailing red light
+Ogre Brute|00 21 11 10 02|Break|Bash:Headbutt:Huge knobby forehead charging forward|Roar:Belly Laugh:Laughing tusked ogre with sonic rings|Meteor:Club Toss:Spinning massive spiked wooden club|Bastion:Iron Hide:Steel chest plate rippling with light
+Thorn Satyr|01 21 10 12 00|Venom|Drain:Spirit Tap:Red horn drinking glowing spirit wisps|Strip:Briar Lash:Whipping thorny vine cutting a ward|Snare:Thorn Garden:Tangled snaring thorn hedge|DrainLife:Night Sap:Thorny purple flower dripping blood
+Sunscale Raptor|00 10 21 01 12|Frenzy|Rip:Sickle Claw:Giant hooked amber dinosaur claw|Volley:Sun Spikes:Gold spikes of light shooting forward|Execute:Jawbreaker:Toothy dinosaur crushing a rock in jaws|Ambush:Dust Sprint:Running crested raptor in dust
+Defias Bandit|10 01 21 00 12|Frenzy|Strip:Pickpocket:Gloved hand taking gold purse|Rip:Shiv:Rusty dagger with red sash|Ambush:Backstab:Dagger behind a hooded rogue|Execute:Cutlass Fall:Cutlass edge glinting at sunset
+Scarlet Inquisitor|00 21 01 12 10|Break|Mark:Accuse:Red interrogation brand held in tongs|Plague:Scourge:Burning three tailed flail|Prison:Judgement:Glowing manacles and scales of justice|Meteor:Trial by Fire:Giant fireball raining onto altar
+Bristleback|00 10 01 12 11|Frenzy|Rip:Gore:Two ivory tusks tearing red leather|Execute:Tusk Spear:Spiral tusk spear plunging down|Ambush:Bramble Rush:Charging wild boar through vines
+Reef Crab|01 00 10 11 12|Freeze|Bash:Claw Smash:Giant raised crushing crab claw|Bastion:Coral Armor:Layered shell covered by coral|Execute:Shear:Crab pincer cutting an iron chain
+Stone Basilisk|11 00 10 21 01|Freeze|Strip:Stone Spit:Lizard head spitting gravel|Plague:Toxic Hide:Green poison oozing through stony scales|Snare:Calcify:Yellow reptile eye turning a hand to stone
+Carrion Kite|01 11 10 00 12|Storm|Drain:Scavenge:Vulture beak scavenging glowing bones|Ambush:Talon Dive:Talons swooping out of clouds|DrainLife:Carrion Feast:Vulture wings around red skull
+Centaur Skirmisher|00 10 01 11 12|Frenzy|Volley:Barbed Rain:Cluster of barbed arrows raining down|Ambush:Flanking Run:Horse hooves running across sunset|Execute:Rider Lance:Ornate lance piercing chainmail
+Marsh Crocolisk|01 00 10 21 20|Freeze|Rip:Lockjaw:Snapping gator jaws|Drain:Undertow:Green whirlpool dragging down a boot|DrainLife:Swallow:Reptile throat gaping under water
+Grove Dryad|00 11 10 02 01|Renew|Purify:Dew Drop:Dew dripping from a green leaf|Haven:Barkskin:Shield of bark and butterflies|Revive:Rebirth:Golden seed sprouting wings
+Timbermaw|10 01 00 20 11|Storm|Bash:Log Slam:Fur covered hand wielding a log club|Mark:Clan Sign:Roaring bear carved in wood|Bastion:Bear Lodge:Sturdy totem poles guarding a cabin
+Lost Banshee|10 01 11 02 00|Seal|Drain:Echo Theft:Pale ghost sucking in music notes|Prison:Cold Embrace:Ghost hands encircling a figure|DrainLife:Grieving Veil:Tattered violet veil with bright tear
+Jungle Silverback|00 01 10 11 12|Break|Roar:Chest Beat:Silver gorilla pounding chest|Meteor:Tree Hurler:Flying uprooted palm tree|Bastion:Troop Guard:Enormous silverback shielding small ape
+Brine Hydra|01 00 10 21 11|Freeze|Strip:Caustic Spray:Three heads spitting acid|Volley:Brine Spit:Three flying water globes|Snare:Coil Crush:Dark scaly coils wrapping a mast
+Treant|11 01 00 10 12|Storm|Mark:Root Snare:Roots gripping boots|Bastion:Ironbark:Face inside an armored oak|DrainLife:Taproot:Root tendril sucking a red orb
+Grave Ghoul|10 11 01 12 00|Venom|Rip:Claw Flay:Bony claws shredding torn bandage|Ambush:Grave Crawl:Undead bursting through earth|Execute:Coffin Nail:Large iron spike piercing coffin
+Quillboar Scout|00 10 01 20 11|Frenzy|Volley:Spine Fan:Flying fan of ivory quills|Strip:Snout Rush:Angry tusked boar breaking shield|Ambush:Dust Cover:Boar silhouette in swirling dust
+Highland Wyvern|01 11 00 10 12|Storm|Plague:Venom Tail:Curved purple stinger leaking liquid|Execute:Skybreaker:Wyvern diving with teeth bared|DrainLife:Blood Sting:Barbed tail impaling a heart
+Harvest Reaper|10 01 11 00 20|Frenzy|Bash:Piston Punch:Steel piston fist with sparks|Rip:Cutting Hook:Spinning steel hook with red streak|Execute:Thresh:Whirling saw blades cutting wheat
+Clockwork Walker|00 10 11 01 20|Break|Bash:Gear Jam:Cogwheel caught in steel vice|Volley:Rocket Salvo:Cluster of little rockets|Meteor:Overload:Exploding mechanical engine
+Granite Watcher|10 00 01 11 12|Freeze|Mark:Stone Glare:Single glowing eye in granite|Bastion:High Wall:Castle battlements rising|Prison:Stone Coffin:Stone sarcophagus crisscrossed by chains
+Cliff Giant|01 11 00 20 10|Storm|Bash:Boulder Fist:Stone fist crushing the earth|Roar:Mountain Call:Roaring living mountain|Meteor:Cliff Fall:Jagged cliff breaking off
+Cloud Serpent|10 11 00 02 01|Storm|Volley:Arc Spines:Lightning arrows from forked cloud|Prison:Cloud Coil:Sky serpent knot around a cloud|Snare:Storm Net:Electric net over storm
+Reef Turtle|10 00 20 01 11|Freeze|Shield:Shell Guard:Green turtle shell shield|Bash:Reef Rush:Turtle charging in sea foam|Bastion:Sea Fortress:Tower on back of turtle
+Forest Grell|11 10 01 12 00|Seal|Plague:Spore Pouch:Puffball mushroom releasing spores|Snare:Vine Trap:Spiral trap made of thorns|DrainLife:Sap Feast:Fanged leaf drinking a red drop
+Stone Gargoyle|00 10 01 21 20|Frenzy|Rip:Stone Talon:Claws tearing through stone|Drain:Night Toll:Cracked bell with shadow wisps|Ambush:Rooftop Dive:Winged stone monster swooping
+Glade Keeper|01 10 11 00 02|Revive|Pulse:Forest Wind:Leaves spiraling on a breeze|Renew:Ancient Grove:Glowing green tree in full bloom|Haven:Dream Ward:Moon above sleeping stag
+Hive Wasp|10 01 00 11 20|Storm|Plague:Toxic Jab:Bee stinger dripping acid|Volley:Drone Dart:Three winged dart insects|Execute:Queen Sting:Large golden wasp diving
+Hive Sentinel|00 01 11 10 12|Break|Mark:Hive Alarm:Orange insect face with rippling waves|Bastion:Shell Vault:Hexagonal amber hive wall|Meteor:Sun Stone:Glowing amber from the sky
+Sand Scarab|10 11 00 20 01|Storm|Bash:Horn Ram:Beetle horn smashing stone|Strip:Sand Blast:Golden sand blasting away shield|Prison:Amber Tomb:Insect trapped in amber
+Swarm Gladiator|01 10 00 12 11|Frenzy|Rip:Split Edge:Jagged curved blades in cross|Execute:Final Cut:Glittering long glass saber|Ambush:Mirage Raid:Three insect warrior silhouettes
+Hive Oracle|01 11 10 20 00|Seal|Drain:Mind Tap:Glowing purple eye with swirling energy|Strip:False Vision:Shattered mirror showing insect face|Prison:Deep Trance:Mesmerizing hypnotic spiral
+Winged Battleguard|00 11 10 01 12|Break|Bash:Wing Slam:Chitin wing shattering rock|Bastion:Hive Shield:Layered gold shields with wings|Execute:Queen Blade:Jeweled insect blade in lightning
+Dune Scorpid|00 10 20 11 01|Venom|Rip:Pincer Twist:Purple scorpion claw tearing hide|Drain:Sand Sink:Quick sand under barbed tail|Snare:Dune Trap:Giant claws rising out of sand
+Plains Kodo|11 01 00 10 12|Storm|Roar:Herd Call:Roaring armored rhino|Bastion:Stampede Wall:Ranks of armored beasts|Meteor:Quake Horn:Horned rhino head smashing earth
+Thunder Lizard|01 11 00 20 10|Storm|Volley:Volt Spines:Spiny back shooting sparks|Bash:Thunder Tail:Clubbed lizard tail wreathed in lightning|Prison:Static Field:Sphere of blue electricity
+Spineback|10 00 01 11 12|Break|Volley:Spine Shot:Line of sharp black quills|Meteor:Shard Rain:Red shards raining down|Bastion:Thorn Wall:Shield with ivory spikes
+Alchemist Slime|10 11 01 20 00|Venom|Strip:Dissolve:Metal helmet melting in acid|Drain:Ooze Tap:Slime tentacle absorbing a blue orb|DrainLife:Assimilate:Skull inside green ooze
+Hive Grub|01 00 10 11 12|Venom|Drain:Feed:White grub biting green leaf|Snare:Sticky Silk:Sticky strands forming a net|Prison:Chrysalis:Gold hanging chrysalis
+Tunnel Worm|00 11 10 20 01|Break|Bash:Tunnel Ram:Round toothed worm smashing rock|Mark:Sand Lure:Spiked lure jutting from sand|Meteor:Sinkhole:Houses falling into dark pit
+Deep Snapper|01 00 11 10 12|Freeze|Rip:Shell Crack:Crab claw breaking shell|Bastion:Deep Guard:Blue shell glowing underwater|Execute:Crush:Massive paired pincers clamping
+Grove Hippogryph|00 10 01 02 11|Renew|Pulse:Swift Flight:Spread eagle wings soaring|Haven:Wing Shelter:Feather dome around nest|Revive:Sky Return:Ascending glowing feather with halo
+Cave Bat|11 01 00 20 10|Storm|Drain:Echo Bite:Bat fangs over pale light|Plague:Fever:Bats emerging from sickly skull|DrainLife:Crimson Wing:Blood red bat with spread wings
+Cinder Imp|00 01 10 11 12|Break|Volley:Firecrackers:Cluster of bursting fire sparks|Meteor:Hot Coal:Flaming coal leaving smoke trail|DrainLife:Flame Feed:Imp drinking fiery soul
+Briar Champion|00 11 10 20 01|Break|Bash:Thorn Fist:Fist wrapped in brambles|Rip:Hack:Wood axe hacking through briar|Bastion:Bark Plate:Spiked wooden armor
+Veil Dancer|10 01 11 12 00|Seal|Strip:Unmask:Porcelain mask split in two|Snare:Ribbon Trap:Loop of red silk scarves|Prison:Last Waltz:Twisting silk locking a pair of hands
+Plague Hound|01 11 00 20 10|Venom|Plague:Rot Breath:Dog head breathing green mist|Rip:Festering Bite:Rotting fangs tearing skin of fruit|Ambush:Bone Hunt:Three skeletal hounds running
+Wandering Shade|11 01 10 12 00|Seal|Drain:Haunt:Ghostly hands reaching from mirror|Prison:Lost Hour:Dark spiral clock with skull|DrainLife:Essence Theft:Black hands catching white spirit
+Restless Spirit|10 01 11 00 20|Revive|Purify:Release:Shackles shattering in light|Pulse:Spirit Walk:Glowing blue ghost footprints|Renew:Safe Passage:Shining lantern on misty path
+Stitched Horror|00 10 01 11 12|Break|Mark:Meat Bait:Chunk of meat on a hook|Bastion:Patchwork:Tightly stitched patchwork hide|DrainLife:Devour:Huge stitched mouth opening
+Crypt Weaver|10 00 11 01 20|Venom|Plague:Brood Burst:Baby spiders emerging from egg|Strip:Unravel:Torn strands of cobweb flying|Prison:Silk Grave:Skull sealed in a cocoon
+Plague Walker|01 11 10 12 00|Venom|Drain:Septic Touch:Green skeletal hand reaching|Snare:Miasma:Creeping cloud of skulls|DrainLife:Blighted Soil:Graveyard with red rising spirits
+Risen Watchman|01 10 00 20 11|Break|Bash:Helm Crack:Sword cracking iron helmet|Shield:Grave Guard:Ancient battered shield over skull|Bastion:Dead March:Marching skeletons with shields
+Hatchling|00 10 11 01 12|Break|Volley:Spark Spit:Three flames from baby dragon|Meteor:Egg Bomb:Cracked fire egg exploding|Prison:Shell Seal:Dragon eye behind locked egg
+Peak Drake|00 11 10 21 01|Break|Drain:Thin Air:Mountain air spiraling inward|Strip:Wing Buffet:Dragon wing gust shatters shield|Meteor:Dive Bomb:Dragon diving as a flaming comet
+Scale Warden|10 00 01 11 12|Break|Mark:Brood Call:Dragon skull war horn|Bastion:Scale Wall:Interlocking dragon scale shield|Execute:Dragon Pike:Winged lance with dragon teeth
+Flame Channeler|00 11 01 20 10|Break|Volley:Cinder Bolts:Triple blazing darts|Strip:Burn Away:Flaming torn magic scroll|Meteor:Sunfall:Giant sun slamming into earth
+Tempest|01 10 00 12 11|Storm|Drain:Eye of Wind:Spiral eye of a hurricane|Prison:Sky Cage:Cage made of lightning in clouds|Meteor:Storm Drop:Lightning wrapped blue falling star
+Earth Warden|00 11 10 01 20|Break|Mark:Fault Sign:Cracked rune carved into stone|Bash:Stone Hammer:Stone war hammer smashing earth|Bastion:Granite Keep:Mountain shaped like fortress
+Sapling|01 00 10 02 11|Renew|Purify:Fresh Rain:Rain washing a small green sprout|Haven:Leaf Tent:Leaves arching over a seed|Revive:Second Spring:Seed breaking through barren rock
+Ancient Protector|01 11 10 00 20|Storm|Bash:Branch Swipe:Thick oak branch smashing a boulder|Roar:Forest Cry:Ancient tree with roaring face|Bastion:Old Growth:Giant roots holding an oak shield
+Thorn Lasher|00 11 10 12 01|Venom|Strip:Whip Thorn:Purple spiked whip|Snare:Bramble Bed:Twisting thorn vines on ground|DrainLife:Red Blossom:Blood red flower with teeth
+Bog Giant|10 00 21 01 11|Freeze|Bash:Mud Fist:Dripping swamp fist|Plague:Rot Spores:Green cloud of flying spores|Prison:Peat Tomb:Hand sinking into a swamp
+Plainstrider|10 01 00 12 11|Storm|Rip:Talon Kick:Outstretched ostrich foot with sparks|Ambush:Swift Dash:Long necked running bird silhouette|Execute:Beak Dive:Sharp bird beak plunging
+Moon Owl|01 10 11 00 20|Revive|Pulse:Night Flight:Owl flying across a moon|Purify:Moon Bath:Moon beam on white feather|Haven:Silent Wings:Enclosing white owl wings
+Frostsaber|01 00 10 11 12|Freeze|Rip:Ice Fangs:Twin ice saber teeth|Ambush:Snow Blind:White tiger rushing in snow|Execute:Sabertooth:Ice fangs shattering frozen skull
+Laughing Hyena|10 01 00 20 11|Frenzy|Drain:Mockery:Laughing hyena with spiral eyes|Rip:Scrap Bite:Spotted hyena snapping jaws|DrainLife:Scavenger:Glowing bone in a toothy grin
+Jungle Tiger|00 01 10 11 12|Frenzy|Rip:Stripe Slash:Three orange tiger claw slashes|Ambush:Predator:Tiger leaping through ferns|Execute:Killing Bite:Tiger jaws crunching armor
+Sea Serpent|01 00 10 21 20|Freeze|Drain:Undercurrent:Drowning anchor in a whirlpool|Volley:Sea Spears:Water arrows in formation|Snare:Reef Coil:Sea serpent coiling around a ship
+Reef Myrmidon|00 11 01 10 12|Break|Bash:Spear Butt:Trident striking shield|Bastion:Tideguard:Three golden tridents with turtle shells|Execute:Harpoon:Harpoon piercing a pearl
+Flamewalker|00 10 01 20 11|Break|Strip:Molten Touch:Glowing hand melting plate armor|Plague:Sulfur Cloud:Green eruption from lava vent|Meteor:Caldera:Volcano spewing rocky fireballs
+Alpine Wendigo|01 00 10 11 12|Freeze|Roar:Snow Roar:Roaring white horned beast|Bastion:Ice Shelter:Ice shield with horns|Prison:Whiteout:Frozen figure buried in snow
+Cave Trogg|10 01 00 20 11|Break|Bash:Rock Club:Jagged spiked club|Mark:Taunt:Snarling troll face surrounded by sweat|Meteor:Stalactites:Sharp stone spires falling
+Berserker|00 10 01 12 11|Frenzy|Rip:Blood Cut:Crossed red axes with crimson trails|Execute:Decimate:Massive war axe splitting a helm|DrainLife:Bloodlust:Roaring red face with fangs
+Corsair|10 00 01 20 11|Frenzy|Volley:Grapeshot:Smoking pistol firing cluster shot|Strip:Plunder:Treasure chest exploding gold|Ambush:Boarding Raid:Boarding hook catching a rail
+Sun Priest|01 11 10 00 02|Revive|Purify:Sun Bath:Golden sunlight purifying a chalice|Renew:First Light:Sunrise behind an open book|Haven:Sun Halo:Golden ring around a priest
+Farstrider|10 11 00 01 20|Storm|Volley:Split Shot:Three arrows diverging from a bow|Mark:Hunter Eye:Golden eye in a crosshair|Execute:Heartseeker:Glowing arrow piercing ruby heart
+Spellbinder|01 00 10 11 12|Freeze|Strip:Disenchant:Magic circle cracking in half|Prison:Mind Maze:Glowing labyrinth in a head profile|Meteor:Glass Storm:Shards of mirror falling in a storm
+Spellbreaker|00 10 11 01 20|Break|Drain:Mana Burn:Arcane energy draining into a gauntlet|Bash:Shield Throw:Spinning winged shield|Bastion:Anti Magic:Golden barrier deflecting purple bolts

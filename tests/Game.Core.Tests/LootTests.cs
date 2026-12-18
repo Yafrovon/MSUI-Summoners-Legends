@@ -12,7 +12,7 @@ public sealed class LootTests
         for (ulong seed = 0; seed < 1_000; seed++)
         {
             ItemInstance drop = LootGenerator.RollStageDrop(content, zone, stage, GameDifficulty.Normal, seed);
-            Assert.Equal(GearSlot.Chest, drop.Slot);
+            Assert.Equal(GearSlot.Head, drop.Slot);
             Assert.Contains(drop.Quality, new[] { ItemQuality.Common, ItemQuality.Uncommon });
             counts[drop.Quality] = counts.GetValueOrDefault(drop.Quality) + 1;
         }
@@ -25,10 +25,10 @@ public sealed class LootTests
     {
         GameContent content = TestContent.Value;
         ZoneDefinition zone = content.Zone("elwynn-northshire");
-        StageDefinition boss = zone.Stages[^1];
+        StageDefinition boss = zone.Stages[17];
         var qualities = new HashSet<ItemQuality>();
         GearSlot[] gatedAccessories =
-            [GearSlot.Head, GearSlot.Shoulder, GearSlot.Neck, GearSlot.Ring1, GearSlot.Ring2, GearSlot.Trinket1, GearSlot.Trinket2];
+            [GearSlot.Neck, GearSlot.Ring1, GearSlot.Ring2, GearSlot.Trinket1, GearSlot.Trinket2];
         for (ulong seed = 0; seed < 500; seed++)
         {
             ItemInstance drop = LootGenerator.RollStageDrop(content, zone, boss, GameDifficulty.Normal, seed);
@@ -40,12 +40,12 @@ public sealed class LootTests
     }
 
     [Fact]
-    public void LateChapterTargetsAllAccessories()
+    public void RegularAccessoryStagesDoNotDependOnBossEligibility()
     {
         GameContent content = TestContent.Value;
-        ZoneDefinition zone = content.Zone("eastern-plaguelands");
+        ZoneDefinition zone = content.Zone("elwynn-northshire");
         GearSlot[] accessories =
-            [GearSlot.Head, GearSlot.Shoulder, GearSlot.Neck, GearSlot.Ring1, GearSlot.Ring2, GearSlot.Trinket1, GearSlot.Trinket2];
+            [GearSlot.Neck, GearSlot.Ring1, GearSlot.Ring2, GearSlot.Trinket1, GearSlot.Trinket2];
         foreach (GearSlot slot in accessories)
         {
             StageDefinition stage = Assert.Single(zone.Stages.Where(x => x.TargetSlot == slot));
@@ -58,12 +58,11 @@ public sealed class LootTests
     }
 
     [Fact]
-    public void HeroicRollsItsOwnAuthoredBand()
+    public void DisabledHellCannotRollLoot()
     {
         GameContent content = TestContent.Value;
         ZoneDefinition zone = content.Zone("elwynn-northshire");
-        ItemInstance item = LootGenerator.RollStageDrop(content, zone, zone.Stages[0], GameDifficulty.Heroic, 1);
-        Assert.InRange(item.Stars, 5, 6);
-        Assert.True(item.Quality >= ItemQuality.Rare);
+        Assert.Throws<InvalidOperationException>(() =>
+            LootGenerator.RollStageDrop(content, zone, zone.Stages[0], GameDifficulty.Hell, 1));
     }
 }

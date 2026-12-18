@@ -1,4 +1,4 @@
-using System.Numerics;
+﻿using System.Numerics;
 using System.Text;
 
 // Adapted for Scrolls & Slots on 2026-09-03; see LICENSE and THIRD_PARTY_NOTICES.md.
@@ -486,27 +486,6 @@ public class M2Reader
     private const int SEQUENCE_STRIDE_VANILLA = 68;
     private const int ANIM_BLOCK_STRIDE_VANILLA = 28;
     private const int RANGE_STRIDE = 8;     // 2 × uint32
-
-    /// <summary>Spell effects may consist entirely of particles or ribbons and have no mesh vertices.</summary>
-    public static M2Model? ParseVisual(byte[] data)
-    {
-        M2Model? mesh = Parse(data);
-        if (mesh is not null) return mesh;
-        if (data.Length < 0x144 || !data.AsSpan(0, 4).SequenceEqual("MD20"u8) || ReadUInt32(data, 4) >= 264 || ReadUInt32(data, 0x44) != 0) return null;
-        try
-        {
-            var model = new M2Model { Version = ReadUInt32(data, 4), SourceBytes = data, RibbonEmitterCount = ReadUInt32(data, 0x134), ParticleEmitterCount = ReadUInt32(data, 0x13c) };
-            uint count = model.ParticleEmitterCount, offset = ReadUInt32(data, 0x140);
-            if (count > 4096 || count > 0 && (offset < 0x144 || offset + (long)count * PARTICLE_STRIDE_LEGACY > data.Length)) return null;
-            ParseGlobalSequences(data, ReadUInt32(data, 0x14), ReadUInt32(data, 0x18), model);
-            ParseSequences(data, ReadUInt32(data, 0x1c), ReadUInt32(data, 0x20), model);
-            ParseBones(data, ReadUInt32(data, 0x34), ReadUInt32(data, 0x38), model);
-            ParseTextures(data, ReadUInt32(data, 0x5c), ReadUInt32(data, 0x60), model);
-            ParseParticleEmitters(data, count, offset, model);
-            return count > 0 || model.RibbonEmitterCount > 0 ? model : null;
-        }
-        catch (Exception error) when (error is ArgumentException or OverflowException or IndexOutOfRangeException) { return null; }
-    }
 
     public static M2Model? Parse(byte[] data)
     {

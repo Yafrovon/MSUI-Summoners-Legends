@@ -609,7 +609,7 @@ public static class SkinnedGlbWriter
     /// dropdown can present names for any clips the server bakes without
     /// needing a roundtrip to discover what's available.
     /// </summary>
-    public static string AnimationName(int animationId) => animationId switch
+    private static string AnimationName(int animationId) => animationId switch
     {
         0 => "Stand",
         1 => "Death",
@@ -642,28 +642,6 @@ public static class SkinnedGlbWriter
         28 => "Ready2HL",
         29 => "ReadyBow",
         30 => "Dodge",
-        31 => "SpellPrecast",
-        32 => "SpellCast",
-        33 => "SpellCastArea",
-        46 => "AttackBow",
-        47 => "FireBow",
-        48 => "ReadyRifle",
-        109 => "HoldBow",
-        110 => "HoldRifle",
-        49 => "AttackRifle",
-        51 => "ReadySpellDirected",
-        52 => "ReadySpellOmni",
-        53 => "SpellCastDirected",
-        54 => "SpellCastOmni",
-        55 => "BattleRoar",
-        57 => "Special1H",
-        58 => "Special2H",
-        59 => "SpecialUnarmed",
-        62 => "EmoteWork",
-        63 => "EmoteUseStanding",
-        85 => "Attack1HPierce",
-        86 => "Attack2HLoosePierce",
-        87 => "AttackOff",
         37 => "JumpStart",
         38 => "Jump",
         39 => "JumpEnd",
@@ -1062,7 +1040,7 @@ public static class SkinnedGlbWriter
         string baseName = hasTexture
             ? $"mat_{textureIndex}"
             : transparentUnbound
-                ? $"mat_{textureIndex}__unbound_transparent"
+                ? "unbound_transparent"
                 : neutralFallback
                     ? "default"
                     : "unbound_missing";

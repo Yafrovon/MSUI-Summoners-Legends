@@ -1,220 +1,46 @@
 {
-  "type": "object",
-  "properties": {
-    "schemaVersion": {
-      "type": "integer"
-    },
-    "items": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "displayName": {
-            "type": "string"
-          },
-          "slot": {
-            "enum": [
-              "head",
-              "shoulder",
-              "chest",
-              "wrist",
-              "hands",
-              "waist",
-              "legs",
-              "feet",
-              "back",
-              "tabard",
-              "neck",
-              "ring1",
-              "ring2",
-              "trinket1",
-              "trinket2",
-              "mainHand",
-              "offHand"
-            ]
-          },
-          "occupiesBothHands": {
-            "type": "boolean"
-          },
-          "delivery": {
-            "enum": [
-              "melee",
-              "ranged",
-              "spell",
-              null
-            ]
-          },
-          "sourceItemEntry": {
-            "type": [
-              "integer",
-              "null"
-            ]
-          },
-          "source": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "visual": {
-            "type": [
-              "object",
-              "null"
-            ],
-            "properties": {
-              "inventoryType": {
-                "type": [
-                  "integer",
-                  "null"
-                ]
-              },
-              "displayId": {
-                "type": [
-                  "integer",
-                  "null"
-                ]
-              },
-              "sourceEra": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "armorClass": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "weaponClass": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "setId": {
-                "type": [
-                  "integer",
-                  "null"
-                ]
-              }
-            },
-            "additionalProperties": false
-          },
-          "gearSetId": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "acquisition": {
-            "type": [
-              "object",
-              "null"
-            ],
-            "properties": {
-              "sourceSetName": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "sourceTier": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "sourceLevel": {
-                "type": "integer"
-              },
-              "sourceMaps": {
-                "type": "array",
-                "items": {
-                  "type": "integer"
-                }
-              },
-              "scenarioZones": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              },
-              "activities": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              },
-              "minimumFloor": {
-                "type": "integer"
-              },
-              "maximumFloor": {
-                "type": "integer"
-              }
-            },
-            "additionalProperties": false
-          }
-        },
-        "required": [
-          "id",
-          "displayName"
-        ],
-        "additionalProperties": false
-      }
-    },
-    "regularLootPools": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "candidatesBySlot": {
-            "type": "object",
-            "additionalProperties": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          }
-        },
-        "required": [
-          "id"
-        ],
-        "additionalProperties": false
-      }
-    },
-    "bossLootPools": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "candidatesBySlot": {
-            "type": "object",
-            "additionalProperties": {
-              "$ref": "#/properties/regularLootPools/items/properties/candidatesBySlot/additionalProperties"
-            }
-          }
-        },
-        "required": [
-          "id"
-        ],
-        "additionalProperties": false
-      }
-    }
-  },
-  "additionalProperties": false,
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://scrolls-and-slots.local/schemas/items.schema.json",
-  "title": "items",
-  "$comment": "Generated from the serialization contract by Game.Sim --export-schemas. GameContentLoader and profile validators additionally enforce cross-reference, gameplay range and migration constraints."
+  "title": "Game-owned item catalog and loot pools",
+  "type": "object", "additionalProperties": false,
+  "required": ["schemaVersion", "items", "regularLootPools", "bossLootPools"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "items": { "type": "array", "items": { "$ref": "#/$defs/item" } },
+    "regularLootPools": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/pool" } },
+    "bossLootPools": { "type": "array", "items": { "$ref": "#/$defs/pool" } }
+  },
+  "$defs": {
+    "slot": { "enum": ["head", "shoulder", "chest", "wrist", "hands", "waist", "legs", "feet", "back", "tabard", "neck", "ring1", "ring2", "trinket1", "trinket2", "mainHand", "offHand"] },
+    "visual": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "displayId": { "type": ["integer", "null"], "minimum": 1 }, "sourceEra": { "type": ["string", "null"], "minLength": 1 },
+        "armorClass": { "type": ["string", "null"] }, "weaponClass": { "type": ["string", "null"] },
+        "setId": { "type": ["integer", "null"], "minimum": 1 }
+      }
+    },
+    "item": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "displayName", "slot", "occupiesBothHands"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 }, "displayName": { "type": "string", "minLength": 1 },
+        "slot": { "$ref": "#/$defs/slot" }, "occupiesBothHands": { "type": "boolean" },
+        "visual": { "oneOf": [{ "$ref": "#/$defs/visual" }, { "type": "null" }] }
+      }
+    },
+    "candidates": { "type": "array", "minItems": 2, "maxItems": 2, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+    "pool": {
+      "type": "object", "additionalProperties": false, "required": ["id", "candidatesBySlot"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "candidatesBySlot": {
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/slot" },
+          "additionalProperties": { "$ref": "#/$defs/candidates" },
+          "minProperties": 1
+        }
+      }
+    }
+  }
 }

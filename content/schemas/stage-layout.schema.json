@@ -1,68 +1,35 @@
 {
-  "type": "object",
-  "properties": {
-    "schemaVersion": {
-      "type": "integer"
-    },
-    "id": {
-      "type": "string"
-    },
-    "stages": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "number": {
-            "type": "integer"
-          },
-          "kind": {
-            "enum": [
-              "regular",
-              "boss"
-            ]
-          },
-          "targetSlot": {
-            "enum": [
-              "head",
-              "shoulder",
-              "chest",
-              "wrist",
-              "hands",
-              "waist",
-              "legs",
-              "feet",
-              "back",
-              "tabard",
-              "neck",
-              "ring1",
-              "ring2",
-              "trinket1",
-              "trinket2",
-              "mainHand",
-              "offHand",
-              null
-            ]
-          },
-          "waveCount": {
-            "type": "integer"
-          },
-          "enemyCountPerWave": {
-            "type": "integer"
-          },
-          "powerOffset": {
-            "type": "integer"
-          }
-        },
-        "additionalProperties": false
-      }
-    }
-  },
-  "required": [
-    "id"
-  ],
-  "additionalProperties": false,
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://scrolls-and-slots.local/schemas/stage-layout.schema.json",
-  "title": "stage-layout",
-  "$comment": "Generated from the serialization contract by Game.Sim --export-schemas. GameContentLoader and profile validators additionally enforce cross-reference, gameplay range and migration constraints."
+  "title": "Scenario stage layout",
+  "type": "object", "additionalProperties": false,
+  "required": ["schemaVersion", "id", "stages"],
+  "properties": {
+    "schemaVersion": { "const": 1 }, "id": { "type": "string", "minLength": 1 },
+    "stages": { "type": "array", "minItems": 18, "maxItems": 18, "items": { "$ref": "#/$defs/stage" } }
+  },
+  "$defs": {
+    "slot": { "enum": ["head", "shoulder", "chest", "wrist", "hands", "waist", "legs", "feet", "back", "tabard", "neck", "ring1", "ring2", "trinket1", "trinket2", "mainHand", "offHand"] },
+    "stage": {
+      "type": "object", "additionalProperties": false,
+      "required": ["number", "kind", "targetSlot", "waveCount", "enemyCountPerWave", "powerOffset"],
+      "properties": {
+        "number": { "type": "integer", "minimum": 1, "maximum": 18 },
+        "kind": { "enum": ["regular", "boss"] },
+        "targetSlot": { "oneOf": [{ "$ref": "#/$defs/slot" }, { "type": "null" }] },
+        "waveCount": { "type": "integer", "minimum": 1 },
+        "enemyCountPerWave": { "type": "integer", "minimum": 1 },
+        "powerOffset": { "type": "integer", "minimum": 0 }
+      },
+      "allOf": [{
+        "if": { "properties": { "kind": { "const": "boss" } }, "required": ["kind"] },
+        "then": {
+          "properties": {
+            "number": { "const": 18 }, "targetSlot": { "type": "null" },
+            "waveCount": { "const": 1 }, "enemyCountPerWave": { "const": 1 }
+          }
+        }
+      }]
+    }
+  }
 }

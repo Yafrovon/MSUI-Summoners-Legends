@@ -80,22 +80,6 @@ public sealed class CharacterAppearanceRulesTests
             ItemDisplayInfoTable.Parse(BuildDbc(24, new object[24])));
     }
 
-    [Fact]
-    public void TbcDisplayLayoutRequiresOptInAndKeepsShiftedSourceFields()
-    {
-        object[] row = new object[25]; Array.Fill(row, 0);
-        row[0] = 41111; row[5] = "INV_Chest_Plate06"; row[6] = "extra-icon-field";
-        row[7] = 3; row[13] = 91; row[14] = 92;
-        row[15] = "TBC_Sleeve"; row[18] = "TBC_Chest"; row[23] = 18;
-        byte[] bytes = BuildDbc(25, row);
-        Assert.Throws<InvalidDataException>(() => ItemDisplayInfoTable.Parse(bytes));
-        var parsed = ItemDisplayInfoTable.Parse(bytes, allowTbc: true).Find(41111)!;
-        Assert.Equal("INV_Chest_Plate06", parsed.InventoryIcon);
-        Assert.Equal(3, parsed.GeosetGroup[0]); Assert.Equal(91u, parsed.HelmetGeosetVis1);
-        Assert.Equal(92u, parsed.HelmetGeosetVis2); Assert.Equal("TBC_Sleeve", parsed.BodyTextures[0]);
-        Assert.Equal("TBC_Chest", parsed.BodyTextures[3]); Assert.Equal(18u, parsed.ItemVisualId);
-    }
-
     private static byte[] BuildDbc(int fieldCount, params object[][] rows)
     {
         var stringBlock = new List<byte> { 0 };

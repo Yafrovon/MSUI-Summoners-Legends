@@ -1,158 +1,57 @@
 {
-  "type": "object",
-  "properties": {
-    "schemaVersion": {
-      "type": "integer"
-    },
-    "units": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "awakened": {
-            "type": "boolean"
-          },
-          "id": {
-            "type": "string"
-          },
-          "displayName": {
-            "type": "string"
-          },
-          "element": {
-            "enum": [
-              "fire",
-              "water",
-              "earth",
-              "light",
-              "dark"
-            ]
-          },
-          "stats": {
-            "type": "object",
-            "properties": {
-              "maxHealth": {
-                "type": "integer"
-              },
-              "attack": {
-                "type": "integer"
-              },
-              "defense": {
-                "type": "integer"
-              },
-              "speed": {
-                "type": "integer"
-              },
-              "critRate": {
-                "type": "integer"
-              },
-              "critDamage": {
-                "type": "integer"
-              },
-              "hit": {
-                "type": "integer"
-              },
-              "resistance": {
-                "type": "integer"
-              }
-            },
-            "additionalProperties": false
-          },
-          "visual": {
-            "type": [
-              "object",
-              "null"
-            ],
-            "properties": {
-              "assetId": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "displayId": {
-                "type": [
-                  "integer",
-                  "null"
-                ]
-              },
-              "sourceEra": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "appearance": {
-                "type": [
-                  "object",
-                  "null"
-                ],
-                "properties": {
-                  "race": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
-                  },
-                  "sex": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
-                  },
-                  "skinId": {
-                    "type": [
-                      "integer",
-                      "null"
-                    ]
-                  },
-                  "faceId": {
-                    "type": [
-                      "integer",
-                      "null"
-                    ]
-                  },
-                  "hairStyleId": {
-                    "type": [
-                      "integer",
-                      "null"
-                    ]
-                  },
-                  "hairColorId": {
-                    "type": [
-                      "integer",
-                      "null"
-                    ]
-                  },
-                  "facialHairId": {
-                    "type": [
-                      "integer",
-                      "null"
-                    ]
-                  }
-                },
-                "additionalProperties": false
-              },
-              "defaultAnimation": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              }
-            },
-            "additionalProperties": false
-          }
-        },
-        "required": [
-          "id",
-          "displayName"
-        ],
-        "additionalProperties": false
-      }
-    }
-  },
-  "additionalProperties": false,
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://scrolls-and-slots.local/schemas/starter-team.schema.json",
-  "title": "starter-team",
-  "$comment": "Generated from the serialization contract by Game.Sim --export-schemas. GameContentLoader and profile validators additionally enforce cross-reference, gameplay range and migration constraints."
+  "title": "Playable starter team",
+  "type": "object", "additionalProperties": false,
+  "required": ["schemaVersion", "units"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "units": { "type": "array", "minItems": 5, "maxItems": 5, "items": { "$ref": "#/$defs/unit" } }
+  },
+  "$defs": {
+    "stats": {
+      "type": "object", "additionalProperties": false,
+      "required": ["maxHealth", "attack", "defense", "speed", "critRate", "critDamage", "hit", "resistance"],
+      "properties": {
+        "maxHealth": { "type": "integer", "minimum": 1 }, "attack": { "type": "integer", "minimum": 1 },
+        "defense": { "type": "integer", "minimum": 0 }, "speed": { "type": "integer", "minimum": 1 },
+        "critRate": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "critDamage": { "type": "integer", "minimum": 100 },
+        "hit": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "resistance": { "type": "integer", "minimum": 0, "maximum": 100 }
+      }
+    },
+    "appearance": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "race": { "type": ["string", "null"], "minLength": 1 },
+        "sex": { "type": ["string", "null"], "minLength": 1 },
+        "skinId": { "type": ["integer", "null"], "minimum": 0 },
+        "faceId": { "type": ["integer", "null"], "minimum": 0 },
+        "hairStyleId": { "type": ["integer", "null"], "minimum": 0 },
+        "hairColorId": { "type": ["integer", "null"], "minimum": 0 },
+        "facialHairId": { "type": ["integer", "null"], "minimum": 0 }
+      }
+    },
+    "visual": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "assetId": { "type": ["string", "null"], "minLength": 1 },
+        "displayId": { "type": ["integer", "null"], "minimum": 1 },
+        "sourceEra": { "type": ["string", "null"], "minLength": 1 },
+        "appearance": { "oneOf": [{ "$ref": "#/$defs/appearance" }, { "type": "null" }] },
+        "defaultAnimation": { "type": ["string", "null"], "minLength": 1 }
+      }
+    },
+    "unit": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "displayName", "element", "stats"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 }, "displayName": { "type": "string", "minLength": 1 },
+        "element": { "enum": ["fire", "water", "earth", "light", "dark"] },
+        "stats": { "$ref": "#/$defs/stats" },
+        "visual": { "oneOf": [{ "$ref": "#/$defs/visual" }, { "type": "null" }] }
+      }
+    }
+  }
 }

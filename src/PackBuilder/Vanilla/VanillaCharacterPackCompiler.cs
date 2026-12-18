@@ -12,27 +12,20 @@ namespace ScrollsAndSlots.PackBuilder.Vanilla;
 /// MSUIClient appearance, real body-atlas armor, locomotion/jump clips, and
 /// five armor-only element recolors. Character skin and hair are never tinted.
 /// </summary>
-public sealed class VanillaCharacterPackCompiler(PackCompiler? packCompiler = null, string race = "Human", string sex = "Male", bool previewArmor = true)
+public sealed class VanillaCharacterPackCompiler(PackCompiler? packCompiler = null)
 {
-    private readonly VanillaPlayerAppearance _appearance = VanillaPlayerAppearance.Resolve(race, sex);
-    private string ModelMpqPath => _appearance.ModelPath;
-    private string ModelSourceName => _appearance.Slug + ".glb";
-    private string NaturalBodySourceName => _appearance.Slug + "-natural.png";
-    private string NeutralArmorSourceName => _appearance.Slug + "-armor-neutral.png";
-    private string ModelAssetId => "models/vanilla/" + _appearance.Slug;
-    private string NaturalBodyAssetId => "textures/vanilla/" + _appearance.Slug + "/body/natural";
-    private string NeutralArmorAssetId => "textures/vanilla/" + _appearance.Slug + "/armor/might/neutral";
-    private string ElementArmorIdPrefix => "textures/vanilla/" + _appearance.Slug + "/armor/might/elements";
-    private string HumanMalePackVersion => "vanilla-" + _appearance.Slug + "-appearance-v5";
-
-    /// <summary>
-    /// The proof's locomotion and jump clips plus the combat clips the battle
-    /// stage plays: death, wounds, unarmed and one-handed attacks, ready stances.
-    /// </summary>
-    public static readonly int[] CharacterAnimationsToBake = CharacterModelBinding.CharacterAnimationsToBake;
+    private const string ModelMpqPath = @"Character\Human\Male\HumanMale.m2";
+    private const string ModelSourceName = "human-male.glb";
+    private const string NaturalBodySourceName = "human-male-natural.png";
+    private const string NeutralArmorSourceName = "human-male-might-neutral.png";
+    private const string ModelAssetId = "models/vanilla/human-male";
+    private const string NaturalBodyAssetId = "textures/vanilla/human-male/body/natural";
+    private const string NeutralArmorAssetId = "textures/vanilla/human-male/armor/might/neutral";
+    private const string ElementArmorIdPrefix = "textures/vanilla/human-male/armor/might/elements";
+    private const string HumanMalePackVersion = "vanilla-human-male-armor-v3";
     private const double HumanMaleScale = 1.0;
-    private uint HumanRaceId => _appearance.RaceId;
-    private uint MaleSexId => _appearance.SexId;
+    private const uint HumanRaceId = 1;
+    private const uint MaleSexId = 0;
     private const int SkinId = 0;
     private const int FaceId = 0;
     private const int HairColorId = 0;
@@ -56,10 +49,7 @@ public sealed class VanillaCharacterPackCompiler(PackCompiler? packCompiler = nu
     /// derived files are staged beside <paramref name="outputRoot"/> and are
     /// removed after the content-addressed pack is installed.
     /// </summary>
-    public Task<PackBuildResult> BuildHumanMaleAsync(string clientDataPath, string outputRoot, bool replace = false, CancellationToken cancellationToken = default) =>
-        BuildCharacterAsync(clientDataPath, outputRoot, replace, cancellationToken);
-
-    public async Task<PackBuildResult> BuildCharacterAsync(
+    public async Task<PackBuildResult> BuildHumanMaleAsync(
         string clientDataPath,
         string outputRoot,
         bool replace = false,
@@ -125,7 +115,7 @@ public sealed class VanillaCharacterPackCompiler(PackCompiler? packCompiler = nu
             CharHairGeosetsTable hairGeosets = CharHairGeosetsTable.Parse(hairGeosetsBytes);
             CharacterFacialHairTable facialHair = CharacterFacialHairTable.Parse(facialHairBytes);
             ItemDisplayInfoTable itemDisplays = ItemDisplayInfoTable.Parse(itemDisplayBytes);
-            IReadOnlyList<EquippedDisplay> equipment = previewArmor ? ResolveEquipment(itemDisplays) : [];
+            IReadOnlyList<EquippedDisplay> equipment = ResolveEquipment(itemDisplays);
             CharacterHairAppearance hairAppearance = CharacterAppearanceRules.ResolvePreferredHair(
                 HumanRaceId, MaleSexId, sections, hairGeosets);
             model.DefaultHairGeosetId = hairAppearance.GeosetId;
@@ -136,8 +126,9 @@ public sealed class VanillaCharacterPackCompiler(PackCompiler? packCompiler = nu
             CharSectionRow faceRow = sections.Find(
                 HumanRaceId, MaleSexId, CharSectionsTable.SectionFace, FaceId, SkinId)
                 ?? throw new InvalidDataException("CharSections has no Human Male face 0 / skin 0 row.");
-            CharSectionRow? facialRow = sections.Find(
-                HumanRaceId, MaleSexId, CharSectionsTable.SectionFacialHair, FacialHairId, HairColorId);
+            CharSectionRow facialRow = sections.Find(
+                HumanRaceId, MaleSexId, CharSectionsTable.SectionFacialHair, FacialHairId, HairColorId)
+                ?? throw new InvalidDataException("CharSections has no Human Male facial-hair 0 / color 0 row.");
             CharSectionRow underwearRow = sections.Find(
                 HumanRaceId, MaleSexId, CharSectionsTable.SectionUnderwear, 0, SkinId)
                 ?? throw new InvalidDataException("CharSections has no Human Male underwear / skin 0 row.");
@@ -150,29 +141,27 @@ public sealed class VanillaCharacterPackCompiler(PackCompiler? packCompiler = nu
                 [CharacterFacialHairTable.MpqPath] = facialHairBytes,
                 [ItemDisplayInfoTable.MpqPath] = itemDisplayBytes,
             };
-            void Record(string mpqPath, byte[] bytes) => consumedAppearanceFiles.TryAdd(mpqPath, bytes);
-
-            byte[] skinBlp = CharacterModelBinding.ReadRequiredCharacterTexture(
-                mount, skinRow.Texture1, _appearance.ClientRace, sex, "Human Male base skin", Record);
+            byte[] skinBlp = ReadRequiredCharacterTexture(
+                mount, skinRow.Texture1, "Human", "Male", "Human Male base skin", consumedAppearanceFiles);
             var overlays = new List<AppearanceLayer>();
             AddAppearanceOverlay(
-                mount, faceRow.Texture1, AppearanceRegion.FaceLower, "face lower", Record, overlays);
+                mount, faceRow.Texture1, AppearanceRegion.FaceLower, "face lower", consumedAppearanceFiles, overlays);
             AddAppearanceOverlay(
-                mount, faceRow.Texture2, AppearanceRegion.FaceUpper, "face upper", Record, overlays);
+                mount, faceRow.Texture2, AppearanceRegion.FaceUpper, "face upper", consumedAppearanceFiles, overlays);
             AddAppearanceOverlay(
-                mount, facialRow?.Texture1 ?? "", AppearanceRegion.FaceLower, "facial-hair lower", Record, overlays);
+                mount, facialRow.Texture1, AppearanceRegion.FaceLower, "facial-hair lower", consumedAppearanceFiles, overlays);
             AddAppearanceOverlay(
-                mount, facialRow?.Texture2 ?? "", AppearanceRegion.FaceUpper, "facial-hair upper", Record, overlays);
+                mount, facialRow.Texture2, AppearanceRegion.FaceUpper, "facial-hair upper", consumedAppearanceFiles, overlays);
             AddAppearanceOverlay(
-                mount, hairAppearance.Section.Texture2, AppearanceRegion.FaceLower, "hairline lower", Record, overlays);
+                mount, hairAppearance.Section.Texture2, AppearanceRegion.FaceLower, "hairline lower", consumedAppearanceFiles, overlays);
             AddAppearanceOverlay(
-                mount, hairAppearance.Section.Texture3, AppearanceRegion.FaceUpper, "hairline upper", Record, overlays);
+                mount, hairAppearance.Section.Texture3, AppearanceRegion.FaceUpper, "hairline upper", consumedAppearanceFiles, overlays);
             AddAppearanceOverlay(
-                mount, underwearRow.Texture1, AppearanceRegion.LegUpper, "naked pelvis", Record, overlays);
+                mount, underwearRow.Texture1, AppearanceRegion.LegUpper, "naked pelvis", consumedAppearanceFiles, overlays);
             AddAppearanceOverlay(
-                mount, underwearRow.Texture2, AppearanceRegion.TorsoUpper, "naked torso", Record, overlays);
+                mount, underwearRow.Texture2, AppearanceRegion.TorsoUpper, "naked torso", consumedAppearanceFiles, overlays);
 
-            int bodyTextureSlot = CharacterModelBinding.FindBodyTextureSlot(model, "vanilla Human Male M2");
+            int bodyTextureSlot = FindBodyTextureSlot(model);
             CharacterAtlasImage naturalBody;
             try
             {
@@ -188,7 +177,7 @@ public sealed class VanillaCharacterPackCompiler(PackCompiler? packCompiler = nu
             }
 
             IReadOnlyList<EquipmentAtlasLayer> armorLayers =
-                equipment.Count == 0 ? [] : VanillaEquipmentCompositor.LoadLayers(
+                VanillaEquipmentCompositor.LoadLayers(
                     mount, equipment, consumedAppearanceFiles);
             byte[] naturalBodyPng = CharacterAtlasCompositor.EncodePng(naturalBody);
             byte[] neutralArmorPng = VanillaEquipmentCompositor.Compose(
@@ -200,43 +189,27 @@ public sealed class VanillaCharacterPackCompiler(PackCompiler? packCompiler = nu
                     naturalBody, armorLayers, ElementPalette.Default.Colors[element]);
             }
 
-            Dictionary<int, byte[]> boundTextures = CharacterModelBinding.LoadEmbeddedTextures(
-                mount, model, Record, out List<string> missingEmbeddedTextures);
-            if (missingEmbeddedTextures.Count > 0)
-            {
-                throw new InvalidDataException(
-                    "The vanilla Human Male model references embedded textures that were not found: " +
-                    string.Join("; ", missingEmbeddedTextures));
-            }
-
+            Dictionary<int, byte[]> boundTextures = LoadEmbeddedTextures(
+                mount, model, consumedAppearanceFiles);
             boundTextures[bodyTextureSlot] = neutralArmorPng;
-            if (model.Textures.Any(x => x.Type == 6))
-            {
-            byte[] hairTexture = CharacterModelBinding.ReadRequiredCharacterTexture(
+            byte[] hairTexture = ReadRequiredCharacterTexture(
                 mount,
                 hairAppearance.Section.Texture1,
-                _appearance.ClientRace,
-                sex,
+                "Human",
+                "Male",
                 $"Human Male hair style {hairAppearance.Style}",
-                Record);
-            CharacterModelBinding.BindFirstExternalTextureSlot(
-                model, boundTextures, 6, hairTexture, "vanilla player M2", "character hair");
-            }
-            if (model.Textures.Any(x => x.Type == 8) && !string.IsNullOrWhiteSpace(skinRow.Texture2))
+                consumedAppearanceFiles);
+            BindFirstExternalTextureSlot(model, boundTextures, 6, hairTexture, "character hair");
+            if (!string.IsNullOrWhiteSpace(facialRow.Texture1))
             {
-                byte[] extraSkin = CharacterModelBinding.ReadRequiredCharacterTexture(mount, skinRow.Texture2, _appearance.ClientRace, sex, "extra skin", Record);
-                CharacterModelBinding.BindAllExternalTextureSlotsIfPresent(model, boundTextures, 8, extraSkin);
-            }
-            if (!string.IsNullOrWhiteSpace(facialRow?.Texture1) && model.Textures.Any(x => x.Type == 7))
-            {
-                byte[] facialTexture = CharacterModelBinding.ReadRequiredCharacterTexture(
+                byte[] facialTexture = ReadRequiredCharacterTexture(
                     mount,
                     facialRow.Texture1,
-                    _appearance.ClientRace,
-                    sex,
+                    "Human",
+                    "Male",
                     "Human Male facial hair",
-                    Record);
-                CharacterModelBinding.BindAllExternalTextureSlotsIfPresent(model, boundTextures, 7, facialTexture);
+                    consumedAppearanceFiles);
+                BindAllExternalTextureSlotsIfPresent(model, boundTextures, 7, facialTexture);
             }
 
             int[] visibleGeosets = SelectVisibleGeosets(
@@ -252,10 +225,7 @@ public sealed class VanillaCharacterPackCompiler(PackCompiler? packCompiler = nu
 
             string modelSourcePath = Path.Combine(temporaryRoot, ModelSourceName);
             cancellationToken.ThrowIfCancellationRequested();
-            int[] bakedAnimations = CharacterAnimationsToBake
-                .Where(animationId => HasBakeableAnimation(model, animationId))
-                .ToArray();
-            if (!SkinnedGlbWriter.SaveSkinnedGlb(model, boundTextures, modelSourcePath, bakedAnimations))
+            if (!SkinnedGlbWriter.SaveSkinnedGlb(model, boundTextures, modelSourcePath))
             {
                 throw new InvalidDataException(
                     "The vanilla Human Male model parsed, but its skinned GLB could not be written. " +
@@ -307,7 +277,7 @@ public sealed class VanillaCharacterPackCompiler(PackCompiler? packCompiler = nu
         }
     }
 
-    private PackRecipe CreateRecipe(
+    private static PackRecipe CreateRecipe(
         M2Model model,
         int bodyTextureSlot,
         IReadOnlyList<int> visibleGeosets,
@@ -315,7 +285,7 @@ public sealed class VanillaCharacterPackCompiler(PackCompiler? packCompiler = nu
         IReadOnlyList<EquippedDisplay> equipment,
         string sourceFingerprint)
     {
-        int[] animationIds = CharacterAnimationsToBake
+        int[] animationIds = SkinnedGlbWriter.DefaultAnimationsToBake
             .Where(animationId => HasBakeableAnimation(model, animationId))
             .ToArray();
         string targetMaterial = $"mat_{bodyTextureSlot}";
@@ -364,8 +334,8 @@ public sealed class VanillaCharacterPackCompiler(PackCompiler? packCompiler = nu
                 DependsOn = textureDependencies,
                 Metadata = new JsonObject
                 {
-                    ["race"] = race,
-                    ["gender"] = sex,
+                    ["race"] = "Human",
+                    ["gender"] = "Male",
                     ["skinId"] = SkinId,
                     ["faceId"] = FaceId,
                     ["hairStyleId"] = hairAppearance.Style,
@@ -374,7 +344,7 @@ public sealed class VanillaCharacterPackCompiler(PackCompiler? packCompiler = nu
                     ["hairGeosetId"] = hairAppearance.GeosetId,
                     ["visualRules"] = "msuiclient-character-and-equipment-v1",
                     ["elementRule"] = "wearer-armor-only-v1",
-                    ["equipmentSet"] = previewArmor ? "Battlegear of Might body pieces" : "Unequipped base appearance",
+                    ["equipmentSet"] = "Battlegear of Might body pieces",
                     ["equipment"] = equipmentNodes,
                     ["defaultAnimation"] = "Stand",
                     ["scale"] = HumanMaleScale,
@@ -382,7 +352,6 @@ public sealed class VanillaCharacterPackCompiler(PackCompiler? packCompiler = nu
                     ["animationNames"] = animationNameNodes,
                     ["visibleGeosets"] = visibleGeosetNodes,
                     ["bodyTextureSlot"] = bodyTextureSlot,
-                    ["capeTextureSlots"] = new JsonArray(model.Textures.Select((t, i) => (t, i)).Where(x => x.t.Type == 2).Select(x => (JsonNode)x.i).ToArray()),
                 },
             },
             new()
@@ -445,8 +414,8 @@ public sealed class VanillaCharacterPackCompiler(PackCompiler? packCompiler = nu
         };
     }
 
-    private string ElementArmorSourceName(string element) =>
-        $"{_appearance.Slug}-armor-{element}.png";
+    private static string ElementArmorSourceName(string element) =>
+        $"human-male-might-{element}.png";
 
     private static IReadOnlyList<EquippedDisplay> ResolveEquipment(
         ItemDisplayInfoTable itemDisplays)
@@ -466,6 +435,65 @@ public sealed class VanillaCharacterPackCompiler(PackCompiler? packCompiler = nu
                 $"geosets [{string.Join(",", row.GeosetGroup)}]");
         }
         return equipment;
+    }
+
+    private static Dictionary<int, byte[]> LoadEmbeddedTextures(
+        MpqMount mount,
+        M2Model model,
+        IDictionary<string, byte[]> consumedFiles)
+    {
+        var textures = new Dictionary<int, byte[]>();
+        var missing = new List<string>();
+
+        for (int textureSlot = 0; textureSlot < model.Textures.Count; textureSlot++)
+        {
+            M2TextureRef texture = model.Textures[textureSlot];
+            if (texture.Type != 0) continue;
+
+            if (string.IsNullOrWhiteSpace(texture.Filename))
+            {
+                missing.Add($"slot {textureSlot} has no embedded filename");
+                continue;
+            }
+
+            string mpqPath = texture.Filename.Replace('/', '\\');
+            byte[]? textureBytes = mount.ReadFile(mpqPath);
+            if (textureBytes is null)
+            {
+                missing.Add($"slot {textureSlot}: {mpqPath}");
+                continue;
+            }
+
+            textures[textureSlot] = textureBytes;
+            consumedFiles.TryAdd(mpqPath, textureBytes);
+        }
+
+        if (missing.Count > 0)
+        {
+            throw new InvalidDataException(
+                "The vanilla Human Male model references embedded textures that were not found: " +
+                string.Join("; ", missing));
+        }
+
+        return textures;
+    }
+
+    private static int FindBodyTextureSlot(M2Model model)
+    {
+        int[] bodySlots = model.Textures
+            .Select((texture, index) => (texture, index))
+            .Where(entry => entry.texture.Type == 1)
+            .Select(entry => entry.index)
+            .ToArray();
+
+        return bodySlots.Length switch
+        {
+            1 => bodySlots[0],
+            0 => throw new InvalidDataException(
+                "The vanilla Human Male M2 has no Type 1 character body texture slot."),
+            _ => throw new InvalidDataException(
+                $"The vanilla Human Male M2 has {bodySlots.Length} Type 1 body slots; exactly one was expected."),
+        };
     }
 
     private static void ValidateHumanMaleModel(M2Model model)
@@ -531,7 +559,7 @@ public sealed class VanillaCharacterPackCompiler(PackCompiler? packCompiler = nu
             .Where(static submesh => submesh.IndexCount >= 3)
             .Select(static submesh => (int)submesh.Id)
             .ToHashSet();
-        if (!geosets.Contains(0))
+        if (!geosets.Contains(0) || !geosets.Contains(1))
         {
             throw new InvalidDataException(
                 "The vanilla Human Male M2 is missing required base geosets 0 and 1.");
@@ -554,7 +582,12 @@ public sealed class VanillaCharacterPackCompiler(PackCompiler? packCompiler = nu
 
     private static int[] SelectVisibleGeosets(M2Model model, IReadOnlySet<int> requested)
     {
-        int[] selected = CharacterModelBinding.SelectVisibleGeosets(model, requested, out int[] absent);
+        HashSet<int> authored = model.Submeshes
+            .Where(static submesh => submesh.IndexCount >= 3)
+            .Select(static submesh => (int)submesh.Id)
+            .ToHashSet();
+        int[] selected = requested.Where(authored.Contains).Order().ToArray();
+        int[] absent = requested.Where(id => !authored.Contains(id)).Order().ToArray();
         if (absent.Length > 0)
             Console.WriteLine($"[vanilla-appearance] MSUIClient defaults absent from this M2: {string.Join(", ", absent)}");
         if (!selected.Contains(0) || !selected.Contains(model.DefaultHairGeosetId))
@@ -565,10 +598,26 @@ public sealed class VanillaCharacterPackCompiler(PackCompiler? packCompiler = nu
         return selected;
     }
 
-    private static bool HasBakeableAnimation(M2Model model, int animationId) =>
-        CharacterModelBinding.HasBakeableAnimation(model, animationId);
+    private static bool HasBakeableAnimation(M2Model model, int animationId)
+    {
+        int sequenceIndex = model.TryFindSequenceIndexByAnimationId(animationId);
+        return sequenceIndex >= 0 &&
+            sequenceIndex < model.Sequences.Count &&
+            model.Sequences[sequenceIndex].DurationMs > 0;
+    }
 
-    private static string DefaultAnimationName(int animationId) => SkinnedGlbWriter.AnimationName(animationId);
+    private static string DefaultAnimationName(int animationId) => animationId switch
+    {
+        0 => "Stand",
+        4 => "Walk",
+        5 => "Run",
+        13 => "Walkbackwards",
+        37 => "JumpStart",
+        38 => "Jump",
+        39 => "JumpEnd",
+        40 => "Fall",
+        _ => $"Anim{animationId}",
+    };
 
     private static string ComputeSourceFingerprint(IReadOnlyDictionary<string, byte[]> sources)
     {
@@ -580,27 +629,87 @@ public sealed class VanillaCharacterPackCompiler(PackCompiler? packCompiler = nu
         return ContentHash.AsContentId(ContentHash.Sha256Hex(descriptor));
     }
 
-    private void AddAppearanceOverlay(
+    private static void AddAppearanceOverlay(
         MpqMount mount,
         string partialPath,
         AppearanceRegion region,
         string description,
-        CharacterModelBinding.SourceRecorder record,
+        IDictionary<string, byte[]> consumedFiles,
         ICollection<AppearanceLayer> overlays)
     {
         if (string.IsNullOrWhiteSpace(partialPath)) return;
-        try
+        overlays.Add(new AppearanceLayer(
+            ReadRequiredCharacterTexture(
+                mount, partialPath, "Human", "Male", description, consumedFiles),
+            region));
+    }
+
+    private static byte[] ReadRequiredCharacterTexture(
+        MpqMount mount,
+        string partialPath,
+        string race,
+        string gender,
+        string description,
+        IDictionary<string, byte[]> consumedFiles)
+    {
+        if (string.IsNullOrWhiteSpace(partialPath))
+            throw new InvalidDataException($"CharSections names no texture for {description}.");
+
+        foreach (string candidate in CharacterTextureCandidates(partialPath, race, gender))
         {
-            overlays.Add(new AppearanceLayer(
-                CharacterModelBinding.ReadRequiredCharacterTexture(
-                    mount, partialPath, _appearance.ClientRace, sex, description, record), region));
+            byte[]? bytes = mount.ReadFile(candidate);
+            if (bytes is null) continue;
+            consumedFiles.TryAdd(candidate, bytes);
+            Console.WriteLine($"[vanilla-appearance] {description}: {candidate}");
+            return bytes;
         }
-        catch (FileNotFoundException) when (_appearance.Race == "Tauren" && description is "hairline upper" or "facial-hair lower" or "facial-hair upper")
-        {
-            // Vanilla Tauren CharSections declares humanoid face/hair overlays absent from its MPQs.
-            // These optional decals do not supply the required skin, face, hair material or geometry.
-            Console.WriteLine($"[vanilla-appearance] unused Tauren overlay absent from client: {partialPath}");
-        }
+
+        throw new FileNotFoundException(
+            $"The CharSections texture for {description} was not found: '{partialPath}'.",
+            partialPath);
+    }
+
+    private static IEnumerable<string> CharacterTextureCandidates(
+        string partialPath,
+        string race,
+        string gender)
+    {
+        string stem = partialPath.Replace('/', '\\').TrimStart('\\');
+        if (stem.EndsWith(".blp", StringComparison.OrdinalIgnoreCase)) stem = stem[..^4];
+        yield return $"{stem}.blp";
+        yield return $@"Character\{stem}.blp";
+        yield return $@"Character\{race}\{gender}\{stem}.blp";
+    }
+
+    private static void BindFirstExternalTextureSlot(
+        M2Model model,
+        IDictionary<int, byte[]> textures,
+        uint textureType,
+        byte[] bytes,
+        string description)
+    {
+        int slot = model.Textures
+            .Select((texture, index) => (texture, index))
+            .Where(entry => entry.texture.Type == textureType)
+            .OrderByDescending(entry => string.IsNullOrEmpty(entry.texture.Filename))
+            .Select(entry => entry.index)
+            .DefaultIfEmpty(-1)
+            .First();
+        if (slot < 0)
+            throw new InvalidDataException(
+                $"The Human Male M2 has no type {textureType} slot for {description}.");
+        textures[slot] = bytes;
+        Console.WriteLine($"[vanilla-appearance] bound {description} to texture slot {slot}");
+    }
+
+    private static void BindAllExternalTextureSlotsIfPresent(
+        M2Model model,
+        IDictionary<int, byte[]> textures,
+        uint textureType,
+        byte[] bytes)
+    {
+        foreach ((M2TextureRef texture, int index) in model.Textures.Select((texture, index) => (texture, index)))
+            if (texture.Type == textureType) textures[index] = bytes;
     }
 
     private static byte[] ReadRequiredMpqFile(

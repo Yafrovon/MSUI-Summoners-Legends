@@ -1,29 +1,28 @@
 $script:RepositoryRoot = Split-Path -Parent $PSScriptRoot
 $script:GodotProject = Join-Path $script:RepositoryRoot "godot"
-$script:MachineConfig = @{}
-$machineFile = Join-Path $script:RepositoryRoot "_work/machine.json"
-if (Test-Path -LiteralPath $machineFile) { $script:MachineConfig = Get-Content -LiteralPath $machineFile -Raw | ConvertFrom-Json -AsHashtable }
-$script:DefaultGodotConsole = $script:MachineConfig.GodotConsole
-$script:DefaultGodotEditor = $script:MachineConfig.GodotEditor
 
 function Resolve-GodotConsole {
     if ($env:GODOT_CONSOLE -and (Test-Path -LiteralPath $env:GODOT_CONSOLE -PathType Leaf)) {
         return (Resolve-Path -LiteralPath $env:GODOT_CONSOLE).Path
     }
-    if ($script:DefaultGodotConsole -and (Test-Path -LiteralPath $script:DefaultGodotConsole -PathType Leaf)) {
-        return $script:DefaultGodotConsole
+    if ($env:GODOT_EDITOR -and (Test-Path -LiteralPath $env:GODOT_EDITOR -PathType Leaf)) {
+        return (Resolve-Path -LiteralPath $env:GODOT_EDITOR).Path
     }
     $command = Get-Command godot -ErrorAction SilentlyContinue
     if ($command) { return $command.Source }
+    $localPath = Join-Path $script:RepositoryRoot '_work/godot-console.txt'
+    if (Test-Path -LiteralPath $localPath -PathType Leaf) {
+        $exe = (Get-Content -LiteralPath $localPath -Raw).Trim()
+        if ($exe -and (Test-Path -LiteralPath $exe -PathType Leaf)) {
+            return (Resolve-Path -LiteralPath $exe).Path
+        }
+    }
     throw "Godot 4.6 Mono console executable not found. Set GODOT_CONSOLE."
 }
 
 function Resolve-GodotEditor {
     if ($env:GODOT_EDITOR -and (Test-Path -LiteralPath $env:GODOT_EDITOR -PathType Leaf)) {
         return (Resolve-Path -LiteralPath $env:GODOT_EDITOR).Path
-    }
-    if ($script:DefaultGodotEditor -and (Test-Path -LiteralPath $script:DefaultGodotEditor -PathType Leaf)) {
-        return $script:DefaultGodotEditor
     }
     return Resolve-GodotConsole
 }

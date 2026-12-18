@@ -1,13 +1,27 @@
 # Third-party notices
 
 Scrolls & Slots is licensed under GNU GPL version 2. See `LICENSE`. The works
-listed here retain their own copyright and license terms. No World of Warcraft client archives or extracted media/model assets are included
-in this repository or covered by its license. The source includes item/display IDs,
-names, source metadata and project-authored gameplay rules used to identify and
-compile the user's own local assets; those references do not grant rights to the
-original client assets.
+listed here retain their own copyright and license terms. No World of Warcraft
+client files or other Blizzard game data are included in this repository or
+covered by its license.
 
 ## Source incorporated or adapted
+
+### SuperUI-ARPG (Azeroth Quest)
+
+Copyright (C) 2026 SuperUI-ARPG contributors. GNU GPL version 2.
+The runtime adapts the effect nodes, builders, palette and shaders under
+`godot/scripts/Vfx` and `godot/shaders/vfx`. The local model cache in
+`Valley.cs` follows the project's GLB prototype approach. The private data
+preparation tool reads local manifests and keeps their objects outside the game packages.
+
+The standalone extractor includes the managed format readers and pack compiler
+from [SuperUI-ARPG](https://github.com/Yafrovon/SuperUI-ARPG/tree/62913628fd7d08ca18af6470d75dc4d9a40f1868/src)
+at revision `62913628fd7d08ca18af6470d75dc4d9a40f1868`. The map stitcher is
+adapted from that revision's `tools/MenuAssets/MapArtwork.cs`. War selects
+its own subset of map tiles, spell icon paths and equipment IDs. The hand
+equipment bindings and encounter coordinates are scalar selectors prepared
+from the developer's local vMaNGOS data. The database stays local.
 
 ### MSUIClient
 
@@ -17,6 +31,9 @@ original client assets.
 - Use: portions of the vanilla format, BLP recolor, managed MPQ, M2 animation,
   and character-export work in `src/WowFormats` were curated or adapted from
   this sibling project.
+- The Signature Workshop in `Creator/Sketch/StudioSketch.Signatures.cs` also
+  informed the Worldsplitter and Midnight Fan interpretations in
+  `godot/scripts/SignatureEffects.cs`.
 
 ### MangosSuperUI
 

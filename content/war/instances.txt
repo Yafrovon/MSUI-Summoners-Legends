@@ -1,0 +1,28 @@
+# Name|boss family|final encounter|primary set|party mode
+Ragefire Chasm|9|Bazzalan|Fortitude|Dungeon
+The Deadmines|0|Edwin VanCleef|Haste|Dungeon
+Wailing Caverns|21|Mutanus|Precision|Dungeon
+Shadowfang Keep|1|Arugal|Ruin|Dungeon
+Blackfathom Deeps|17|Aku'mai|Insight|Dungeon
+The Stockade|0|Bazil Thredd|Bulwark|Dungeon
+Gnomeregan|5|Thermaplugg|Resolve|Dungeon
+Razorfen Kraul|19|Charlga|Retribution|Dungeon
+Scarlet Monastery|1|Whitemane|Sanctuary|Dungeon
+Razorfen Downs|11|Amnennar|Dominion|Dungeon
+Uldaman|19|Archaedas|Aegis|Dungeon
+Zul'Farrak|2|Chief Ukorz|Frenzy|Dungeon
+Maraudon|19|Theradras|Wrath|Dungeon
+Sunken Temple|16|Eranikus|Bloodthirst|Dungeon
+Blackrock Depths|0|Dagran Thaurissan|Haste|Dungeon
+Lower Blackrock Spire|9|Wyrmthalak|Wrath|Dungeon
+Upper Blackrock Spire|16|Drakkisath|Ruin|Dungeon
+Dire Maul|19|King Gordok|Aegis|Dungeon
+Scholomance|11|Gandling|Dominion|Dungeon
+Stratholme|11|Rivendare|Frenzy|Dungeon
+Molten Core|16|Ragnaros|Wrath|Raid
+Onyxia's Lair|16|Onyxia|Haste|Raid
+Blackwing Lair|16|Nefarian|Ruin|Raid
+Zul'Gurub|2|Hakkar|Bloodthirst|Raid
+Ruins of Ahn'Qiraj|8|Ossirian|Dominion|Raid
+Temple of Ahn'Qiraj|15|C'Thun|Frenzy|Raid
+Naxxramas|11|Kel'Thuzad|Sanctuary|Raid

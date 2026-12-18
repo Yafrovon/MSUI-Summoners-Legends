@@ -1,0 +1,101 @@
+# Family|Fire|Water|Wind|Light|Dark
+Human Warrior|Vanguard|Vanguard|Striker|Protector|Vanguard
+Human Wizard|Striker|Striker|Skirmisher|Striker|Striker
+Troll Magi|Controller|Striker|Skirmisher|Controller|Skirmisher
+Riverpaw Gnoll|Striker|Striker|Skirmisher|Striker|Striker
+Dire Wolf|Striker|Skirmisher|Striker|Striker|Skirmisher
+Kobold Miner|Vanguard|Bruiser|Vanguard|Bruiser|Vanguard
+Murloc Tidecaller|Medic|Medic|Medic|Medic|Medic
+Forest Bear|Bruiser|Bruiser|Vanguard|Protector|Bruiser
+Mine Spider|Controller|Controller|Controller|Skirmisher|Controller
+Orc Raider|Striker|Striker|Skirmisher|Striker|Skirmisher
+Storm Harpy|Striker|Striker|Controller|Striker|Skirmisher
+Bone Guard|Vanguard|Bruiser|Vanguard|Protector|Vanguard
+Feral Worgen|Striker|Striker|Skirmisher|Striker|Striker
+Wind Spirit|Priest|Medic|Warden|Medic|Warden
+Felhound Keeper|Controller|Striker|Controller|Skirmisher|Controller
+Dreadlord|Controller|Controller|Controller|Skirmisher|Controller
+Dragon Guardian|Striker|Striker|Bruiser|Striker|Striker
+Naga Siren|Warden|Medic|Warden|Medic|Priest
+Jungle Stalker|Striker|Skirmisher|Striker|Skirmisher|Striker
+Ogre Brute|Bruiser|Bruiser|Vanguard|Striker|Bruiser
+Thorn Satyr|Controller|Controller|Striker|Skirmisher|Controller
+Sunscale Raptor|Striker|Striker|Skirmisher|Striker|Striker
+Defias Bandit|Striker|Skirmisher|Striker|Striker|Striker
+Scarlet Inquisitor|Controller|Controller|Striker|Skirmisher|Controller
+Bristleback|Striker|Bruiser|Vanguard|Striker|Bruiser
+Reef Crab|Vanguard|Bruiser|Vanguard|Protector|Vanguard
+Stone Basilisk|Controller|Bruiser|Vanguard|Controller|Skirmisher
+Carrion Kite|Skirmisher|Striker|Striker|Skirmisher|Skirmisher
+Centaur Skirmisher|Striker|Striker|Skirmisher|Striker|Striker
+Marsh Crocolisk|Bruiser|Bruiser|Striker|Bruiser|Bruiser
+Grove Dryad|Warden|Warden|Priest|Medic|Warden
+Timbermaw|Bruiser|Bruiser|Vanguard|Bruiser|Vanguard
+Lost Banshee|Controller|Controller|Controller|Skirmisher|Controller
+Jungle Silverback|Bruiser|Bruiser|Vanguard|Striker|Bruiser
+Brine Hydra|Striker|Bruiser|Bruiser|Striker|Striker
+Treant|Bruiser|Bruiser|Vanguard|Bruiser|Bruiser
+Grave Ghoul|Striker|Striker|Bruiser|Bruiser|Striker
+Quillboar Scout|Skirmisher|Striker|Striker|Striker|Skirmisher
+Highland Wyvern|Striker|Skirmisher|Skirmisher|Striker|Striker
+Harvest Reaper|Vanguard|Vanguard|Striker|Striker|Vanguard
+Clockwork Walker|Vanguard|Protector|Vanguard|Vanguard|Protector
+Granite Watcher|Vanguard|Vanguard|Vanguard|Bruiser|Vanguard
+Cliff Giant|Bruiser|Bruiser|Bruiser|Vanguard|Bruiser
+Cloud Serpent|Striker|Skirmisher|Striker|Striker|Skirmisher
+Reef Turtle|Protector|Bruiser|Vanguard|Protector|Vanguard
+Forest Grell|Controller|Controller|Skirmisher|Controller|Skirmisher
+Stone Gargoyle|Vanguard|Vanguard|Striker|Vanguard|Striker
+Glade Keeper|Medic|Warden|Warden|Medic|Priest
+Hive Wasp|Skirmisher|Striker|Skirmisher|Skirmisher|Striker
+Hive Sentinel|Vanguard|Protector|Vanguard|Bruiser|Vanguard
+Sand Scarab|Vanguard|Bruiser|Vanguard|Bruiser|Vanguard
+Swarm Gladiator|Striker|Vanguard|Bruiser|Striker|Striker
+Hive Oracle|Controller|Controller|Controller|Skirmisher|Controller
+Winged Battleguard|Vanguard|Vanguard|Protector|Vanguard|Protector
+Dune Scorpid|Controller|Skirmisher|Controller|Striker|Controller
+Plains Kodo|Bruiser|Bruiser|Bruiser|Vanguard|Bruiser
+Thunder Lizard|Bruiser|Striker|Bruiser|Striker|Striker
+Spineback|Bruiser|Bruiser|Vanguard|Bruiser|Bruiser
+Alchemist Slime|Controller|Bruiser|Bruiser|Controller|Controller
+Hive Grub|Bruiser|Controller|Bruiser|Bruiser|Controller
+Tunnel Worm|Bruiser|Bruiser|Bruiser|Bruiser|Vanguard
+Deep Snapper|Bruiser|Vanguard|Protector|Bruiser|Vanguard
+Grove Hippogryph|Priest|Medic|Priest|Medic|Warden
+Cave Bat|Skirmisher|Striker|Skirmisher|Skirmisher|Striker
+Cinder Imp|Striker|Striker|Striker|Striker|Skirmisher
+Briar Champion|Vanguard|Protector|Vanguard|Protector|Vanguard
+Veil Dancer|Controller|Skirmisher|Controller|Skirmisher|Controller
+Plague Hound|Striker|Striker|Bruiser|Striker|Skirmisher
+Wandering Shade|Controller|Skirmisher|Controller|Skirmisher|Controller
+Restless Spirit|Warden|Priest|Medic|Medic|Priest
+Stitched Horror|Bruiser|Bruiser|Bruiser|Bruiser|Vanguard
+Crypt Weaver|Controller|Skirmisher|Controller|Controller|Bruiser
+Plague Walker|Controller|Bruiser|Controller|Bruiser|Controller
+Risen Watchman|Vanguard|Protector|Vanguard|Bruiser|Vanguard
+Hatchling|Striker|Striker|Skirmisher|Striker|Striker
+Peak Drake|Striker|Striker|Bruiser|Bruiser|Striker
+Scale Warden|Vanguard|Vanguard|Vanguard|Protector|Protector
+Flame Channeler|Striker|Striker|Controller|Striker|Striker
+Tempest|Skirmisher|Striker|Skirmisher|Striker|Skirmisher
+Earth Warden|Vanguard|Protector|Vanguard|Bruiser|Vanguard
+Sapling|Warden|Warden|Warden|Medic|Warden
+Ancient Protector|Protector|Bruiser|Vanguard|Protector|Vanguard
+Thorn Lasher|Controller|Bruiser|Controller|Controller|Skirmisher
+Bog Giant|Bruiser|Bruiser|Vanguard|Bruiser|Bruiser
+Plainstrider|Skirmisher|Skirmisher|Skirmisher|Striker|Skirmisher
+Moon Owl|Priest|Medic|Warden|Medic|Priest
+Frostsaber|Striker|Skirmisher|Striker|Skirmisher|Striker
+Laughing Hyena|Striker|Striker|Striker|Skirmisher|Skirmisher
+Jungle Tiger|Striker|Striker|Striker|Skirmisher|Skirmisher
+Sea Serpent|Striker|Bruiser|Striker|Striker|Bruiser
+Reef Myrmidon|Vanguard|Bruiser|Vanguard|Bruiser|Vanguard
+Flamewalker|Controller|Controller|Striker|Controller|Striker
+Alpine Wendigo|Bruiser|Bruiser|Bruiser|Striker|Bruiser
+Cave Trogg|Vanguard|Bruiser|Vanguard|Bruiser|Vanguard
+Berserker|Striker|Striker|Bruiser|Striker|Striker
+Corsair|Striker|Striker|Skirmisher|Striker|Skirmisher
+Sun Priest|Priest|Priest|Medic|Medic|Priest
+Farstrider|Striker|Striker|Skirmisher|Skirmisher|Striker
+Spellbinder|Controller|Controller|Striker|Striker|Controller
+Spellbreaker|Vanguard|Vanguard|Protector|Vanguard|Protector

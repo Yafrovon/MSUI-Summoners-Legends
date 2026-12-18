@@ -1,7 +1,5 @@
 namespace ScrollsAndSlots.Game.Core;
 
-public sealed record LegacyItemRolls(StatRoll MainStat, IReadOnlyList<StatRoll> Substats, StatRoll? Innate, IReadOnlyDictionary<StatKind, int> Grinds, string? SetId);
-
 public sealed record ItemInstance
 {
     public required string Id { get; init; }
@@ -12,14 +10,8 @@ public sealed record ItemInstance
     public ItemQuality Quality { get; init; }
     public StatRoll MainStat { get; init; } = new(StatKind.AttackPower, 1);
     public IReadOnlyList<StatRoll> Substats { get; init; } = [];
-    public string? SetId { get; init; }
-    public bool Locked { get; init; }
-    public StatRoll? Innate { get; init; }
-    public int? EnchantedSlot { get; init; }
-    public IReadOnlyDictionary<StatKind, int> Grinds { get; init; } = new Dictionary<StatKind, int>();
     public int UpgradeLevel { get; init; }
     public ulong RollSeed { get; init; }
-    public LegacyItemRolls? LegacyRolls { get; init; }
 }
 
 public static class ItemRoller
@@ -94,7 +86,7 @@ public static class ItemUpgrader
             var random = new DeterministicRng(SeedMixer.Mix(item.RollSeed, newLevel));
             IReadOnlyList<StatKind> allowed = rules.ForSlot(item.Slot).AllowedSubstats;
             StatKind[] missing = allowed
-                .Where(stat => stat != item.MainStat.Kind && stat != item.Innate?.Kind && substats.All(x => x.Kind != stat))
+                .Where(stat => stat != item.MainStat.Kind && substats.All(x => x.Kind != stat))
                 .Distinct()
                 .OrderBy(stat => stat)
                 .ToArray();
@@ -126,7 +118,7 @@ public static class ItemUpgrader
             MainStat = item.MainStat with
             {
                 Value = checked(
-                    item.MainStat.Value + (rules.MainValue(item.MainStat.Kind, item.Stars, newLevel) - rules.MainValue(item.MainStat.Kind, item.Stars, item.UpgradeLevel)) * magnitude),
+                    item.MainStat.Value + rules.MainUpgrade(item.MainStat.Kind, item.Stars) * magnitude),
             },
             Substats = substats.ToArray(),
         };
@@ -159,8 +151,6 @@ public static class ItemRules
         SlotRollTable slot = rules.ForSlot(item.Slot);
         if (!slot.AllowedMainStats.Contains(item.MainStat.Kind) || item.MainStat.Value <= 0)
             throw new InvalidDataException("The item has an illegal main stat.");
-        if (item.Innate is { } innate && (innate.Value <= 0 || !slot.AllowedSubstats.Contains(innate.Kind) || innate.Kind == item.MainStat.Kind || item.Substats.Any(x => x.Kind == innate.Kind)))
-            throw new InvalidDataException("Invalid innate stat.");
         if (item.Substats.Count > rules.MaximumSubstats || item.Substats.Any(x => x.Value <= 0))
             throw new InvalidDataException("An item may have at most four positive substats.");
         if (item.Substats.Select(x => x.Kind).Distinct().Count() != item.Substats.Count)
@@ -245,58 +235,4 @@ public sealed class EquipmentLoadout
             throw new InvalidOperationException($"Nothing is equipped in '{slot}'.");
         return GearVisualResolver.ForWearer(wearerElement);
     }
-}
-
-/// <summary>
-/// Folds a loadout into the stats the simulator fights with. Flat rolls add; the three percent kinds
-/// scale the unit's own base, the way Summoners War applies rune main stats and substats. A
-/// two-handed weapon fills two slots with one item and is counted once.
-/// </summary>
-public static class LoadoutStats
-{
-    public static CombatUnitTemplate Equip(
-        CombatUnitTemplate unit,
-        Inventory inventory,
-        EquipmentLoadout loadout)
-    {
-        ArgumentNullException.ThrowIfNull(unit);
-        return unit with { Stats = Apply(unit.Stats, inventory, loadout) };
-    }
-
-    public static CombatStats Apply(CombatStats baseStats, Inventory inventory, EquipmentLoadout loadout)
-    {
-        ArgumentNullException.ThrowIfNull(baseStats);
-        ArgumentNullException.ThrowIfNull(inventory);
-        ArgumentNullException.ThrowIfNull(loadout);
-
-        var totals = new Dictionary<StatKind, double>();
-        foreach (string itemId in loadout.Equipped.Values.Distinct(StringComparer.Ordinal))
-        {
-            ItemInstance item = inventory.Get(itemId);
-            double weight = RuneEquipment.StatWeight(item.Slot);
-            Accumulate(totals, item.MainStat, weight);
-            if (item.Innate is not null) Accumulate(totals, item.Innate, weight);
-            foreach (var grind in item.Grinds) Accumulate(totals, new StatRoll(grind.Key, grind.Value), weight);
-            foreach (StatRoll roll in item.Substats) Accumulate(totals, roll, weight);
-        }
-
-        int Flat(StatKind kind) => totals.GetValueOrDefault(kind) <= 0 ? 0 : Math.Max(1, checked((int)Math.Round(totals[kind], MidpointRounding.AwayFromZero)));
-        int Scaled(int value, StatKind flat, StatKind percent) =>
-            checked(value + Flat(flat) + (int)((long)value * Flat(percent) / 100));
-
-        return baseStats with
-        {
-            MaxHealth = Math.Max(1, Scaled(baseStats.MaxHealth, StatKind.HitPoints, StatKind.HitPointsPercent)),
-            Attack = Math.Max(1, Scaled(baseStats.Attack, StatKind.AttackPower, StatKind.AttackPowerPercent)),
-            Defense = Math.Max(0, Scaled(baseStats.Defense, StatKind.Defense, StatKind.DefensePercent)),
-            Speed = Math.Max(1, checked(baseStats.Speed + Flat(StatKind.Speed))),
-            CritRate = Math.Clamp(baseStats.CritRate + Flat(StatKind.CritRate), 0, 100),
-            CritDamage = Math.Max(100, baseStats.CritDamage + Flat(StatKind.CritDamage)),
-            Hit = Math.Clamp(baseStats.Hit + Flat(StatKind.Hit), 0, 100),
-            Resistance = Math.Clamp(baseStats.Resistance + Flat(StatKind.Resistance), 0, 100),
-        };
-    }
-
-    private static void Accumulate(Dictionary<StatKind, double> totals, StatRoll roll, double weight) =>
-        totals[roll.Kind] = totals.GetValueOrDefault(roll.Kind) + roll.Value * weight;
 }

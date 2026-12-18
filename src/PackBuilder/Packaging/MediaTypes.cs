@@ -11,11 +11,7 @@ public static class MediaTypes
         GltfBinary => ".glb",
         Png => ".png",
         Json => ".json",
-        "audio/wav" => ".wav",
-        "audio/mpeg" => ".mp3",
-        "audio/ogg" => ".ogg",
-        "font/ttf" => ".ttf",
         _ => throw new InvalidDataException(
-            $"Unsupported media type '{mediaType}'. Supported types are GLB, PNG, JSON, WAV, MP3, OGG, and TTF."),
+            $"Unsupported media type '{mediaType}'. M0 accepts GLB, PNG, and JSON only."),
     };
 }

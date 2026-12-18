@@ -25,7 +25,5 @@
   <ItemGroup>
     <Content Include="..\..\content\**\*.json" Link="content\%(RecursiveDir)%(Filename)%(Extension)"
              CopyToOutputDirectory="PreserveNewest" />
-    <Content Include="..\..\tools\build-northshire.ps1" Link="tools\build-northshire.ps1"
-             CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

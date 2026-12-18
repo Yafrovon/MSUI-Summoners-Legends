@@ -119,8 +119,6 @@ public sealed class CharSectionsTable
         return new CharSectionsTable(rows);
     }
 
-    public IEnumerable<CharSectionRow> Rows(uint race, uint sex) => _rows.Where(x => x.Race == race && x.Sex == sex);
-
     public CharSectionRow? Find(uint race, uint sex, uint section, int variation, int color) =>
         _rows.FirstOrDefault(row =>
             row.Race == race && row.Sex == sex && row.BaseSection == section &&
@@ -184,8 +182,6 @@ public sealed class CharacterFacialHairTable
         }
         return table;
     }
-
-    public IEnumerable<int> Styles(uint race, uint sex) => _rows.Keys.Where(x => x.Race == race && x.Sex == sex).Select(x => x.Style).Distinct();
 
     public (int A, int B, int C)? Find(uint race, uint sex, int style) =>
         _rows.TryGetValue((race, sex, style), out var value) ? value : null;

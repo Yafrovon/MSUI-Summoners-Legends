@@ -1,533 +1,91 @@
 {
-  "type": "object",
-  "properties": {
-    "schemaVersion": {
-      "type": "integer"
-    },
-    "zones": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "displayName": {
-            "type": "string"
-          },
-          "enabled": {
-            "type": "boolean"
-          },
-          "stageLayoutId": {
-            "type": "string"
-          },
-          "stageTemplates": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "number": {
-                  "type": "integer"
-                },
-                "kind": {
-                  "enum": [
-                    "regular",
-                    "boss"
-                  ]
-                },
-                "targetSlot": {
-                  "enum": [
-                    "head",
-                    "shoulder",
-                    "chest",
-                    "wrist",
-                    "hands",
-                    "waist",
-                    "legs",
-                    "feet",
-                    "back",
-                    "tabard",
-                    "neck",
-                    "ring1",
-                    "ring2",
-                    "trinket1",
-                    "trinket2",
-                    "mainHand",
-                    "offHand",
-                    null
-                  ]
-                },
-                "waveCount": {
-                  "type": "integer"
-                },
-                "enemyCountPerWave": {
-                  "type": "integer"
-                },
-                "powerOffset": {
-                  "type": "integer"
-                }
-              },
-              "additionalProperties": false
-            }
-          },
-          "prerequisites": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "progressionTier": {
-            "type": "integer"
-          },
-          "isHome": {
-            "type": "boolean"
-          },
-          "baseEnemyPower": {
-            "type": "integer"
-          },
-          "enemyElement": {
-            "enum": [
-              "fire",
-              "water",
-              "earth",
-              "light",
-              "dark"
-            ]
-          },
-          "regularLootPoolId": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "bossLootPoolId": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "bossId": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "bossDisplayName": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "bossCreatureTemplateId": {
-            "type": [
-              "integer",
-              "null"
-            ]
-          },
-          "bossSource": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "bossFamilyId": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "hub": {
-            "type": [
-              "object",
-              "null"
-            ],
-            "properties": {
-              "assetId": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "preset": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "mapId": {
-                "type": [
-                  "integer",
-                  "null"
-                ]
-              },
-              "mapName": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "gridX": {
-                "type": [
-                  "integer",
-                  "null"
-                ]
-              },
-              "gridY": {
-                "type": [
-                  "integer",
-                  "null"
-                ]
-              },
-              "worldX": {
-                "type": [
-                  "number",
-                  "null"
-                ]
-              },
-              "worldY": {
-                "type": [
-                  "number",
-                  "null"
-                ]
-              },
-              "worldZ": {
-                "type": [
-                  "number",
-                  "null"
-                ]
-              }
-            },
-            "additionalProperties": false
-          },
-          "backdrop": {
-            "type": [
-              "object",
-              "null"
-            ],
-            "properties": {
-              "assetId": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "preset": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "mapId": {
-                "type": [
-                  "integer",
-                  "null"
-                ]
-              },
-              "mapName": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "gridX": {
-                "type": [
-                  "integer",
-                  "null"
-                ]
-              },
-              "gridY": {
-                "type": [
-                  "integer",
-                  "null"
-                ]
-              },
-              "worldX": {
-                "type": [
-                  "number",
-                  "null"
-                ]
-              },
-              "worldY": {
-                "type": [
-                  "number",
-                  "null"
-                ]
-              },
-              "worldZ": {
-                "type": [
-                  "number",
-                  "null"
-                ]
-              }
-            },
-            "additionalProperties": false
-          },
-          "stageEnemies": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "id": {
-                  "type": "string"
-                },
-                "displayName": {
-                  "type": "string"
-                },
-                "element": {
-                  "enum": [
-                    "fire",
-                    "water",
-                    "earth",
-                    "light",
-                    "dark"
-                  ]
-                },
-                "creatureTemplateId": {
-                  "type": [
-                    "integer",
-                    "null"
-                  ]
-                },
-                "levelMin": {
-                  "type": [
-                    "integer",
-                    "null"
-                  ]
-                },
-                "levelMax": {
-                  "type": [
-                    "integer",
-                    "null"
-                  ]
-                },
-                "rank": {
-                  "type": [
-                    "integer",
-                    "null"
-                  ]
-                },
-                "source": {
-                  "type": [
-                    "string",
-                    "null"
-                  ]
-                },
-                "visual": {
-                  "type": [
-                    "object",
-                    "null"
-                  ],
-                  "properties": {
-                    "assetId": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
-                    },
-                    "displayId": {
-                      "type": [
-                        "integer",
-                        "null"
-                      ]
-                    },
-                    "sourceEra": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
-                    },
-                    "appearance": {
-                      "type": [
-                        "object",
-                        "null"
-                      ],
-                      "properties": {
-                        "race": {
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "sex": {
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "skinId": {
-                          "type": [
-                            "integer",
-                            "null"
-                          ]
-                        },
-                        "faceId": {
-                          "type": [
-                            "integer",
-                            "null"
-                          ]
-                        },
-                        "hairStyleId": {
-                          "type": [
-                            "integer",
-                            "null"
-                          ]
-                        },
-                        "hairColorId": {
-                          "type": [
-                            "integer",
-                            "null"
-                          ]
-                        },
-                        "facialHairId": {
-                          "type": [
-                            "integer",
-                            "null"
-                          ]
-                        }
-                      },
-                      "additionalProperties": false
-                    },
-                    "defaultAnimation": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
-                    }
-                  },
-                  "additionalProperties": false
-                },
-                "familyId": {
-                  "type": [
-                    "string",
-                    "null"
-                  ]
-                },
-                "powerScale": {
-                  "type": "number"
-                }
-              },
-              "required": [
-                "id",
-                "displayName"
-              ],
-              "additionalProperties": false
-            }
-          },
-          "bossVisual": {
-            "type": [
-              "object",
-              "null"
-            ],
-            "properties": {
-              "assetId": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "displayId": {
-                "type": [
-                  "integer",
-                  "null"
-                ]
-              },
-              "sourceEra": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "appearance": {
-                "$ref": "#/properties/zones/items/properties/stageEnemies/items/properties/visual/properties/appearance"
-              },
-              "defaultAnimation": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              }
-            },
-            "additionalProperties": false
-          },
-          "stages": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "number": {
-                  "type": "integer"
-                },
-                "roster": {
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  }
-                },
-                "waves": {
-                  "type": "array",
-                  "items": {
-                    "type": "object",
-                    "properties": {
-                      "number": {
-                        "type": "integer"
-                      },
-                      "enemies": {
-                        "type": "array",
-                        "items": {
-                          "type": "string"
-                        }
-                      }
-                    },
-                    "additionalProperties": false
-                  }
-                },
-                "arena": {
-                  "type": [
-                    "object",
-                    "null"
-                  ],
-                  "properties": {
-                    "arenaIndex": {
-                      "type": "integer"
-                    },
-                    "worldX": {
-                      "type": "number"
-                    },
-                    "worldY": {
-                      "type": "number"
-                    },
-                    "worldZ": {
-                      "type": "number"
-                    },
-                    "viewYawDegrees": {
-                      "type": "number"
-                    },
-                    "source": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "source"
-                  ],
-                  "additionalProperties": false
-                }
-              },
-              "additionalProperties": false
-            }
-          }
-        },
-        "required": [
-          "id",
-          "displayName",
-          "stageLayoutId"
-        ],
-        "additionalProperties": false
-      }
-    }
-  },
-  "additionalProperties": false,
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://scrolls-and-slots.local/schemas/zones.schema.json",
-  "title": "zones",
-  "$comment": "Generated from the serialization contract by Game.Sim --export-schemas. GameContentLoader and profile validators additionally enforce cross-reference, gameplay range and migration constraints."
+  "title": "Scenario zones",
+  "type": "object", "additionalProperties": false,
+  "required": ["schemaVersion", "zones"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "zones": { "type": "array", "minItems": 45, "maxItems": 55, "items": { "$ref": "#/$defs/zone" } }
+  },
+  "$defs": {
+    "nullableString": { "type": ["string", "null"] },
+    "appearance": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "race": { "type": ["string", "null"], "minLength": 1 },
+        "sex": { "type": ["string", "null"], "minLength": 1 },
+        "skinId": { "type": ["integer", "null"], "minimum": 0 },
+        "faceId": { "type": ["integer", "null"], "minimum": 0 },
+        "hairStyleId": { "type": ["integer", "null"], "minimum": 0 },
+        "hairColorId": { "type": ["integer", "null"], "minimum": 0 },
+        "facialHairId": { "type": ["integer", "null"], "minimum": 0 }
+      }
+    },
+    "visual": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "assetId": { "type": ["string", "null"], "minLength": 1 },
+        "displayId": { "type": ["integer", "null"], "minimum": 1 },
+        "sourceEra": { "type": ["string", "null"], "minLength": 1 },
+        "appearance": { "oneOf": [{ "$ref": "#/$defs/appearance" }, { "type": "null" }] },
+        "defaultAnimation": { "type": ["string", "null"], "minLength": 1 }
+      }
+    },
+    "scene": {
+      "type": "object", "additionalProperties": false,
+      "required": ["preset"],
+      "properties": {
+        "assetId": { "type": ["string", "null"], "minLength": 1 },
+        "preset": { "type": "string", "minLength": 1 },
+        "mapId": { "type": ["integer", "null"], "minimum": 0 },
+        "mapName": { "type": ["string", "null"], "minLength": 1 },
+        "gridX": { "type": ["integer", "null"], "minimum": 0 },
+        "gridY": { "type": ["integer", "null"], "minimum": 0 },
+        "worldX": { "type": ["number", "null"] },
+        "worldY": { "type": ["number", "null"] },
+        "worldZ": { "type": ["number", "null"] }
+      },
+      "anyOf": [
+        { "required": ["assetId"], "properties": { "assetId": { "type": "string", "minLength": 1 } } },
+        { "required": ["mapId", "mapName", "gridX", "gridY", "worldX", "worldY", "worldZ"] }
+      ]
+    },
+    "enemy": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "displayName", "element", "creatureTemplateId", "source", "visual"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "displayName": { "type": "string", "minLength": 1 },
+        "element": { "enum": ["fire", "water", "earth", "light", "dark"] },
+        "creatureTemplateId": { "type": ["integer", "null"], "minimum": 1 },
+        "source": { "type": ["string", "null"], "minLength": 1 },
+        "visual": { "oneOf": [{ "$ref": "#/$defs/visual" }, { "type": "null" }] }
+      }
+    },
+    "zone": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "displayName", "enabled", "stageLayoutId", "baseEnemyPower", "enemyElement", "bossLootPoolId"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 }, "displayName": { "type": "string", "minLength": 1 },
+        "enabled": { "type": "boolean" }, "stageLayoutId": { "type": "string", "minLength": 1 },
+        "baseEnemyPower": { "type": "integer", "minimum": 0 },
+        "enemyElement": { "enum": ["fire", "water", "earth", "light", "dark"] },
+        "regularLootPoolId": { "$ref": "#/$defs/nullableString" },
+        "bossLootPoolId": { "$ref": "#/$defs/nullableString" },
+        "bossId": { "$ref": "#/$defs/nullableString" },
+        "bossDisplayName": { "$ref": "#/$defs/nullableString" },
+        "bossCreatureTemplateId": { "type": ["integer", "null"], "minimum": 1 },
+        "bossSource": { "$ref": "#/$defs/nullableString" },
+        "hub": { "oneOf": [{ "$ref": "#/$defs/scene" }, { "type": "null" }] },
+        "backdrop": { "oneOf": [{ "$ref": "#/$defs/scene" }, { "type": "null" }] },
+        "stageEnemies": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/enemy" } },
+        "bossVisual": { "oneOf": [{ "$ref": "#/$defs/visual" }, { "type": "null" }] }
+      },
+      "allOf": [{
+        "if": { "properties": { "enabled": { "const": true } }, "required": ["enabled"] },
+        "then": { "required": ["regularLootPoolId", "bossLootPoolId", "bossId", "bossDisplayName", "bossCreatureTemplateId", "bossSource", "hub", "backdrop", "stageEnemies", "bossVisual"] }
+      }]
+    }
+  }
 }
