@@ -47,6 +47,8 @@ public sealed partial class Profile
     public bool Cinema=true,Auto;
     public bool SignatureCutsOnly;
     public bool Music=true,Sound=true;
+    // Camera shake and the brief hold on heavy hits. Older saves load with it on.
+    public bool Shake=true;
     public Trip? LastTrip;
     public int Speed=1;
     public Batch? Repeat;

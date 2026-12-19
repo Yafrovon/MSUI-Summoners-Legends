@@ -111,7 +111,7 @@ public partial class Valley
     }
     void Axe(VfxPalette pal,Vector3 start,Vector3 end,float contact)
     {
-        var flight=new VfxNode{Position=start+Vector3.Up};AddChild(flight);
+        var flight=new VfxNode{Position=start+Vector3.Up};AddChild(flight);flight.Hold(castLead);
         var core=SolidMaterial(0,new Color("272846"),pal.Mid,.45f);
         var rim=SolidMaterial(1,pal.Light,pal.Hot,1.5f);
         var weapon=new Node3D();
@@ -130,7 +130,7 @@ public partial class Valley
             }
             Glow(flight,pal,Vector3.Zero,1.2f,0,contact);
         }
-        var trail=new VfxNode{Position=start};AddChild(trail);
+        var trail=new VfxNode{Position=start};AddChild(trail);trail.Hold(castLead);
         foreach(int sign in new[]{-1,1})
             Trail(trail,pal,t=>(end-start)*t*t+Up*(1.1f+Mathf.Sin(Mathf.Pi*t)*1.2f)
                 +Vector3.Right.Rotated(Vector3.Back,t*Mathf.Tau)*(.86f*sign),0,contact,.24f,.34f);
@@ -139,8 +139,8 @@ public partial class Valley
         flight.AddChild(light);
         flight.Update=(node,dt)=>{
             float t=Math.Clamp(node.Age/contact,0,1);
-            weapon.Visible=t<1;
-            light.LightEnergy=3.2f*(1-Math.Clamp((node.Age-contact)*4,0,1));
+            weapon.Visible=t<1&&node.Age>=0;
+            light.LightEnergy=node.Age<0?0:3.2f*(1-Math.Clamp((node.Age-contact)*4,0,1));
             node.Position=start.Lerp(end,t*t)+Vector3.Up*(1.1f+Mathf.Sin(Mathf.Pi*t)*1.2f);
             weapon.Rotation=new(0,.45f,t*Mathf.Tau);
             weapon.Scale=Vector3.One*Math.Max(.01f,Math.Min(1,4*t)*(1-t*t*t*.75f));

@@ -14,7 +14,7 @@ public partial class WarGame
         Reset("floors",reuse);
         if(!reuse){
             valley=new Valley();AddChild(valley);valley.Setup(media,3,portrait:true,workshop:true);
-            valley.AddUnit(-1,t.BossModel,rule.School,new(-2.99f,.54f,0),1.45f,1.63f);
+            valley.AddUnit(-1,t.BossModel,rule.School,new(-2.99f,.54f,0),1.45f,1.63f,true);
         }
         Fill(0,0,1280,90,new("081625f4"));
         Button("‹  Return",24,17,153,55,Modes);

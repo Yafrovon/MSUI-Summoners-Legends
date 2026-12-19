@@ -84,7 +84,7 @@ public partial class WarGame
                 float yaw=.87f;
                 bool final=b.Trip.Instance&&b.Wave==b.Trip.Waves;
                 var position=Formation(enemy,units.Length,i,units[0].Boss||units[0].MidBoss,final);
-                valley!.AddUnit(f.Id,f.Model,f.School,position,(enemy?.16f:3.0f)+yaw,height);
+                valley!.AddUnit(f.Id,f.Model,f.School,position,(enemy?.16f:3.0f)+yaw,height,f.Boss||f.MidBoss);
                 if(!f.Alive)valley.Figures[f.Id].Visible=false;
             }
         }
@@ -199,11 +199,14 @@ public partial class WarGame
         var actor=fight.Actor;
         pending=fight.Act(skill,actor.Enemy?0:focusId);
         bool cinematic=p.Cinema&&pending.Hits.Any(h=>h.Critical)&&pending.Skill>=(p.SignatureCutsOnly?2:1);
-        delay=(cinematic?1.55f:pending.Skill==2?1.18f:pending.Skill==1?.86f:.67f)/p.Speed;
-        contact=delay*Valley.Contact(pending.Skill);
+        var beat=Valley.Timing(actor,pending,cinematic);
+        float length=beat.Length/p.Speed;
+        // A short breath after each action keeps the turn order readable.
+        delay=length+Valley.Pause/p.Speed;
+        contact=beat.Contact/p.Speed;
         if(page=="battle"){
-            valley.Strike(actor,pending,delay,cinematic);
-            if(cinematic)FadePanels(delay);
+            valley.Strike(actor,pending,length,cinematic);
+            if(cinematic)FadePanels(length);
         }
     }
     void FadePanels(float duration)
@@ -220,6 +223,8 @@ public partial class WarGame
         lastMove=pending.Name;
         var caster=fight!.Fighters.Single(a=>a.Id==pending.Actor);
         if(pending.Hits.Count>0)Cue(pending.Hits.Any(h=>h.Amount<0)?5:(int)caster.School,pending.Skill==2);
+        float jolt=Jolt(pending,caster);
+        valley.Shake(jolt,Tremor(jolt));
         foreach(var group in pending.Hits.GroupBy(h=>h.Target)){
             int sum=group.Sum(h=>h.Amount);
             var f=fight!.Fighters.Single(f=>f.Id==group.Key);
@@ -229,17 +234,57 @@ public partial class WarGame
             if(!f.Alive)valley.Play(f.Id,"Death");
             else if(sum>0)valley.Play(f.Id,"CombatWound");
         }
+        ShowStates();
+    }
+    // Stun, freeze and sleep each cost a unit its turns and show the same way.
+    static int Held(Fighter f)=>!f.Alive?0:f.Has(Aura.Stun)?1:f.Has(Aura.Freeze)?2:f.Has(Aura.Sleep)?3:0;
+    void ShowStates()
+    {
+        if(fight==null||page!="battle")return;
+        foreach(var f in fight.Fighters)valley.Mark(f.Id,Held(f));
+    }
+    // How hard a landed action shakes the view. A rebuilt cast declares its own
+    // weight. Older casts go by slot. Either way a hit that takes a large share of
+    // its target's health lands harder, as do critical hits and bosses. Heals and
+    // misses stay still.
+    float Jolt(ActionLog log,Fighter caster)
+    {
+        var blows=log.Hits.Where(h=>h.Amount>0).ToArray();
+        if(blows.Length==0||fight==null)return 0;
+        float force=Valley.Weight(caster,log.Skill)??(log.Skill==2?.2f:log.Skill==1?.11f:.06f);
+        float share=blows.Max(h=>fight.Fighters.FirstOrDefault(f=>f.Id==h.Target) is {} t?(float)h.Amount/Math.Max(1,t.Max):0);
+        force*=.8f+Math.Min(.6f,share*1.5f);
+        if(blows.Any(h=>h.Critical))force*=1.3f;
+        if(blows.Any(h=>fight.Fighters.FirstOrDefault(f=>f.Id==h.Target) is {Alive:false}))force*=1.15f;
+        return caster.Boss||caster.MidBoss?force*1.25f:force;
+    }
+    // A heavier shake also lasts longer.
+    static float Tremor(float force)=>.18f+force*1.5f;
+    // Heavy hits hold the fight for a moment. Low power waits the same time so both modes keep one clock.
+    float hitStop;
+    const float StopScale=.1f;
+    void Hold(ActionLog log)
+    {
+        if(!p.Shake||!log.Hits.Any(h=>h.Amount>0))return;
+        bool critical=log.Hits.Any(h=>h.Critical);
+        if(log.Skill<2&&!critical)return;
+        float seconds=(critical?.07f:.045f)/p.Speed;
+        if(page=="battle"){hitStop=seconds;Engine.TimeScale=StopScale;}
+        else delay+=seconds*(1-StopScale);
     }
     void UpdateFight(float delta)
     {
         if(suspended||paused||fight==null||page!="battle"&&p.Repeat==null)return;
-        if(pending!=null && contact>0 && (contact-=delta)<=0)ShowHit();
+        if(pending!=null && contact>0 && (contact-=delta)<=0){Hold(pending);ShowHit();}
         if((delay-=delta)>0)return;
         if(pending!=null){
             pending=null;
-            if(page=="battle")foreach(var f in fight.Fighters){
-                valley.Figures[f.Id].Visible=f.Alive;
-                if(f.Alive)valley.Play(f.Id,"Stand");
+            if(page=="battle"){
+                foreach(var f in fight.Fighters){
+                    valley.Figures[f.Id].Visible=f.Alive;
+                    if(f.Alive&&Held(f)==0)valley.Play(f.Id,"Stand");
+                }
+                ShowStates();
             }
         }
         if(fight.Finished){
@@ -266,7 +311,7 @@ public partial class WarGame
         if(page=="battle" && renderedTurn!=fight.Turns){BattleUI();renderedTurn=fight.Turns;}
         if(fight.Actor.Enemy||fight.Actor.Disabled||p.Auto||p.Repeat!=null)Perform();
     }
-    int renderedTurn=-1;
+    int renderedTurn=-1,paceTurn=-1;
     static string GlyphIcon(Set set)=>"source-"+new[]{22812,5171,871,2139,5277,2983,6673,12294,703,20230,5217,1022,11426,853}[(int)set];
     static string LootIcon(string name)=>"source-"+(name.ToLowerInvariant() switch{
         var s when s.Contains("lunar")=>5740,var s when s.Contains("scroll")=>5143,
@@ -361,6 +406,7 @@ public partial class WarGame
         if(tour is "village" or "homes"){VillageTour();return;}
         if(tour=="library"){LibraryTour();return;}
         if(tour=="models"){ModelTour();return;}
+        if(tour=="skins"){SkinTour();return;}
         if(tour=="portraits"){PortraitTour();return;}
         if(tour=="colors"){ArtTour();return;}
         if(tour=="depths"){DepthTour();return;}
@@ -372,7 +418,10 @@ public partial class WarGame
             if(frames==1){
                 trip=new Trip();fight=p.Begin(trip,p.Party(trip));ShowWave();
                 var actor=fight.Fighters.First(f=>f.Kind==0&&!f.Enemy);
-                valley.Strike(actor,new(actor.Id,0,"Sunder",[new(-1,135,"Critical",true)]),1,true);
+                // Compress the beat so contact stays at 0.43 s, between the two checks below.
+                ActionLog sunder=new(actor.Id,0,"Sunder",[new(-1,135,"Critical",true)]);
+                var beat=Valley.Timing(actor,sunder,true);
+                valley.Strike(actor,sunder,beat.Length*.43f/beat.Contact,true);
             }
             if(frames is 10 or 17){
                 if(valley.Infused!=(frames==10))throw new InvalidDataException("Infusion timing");
@@ -456,6 +505,25 @@ public partial class WarGame
             }
             return;
         }
+        if(tour=="sculpt"){SculptTour();return;}
+        if(tour=="pace"){
+            // One automatic opening fight at the requested speed. Reports the
+            // presented seconds per action for the timing record.
+            if(frames==1){
+                p.Auto=true;p.Speed=Math.Clamp(int.Parse(Arg("speed","1")),1,3);p.Cinema=Arg("cuts")=="on";
+                trip=new();StartFight();
+            }
+            if(fight!=null&&pending!=null&&paceTurn!=fight.Turns){
+                paceTurn=fight.Turns;
+                var beat=Valley.Timing(fight.Fighters.Single(f=>f.Id==pending.Actor),pending,false);
+                GD.Print($"PACE {frames,5} {pending.Name,-14} skill={pending.Skill} runs={beat.Runs} length={beat.Length/p.Speed:F2} contact={beat.Contact/p.Speed:F2}");
+            }
+            if(page=="results"){
+                GD.Print($"PACE PASS speed={p.Speed} actions={lastTurns} frames={frames} win={p.Last!.Win}");
+                GetTree().Quit();
+            }
+            return;
+        }
         if(tour=="batch"){
             if(frames==1){trip=new();p.Speed=3;p.Wins.Add(trip.Key);BeginBatch(true);}
             if(frames==15){Home();p.Summon(false);}
@@ -482,11 +550,11 @@ public partial class WarGame
                 valley.Strike(actor,new(actor.Id,2,actor.Skill(2),[hit]),1.38f,true);
                 FadePanels(1.38f);
             }
-            if(tick is 13 or 24){
+            if(tick is 13 or 28){
                 using var shot=GetViewport().GetTexture().GetImage();
                 string folder=Path.GetFullPath(Arg("evidence",Path.Combine(media.Root,"..","review","kept")));
                 Directory.CreateDirectory(folder);
-                if(shot.SavePng(Path.Combine(folder,$"spell-{number}-{tick}.png"))!=Error.Ok){
+                if(shot.SavePng(Path.Combine(folder,$"spell-{number}-{(tick==13?13:24)}.png"))!=Error.Ok){
                     GetTree().Quit(2);return;
                 }
             }
@@ -533,7 +601,7 @@ public partial class WarGame
             GD.Print($"CHECK {audited}  {trip.Title}  {Time.GetTicksMsec()}ms");
             return;
         }
-        if(frames>2000)throw new TimeoutException($"Journey stalled on {page}");
+        if(frames>4000)throw new TimeoutException($"Journey stalled on {page}");
         if(frames%5!=0)return;
         switch(journeyStep){
             case 0:var pt=homeLabels[0].button.Position;Tap("home",pt.X+60,pt.Y+24);break;

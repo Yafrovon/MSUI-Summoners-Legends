@@ -4,6 +4,126 @@
 
 ## Playtest evidence
 
+### 19 December 2026 · Family signatures and element colours
+
+Editor build on the test PC, Godot 4.6.3 Mono, OpenGL compatibility, Quadro RTX 4000, fixed 30 FPS, dummy audio. Evidence paths start in `_work/review`.
+
+**Request.** Nico approved the proposed subject list ("Yes, build them"), then during the work asked for every unit and its gear to be colour-shifted toward its element. [Coverage](PRODUCT-SPEC.md#coverage-of-the-full-rework--19-december) and [element colours](PRODUCT-SPEC.md#element-colours-on-units--19-december-2026) record the decisions.
+
+**How the signatures were built.** Ten parallel copies of this session each wrote one file of nine or ten pieces, `SculptedKinds1.cs` to `SculptedKinds10.cs`, about 10,000 lines, and built nothing. All ten compiled without a change. They used about 1.8 million tokens. Every family now has a sculpted original signature, so the registry holds 140 casts: 100 family originals, 21 alternates, 5 basics, 10 second skills and 4 boss signatures. 32 of the 91 new pieces have the caster run in.
+
+**Tuning after the first film.** Every piece was filmed once as a 16-frame burst and read by eye. Twelve were changed: the Wind Spirit's wings were dimmed and moved upstage because they hid the party; the Sun Priest's temple was shrunk from a ring around the party to a rotunda upstage of it; the Tempest's windmill stood off the bottom-left of the frame and was moved upstage of the caster; the Plague Walker's skull and the Moon Owl were darkened from blown white and the skull turned toward the camera; the Cave Bat's roof was lowered into frame; the Restless Spirit's water was shrunk; the scorpion, weathervane, retort and prism were given a clear-floor search. The other 79 are as first written. Group four changed its file after its film and was filmed again.
+
+**Weaker pieces as filmed.** The Corsair's ship reads as a dark leaning wall with a small shot. The Stitched Horror's hook and the Quillboar's quill ball are small. The Laughing Hyena's bone, the bolas and the tumbleweeds are slight for a signature. The Treant's roots and the lightning rods are thin. The Peak Drake's summit leaves the top of the frame. The stag, the hydra, the trellis and the scorpion stand close enough to a party member to overlap it on screen. The Reef Crab's wave and the coral flash near white at the hit.
+
+**Later blows.** Several two-hit and three-hit pieces add a small rumble on each later blow. Rule 2 now allows it. Nobody has judged the feel.
+
+**Element colours.** `ElementSkins.cs` was written by one more copy of this session after a read-only study of both sibling projects, tuned first on about 110 models' textures outside the game. In the game the `skins` tour draws every family's awakened form in all five elements: [000](../_work/review/kept/Element-colours-000.png), [020](../_work/review/kept/Element-colours-020.png), [040](../_work/review/kept/Element-colours-040.png), [060](../_work/review/kept/Element-colours-060.png), [080](../_work/review/kept/Element-colours-080.png). By eye on those stills the Human Warrior is red, blue, green, gold and violet with skin and face unchanged, and most creatures read as their element. Weak: Bone Guard and Risen Watchman barely change, the Thorn Satyr, centaur, Lost Banshee, Carrion Kite, Plainstrider and the white cats take only a light tint, and orc and ogre skin is tinted a little. Enemies shift too, which the cast films show. Named bosses are passed as natural and were not looked at.
+
+**Found by the regression.** With element colours on, the full run ended with Godot reporting textures still allocated at exit, which the script counts as a failure. The colour code was not the holder. Baking colours uses enough memory that .NET collects in the middle of a fight, and that exposed an older fault: Godot never releases the two lighting maps of a sky that is freed before it has been drawn or freed from the collector's thread, and every scene made its own sky. A scene replaced in the frame it was made, and each indoor dungeon, which discards its sky at once, left two maps behind. A probe that only allocated memory reproduced it with colours off, and removing the sky removed it. Fixes: every scene now shares one sky, released once at shutdown; each sculpted cast frees its own piece materials when it ends; the model loader, the room builder and the colour code let go of their handles on shared model materials at once; the baked colour copies are freed at shutdown.
+
+**Regression.** From the final build, `editor-sculpt.log`, `editor-skins.log`, `editor-infusion.log`, `editor-spells.log`, `editor-full.log`, `editor-batch.log`, `editor-pace.log` and `editor-spellkits.log` passed with a clean exit: 140 of 140 forced casts, 100 families drawn in five elements with 1,069 textures baked, the pointer journey, 20 low-power wins with 20 drops, the opening fight at 668 frames and 636 preview casts. 91 unit tests passed. The build has no warnings. The repository guard passed. The tours check that a cast builds, plays and leaves nothing behind, not how it looks.
+
+**Films.** [All 91 new signatures at normal speed](../_work/review/kept/Family-signatures-1x.mp4) and [one frame of each near its hit](../_work/review/kept/Family-signatures-sheet.jpg). Units in these films wear their element colours.
+
+**Not checked.** Any of the 91 at 2x or 3x, on a five-enemy line, on a giant boss or in a cave. Any of them cast by an enemy at the party. Frame pacing and memory with 140 casts and baked colours. The pause when a model is first shown in an element, in particular a camp with forty residents. Android. Release exports. Nico has not seen the 91, the 36 shared moves, the shake or the colours in motion.
+
+```powershell
+./tools/verify-war.ps1 -Tours sculpt,skins,infusion,spells,full,batch,pace,spellkits
+dotnet test ScrollsAndSlots.sln --no-restore
+```
+
+### 19 December 2026 · Shared moves of the full rework
+
+Editor build on the test PC, Godot 4.6.3 Mono, OpenGL compatibility, Quadro RTX 4000, fixed 30 FPS, dummy audio. Evidence paths start in `_work/review`.
+
+**Request.** Nico asked for shake that varies with each spell's visual impact, then for the entire set of skills for all families and elements, then during the work for more attacks where the unit moves and for visible stuns. [Coverage](PRODUCT-SPEC.md#coverage-of-the-full-rework--19-december) records what is built and what is proposed.
+
+**How it was built.** The dispatch became a registry keyed by family, rule, basic and boss, each entry declaring its subject, its shake weight and whether the caster closes in. The five basics were written directly. The 31 shared second skills and alternate signatures were written by six parallel copies of this session, one file each, from a written design per piece, without building or running anything. All six files compiled on the first build. Every piece was then filmed as a frame burst and looked at once. Three are ports of Workshop pieces Nico approved: the keep, the totem and the tree.
+
+**Tuning after the burst.** The basics got shorter talons and jaws and larger thrown objects. The carapace's plates were narrowed and lowered because the first version hid the whole party. The ad-hoc stun stars were removed from three pieces. No other piece was changed after its first film, which is less than the one to three rounds the Workshop gives its own.
+
+**Weaker pieces as filmed.** The bramble and flagstones are small. The catapult and cauldron stand close to a party member. The totem's geysers are near white. The tree's bark is pale and striped. The phoenix's flash clips the top of the frame. The carapace's plates are still large. None of the 36 has been checked against a five-enemy line, a giant boss, a cave or the phone tier, or at 2x and 3x by eye. Several run 0.2 to 0.4 seconds past the end of their turn.
+
+**Shake.** A cast's declared weight now drives its hit shake, scaled by the share of health removed, critical hits, kills and boss casters. Tours run clean. Nobody has watched it in motion, so every weight is a first guess.
+
+**Physical attacks.** Run-in is now declared per cast. Close: the three melee basics, Pounce, Bash, Rip, Execute, Ambush and Wild hunt. Frame bursts show the caster running to the guillotine, the thicket and the paw's target and home again. Before this change every rebuilt signature kept its caster in place.
+
+**States.** The prepared models carry no stun clip and no stun swirl. The extractor knows clip 14 as Stun but the export omits it. The mark here is built in the game: a dark overlay, slowed animation and a spiral around the crown of the head for stun, freeze and sleep, driven by the unit's real status after each hit and each action. A close-up shows a stunned bandit darkened under a gold spiral. The first version sat behind the name plate and was invisible. It was only seen on a forced cast in the review tour. A real fight that lands a stun, the freeze and sleep colours, and removal when the status ends were not watched.
+
+**Regression.** `editor-infusion.log`, `editor-spells.log`, `editor-full.log`, `editor-batch.log`, `editor-pace.log`, `editor-spellkits.log` and `editor-sculpt.log` passed: the pointer journey, 20 low-power wins with 20 drops, the opening fight at 668 frames, 636 preview casts with recovery to the home position and 49 forced casts, with no engine errors or warnings. The 91 .NET tests passed after the cast descriptions changed. Frame pacing, memory, release exports and Android were not measured. A cast can now hold more than a hundred nodes per target, so those measurements matter more than before.
+
+**Films.** [All 36 shared moves at normal speed](../_work/review/kept/Shared-moves-1x.mp4) and [one frame of each](../_work/review/kept/Shared-moves-sheet.jpg). The slice films above predate the run-in change to Wild hunt.
+
+```powershell
+./tools/verify-war.ps1 -Tours infusion,spells,full,batch,pace,spellkits,sculpt
+dotnet test ScrollsAndSlots.sln --no-restore
+```
+
+### 19 December 2026 · Impact, ground and Sulfuras after review
+
+Editor build on the test PC, Godot 4.6.3 Mono, OpenGL compatibility, Quadro RTX 4000, fixed 30 FPS, dummy audio. Evidence paths start in `_work/review`.
+
+**Review.** Nico watched the slice reel. His favourites, the three faults he named and the missing screen shake are recorded with the [basic quality rules](PRODUCT-SPEC.md#basic-quality-rules-for-sculpted-spells). He has not seen the changes below.
+
+**Impact.** The camera now shakes on every landed hit in a fight and in the cast preview. Strength follows the skill slot, critical hits and boss casters. A critical hit or a signature also holds the fight for 0.045 to 0.07 seconds, divided by battle speed. Low-power repeats wait the same time. Sculpted casts add rumbles before the hit. The camp preferences gain a Screen shake switch, stored as a new profile field that defaults to on for older saves. Verified only by the tours running clean: shake cannot be judged from stills and nobody has watched it in motion. The right strength is a matter of feel and is provisional.
+
+**Ground.** The conch, clam, chalice and volcano now rise from and sink into a ground that opens first and fades last, and the wolf forms on a pool of moonlight. Frame bursts of the conch, clam and volcano show the pool or the cracks before the subject, under it, and for about a third of a second after it has gone. The chalice and the wolf were changed the same way and were only seen in the reel.
+
+**Sulfuras.** Rebuilt with a 3.4 second turn and the hit at 2.05. The frame burst shows the brand ring, the cracked floor, a cone about a third larger than before, lava brightening in its gullies, the eruption with spatter, a bomb landing on each of three targets and the molten flood that stays while the cone sinks. The cone's base reaches the nearest party member. The column of fire is hard to read in stills.
+
+**Regression.** `editor-infusion.log`, `editor-spells.log`, `editor-full.log`, `editor-batch.log`, `editor-pace.log`, `editor-spellkits.log` and `editor-sculpt.log` passed with these changes: the pointer journey, 20 low-power wins with 20 drops, 636 casts with recovery and 13 forced signatures, with no engine errors or warnings. The opening fight takes 668 frames at 1x with the holds on heavy hits, against 660 before. The 91 .NET tests passed, including the save round trips. The slow-film window of the sculpt tour was lengthened afterwards and that tour was rerun. Not checked: an older save loading on this build by hand, the new switch by pointer, release exports and Android.
+
+**Films.** [Normal speed](../_work/review/kept/Sculpted-slice-1x.mp4), [half speed](../_work/review/kept/Sculpted-slice-half-speed.mp4) and [the sheet](../_work/review/kept/Sculpted-slice-sheet.jpg) were filmed again from this build and replace the earlier ones.
+
+### 19 December 2026 · Reference-route slice of sculpted signatures
+
+Editor build on the test PC, Godot 4.6.3 Mono, OpenGL compatibility, Quadro RTX 4000, fixed 30 FPS, dummy audio. Evidence paths start in `_work/review`.
+
+**Approval.** Nico watched the Worldsplitter clip on 19 December, said it was good and asked for the rest of [the slice](PRODUCT-SPEC.md#sculpted-spells--19-december-2026). He has not seen the other twelve.
+
+**What was built.** Twelve more signatures, a held beat for Worldsplitter, joints, timed paths, an animate hook and the speed clock in the kit, and a `sculpt` tour that forces one cast per signature on its own route: Northshire Vineyards for four, Shadowfang Keep waves 1, 2 and 4 for four, Molten Core waves 1, 3 and 5 for five. The tour sets the caster's school so the family original is the cast shown. Three-hit signatures get one target and the rest get the whole opposing side.
+
+**Rendered review.** [Normal speed](../_work/review/kept/Sculpted-slice-1x.mp4), [half speed](../_work/review/kept/Sculpted-slice-half-speed.mp4) and [a sheet with the formed and hit frames of each](../_work/review/kept/Sculpted-slice-sheet.jpg). Each signature was built, filmed as a frame burst and given one tuning round, except the star, the moon, the paw and the ribcage, which were kept as first filmed apart from colour. Worldsplitter, the dice and the wolf were also filmed at 3x: the arrival compresses, the formed hold stays near a quarter second, the action plays at real speed and the last fade runs into the next turn. These are fixed-step captures judged by frame stepping. No one has reviewed them in motion at full speed.
+
+**Known weaknesses.** The wolf's smooth coat reads flatter than the Workshop's bull. The shackles and the volcano are low in contrast against Molten Core's floor. The chalice stands close to the Baron and its siphon lights are small. The paw was only filmed against one target after the first burst, where five overlapping paws were unreadable. Solid parts still leave with a short screen-door fade. Not checked: the critical camera cut, five-enemy lines for the party casts, giant bosses as targets, the cast preview at slow speed, 2x by eye, the phone tier and frame pacing.
+
+**Regression.** `editor-infusion.log`, `editor-spells.log`, `editor-full.log`, `editor-batch.log`, `editor-pace.log`, `editor-spellkits.log` and `editor-sculpt.log` passed with all thirteen in place: the pointer journey, 20 low-power wins with 20 drops, 636 casts with recovery to the home position and 13 forced signatures, with no engine errors or warnings. The last cosmetic change was followed by a rerun of every tour except the journey and the batch. The opening fight now takes 660 frames at 1x because Moon rush uses the ranged signature timing. The 91 .NET tests passed. Release exports, Android and the other tours were not rerun.
+
+```powershell
+./tools/verify-war.ps1 -Tours infusion,spells,full,batch,pace,spellkits,sculpt
+dotnet test ScrollsAndSlots.sln --no-restore
+```
+
+### 19 December 2026 · First sculpted signature
+
+Editor build on the test PC, Godot 4.6.3 Mono, OpenGL compatibility, Quadro RTX 4000, fixed 30 FPS, dummy audio. Evidence paths start in `_work/review`.
+
+**Source of the method.** Read the Workshop's `SPELL_WORKSHOP_HANDOFF.md`, `SPELL_STUDIO_SPELLBOOK.md`, `StudioSketch.Signatures.cs`, `StudioSketch.SetPieces.cs`, `SketchSolids.cs` and `StudioSurfaces.cs`, and its contact sheets under `scratch/sig5/r3`. The Workshop session answered a written list of questions on 19 December. Its reply arrived after Worldsplitter was built. The [rules and preferences](PRODUCT-SPEC.md#sculpted-spells--19-december-2026) taken from it are recorded in the specification. It had not seen this game, so its diagnosis of the older casts rests on a written description. Nico has approved the Workshop's first five sculpted signatures. Its eleven later ones were unreviewed on that date.
+
+**Kit.** [Sculpt](../godot/scripts/Sculpt.cs), [the surfaces](../godot/scripts/SculptSurfaces.cs) and three shaders are new. Shapes, facings, carriers, paths, swing, grow and fade follow the Workshop's piece model. Triangle winding is corrected per face for Godot. Both export presets list the three shaders. Not ported yet: ribbon trails, hinges, looping flights and the Workshop's stock images.
+
+**Worldsplitter.** [Clip at normal and half speed](../_work/review/kept/Worldsplitter-sculpted.mp4) and [contact sheet](../_work/review/kept/Worldsplitter-sculpted.jpg), from the opening Northshire fight at 1x. The axe forms over the weapon hand, stays in frame through the lift, lands on the two bandits on the logged contact frame and leaves a fractured floor with a rupture under each target. Checked in motion by frame stepping only. Nico has not reviewed it. The swing has no separate formed hold before the blow, and the stage stretches uniformly with battle speed. Not checked: the critical camera cut beyond one still, large bosses, a five-enemy line, caves, 2x and 3x by eye, and the phone tier. The axe uses the first target set's centre, so a single distant target gets the same full-length swing.
+
+**Regression.** `editor-infusion.log`, `editor-spells.log`, `editor-full.log`, `editor-batch.log`, `editor-pace.log` and `editor-spellkits.log` passed with the new cast in place, including 636 casts with recovery and no engine errors or warnings on exit. The 91 .NET tests passed. The headless import that created the new id files logged the known EditorSettings shutdown message. Release exports, Android and the remaining tours were not rerun. Every other signature is still light-only.
+
+### 19 December 2026 · Turn pacing
+
+Editor build on the test PC, Godot 4.6.3 Mono, OpenGL compatibility, Quadro RTX 4000, fixed 30 FPS, dummy audio. Evidence paths start in `_work/review`.
+
+**Rule.** [Battle pacing](PRODUCT-SPEC.md#battle-pacing--19-december-2026) replaces the 0.67 to 1.18 second actions. The earlier code played the attack clip during the approach, slid the unit about 9.5 units in a quarter second and started the next unit on the same frame.
+
+**Rendered fights.** The new `pace` tour plays the opening Northshire fight automatically and logs each presented action. The same seed took 10 actions at every speed and won. It lasted 651 frames at 1x, 360 at 2x and 259 at 3x, or 21.7, 12.0 and 8.6 seconds including the opening delay, the wave change and the result. See `pace/pace-1x.log`, `pace-2x.log` and `pace-3x.log`. [The 1x recording](../_work/review/kept/Turn-pacing-1x.mp4) and [a melee contact sheet](../_work/review/kept/Turn-pacing-melee.jpg) show the turn toward the target, the run, the hit on contact, the run home and the turn back. These are fixed-step captures of one fight. They make no claim about feel on a phone or about interactive frame pacing.
+
+**Regression.** `editor-infusion.log`, `editor-spells.log`, `editor-full.log`, `editor-batch.log`, `editor-pace.log` and `editor-spellkits.log` record the weapon infusion, five forced signatures, the pointer journey, 20 low-power wins with 20 drops and 636 casts at triple speed with recovery to the home position. The 91 .NET tests passed. The infusion check now compresses its beat so contact stays between its two samples. The cast sweep uses 36 frames per cast for the longer beats. The journey limit rose from 2,000 to 4,000 frames. Release exports, the other tours and Android were not rerun.
+
+**Open.** Units without a ready stance stand still during the short wait before a melee signature. Ranged units still use a weapon swing as their cast animation because the prepared models carry no spell-cast clips. Hit reactions, knock-back and hit-stop are unchanged. Repeat farming at 3x now takes roughly as long per fight as 1x did before, which changes the measured farm times above.
+
+```powershell
+./tools/verify-war.ps1 -Tours infusion,spells,full,batch,pace,spellkits
+dotnet test ScrollsAndSlots.sln --no-restore
+```
+
 ### 18 December 2026 · Source checkout and private media build
 
 Use [INSTALL-AGENT.md](../INSTALL-AGENT.md) to reproduce the build. Paths under `_work` and local media links throughout this log refer to developer evidence and will be absent from a clone.

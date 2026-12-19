@@ -1,5 +1,5 @@
 param(
-    [ValidateSet('full','batch','spells','clearance','performance','farm','rooms','infusion','spellkits','frontier','village','library','homes','depths','colors','portraits','models')]
+    [ValidateSet('full','batch','spells','clearance','performance','farm','rooms','infusion','spellkits','frontier','village','library','homes','depths','colors','portraits','models','pace','sculpt','skins')]
     [string[]]$Tours = @('full','batch','spells','clearance'),
     [switch]$Release
 )
@@ -36,7 +36,7 @@ foreach ($tour in $Tours) {
     if ($tour -notin 'performance','farm') {
         $arguments += @('--fixed-fps',$(if ($tour -eq 'batch') { '8' } else { '30' }))
     }
-    $arguments += @('--quit-after','24000','--','--tour',$tour,'--evidence',$kept)
+    $arguments += @('--quit-after',$(if ($tour -eq 'sculpt') { '60000' } else { '24000' }),'--','--tour',$tour,'--evidence',$kept)
     & $exe @arguments | Out-Null
     if ($LASTEXITCODE) { throw "Client failed. Inspect $log" }
     $expect = switch ($tour) {
@@ -55,6 +55,9 @@ foreach ($tour in $Tours) {
         'library' { 'LIBRARY PASS' }
         'models' { 'MODELS PASS 300' }
         'portraits' { 'PORTRAITS PASS 100' }
+        'pace' { 'PACE PASS' }
+        'sculpt' { 'SCULPT PASS \d+ of \d+' }
+        'skins' { 'SKINS PASS \d+' }
         default { 'PERF PASS' }
     }
     $lines = Get-Content -LiteralPath $log

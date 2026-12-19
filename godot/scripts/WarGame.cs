@@ -110,13 +110,13 @@ public partial class WarGame:Control
         // Free the visible scene before dropping the GLTF prototypes. Managed
         // resource releases are posted back to Godot on the following frames.
         Reset("closing");tour="";
-        media.Clear();VfxBuild.ReleaseCaches();
+        media.Clear();VfxBuild.ReleaseCaches();Sculpt.ReleaseCaches();Valley.ReleaseSky();
     }
     public override void _ExitTree()
     {
         leaving=true;
         if(IsInstanceValid(music)){music.Stop();music.Stream=null;click.Stop();click.Stream=null;}
-        media?.Clear();VfxBuild.ReleaseCaches();
+        media?.Clear();VfxBuild.ReleaseCaches();Sculpt.ReleaseCaches();Valley.ReleaseSky();
         // Retire managed wrappers for evicted GLTF resources while the
         // rendering server is still alive. Never force a collection in play.
         GC.Collect();
@@ -309,10 +309,14 @@ public partial class WarGame:Control
             Save();Settings();
         });
         Button("Effects    "+(p.Sound?"On":"Off"),676,385,450,64,()=>{p.Sound=!p.Sound;Save();Settings();});
-        Button("Save and exit",676,500,450,60,()=>{Save();CloseGame();});
+        Button("Screen shake    "+(p.Shake?"On":"Off"),676,465,450,64,()=>{p.Shake=!p.Shake;Save();Settings();});
+        Button("Save and exit",676,560,450,60,()=>{Save();CloseGame();});
     }
     public override void _Process(double delta)
     {
+        // The hold is counted in unscaled time and always released.
+        if(hitStop>0&&(hitStop-=(float)(delta/Engine.TimeScale))<=0)Engine.TimeScale=1;
+        Valley.Shaking=p?.Shake??true;
         if(leaving||page=="error")return;
         if(closing!=0){
             if(closing is 2 or 5){GC.Collect();GC.WaitForPendingFinalizers();}

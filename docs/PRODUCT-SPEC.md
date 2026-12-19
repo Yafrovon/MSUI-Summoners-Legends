@@ -121,7 +121,7 @@ Allow a solo player to supply all three raid teams. **Default.** Start with inde
 
 ### Appearance and raid skins
 
-**U6 · Art direction.** Each member has an authored starting outfit or creature model and an unmistakable awakened form. A recruit can start in awkward hand-me-downs and awaken wearing Valor. Change equipment, silhouette, motion, magical details and effects as appropriate. Preserve recognizable proportions, skin and hair. Show the element through materials, trim, weapons, effects and readable icons. Glyph changes never alter appearance.
+**U6 · Art direction.** Each member has an authored starting outfit or creature model and an unmistakable awakened form. A recruit can start in awkward hand-me-downs and awaken wearing Valor. Change equipment, silhouette, motion, magical details and effects as appropriate. Preserve recognizable proportions, skin and hair. Show the element through materials, trim, weapons, effects and readable icons: every unit's gear and every creature's hide is shifted toward its element, as [element colours on units](#element-colours-on-units--19-december-2026) describes. Glyph changes never alter appearance.
 
 **Skin policy.** Use a small catalog of complete optional looks. Assign each skin to an explicit list of compatible families based on role, rig, weapon animations and visual identity. A warrior's raid plate can fit the Human Warrior and a compatible Orc fighter after review. It should never appear automatically on every biped. Offer beasts an equivalent trophy form such as a marked hide, spirit mane or fitted barding. Preserve the unit's element and readable silhouette. Test idle, cast, strike and defeat for clipping before adding a family to the list.
 
@@ -231,7 +231,7 @@ Every set is available through campaign up to blue. Purple and orange require el
 
 **P10 · Spell artwork and review scope.** Inventory and tag locally accessible icon art before assigning skills. Keep the source, aliases, pixel identity, color, spell associations and assignments searchable. Record unresolved references and exclude missing images from selection. Choose by caster, action and silhouette, including the leader and passive when present. Use original family artwork for abilities. Apply each school’s color to the symbol itself and retain the element name. Keep item, currency and loot art unchanged. Compare similar images side by side even when their pixels differ. Use Northshire Vineyards, Shadowfang Keep and Molten Core as the reference routes for the wider roster pass. Keep a written record of each cast, shared motifs, the closest comparison and any visual differences. Check the ability in isolation and in a full fight before marking it visually reviewed.
 
-**P1 · Art target.** Render living 3D camps, authored regional arenas and full characters. Preserve recognizable silhouettes and proportions. Improve lighting, shadows, surface response, atmospheric depth, animation, impact and sound. Keep faces readable and avoid tinting natural skin to indicate element. Let the world and the units carry the scene. Use a restrained fantasy interface with legible type, clear selection, short transitions and a single obvious primary action per panel.
+**P1 · Art target.** Render living 3D camps, authored regional arenas and full characters. Preserve recognizable silhouettes and proportions. Improve lighting, shadows, surface response, atmospheric depth, animation, impact and sound. Keep faces readable and avoid tinting natural skin to indicate element. A creature's hide counts as its material and does shift. Let the world and the units carry the scene. Use a restrained fantasy interface with legible type, clear selection, short transitions and a single obvious primary action per panel.
 
 **P2 · Spell direction.** Study the reworked MSUIClient Spell Workshop in motion. Use Basics for readable everyday hits, Tomes for layered magic and Signatures for class identity. Review the revised FE8-inspired Tome studies and signature families as quality references. Author an original attack with a readable wind-up, travel or buildup, contact, impact and decay. Use 3D geometry, trails, lighting and sound timed to those phases.
 
@@ -324,3 +324,186 @@ Worldsplitter hits all enemies twice and attempts DEF break. Rally improves team
 **H0–H3 · Playtest defaults.** Normal campaign clear counts of 0, 7, 21, 42, 56, 70, 91, 112, 140, 175, 210 and 245 unlock the twelve homes in order. Each shows up to 40 owned residents, prioritizing its own pins. Each building starts at rank one. Upgrades cost 2,000, 4,000 and 8,000 gold and apply to the whole account. The treasury and training grounds bank up to their displayed limits. The first three residents below their level cap receive the stored XP each. Each storage rank adds 100 slots to the base 600. Building costs, income, the 36 Chronicle milestones and their rewards are provisional.
 
 **U7 and P10 · Playtest defaults.** Use the [family awakening](../content/war/awakening.txt) when the member knows that move. When the affected second move has been replaced, its alternative grants 15% attack bar on cast after awakening. This is provisional tuning. Show the change before charging five shards. The [base motion register](../content/war/motions.txt) provides the original choreography, comparison and reel chapter. [Alternate techniques](../src/Game.Core/War/Techniques.cs) document the new cast patterns. Export each actual move, sharing group and motion from the combat rules for the gallery and spellbook. Ordinary patrols use the named family kit. Record any independent encounter kit by display ID. Sharing a cast remains a conscious design choice. Review its motion against the named comparison and keep visual approval separate from successful playback.
+
+## Element colours on units · 19 December 2026
+
+**Decision (Nico, 19 December).** "The different elements creatures and the humanoids and their gear should be color shifted towards that element … awakened human warrior water (tideward), cant be red like everyone else." It applies across the board: party, residents, journal, roster and enemies.
+
+**Method.** `ElementSkins` bakes a recoloured copy of a model's textures the first time a model is shown in an element and shares it between every unit that uses it. The copy is made on the processor from the model file, so it needs no re-extraction and no shader. Each hue is pulled to the element's hue with a spread, so a many-coloured creature keeps its variety inside the element's range and a model already in its element barely changes. Greys take a part tint. Near-white and near-black hold. Equipped weapons and shoulders shift with their wearer.
+
+**What holds.** On a humanoid rig the face is always held, hair is skipped, and skin is found as the colour the face shares with the body and held in patches. Named bosses and mid-bosses keep their own colours. Neither MSUIClient nor the web app recolours creatures: the client shows a school with glow shells and the web app recolours item textures before they reach the body, so this was built here.
+
+**Provisional tuning.** Fire 8° with dull colours saturated, Water 212°, Wind 112° with saturation eased so fur does not turn neon, Light 40° with mid tones lifted toward ivory, Dark 272° with lightness reduced below the highlights. Spread 16° to 24°.
+
+**Rule that came out of it.** Anything the game makes that Godot counts by reference, such as a material, texture, sky or environment, is let go by the code that made it, on the main thread, when its scene or cast ends. Leaving it to the .NET collector frees it from another thread at a time of the collector's choosing, which is how a sky's lighting maps were stranded. One sky is shared by every scene.
+
+**Known weak spots.** Gear that is skin-coloured barely shifts (Defias trophy, Bone Guard), so skeletons read mostly through their ring and effects. Grey-skinned orcs and ogres take a light tint on the skin. Clockwork Walkers have a held face rectangle although they have no face. Whether enemies should shift as strongly as collected members is open.
+
+## Battle pacing · 19 December 2026
+
+**C4 · Turn length.** The 17 December action lengths of 0.67 to 1.18 seconds read as fast-forward and gave units no time to travel. One action now follows the pace of the reference game. The values below are seconds at 1x and are provisional tuning. Battle speed divides every value, so 3x is close to the earlier 1x. The simulation resolves the action first. These values only pace its presentation.
+
+| Action | Length | Hit lands |
+|---|---:|---:|
+| Basic, attacker runs in | 1.65 | 0.78 |
+| Second skill, attacker runs in | 1.95 | 0.98 |
+| Signature, attacker runs in | 2.40 | 1.20 |
+| Basic from range | 1.30 | 0.72 |
+| Second skill from range or support | 1.90 | 1.05 |
+| Signature from range or support | 2.70 | 1.60 |
+| Ragnaros, Sulfuras | 3.40 | 2.05 |
+| Critical camera cut | +0.50 | +0.30 |
+| Poison tick or lost turn | 0.60 | 0.25 |
+
+Add a 0.18 second pause after every action before the next unit moves. A unit that closes distance turns to its target, runs with its run animation, plants and swings so the blow lands on the contact time, then turns and runs home and faces the enemy again. A unit that stays in place holds its ready stance while the charge builds and releases with its attack animation. Play attack animations near their authored rate at 1x. The existing cast effects keep their shorter authored clock and are scheduled to finish on the shared contact time. The [timing table](../godot/scripts/Valley.cs) is the single source for fights, low-power repeats and the cast preview.
+
+## Sculpted spells · 19 December 2026
+
+**P2, P6 · Direction.** The 18 December casts are light only: ribbons, glows, rings and bursts recombined across families. Nico's review on 19 December was that the result leaves much to be desired and that the Workshop's quality should apply here. A Workshop signature is one nameable, modelled object with a readable silhouette. It is built from solid painted parts that write depth, with light as the last layer, and it arrives, acts once and leaves an aftermath. Build signatures here the same way. A recombination of trails and glows no longer qualifies as a signature.
+
+**Kit.** [Sculpt](../godot/scripts/Sculpt.cs) holds named pieces in the Workshop's own frame, with its shapes, facings, carriers, paths, swings, grow and fade, so a Workshop builder ports almost as written. [The painted surfaces](../godot/scripts/SculptSurfaces.cs) use the Workshop's material maths. Solid parts are lit and write depth, lights are additive, stains and cut-outs blend. A stage takes a start delay and a pace, so it lands on the action's contact time at any battle speed.
+
+**Scope and order.** Rebuild the Workshop signatures that fit this roster first, then author originals at the same fidelity. Start with the signatures seen on Northshire Vineyards, Shadowfang Keep and Molten Core, for the party and the bosses, and review them as a normal-speed and half-speed reel before going wider. Basics and second skills keep the existing kit for now and stay short. Mark each remaining signature as light-only until it is rebuilt.
+
+**Worldsplitter.** The Human Warrior's original signature is the first rebuilt cast and follows the Workshop piece of the same name. A rune-bound double axe grows out of the live weapon hand, lifts overhead and comes down on the centre of the enemy line at the contact time. The landing scorches and fractures the floor under the whole formation, and a second rupture under each enemy marks the second hit. The older thrown axe and fracture rings remain for encounter kits that reuse them.
+
+**Rules from the Workshop session (19 December).** These came in its written answers and apply to every rebuilt signature.
+
+- One subject that can be named in one noun, an object or a creature. An energy shape does not count.
+- Solid parts first and light last. A few additive billboards and streaks sit on the geometry and never form the body.
+- The object carries its own colour, such as bone, wood or iron. The element palette tints the light only.
+- Arrive, stand fully formed for a held beat, perform one decisive action, leave an aftermath, fade.
+- Stagger construction by 20 to 50 ms per piece so the object assembles.
+- Ground it with a dark stain underneath and dust where it meets the floor.
+- Prefer articulation to particle count: jaws that hinge, knuckles that curl, a body that lunges.
+- Tune from frame bursts, then film. Expect one to three rounds per spell.
+
+**Nico's stated preferences, as the Workshop session quoted them.** New pieces should match the fidelity of the bow, gun, sword and hammers, should avoid floating weapons and should not repeat a type. He liked the castle, dice, bull and healing tree. He rejected a totem that read as an electrical transformer and asked for timber at the same size. Class colour matters: a protection effect should lean blue. Earlier, repeated orbiting half-moons prompted a variety pass. Worldsplitter is one of the earlier approved held weapons. Use other subjects for the next rebuilt signatures.
+
+**Speed compression (default, 19 December).** Author a sculpted cast in 1x turn seconds and declare four beats: formed, start of the decisive action, its end and the last fade. [The clock](../godot/scripts/Sculpt.cs) maps real time onto them. At 2x and 3x it squeezes the arrival and the aftermath, keeps the decisive action at real speed and keeps a hold of up to 0.25 seconds where the subject stands formed. Pieces marked lavish are dropped at 3x, and the last fade may overlap the next turn by about a third of a second. Slow review stretches everything evenly. This follows the Workshop session's suggestion and was checked by eye on Worldsplitter, the dice and the wolf at 3x. The values are provisional.
+
+**Reference-route slice (19 December).** Nico approved Worldsplitter as the bar and asked for the rest of the slice. The thirteen family originals and boss signatures that appear on the three routes are rebuilt, each on a different subject. A sculpted signature keeps its caster in place and uses the ranged signature timing. The caster swings on the release.
+
+| Signature | Caster on the routes | Subject | What happens |
+|---|---|---|---|
+| Worldsplitter | Human Warrior | Axe | Grows from the grip, stands overhead, splits the line |
+| Moon rush | Dire Wolf, Shadowfang worgs, Core hounds | Wolf | Forms, crouches, runs through the line and snaps |
+| Rain song | Murloc Tidecaller | Conch | Rises on coral, sounds, rain falls on each ally |
+| Crosscut | Defias Bandit | Dice | Thrown, settle on ones, pay out in coins |
+| Wild hunt | Shadowfang worgen | Paw | Erupts open around the target and clenches three times |
+| Last stand | Servitor | Ribcage | Ribs rise splayed and snap shut over the line |
+| Haunted Feast | Baron Silverlaine | Chalice | Draws red light from each foe, tips to the Baron |
+| Arugal’s Curse | Arugal | Moon | Climbs, hangs, pins each foe with red moonlight |
+| Tide of life | Lucifron | Clam | Opens on a pearl that pulses a mending tide |
+| Avalanche | Flamewaker, Golemagg | Boulders | Heaved up as a heap, roll through the line |
+| Starfall | Firesworn, Firelord | Star | Forms overhead, plunges and shatters |
+| Magma Shackles | Garr | Shackles | Jaws and chains rise open and snap shut on each foe |
+| Sulfuras | Ragnaros | Volcano | Cone rises, smoulders, throws a bomb at each foe |
+
+**Open decisions from the slice.**
+
+- Crosscut now follows the Workshop's Snake eyes, which replaced a cast of the same name there. Its name and its painting of crossed daggers no longer match the dice. Rename and repaint it, or choose another subject.
+- Sulfuras shows a volcano because new pieces avoid weapons, while its name and painting are the hammer.
+- Each member's school selects a branch, so many enemies on these routes cast an alternate signature. Those alternates, every basic and every second skill are still the older light-only kind.
+- Signatures hold the standard 2.7 second turn. The Workshop's own run 2 to 4.5 seconds.
+
+### Basic quality rules for sculpted spells
+
+Read these before building or changing a spell. Each comes from a review by Nico or from the Workshop session, and each has a helper so that following it is one call. Add to this list when a review yields a rule that applies beyond one spell.
+
+1. **Ground.** Anything that rises from the ground or sinks back into it has a ground of its own. It opens before the subject arrives, reaches past the subject's footprint and outlasts it, so the subject has somewhere to come from and go back to. Earth breaks into glowing cracks over a hot stain. Water is a dark pool with a slow whirl and ripples. Use `Ground` in [SculptedSpells.cs](../godot/scripts/SculptedSpells.cs) and let the stage run about 0.3 seconds after the subject is gone. Nico, 19 December: the rock pile has it and the clam, conch and volcano lacked it, and it "really makes a huge difference in quality".
+2. **Impact.** Every landed hit shakes the camera, scaled by skill slot, critical hits and boss casters, and a critical hit or a signature holds the fight for a few hundredths of a second. The battle loop does this for every skill. A sculpted cast adds its own rumbles for what happens before the hit, such as a rise, a roll or an eruption, with `Quake`. The declared weight covers the first hit, so a move with later blows may add a small `Quake` on each. Heals and misses stay still. Players can turn it off in the camp preferences.
+3. **Weight matches the caster.** A named boss's signature must be the largest thing in its fight. Give it more turn time, a bigger subject and an aftermath that covers the party. Nico found the first volcano "a bit weak for an icon".
+4. **Subject.** One subject that can be named in one noun, built from solid parts, with light as the last layer and its own colour. The palette tints the light only.
+5. **Beats.** Arrive, stand formed for a held beat, perform one decisive action, leave an aftermath, fade. Declare them with `Beats` so every battle speed keeps the hold and the action.
+6. **Assembly and motion.** Stagger construction by 20 to 50 ms per piece. Prefer joints that move, such as jaws, knuckles and lids, to more particles.
+7. **Variety.** No floating weapons for new pieces and no subject type twice. Class and theme colour matter.
+8. **Weight.** Each cast declares how hard its hit shakes the view, from 0 for a heal to about 0.3 for the heaviest landing, in its table entry. A light roll of dice must not shake like a falling rock. The battle loop scales that weight by the share of health the hit removes, by critical hits, kills and boss casters, and a heavier shake lasts longer. Nico, 19 December: shake should vary with the visual impact of the spell.
+9. **Physical attacks.** Keep the fight from turning into casts only. A cast is either Stand, where the caster stays and the subject does the work, or Close, where the unit runs in, strikes and runs home and the subject is built around the blow. Every melee basic is Close. Give Hunters and Guards a Close signature unless the subject itself has to travel. Nico, 19 December.
+10. **States.** Stun, freeze and sleep are shown on the unit for as long as they last and only when they landed: the model darkens and slows and a spiral turns around the crown of its head, gold for stun, pale blue for freeze, violet for sleep. A cast never draws its own stun stars. Nico, 19 December: the stun was not visible.
+11. **Review.** Film a frame burst with `./tools/verify-war.ps1 -Tours sculpt` or one case with `--tour sculpt --case N`, tune from the frames, then film normal and half speed for Nico. Mark a spell reviewed only after he has seen it.
+12. **Placement.** A subject stands on open floor and inside the frame. The space behind the caster's own party is off the bottom-left of the view and the space around the party fills the near half of it, so stand a caster-side subject upstage of the caster or between the lines, and keep a subject near the party below about four units tall. Pick the spot with a clear-floor search such as `K9Open` and never by a fixed offset from a unit. Pale stone, bone, snow and feathers are tinted to about 0.6 or below, because the lit shader lifts them to white.
+
+**Review of the slice (Nico, 19 December).** Favourites, as the standard to match: Arugal's moon and its blast, the Flamewaker's rock pile ("absolutely stunning", his top pick for quality and theme), and the two casts in Garr's fight. Lucifron's clam fits its theme. The clam, the conch and the volcano needed ground, which they now have, as do the chalice and the wolf. Sulfuras was rebuilt larger with a longer turn of 3.4 seconds: the hammer's brand, a rising cone, an eruption, a molten flood under the party and a bomb for each foe. He had not yet seen these changes when this was written.
+
+### Coverage of the full rework · 19 December
+
+Nico asked for every skill of every family and element to be rebuilt. A member's kit is one family basic, one second skill and one signature, and its element selects which second skill and signature it has. Shared moves keep one cast across families, as U2 allows, so that the same rule looks the same wherever it appears. Only the family-original signatures are unique to a family.
+
+| Part of a kit | Distinct casts | Rebuilt | Members' moves covered |
+|---|---:|---:|---|
+| Basic | 5 | 5 | 100 of 100 families |
+| Second skill, family base | 10 | 10 | all |
+| Second skill, alternate | 11 | 11 | all |
+| Signature, alternate | 10 | 10 | 164 of 164 named alternates |
+| Signature, family original | 100 | 100 | all 100 families |
+| Named boss moves | 12 | 4 | the four signatures. Their basics and second skills are older casts |
+
+| Move | Subject | Staging |
+|---|---|---|
+| Sunder, Rend, Fang | cleft, talons, jaws | Close |
+| Hex, Spark | fetish, dart (a coal, icicle, leaf dart, sunstone or night shard by element) | Stand |
+| Blight, Dig, Guard, Gust, Howl | toadstools, burrow, shield wall, bellows, grindstone | Stand |
+| Mend, Nova, Rally, Web | lotus, geode, banner, web | Stand |
+| Pounce, Bash, Rip | flagstones, bell, bramble | Close |
+| Mark, Drain, Volley, Plague | beacon, hourglass, catapult, cauldron | Stand |
+| Strip, Shield, Roar, Purify, Pulse | magnet, carapace, drum, fountain, lantern | Stand |
+| Execute, Ambush | guillotine, thicket | Close |
+| DrainLife, Snare, Prison, Meteor | bat, net, stocks, meteor | Stand |
+| Bastion, Haven, Renew | keep, totem, tree, ported from the Workshop's Rampart, Wellspring and Heartwood | Stand |
+| Revive | phoenix | Stand |
+
+Wild hunt also moved to Close. The alternates share a cast by rule while each keeps its own name and painting, so 324 named alternates are drawn by 21 casts. That sharing is deliberate and is recorded here as U2 asks.
+
+**Subjects of the family originals.** Nico approved this list on 19 December and all 91 are built, each chosen from its painting's motif and changed where a subject was already taken. He has not yet reviewed them in motion. C marks Close staging.
+
+| Family · signature | Subject | | Family · signature | Subject | |
+|---|---|---|---|---|---|
+| Human Wizard · Stormfront | thundercloud | | Troll Magi · Eclipse | mask | |
+| Riverpaw Gnoll · Pack hunt | bolas | C | Kobold Miner · Cave in | mineshaft | |
+| Forest Bear · Earthquake | felled pine | C | Mine Spider · Venom rain | spider | |
+| Orc Raider · Blade storm | barricade | C | Storm Harpy · Midnight fan | feather fan | |
+| Wind Spirit · Vesper choir | wings | | Felhound Keeper · Doom | monolith | |
+| Dreadlord · Nightfall | candelabra | | Jungle Stalker · Moonstring | bow, the Workshop's | |
+| Thorn Satyr · Soul harvest | scarecrow | | Sunscale Raptor · Stampede | tar pit | C |
+| Scarlet Inquisitor · Purging flame | censer | | Bristleback · Tusk charge | tusks | C |
+| Reef Crab · Tidal clamp | wave | | Stone Basilisk · Petrifying gaze | statue | |
+| Carrion Kite · Carrion dive | gibbet | C | Centaur Skirmisher · Outrider volley | hooves | C |
+| Marsh Crocolisk · Death roll | tail | C | Grove Dryad · Spring garden | trellis | |
+| Timbermaw · Totem stomp | idol | C | Lost Banshee · Mourning cry | stained glass | |
+| Jungle Silverback · Drumbeat | palm | C | Brine Hydra · Three currents | hydra | |
+| Treant · Root wall | roots | | Grave Ghoul · Grave feast | coffin | C |
+| Quillboar Scout · Quill ambush | quill ball | C | Highland Wyvern · Stinger dive | stinger | C |
+| Harvest Reaper · Reaping blades | thresher | C | Clockwork Walker · Siege pattern | cannon | |
+| Granite Watcher · Rampart | henge | | Cliff Giant · Rockslide | cliff | |
+| Cloud Serpent · Forked current | lightning rods | | Reef Turtle · Safe harbor | anchor | |
+| Forest Grell · Tangle trap | trap | | Stone Gargoyle · Midnight swoop | pinnacles | C |
+| Glade Keeper · Emerald dream | stag | | Hive Wasp · Hive frenzy | hive | |
+| Hive Sentinel · Chitin vault | beetle | C | Sand Scarab · Burrow | sand pit | |
+| Swarm Gladiator · Glass crescent | mantis arms | C | Hive Oracle · Hundred eyes | eyes | |
+| Winged Battleguard · Amber blades | amber drop | C | Dune Scorpid · Scorpion venom | scorpion | |
+| Plains Kodo · Prairie thunder | bull, the Workshop's Bloodhorn | | Thunder Lizard · Walking storm | weathervane | |
+| Spineback · Spinal ridge | spines | C | Alchemist Slime · Vitriol | flask | |
+| Hive Grub · Hatch | brood eggs | | Tunnel Worm · Deep breach | worm | |
+| Deep Snapper · Twin claws | pincers | | Grove Hippogryph · Spirit feathers | dreamcatcher | |
+| Cave Bat · Sonar | stalactites | | Cinder Imp · Kindling | bonfire | |
+| Briar Champion · Razor axe | hedge | C | Veil Dancer · Enthrall | music box | |
+| Plague Hound · Rabid bite | rats | C | Wandering Shade · Shadow prison | cage | |
+| Restless Spirit · Homeward lights | ferry | | Stitched Horror · Meat hook | hook and chain | C |
+| Crypt Weaver · Cocoon | cocoon | | Plague Walker · Last breath | skull | |
+| Risen Watchman · Bone splinters | watchtower | C | Hatchling · Hatching fire | whelp | |
+| Peak Drake · Sky fire | peak | | Scale Warden · Brood bulwark | scales | C |
+| Flame Channeler · Cinder wheel | pinwheel | | Tempest · Updraft | windmill | |
+| Earth Warden · Bedrock | columns | C | Sapling · Green shoots | seedlings | |
+| Ancient Protector · Forest fortress | acorns | | Thorn Lasher · Briar bloom | flytrap | |
+| Bog Giant · Quagmire | dead trees | | Plainstrider · Fleet kick | tumbleweeds | C |
+| Moon Owl · Wingbeat | owl | | Frostsaber · Winter pounce | pack ice | C |
+| Laughing Hyena · Pack cackle | bone | C | Jungle Tiger · Tiger rush | bamboo | C |
+| Sea Serpent · Riptide | wreck | | Reef Myrmidon · Trident surge | coral | C |
+| Flamewalker · Lava spouts | vents | | Alpine Wendigo · Snow squall | igloo | |
+| Cave Trogg · Cavern roar | dolmen | C | Berserker · Berserk | anvil | C |
+| Corsair · Broadside | ship | | Sun Priest · Sanctuary | temple | |
+| Farstrider · Star volley | falcon | | Spellbinder · Mirror cage | mirrors | |
+| Spellbreaker · Spell reflection | prism | | | | |
+
+The nine family originals already rebuilt are Human Warrior, Dire Wolf, Murloc Tidecaller, Defias Bandit, Feral Worgen, Bone Guard, Naga Siren, Ogre Brute and Dragon Guardian.

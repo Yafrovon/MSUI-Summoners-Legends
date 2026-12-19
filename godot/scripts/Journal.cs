@@ -104,7 +104,7 @@ public partial class WarGame
         int start=journalKind/size*size,count=Book.Families.Length;
         Box(0,77,310,643,"0a1522","856c45",0);
         var sheet=media.Texture("family-portraits");
-        if(tour is "library" or "models" && (sheet==null||sheet.GetSize()!=new Vector2(1280,1280)))
+        if(tour is "library" or "models" or "skins" && (sheet==null||sheet.GetSize()!=new Vector2(1280,1280)))
             throw new InvalidDataException("Render the local sheet with verify-war.ps1 -Tours portraits");
         for(int i=0;i<Math.Min(size,count-start);i++){
             int k=i+start,x=13+i%3*97,y=87+i/3*93;

@@ -55,6 +55,12 @@ public sealed partial class Media
     // Adapted from Azeroth Quest PackGltfCache. One unparented prototype per
     // prepared rig, with FIFO eviction independent of living scene copies.
     public Node3D Model(string key)=>(Node3D)Prototype(key).Duplicate();
+    // A unit or a piece of its gear, dressed in its element's colours. Named bosses keep their own.
+    public Node3D Model(string key,School? element,bool natural=false){
+        var copy=Model(key);
+        ElementSkins.Apply(copy,FileName(key+".glb"),key,element,natural);
+        return copy;
+    }
     public void Warm(IEnumerable<int> models)
     {
         foreach(int model in models)Prototype(model.ToString());
@@ -69,8 +75,12 @@ public sealed partial class Media
         if(doc.AppendFromFile(path,state)!=Error.Ok)throw new InvalidDataException(key);
         model=(Node3D)doc.GenerateScene(state);
         foreach(var mesh in model.FindChildren("*","MeshInstance3D",true,false).OfType<MeshInstance3D>()){
-            for(int i=0;i<mesh.Mesh.GetSurfaceCount();i++)
-                if(mesh.GetActiveMaterial(i) is StandardMaterial3D mat){
+            // Let go of each managed handle on the model's own mesh and materials at once. A handle left for the
+            // collector is freed on its thread, and one collected in the middle of a fight left textures unreleased at exit.
+            using var shape=mesh.Mesh;
+            for(int i=0;i<shape.GetSurfaceCount();i++){
+                using var surface=mesh.GetActiveMaterial(i);
+                if(surface is StandardMaterial3D mat){
                     mat.Metallic=0;mat.Roughness=.88f;
                     if(mat.ResourceName.Contains("_b6_")||mat.ResourceName.Contains("_blend6_")){
                         mat.BlendMode=BaseMaterial3D.BlendModeEnum.Mul;
@@ -84,16 +94,18 @@ public sealed partial class Media
                     }
                     if(mat.Transparency==BaseMaterial3D.TransparencyEnum.AlphaScissor)mat.CullMode=BaseMaterial3D.CullModeEnum.Disabled;
                 }
+            }
         }
         long size=new FileInfo(path).Length;
         models[key]=model;order.Enqueue((key,size));bytes+=size;
         while(order.Count>1 && (order.Count>52||bytes>90_000_000)){
-            var (old,length)=order.Dequeue();models[old].Free();models.Remove(old);bytes-=length;
+            var (old,length)=order.Dequeue();models[old].Free();models.Remove(old);bytes-=length;ElementSkins.Evict(old);
         }
         return model;
     }
     public void Clear(){
         ReleaseArtwork();
+        ElementSkins.Release();
         foreach(var model in models.Values)model.Free();
         foreach(var cached in textures.Values)cached.Texture.Dispose();
         models.Clear();textures.Clear();recent.Clear();order.Clear();bytes=0;
@@ -105,7 +117,17 @@ public partial class Valley:Node3D
     // The material keeps its own native reference. Release the marshalled
     // Variant immediately, including repeated bindings of the same terrain tile.
     readonly List<(ShaderMaterial material,string key)> terrainTextures=[];
+    // Every scene shares one sky. Godot never releases the two lighting maps of a sky that is freed before it has been
+    // drawn, which happened to a scene replaced in the frame it was made, and to any sky the collector freed from its
+    // own thread in the middle of a fight. The shared sky is drawn long before the game lets it go.
+    static Sky? sharedSky;
+    static ProceduralSkyMaterial? sharedSkyPaint;
+    public static void ReleaseSky(){sharedSky?.Dispose();sharedSkyPaint?.Dispose();sharedSky=null;sharedSkyPaint=null;}
+    // A scene's environment is let go here, on the main thread, instead of waiting for the collector.
+    readonly List<Resource> sceneResources=[];
     public override void _ExitTree(){
+        foreach(var resource in sceneResources)resource.Dispose();
+        sceneResources.Clear();
         foreach(var (material,key) in terrainTextures){
             using var name=new StringName(key);
             material.SetShaderParameter(name,default);
@@ -146,13 +168,16 @@ public partial class Valley:Node3D
         media=resources;camp=home;
         if(battle!=null)ClearStage=new(new(-8.25f,-4,-5.25f-StageExtension),new(16.5f,40,24+StageExtension));
         AddChild(Camera);
+        sharedSkyPaint??=new ProceduralSkyMaterial{SkyTopColor=new("3e78bc"),SkyHorizonColor=new("ffe4bb")};
+        sharedSky??=new Sky{SkyMaterial=sharedSkyPaint};
         var env=new Godot.Environment{
             BackgroundMode=Godot.Environment.BGMode.Sky,
-            Sky=new Sky{SkyMaterial=new ProceduralSkyMaterial{SkyTopColor=new("3e78bc"),SkyHorizonColor=new("ffe4bb")}},
+            Sky=sharedSky,
             AmbientLightSource=Godot.Environment.AmbientSource.Color,AmbientLightColor=new("d5e5ff"),AmbientLightEnergy=.53f,
             FogEnabled=true,FogLightColor=new(cave?"665078":theme%4==1?"f6c389":theme%4==3?"8391af":"b4d5d0"),
             FogDensity=.0045f,FogSkyAffect=.4f};
         AddChild(new WorldEnvironment{Environment=VfxEnvironment.Apply(env)});
+        sceneResources.Add(env);
         AddChild(new DirectionalLight3D{RotationDegrees=new(-48,-38,0),LightColor=new("ffe7c8"),LightEnergy=1.04f,
             ShadowEnabled=true,DirectionalShadowMaxDistance=35,ShadowBias=.04f});
         if(home){
@@ -289,15 +314,16 @@ public partial class Valley:Node3D
         Discharge();
         foreach(int id in Figures.Keys.Where(id=>!keepParty||id<0).ToArray()){
             Figures[id].QueueFree();
-            Figures.Remove(id);Places.Remove(id);players.Remove(id);weapons.Remove(id);bodies.Remove(id);HeadHeight.Remove(id);
+            Figures.Remove(id);Places.Remove(id);players.Remove(id);weapons.Remove(id);bodies.Remove(id);HeadHeight.Remove(id);held.Remove(id);
         }
         foreach(var effect in GetChildren().OfType<VfxNode>())effect.QueueFree();
+        foreach(var stage in GetChildren().OfType<Sculpt>())stage.QueueFree();
         focus=0;Camera.Position=eye;Camera.LookAt(look);
     }
-    public void AddUnit(int id,int model,School element,Vector3 pos,float face,float height)
+    public void AddUnit(int id,int model,School element,Vector3 pos,float face,float height,bool natural=false)
     {
         var actor=new Node3D{Position=pos};AddChild(actor);
-        var body=media.Model(model.ToString());
+        var body=media.Model(model.ToString(),element,natural);
         actor.AddChild(body);
         var bounds=Bounds(body);
         float width=Math.Max(bounds.Size.X,bounds.Size.Z);
@@ -311,7 +337,7 @@ public partial class Valley:Node3D
         void Equip(string name,int socket){
             if(equipped.Contains(socket)||!File.Exists(media.FileName(name+"-"+socket+".glb")))return;
             if(body.FindChild("Attachment_"+socket,true,false) is not Node3D anchor)return;
-            var piece=media.Model(name+"-"+socket);
+            var piece=media.Model(name+"-"+socket,element,natural);
             anchor.AddChild(piece);equipped.Add(socket);
             if(socket==1)weapons[id]=piece;
         }
@@ -334,17 +360,52 @@ public partial class Valley:Node3D
         actor.AddChild(circle);
         if(camp)circle.Visible=false;
     }
-    public void Play(int id,string clip,float speed=1)
+    public void Play(int id,string clip,float speed=1,float blend=.08f)
     {
         if(!players.TryGetValue(id,out var player))return;
         var key=player.GetAnimationList().FirstOrDefault(x=>x.EndsWith(clip,StringComparison.OrdinalIgnoreCase));
         if(key==null)return;
-        if(clip is "Stand" or "Walk")player.GetAnimation(key).LoopMode=Animation.LoopModeEnum.Linear;
-        player.Play(key,.08,speed);
+        if(clip is "Stand" or "Walk" or "Run"||clip.StartsWith("Ready"))player.GetAnimation(key).LoopMode=Animation.LoopModeEnum.Linear;
+        player.Play(key,blend,speed);
     }
-    public static float Contact(int slot)=>slot==2?.56f:slot==1?.49f:.43f;
+    float ClipLength(int id,string clip)
+    {
+        if(!players.TryGetValue(id,out var player))return 1;
+        var key=player.GetAnimationList().FirstOrDefault(x=>x.EndsWith(clip,StringComparison.OrdinalIgnoreCase));
+        return key==null?1:Math.Clamp((float)player.GetAnimation(key).Length,.5f,2);
+    }
     public static bool Support(Fighter f,int slot)=>f.Helps(slot);
     static bool NativeBoss(Fighter f)=>(f.Boss||f.MidBoss)&&f.Model is 3222 or 2353 or 12110 or 11121;
+    // Whether the unit runs in and strikes. A rebuilt cast says so itself. Older casts go by role and move.
+    static bool Closes(Fighter who,int slot)=>!Support(who,slot)&&!NativeBoss(who)&&(Sculpted(who,slot) is {} cast?cast.Mode==CastMode.Close:
+        who.Family.Role is "Guard" or "Hunter"&&(slot==0||slot==1&&who.Second is Technique.Pounce or Technique.Bash or Technique.Rip||
+            slot==2&&(who.Signature.Single()||who.Kind is 3 or 4 or 9 or 12 or 22)));
+
+    // Seconds at 1x for one action and the moment its hit lands. A basic turn
+    // stays under two seconds and a signature near three. Battle speed divides
+    // both. The combat log has already resolved, so these only pace the show.
+    public readonly record struct Beat(float Length,float Contact,bool Runs);
+    public const float Pause=.18f;
+    public static Beat Timing(Fighter who,ActionLog action,bool cinematic)
+    {
+        if(action.Name is "Poison" or "Controlled")return new(.6f,.25f,false);
+        int slot=action.Skill;
+        bool runs=Closes(who,slot)&&!who.Boss&&!who.MidBoss;
+        var (length,contact)=(runs,slot) switch{
+            (true,0)=>(1.65f,.78f),(true,1)=>(1.95f,.98f),(true,_)=>(2.4f,1.2f),
+            (false,0)=>(1.3f,.72f),(false,1)=>(1.9f,1.05f),
+            // The Firelord's signature takes a longer turn to build.
+            _=>who.Model==11121&&NativeBoss(who)?(3.4f,2.05f):(2.7f,1.6f)};
+        return cinematic?new(length+.5f,contact+.3f,runs):new(length,contact,runs);
+    }
+    // Models look along local +X.
+    static void Face(Node3D body,float yaw,float time)
+    {
+        float from=body.Rotation.Y;
+        body.CreateTween().TweenProperty(body,"rotation:y",from+Mathf.Wrap(yaw-from,-Mathf.Pi,Mathf.Pi),Math.Max(.01f,time));
+    }
+    static float Heading(Vector3 direction)=>Mathf.Atan2(-direction.Z,direction.X);
+    float castLead;
     public void Strike(Fighter who,ActionLog action,float duration,bool cinematic)
     {
         if(action.Name is "Poison" or "Controlled")return;
@@ -355,48 +416,155 @@ public partial class Valley:Node3D
             &&(support?h.Message==action.Name||h.Message is "Cleanse" or "Immunity" or "Power" or "Guard" or "Focus"||h.Amount<0:h.Amount>=0))
             .Select(h=>h.Target).Distinct().Where(Places.ContainsKey).ToArray();
         if(marks.Length==0)return;
+        var beat=Timing(who,action,cinematic);
+        // k stretches every authored second: 1 at 1x, a third at 3x, two in slow review.
+        float k=duration/beat.Length,contact=beat.Contact*k;
+        var sculptor=Sculpted(who,slot);
+        if(sculptor is {Mode:CastMode.Stand}){SculptedStrike(sculptor,who,marks,beat,k,cinematic,support);return;}
         var source=Places[who.Id];
         var target=Places[marks[0]];
         var pal=VfxPalette.For(palette[(int)who.School]);
         var origin=Figures[who.Id];
-        float contact=duration*Contact(slot);
+        var body=origin.GetChild<Node3D>(0);
+        int id=who.Id;
         if(!support)Infuse(who,contact);
-        Play(who.Id,weapons.ContainsKey(who.Id)?"Attack1H":"AttackUnarmed",.95f/duration);
-        var tween=CreateTween();
-        bool melee=who.Family.Role is "Guard" or "Hunter" && !support&&!NativeBoss(who)
-            &&(slot==0||slot==1&&who.Second is Technique.Pounce or Technique.Bash or Technique.Rip||
-                slot==2&&(who.Signature.Single()||who.Kind is 3 or 4 or 9 or 12 or 22));
-        if(melee&&!who.Boss&&!who.MidBoss){
+        string swing=weapons.ContainsKey(id)?"Attack1H":"AttackUnarmed";
+        string ready=weapons.ContainsKey(id)?"Ready1H":"ReadyUnarmed";
+        float clip=ClipLength(id,swing);
+        // The authored effects keep their own shorter clock and end on the shared contact.
+        float fxLength=(slot==2?1.18f:slot==1?.86f:.67f)*1.4f*k;
+        float fxContact=fxLength*(slot==2?.56f:slot==1?.49f:.43f);
+        float lead=Math.Max(0,contact-fxContact);
+        var cues=origin.CreateTween();
+        void Cue(float wait,Action act){
+            if(wait>.001f)cues.TweenInterval(wait);
+            cues.TweenCallback(Callable.From(act));
+        }
+        if(beat.Runs){
+            // Run in, plant, swing so the blow lands on contact, then turn and run home.
+            const float rate=1.2f;
+            float swingAt=Math.Max(0,contact-.45f*clip/rate*k);
+            float arrive=Math.Min(contact-.1f*k,swingAt+.07f*k);
+            float depart=Math.Max(0,arrive-.42f*k);
+            float leave=contact+.34f*k,back=.4f*k;
             float gap=marks[0]==-1&&largeBoss?2.3f:1.45f;
             var destination=target+(source-target).Normalized()*gap;
-            tween.TweenProperty(origin,"position",destination,contact*.82f).SetTrans(Tween.TransitionType.Sine);
-            tween.TweenInterval(contact*.18f+duration*.09f);
-            tween.TweenProperty(origin,"position",source,duration*.33f).SetTrans(Tween.TransitionType.Sine);
-        }else tween.TweenInterval(duration*.88f);
-        tween.TweenCallback(Callable.From(()=>{if(who.Alive)Play(who.Id,"Stand");}));
-        if(cinematic){focus=focusLength=duration;impact=marks.Aggregate(Vector3.Zero,(v,id)=>v+Places[id])/marks.Length;}
-        if(!melee){
+            float rest=body.Rotation.Y;
+            var steps=origin.CreateTween();
+            if(depart>.001f)steps.TweenInterval(depart);
+            steps.TweenProperty(origin,"position",destination,arrive-depart).SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.InOut);
+            steps.TweenInterval(leave-arrive);
+            steps.TweenProperty(origin,"position",source,back).SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.InOut);
+            if(depart>.05f*k)Play(id,ready,1/k,.15f*k);
+            Cue(depart,()=>{Face(body,Heading(destination-source),.1f*k);Play(id,"Run",1.7f/k,.1f*k);});
+            Cue(swingAt-depart,()=>Play(id,swing,rate/k,.1f*k));
+            Cue(leave-swingAt,()=>{Face(body,Heading(source-destination),.12f*k);Play(id,"Run",1.7f/k,.12f*k);});
+            Cue(back,()=>{Face(body,rest,.1f*k);if(who.Alive)Play(id,"Stand",1,.15f*k);});
+            Cue(.1f*k,()=>body.Rotation=new(0,rest,0));
+        }else{
+            // Hold the ready stance while the charge builds, then release with the cast.
+            const float rate=1.1f;
+            float swingAt=Math.Max(0,lead+.04f*k-.45f*clip/rate*k);
+            if(swingAt>.05f*k)Play(id,ready,1/k,.15f*k);
+            Cue(swingAt,()=>Play(id,swing,rate/k,.1f*k));
+            Cue(clip/rate*k,()=>{if(who.Alive)Play(id,"Stand",1,.15f*k);});
+        }
+        if(cinematic){focus=focusLength=duration;impact=marks.Aggregate(Vector3.Zero,(v,m)=>v+Places[m])/marks.Length;}
+        if(sculptor!=null){SculptedImpact(sculptor,who,marks,beat,k);return;}
+        if(!Closes(who,slot)){
             var charge=new VfxNode{Position=source};AddChild(charge);
             var high=Up*LaunchHeight(who);
             Gather(charge,pal,high,0,contact*.76f,slot==2?6:3,slot==2?1.57f:.85f,-.84f);
             Flash(charge,pal,high,0,contact,3);
         }
+        castLead=lead;
         for(int i=0;i<marks.Length;i++){
             var end=Places[marks[i]];
             // Scale the destination space for giant opponents. Transform the
             // muzzle back into that space so the bolt still starts at the hand.
             float scale=Math.Clamp(bodies[marks[i]]/2.15f,1f,1.85f);
             var effect=new VfxNode{Position=end,Scale=Vector3.One*scale};AddChild(effect);
-            Cast(who,slot,effect,pal,(source-end)/scale,contact,duration,i,scale);
+            effect.Hold(lead);
+            Cast(who,slot,effect,pal,(source-end)/scale,fxContact,fxLength,i,scale);
         }
     }
     static float LaunchHeight(Fighter f)=>NativeBoss(f)?f.MidBoss?2.1f:2.95f:1.12f;
     Vector3 CameraPosition(Vector3 target,float t)=>
         eye.Lerp(target+new Vector3(-Mathf.Sign(target.X)*1.5f,5,7),t*.62f);
+    // A unit that has lost its turns shows it for as long as that lasts: its model
+    // darkens and slows, and a spiral turns over its head. 1 stun, 2 freeze, 3 sleep.
+    readonly Dictionary<int,(int State,Node3D Mark)> held=[];
+    static readonly Color[] HeldTint=[default,new(1,.86f,.4f),new(.6f,.9f,1),new(.75f,.6f,1)];
+    static StandardMaterial3D? shade;
+    public void Mark(int id,int state)
+    {
+        if(!Figures.TryGetValue(id,out var figure)||!figure.Visible&&state!=0)return;
+        held.TryGetValue(id,out var now);
+        if(now.State==state&&(state==0||IsInstanceValid(now.Mark)))return;
+        if(now.Mark!=null&&IsInstanceValid(now.Mark))now.Mark.QueueFree();
+        held.Remove(id);
+        var body=figure.GetChild<Node3D>(0);
+        shade??=new StandardMaterial3D{AlbedoColor=new(.02f,.03f,.06f,.64f),Transparency=BaseMaterial3D.TransparencyEnum.Alpha,
+            ShadingMode=BaseMaterial3D.ShadingModeEnum.Unshaded};
+        foreach(var mesh in body.FindChildren("*","MeshInstance3D",true,false).OfType<MeshInstance3D>())
+            if(!sweep.Contains(mesh))mesh.MaterialOverlay=state==0?null:shade;
+        if(players.TryGetValue(id,out var player))player.SpeedScale=state==0?1:state==2?.02f:.3f;
+        if(state==0)return;
+        Play(id,"StandWound",1,.2f);
+        var tint=HeldTint[state];
+        // It rings the crown of the head, below the name plate that sits above it.
+        var mark=new Node3D{Position=Vector3.Up*(Math.Max(bodies.GetValueOrDefault(id,2),1)*.97f)};
+        var glow=GD.Load<Shader>("res://shaders/sculpt_glow.gdshader");
+        MeshInstance3D Sheet(Surface art,float size,Color colour,float alpha,bool billboard){
+            var material=new ShaderMaterial{Shader=glow};
+            material.SetShaderParameter("art",Surfaces.Texture(art));material.SetShaderParameter("tint",colour);
+            material.SetShaderParameter("alpha",alpha);material.SetShaderParameter("billboard",billboard);
+            var sheet=new MeshInstance3D{Mesh=billboard?new QuadMesh{Size=Vector2.One*size}:new PlaneMesh{Size=Vector2.One*size},
+                MaterialOverride=material,CastShadow=GeometryInstance3D.ShadowCastingSetting.Off};
+            mark.AddChild(sheet);
+            return sheet;
+        }
+        float girth=Math.Clamp(bodies.GetValueOrDefault(id,2)/2,.9f,2.2f);
+        Sheet(Surface.Accretion,2.3f*girth,tint,1,false);
+        Sheet(Surface.Accretion,1.6f*girth,Colors.White.Lerp(tint,.4f),.9f,false).Position=Vector3.Up*.14f;
+        for(int i=0;i<3;i++){
+            float a=i*Mathf.Tau/3;
+            Sheet(state==2?Surface.Spark:Surface.Starburst,.62f*girth,Colors.White.Lerp(tint,.5f),1,true).Position=new Vector3(MathF.Cos(a),.08f,MathF.Sin(a))*(.86f*girth);
+        }
+        figure.AddChild(mark);
+        held[id]=(state,mark);
+    }
+    void TurnMarks(float delta)
+    {
+        foreach(var (id,entry) in held){
+            if(!IsInstanceValid(entry.Mark))continue;
+            entry.Mark.RotateY(delta*(entry.State==3?1.6f:entry.State==2?.9f:4.4f));
+            entry.Mark.Rotation=new(.16f*MathF.Sin(age*2.3f+id),entry.Mark.Rotation.Y,.12f*MathF.Cos(age*1.9f+id));
+        }
+    }
+    // Impact travels through the camera. A stronger shake replaces a fading one.
+    public static bool Shaking=true;
+    float shake,shakeLife=1,shakeAge;
+    public void Shake(float strength,float seconds)
+    {
+        if(!Shaking||camp||strength<shake*MathF.Pow(Math.Max(0,1-shakeAge/shakeLife),2))return;
+        shake=strength;shakeLife=Math.Max(.05f,seconds);shakeAge=0;
+    }
     public override void _Process(double delta)
     {
         age+=(float)delta;
+        if(shake>0){
+            shakeAge+=(float)delta;
+            float fade=1-shakeAge/shakeLife;
+            if(fade<=0){shake=0;Camera.HOffset=Camera.VOffset=0;}
+            else{
+                float reach=shake*fade*fade;
+                Camera.HOffset=reach*(MathF.Sin(shakeAge*83)+.5f*MathF.Sin(shakeAge*131+.7f))*.66f;
+                Camera.VOffset=reach*(MathF.Sin(shakeAge*97+1.3f)+.5f*MathF.Sin(shakeAge*149))*.66f;
+            }
+        }
         UpdateSweep((float)delta);
+        if(held.Count>0)TurnMarks((float)delta);
         if(camp)Roam((float)delta);
         if(focus>0){
             focus=Math.Max(0,focus-(float)delta);

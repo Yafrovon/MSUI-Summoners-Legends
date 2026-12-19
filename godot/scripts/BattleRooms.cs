@@ -161,11 +161,16 @@ public partial class Valley
             if(wave==5)Place("blackrocklavafalls02",1,8,9);
             floor.MaterialOverride=shader;
             foreach(var mesh in room.FindChildren("*","MeshInstance3D",true,false).OfType<MeshInstance3D>()){
-                for(int i=0;i<mesh.Mesh.GetSurfaceCount();i++)
-                    if(mesh.GetActiveMaterial(i) is StandardMaterial3D mat&&mat.ResourceName is "core_5" or "core_21" or "core_12"){
-                        mat.EmissionEnabled=true;mat.EmissionTexture=mat.AlbedoTexture;
+                // Managed handles on the room's shared mesh, materials and textures are let go at once: see Media.Prototype.
+                using var shape=mesh.Mesh;
+                for(int i=0;i<shape.GetSurfaceCount();i++){
+                    using var surface=mesh.GetActiveMaterial(i);
+                    if(surface is StandardMaterial3D mat&&mat.ResourceName is "core_5" or "core_21" or "core_12"){
+                        using var lava=mat.AlbedoTexture;
+                        mat.EmissionEnabled=true;mat.EmissionTexture=lava;
                         mat.Emission=new("ff6814");mat.EmissionEnergyMultiplier=3;
                     }
+                }
             }
             for(int i=-1;i<=1;i++)Light(new(i*6,1.2f,-4.3f),"ff4409",5,9);
             Light(new(0,3,4),"ffb689",1.7f,11);

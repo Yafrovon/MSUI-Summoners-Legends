@@ -42,6 +42,33 @@ public partial class WarGame
             headshots.Dispose();headshots=null;
         }
     }
+    // Every family's awakened form in each of the five elements, twenty families a sheet, to review the element colours.
+    void SkinTour(){
+        const int w=132,h=104,perSheet=20;
+        int index=(frames-1)/4,tick=(frames-1)%4;
+        int from=int.TryParse(Arg("from"),out int first)?first:0,count=int.TryParse(Arg("count"),out int some)?some:Book.Families.Length;
+        count=Math.Min(count,Book.Families.Length-from);
+        if(index==count*5){
+            GD.Print("SKINS PASS ",count," bakes=",ElementSkins.Bakes);CloseGame();return;
+        }
+        int slot=index/5,at=slot%perSheet;
+        if(tick==0){
+            journalKind=from+slot;journalForm=1;schoolIndex=index%5;
+            if(at==0&&schoolIndex==0)headshots=Image.CreateEmpty(10*w,perSheet/2*h,false,Image.Format.Rgb8);
+            Journal();
+        }
+        if(tick!=3)return;
+        using var view=GetViewport().GetTexture().GetImage();
+        using var crop=view.GetRegion(new Rect2I(310,162,500,391));
+        crop.Convert(Image.Format.Rgb8);
+        crop.Resize(w,h,Image.Interpolation.Lanczos);
+        headshots!.BlitRect(crop,new Rect2I(0,0,w,h),new Vector2I((at%2*5+index%5)*w,at/2*h));
+        if(index%5==4&&(at==perSheet-1||slot==count-1)){
+            string file=Path.Combine(Arg("evidence"),$"Skins-{from+slot-at:000}.png");
+            if(headshots.SavePng(file)!=Error.Ok)throw new IOException(file);
+            headshots.Dispose();headshots=null;
+        }
+    }
     void PortraitTour(){
         int frame=(frames-1)%6,kind=(frames-1)/6;
         if(kind==0&&frame==0){

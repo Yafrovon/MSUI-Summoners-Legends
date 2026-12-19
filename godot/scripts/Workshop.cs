@@ -4,7 +4,8 @@ namespace ScrollsAndSlots;
 
 public partial class WarGame
 {
-    float previewClock,previewDuration;
+    float previewClock,previewDuration,previewContact;
+    int previewHitFrame;
     bool previewHit,previewCast;
     Fighter performer=null!;
     int previewSlot,recipient;
@@ -14,12 +15,12 @@ public partial class WarGame
         Reset("workshop");Scene(3);
         performer=f;previewSlot=slot;previewClock=0;
         previewHit=previewCast=false;
-        previewDuration=(slot==2?1.55f:slot==1?1.1f:.89f)*(slow?2:1);
         bool helps=Valley.Support(f,slot);
         recipient=helps?int.MaxValue:-Math.Sign(f.Id);
+        Pace(slow?2:1);
         valley.Camera.Position=new(0,4.28f,f.MidBoss?10.57f:9.51f);
         valley.Camera.LookAt(new(0,1.65f,0));
-        valley.AddUnit(f.Id,f.Model,f.School,new(-2.69f,0,.47f),3.23f,f.Model==12110?2.42f:f.Boss||f.MidBoss?3.14f:2.27f);
+        valley.AddUnit(f.Id,f.Model,f.School,new(-2.69f,0,.47f),3.23f,f.Model==12110?2.42f:f.Boss||f.MidBoss?3.14f:2.27f,f.Boss||f.MidBoss);
         valley.AddUnit(recipient,helps?10291:1019,helps?School.Fire:School.Dark,new(2.41f,0,-.35f),.03f,2.1f);
         Fill(0,0,1280,84,new("081320eb"));
         Fill(0,83,1280,2,Tint(f.School));
@@ -63,6 +64,15 @@ public partial class WarGame
         }
         Button("Replay",1056,626,194,72,()=>Workshop(f,slot,slow),true);
     }
+    ActionLog PreviewAction(){
+        bool helps=Valley.Support(performer,previewSlot);
+        return new(performer.Id,previewSlot,performer.Skill(previewSlot),[new Hit(recipient,helps?-100:100,helps?"Cleanse":"")]);
+    }
+    // The preview plays the same beat as a fight at 1x, stretched by scale.
+    void Pace(float scale){
+        var beat=Valley.Timing(performer,PreviewAction(),false);
+        previewDuration=beat.Length*scale;previewContact=beat.Contact*scale;
+    }
     void UpdatePreview(float delta){
         previewClock+=delta;
         if(previewClock<.21f)return;
@@ -70,12 +80,11 @@ public partial class WarGame
         bool helps=Valley.Support(f,previewSlot);
         if(!previewCast){
             previewCast=true;
-            var hit=new Hit(recipient,helps?-100:100,helps?"Cleanse":"");
-            valley.Strike(f,new(f.Id,previewSlot,f.Skill(previewSlot),[hit]),previewDuration,false);
+            valley.Strike(f,PreviewAction(),previewDuration,false);
         }
-        if(!previewHit&&previewClock>=.21f+previewDuration*Valley.Contact(previewSlot)){
-            previewHit=true;
-            if(!helps)valley.Play(recipient,"CombatWound");
+        if(!previewHit&&previewClock>=.21f+previewContact){
+            previewHit=true;previewHitFrame=frames;
+            if(!helps){valley.Play(recipient,"CombatWound");float jolt=Valley.Weight(f,previewSlot)??(previewSlot==2?.2f:previewSlot==1?.11f:.06f);valley.Shake(jolt,Tremor(jolt));}
             Cue(helps?5:(int)f.School,previewSlot==2);
         }
         if(previewClock>=previewDuration+.21f&&previewClock<previewDuration+.21f+delta)
@@ -116,7 +125,7 @@ public partial class WarGame
     void TourKits(){
         // Render each reviewed kit through the same controls used by the
         // roster, then exercise combat timing at triple speed (fixed 30 Hz).
-        const int length=29;
+        const int length=36;
         if(frames<=36){
             switch(frames){
                 case 1:Roster();break;
@@ -140,12 +149,12 @@ public partial class WarGame
         if(tick==0){
             var (f,slot)=checksByIcon[n];
             Workshop(f,slot);
-            previewDuration=(previewSlot==2?1.18f:previewSlot==1?.86f:.67f)/3;
+            Pace(1/3f);
             if(media.Texture(f.Icon(previewSlot))==null)throw new InvalidDataException(f.Skill(previewSlot));
         }
-        if(tick==14&&!valley.GetChildren().OfType<Arpg.Client.Vfx.VfxNode>().Any())
+        if(tick==14&&!valley.GetChildren().Any(n=>n is Arpg.Client.Vfx.VfxNode or Sculpt))
             throw new InvalidDataException($"No effects for {performer.Skill(previewSlot)}");
-        if(tick==28&&(!previewHit||valley.Infused||valley.Figures[performer.Id].Position.DistanceTo(valley.Places[performer.Id])>.01f))
+        if(tick==35&&(!previewHit||valley.Infused||valley.Figures[performer.Id].Position.DistanceTo(valley.Places[performer.Id])>.01f))
             throw new InvalidDataException($"No recovery for {performer.Skill(previewSlot)}");
     }
     void TourWorkshop(){
@@ -160,9 +169,11 @@ public partial class WarGame
             Workshop(f,slot);
         }
         if(tick==121&&(!previewHit||valley.Infused))throw new InvalidDataException($"Cast {n} failed");
-        if(Arg("evidence")!=""&&tick is 43 or 72){
+        // Frame the stills on the hit itself and its aftermath.
+        int since=previewHit?frames-previewHitFrame:-1;
+        if(Arg("evidence")!=""&&since is 4 or 18){
             using var shot=GetViewport().GetTexture().GetImage();
-            if(shot.SavePng(Path.Combine(Arg("evidence"),$"review-{n*2+(tick==43?0:1)}.png"))!=Error.Ok)
+            if(shot.SavePng(Path.Combine(Arg("evidence"),$"review-{n*2+(since==4?0:1)}.png"))!=Error.Ok)
                 throw new IOException("Could not save spell review");
         }
     }

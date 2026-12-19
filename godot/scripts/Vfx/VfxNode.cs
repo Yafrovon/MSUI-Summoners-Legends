@@ -31,6 +31,8 @@ public partial class VfxNode:Node3D
     private bool _released;
     public Action<VfxNode,float>? Update;
     public int PartCount=>_parts.Count;
+    /// <summary>Postpones every part by <paramref name="seconds"/>, so an effect can be built now and start on a later cue.</summary>
+    public void Hold(float seconds)=>_age=-Math.Max(0,seconds);
 
     public Part Add(Node3D node,float delay,float duration,ShaderMaterial? material=null,Action<Part,float>? animate=null,float linger=0)
     {
