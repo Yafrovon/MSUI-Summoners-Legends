@@ -66,15 +66,27 @@
     "be59baaa60dffd6583561f18abab12c0d38183c48401e456e19c655f059f4a1b"
   ],
   "docs/screenshots/senjin-village.png": [
-    "36be64e3ce07aad0a6608f365a00ab21e13ddbea37ddfcbc73ea485685c05003"
+    "36be64e3ce07aad0a6608f365a00ab21e13ddbea37ddfcbc73ea485685c05003",
+    "f49a092f6a214ff00066bf2138b9e844192661d95b78d3da860b3953675020da"
   ],
   "docs/screenshots/collection.png": [
     "7c45b9b78f42baed6604753705414355a18ac3a70a76945e68cc16c068801b68"
   ],
   "docs/screenshots/shadowfang-keep.png": [
-    "cd1f86bc703e28c056c84b560ebf229c8051301c7976661bee56dfe06c076d7c"
+    "cd1f86bc703e28c056c84b560ebf229c8051301c7976661bee56dfe06c076d7c",
+    "131e9b2e83a71748fad88f00e960269f07c40a72f497e5f7368651f90d3e193a"
   ],
   "docs/screenshots/molten-core.png": [
-    "d99fae4b5a78f5401ab26d05be483935c48005d9213c0bd16e716f2226bf6ed5"
+    "d99fae4b5a78f5401ab26d05be483935c48005d9213c0bd16e716f2226bf6ed5",
+    "3dad09c6103585265172b6d4cc20ce53943ae0d974ef3c1ba446747674d9387e"
+  ],
+  "docs/screenshots/northshire.png": [
+    "ccf9b32032449a075121c1a75baa54e169e70680a42447511cca8027de8c9bfc"
+  ],
+  "docs/screenshots/warrior-water.png": [
+    "2b3e54b4bff257148f5f860bd803041fc8c0012d8c623b49946af8db4fce8dd5"
+  ],
+  "docs/screenshots/warrior-dark.png": [
+    "1736d6ccffd5ac836e3f9159448fc9c3dcadfe864b24b71fb928272df1acf722"
   ]
 }

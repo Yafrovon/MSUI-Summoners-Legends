@@ -116,6 +116,8 @@ saves/
 
 # Reviewed README captures only. The repository guard checks each digest.
 !/docs/screenshots/senjin-village.png
-!/docs/screenshots/collection.png
+!/docs/screenshots/warrior-water.png
+!/docs/screenshots/warrior-dark.png
+!/docs/screenshots/northshire.png
 !/docs/screenshots/shadowfang-keep.png
 !/docs/screenshots/molten-core.png

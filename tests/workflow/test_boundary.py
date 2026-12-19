@@ -15,6 +15,11 @@ class BoundaryTests(unittest.TestCase):
 
     def test_readme_screenshots(self):
         readme=(root/'README.md').read_text(encoding='utf-8')
+        self.assertEqual(6,len(guard['SCREENSHOTS']))
+        for name in guard['RETIRED_SCREENSHOTS']:
+            self.assertNotIn(name,readme)
+            self.assertFalse((root/name).exists())
+            self.assertTrue(violations(name,b'\x89PNG\r\n\x1a\nother image',historical=True))
         for name in guard['SCREENSHOTS']:
             image=(root/name).read_bytes()
             self.assertIn(f']({name})]({name})',readme)

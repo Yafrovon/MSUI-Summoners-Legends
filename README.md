@@ -28,13 +28,15 @@ For Android, add “Also build and verify the Android debug APK.” The [Android
 
 ## Screenshots
 
-Select a screenshot to open the full-size Windows capture.
+The Collection Journal shows the awakened Human Warrior in two elements. Compare the armor, shield and skill icons side by side. Select any screenshot to open the full-size Windows capture.
 
-| Sen’jin Village | Collection Journal |
+| Water · Tideward | Dark · Duskward |
 | :---: | :---: |
-| [![Allies roaming between the summoning fountain, roster and glyph stations at camp](docs/screenshots/senjin-village.png)](docs/screenshots/senjin-village.png) | [![Tideward in raid armor with Water abilities, leader skill and passive](docs/screenshots/collection.png)](docs/screenshots/collection.png) |
-| **Shadowfang Keep · B12** | **Molten Core · Final wave** |
-| [![A five-member party facing Fenrus and the worgen in the third wave](docs/screenshots/shadowfang-keep.png)](docs/screenshots/shadowfang-keep.png) | [![The party faces Ragnaros and two guards surrounded by lava](docs/screenshots/molten-core.png)](docs/screenshots/molten-core.png) |
+| [![Awakened Water Human Warrior in blue armor with Shield Bash](docs/screenshots/warrior-water.png)](docs/screenshots/warrior-water.png) | [![Awakened Dark Human Warrior in violet armor with Challenge](docs/screenshots/warrior-dark.png)](docs/screenshots/warrior-dark.png) |
+| **Sen’jin Village · Camp** | **Northshire Vineyards · Worldsplitter** |
+| [![Allies roaming between the summoning fountain, roster and glyph stations](docs/screenshots/senjin-village.png)](docs/screenshots/senjin-village.png) | [![Ashward’s axe splits the ground between two Defias Bandits](docs/screenshots/northshire.png)](docs/screenshots/northshire.png) |
+| **Shadowfang Keep · Arugal’s Curse** | **Molten Core · Sulfuras** |
+| [![Archmage Arugal summons a dark red moon over the party](docs/screenshots/shadowfang-keep.png)](docs/screenshots/shadowfang-keep.png) | [![Ragnaros raises an erupting volcano in front of the party](docs/screenshots/molten-core.png)](docs/screenshots/molten-core.png) |
 
 ## Manual Windows setup
 

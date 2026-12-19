@@ -14,7 +14,9 @@ import sys
 
 ROOT=Path(__file__).resolve().parents[1]
 ART_PATHS={'godot/icon.png',*(f'godot/art/abilities/abilities-{i:02}.png' for i in range(21))}
-SCREENSHOTS={f'docs/screenshots/{name}.png' for name in ('senjin-village','collection','shadowfang-keep','molten-core')}
+SCREENSHOTS={f'docs/screenshots/{name}.png' for name in (
+    'warrior-water','warrior-dark','senjin-village','northshire','shadowfang-keep','molten-core')}
+RETIRED_SCREENSHOTS={'docs/screenshots/collection.png'}
 APPROVED=json.loads((ROOT/'scripts/approved-art.json').read_bytes())
 ALLOWED={'.cs','.csproj','.sln','.json','.jsonl','.md','.py','.ps1','.mjs','.js','.css','.html',
          '.uid','.godot','.tscn','.gdshader','.gdshaderinc','.cfg','.config','.svg','.yml','.yaml','.txt','.sh','.csv','.tsv'}
@@ -26,13 +28,13 @@ SECRETS=[re.compile(p) for p in [r'-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-
             r'\bgh[pousr]_[A-Za-z0-9]{30,}\b',r'\bgithub_pat_[A-Za-z0-9_]{40,}\b',
             r'\bAKIA[0-9A-Z]{16}\b',r'\bxox[baprs]-[A-Za-z0-9-]{20,}\b']]
 
-def violations(name, data, mode='100644'):
+def violations(name, data, mode='100644', *, historical=False):
     path=PurePosixPath(name); reasons=[]
     if mode not in ('100644','100755'): reasons.append('symlink, submodule or non-file entry')
     if any(p.lower() in PRIVATE_PARTS for p in path.parts): reasons.append('local/private/generated directory')
     if name.startswith(('docs/qa/','docs/data/','tools/game-atlas/dist/','tools/game-atlas/qa/','Scrolls & Slots')):
         reasons.append('local visual/reference export')
-    if name in ART_PATHS or name in SCREENSHOTS:
+    if name in ART_PATHS or name in SCREENSHOTS or (historical and name in RETIRED_SCREENSHOTS):
         if not data.startswith(b'\x89PNG\r\n\x1a\n') or hashlib.sha256(data).hexdigest() not in APPROVED.get(name,[]):
             reasons.append('unreviewed image in a project artwork slot')
         return reasons
@@ -86,7 +88,7 @@ def main():
     for oid,name,mode in entries:
         if oid not in blobs or (oid,name,mode) in checked:continue
         checked.add((oid,name,mode))
-        reasons=violations(name,blobs[oid],mode)
+        reasons=violations(name,blobs[oid],mode,historical=name not in present)
         if reasons:failures.append(name+': '+', '.join(reasons))
     if failures:
         print('Repository boundary check failed:\n'+'\n'.join(sorted(set(failures))),file=sys.stderr);return 1
