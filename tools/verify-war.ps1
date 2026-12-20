@@ -36,21 +36,21 @@ foreach ($tour in $Tours) {
     if ($tour -notin 'performance','farm') {
         $arguments += @('--fixed-fps',$(if ($tour -eq 'batch') { '8' } else { '30' }))
     }
-    $arguments += @('--quit-after',$(if ($tour -eq 'sculpt') { '60000' } else { '24000' }),'--','--tour',$tour,'--evidence',$kept)
+    $arguments += @('--quit-after',$(if ($tour -eq 'sculpt') { '120000' } elseif ($tour -eq 'spellkits') { '30000' } else { '24000' }),'--','--tour',$tour,'--evidence',$kept)
     & $exe @arguments | Out-Null
     if ($LASTEXITCODE) { throw "Client failed. Inspect $log" }
     $expect = switch ($tour) {
         'full' { 'QA JOURNEY complete True' }
         'batch' { 'BATCH True wins=20 drops=20' }
         'spells' { 'SPELL PASS' }
-        'spellkits' { 'KITS PASS 636' }
+        'spellkits' { 'KITS PASS 708' }
         'rooms' { 'ROOMS PASS' }
         'infusion' { 'INFUSION PASS' }
         'clearance' { 'CLEARANCE PASS 453 scenes, 1151 formations' }
         'frontier' { 'FRONTIER PASS' }
         'village' { 'VILLAGE PASS' }
         'homes' { 'HOMES PASS' }
-        'colors' { 'COLORS PASS 745 tiles' }
+        'colors' { 'COLORS PASS 817 tiles' }
         'depths' { 'DEPTHS PASS' }
         'library' { 'LIBRARY PASS' }
         'models' { 'MODELS PASS 300' }

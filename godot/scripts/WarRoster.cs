@@ -66,7 +66,7 @@ public partial class WarGame
         Box(664,22,594,675);
         Cycle(a,688,40,546,Roster);
         Text($"{a.School}  /  {a.Family.Name}   {Stars(a.Stars)}",695,91,530,32,19,Gold,true);
-        Text($"{f.Category}   •   {f.Job}   /   {a.Family.Role}",695,120,530,26,16,Tint(a.School),true);
+        Text($"{f.Category}   •   {f.Job}   /   {a.Role}",695,120,530,26,16,Tint(a.School),true);
         Text($"Level {a.Level} / {a.Stars*10}      XP  {a.XP} / {a.Need}      Skill +{a.Training}",690,141,540,40,20,Cream,true);
         Fill(704,189,508,7,new("334554"));Fill(704,189,508f*(a.Level==a.Stars*10?1:a.XP/(float)a.Need),7,Green);
         Text($"HP   {f.Max}       ATK   {f.Atk}       DEF   {f.Def}       SPD   {f.Speed}",680,212,553,42,21,Gold,true);

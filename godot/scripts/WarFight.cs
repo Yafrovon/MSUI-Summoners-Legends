@@ -114,7 +114,9 @@ public partial class WarGame
         var (x,z)=layout[i];
         return new(-x,0,final?z-.45f:z);
     }
-    static readonly int[] AuraIcons=[6673,871,2983,5171,527,1022,740,99,7386,116,1978,703,122,853,5277,2139,78];
+    // In the order of Aura: seven older buffs, seven from the support package, ten older debuffs, five new ones.
+    static readonly int[] AuraIcons=[6673,871,2983,5171,527,1022,740, 20271,26573,17,8647,5176,7328,20230,
+        99,7386,116,1978,703,122,853,5277,2139,78, 772,974,2812,6510,1463];
     void Plates(Battle b){
         foreach(var f in b.Fighters.Where(f=>f.Alive)){
             var feet=valley.Camera.UnprojectPosition(valley.Places[f.Id]);
@@ -137,7 +139,9 @@ public partial class WarGame
                 float u=boss?370+j%4*111:x+j%5*23,v=boss?59+j/4*32:y-24-j/5*23;
                 Box(u,v,boss?109:23,boss?30:23,"0a1623ed",a>=Aura.Weak?"ff5734":"60dfb5",3);
                 ImageAt("source-"+AuraIcons[(int)a],u+2,v+2,boss?26:19,boss?26:19);
-                Text(boss?$"{a} {ticks}":ticks.ToString(),u+(boss?31:9),v+(boss?0:6),boss?77:15,boss?30:17,boss?13:12,Cream);
+                // Poison shows how many doses are burning in place of its turns.
+                bool doses=a==Aura.Poison&&f.Doses.Count>1;
+                Text(boss?$"{a} {(doses?"x"+f.Doses.Count:ticks)}":doses?"x"+f.Doses.Count:ticks.ToString(),u+(boss?31:doses?6:9),v+(boss?0:6),boss?77:doses?18:15,boss?30:17,boss?13:12,doses?Gold:Cream);
                 j++;
             }
             var ring=valley.Figures[f.Id].GetChild<Node3D>(1);
@@ -180,16 +184,25 @@ public partial class WarGame
         Plates(b);
         if(lastMove!="")Text(lastMove,16,540,330,38,20,Gold);
         Box(0,590,1280,130,"0c1724f5","bc9153",0);
-        var actor=b.Actor;
+        // The bar belongs to the unit whose turn it is. A review tour that forces a cast names its caster here.
+        var actor=shownActor is {} forced&&b.Fighters.Contains(forced)?forced:b.Actor;
         Text(actor.Name,26,604,270,39,24,Tint(actor.School));
         Text(actor.Enemy?"Enemy turn":actor.Disabled?"Controlled":"Choose a skill",26,644,274,38,19,Dim);
-        for(int i=0;i<3;i++){
-            int k=i,x=300+i*263;
-            Button("",x,608,251,87,()=>Perform(k),false,actor.Can(i)&&!actor.Enemy&&!actor.Disabled&&p.Repeat==null);
+        for(int i=0;i<actor.Slots;i++){
+            int k=i;
+            var (x,w)=SkillBox(actor,i);
+            Button("",x,608,w,87,()=>Perform(k),false,actor.Can(i)&&!actor.Enemy&&!actor.Disabled&&p.Repeat==null);
             Box(x+9,618,64,64,"0a1422",Tint(actor.School).ToHtml(false),5);
-            Ability(actor,i,x+12,621,58);
-            Text(actor.Skill(i),x+80,617,163,40,17,Cream);
-            Text(actor.Cool[i]==0?actor.StatLabel(i):$"{actor.Cool[i]} turns",x+80,656,160,25,15,Gold);
+            if(i<3)Ability(actor,i,x+12,621,58);
+            else if(media.Texture(actor.FourthIcon) is {} tile)
+                Put(new TextureRect{Texture=tile,TextureFilter=CanvasItem.TextureFilterEnum.LinearWithMipmaps,Material=media.SchoolArt(actor.School),
+                    ExpandMode=TextureRect.ExpandModeEnum.IgnoreSize,MouseFilter=MouseFilterEnum.Ignore},x+12,621,58,58);
+            Text(actor.Skill(i),x+80,617,w-88,40,w<200?15:17,Cream);
+            // The fourth slot says what kind it is: a skill with its cooldown, a passive that is resting or ready,
+            // or one that is always on.
+            string state=i<3||actor.Fourth!.Kind==Book.FourthKind.Active?actor.Cool[i]==0?actor.StatLabel(i):$"{actor.Cool[i]} turns":
+                actor.Fourth.Kind==Book.FourthKind.Passive?"Always on":actor.Cool[3]==0?"Ready":$"Rests {actor.Cool[3]}";
+            Text(state,x+80,656,w-91,25,15,i==3&&actor.Fourth!.Kind!=Book.FourthKind.Active?Green:Gold);
         }
         Button(p.Auto||p.Repeat!=null?"Auto on":"Auto",1094,609,162,84,()=>{p.Auto=!p.Auto;Save();BattleUI();},p.Auto,p.Repeat==null);
     }
@@ -205,9 +218,35 @@ public partial class WarGame
         delay=length+Valley.Pause/p.Speed;
         contact=beat.Contact/p.Speed;
         if(page=="battle"){
+            MarkSkill(actor,pending.Skill);
             valley.Strike(actor,pending,length,cinematic);
             if(cinematic)FadePanels(length);
         }
+    }
+    Fighter? shownActor;
+    // Marks the skill the acting unit is using until the bar is drawn for the next turn. Only the border is
+    // lit, so the icon and the name stay clear: see skill_halo.gdshader for the two lights that circle it.
+    // Where a skill sits on the bar. A unit with a fourth slot has four narrower buttons in the same span.
+    static (float X,float W) SkillBox(Fighter actor,int slot)=>actor.Slots==4?(300+slot*198,190):(300+slot*263,251);
+    static Shader? haloShader;
+    void MarkSkill(Fighter actor,int skill)
+    {
+        if(skill<0||skill>=actor.Slots)return;
+        var (left,width)=SkillBox(actor,skill);
+        var tint=Tint(actor.School);
+        haloShader??=GD.Load<Shader>("res://shaders/skill_halo.gdshader");
+        const float inset=16;
+        var size=new Vector2(width+2*inset,87+2*inset);
+        var material=new ShaderMaterial{Shader=haloShader};
+        material.SetShaderParameter("size",size);
+        material.SetShaderParameter("inset",inset);
+        material.SetShaderParameter("tint",tint.Lerp(new Color(1,.86f,.45f),.35f));
+        material.SetShaderParameter("intro",0f);
+        var halo=Put(new ColorRect{MouseFilter=MouseFilterEnum.Ignore,Material=material},left-inset,608-inset,size.X,size.Y);
+        halo.CreateTween().TweenMethod(Callable.From<float>(v=>material.SetShaderParameter("intro",v)),0f,1f,.3f)
+            .SetTrans(Tween.TransitionType.Cubic).SetEase(Tween.EaseType.Out);
+        // The game lets go of what it makes, on the main thread, when the bar is redrawn.
+        halo.TreeExiting+=material.Dispose;
     }
     void FadePanels(float duration)
     {
@@ -222,7 +261,13 @@ public partial class WarGame
         valley.Discharge();
         lastMove=pending.Name;
         var caster=fight!.Fighters.Single(a=>a.Id==pending.Actor);
-        if(pending.Hits.Count>0)Cue(pending.Hits.Any(h=>h.Amount<0)?5:(int)caster.School,pending.Skill==2);
+        // A passive that fired in this action: its owner shows its cast, and its slot lights if its bar is up.
+        foreach(var hit in pending.Hits){
+            if(fight.Fighters.FirstOrDefault(f=>f.Id==hit.Target) is not {Fourth:{} fourth} owner||hit.Message!=fourth.Name)continue;
+            valley.Proc(owner,1f/p.Speed);
+            if(owner==caster&&owner.Fourth!.Kind!=Book.FourthKind.Active)MarkSkill(owner,3);
+        }
+        if(pending.Hits.Count>0)Cue(pending.Hits.Any(h=>h.Amount<0)?5:(int)caster.School,pending.Skill>=2);
         float jolt=Jolt(pending,caster);
         valley.Shake(jolt,Tremor(jolt));
         foreach(var group in pending.Hits.GroupBy(h=>h.Target)){
@@ -615,8 +660,11 @@ public partial class WarGame
             case 8:Tap("party",1002,481);break;
             case 9:
                 if(page=="battle"&&fight is {} b){
-                    if(pending==null&&delay<=0&&!b.Finished&&!b.Cleared&&!b.Actor.Enemy)
-                        Tap("battle",398+b.Suggest()*263,646);
+                    // The tap goes where the suggested skill's button is, which depends on how many slots the unit has.
+                    if(pending==null&&delay<=0&&!b.Finished&&!b.Cleared&&!b.Actor.Enemy){
+                        var (left,width)=SkillBox(b.Actor,b.Suggest());
+                        Tap("battle",left+width*.4f,646);
+                    }
                     return;
                 }
                 Tap("results",503,548);break;

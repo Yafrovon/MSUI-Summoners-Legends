@@ -49,7 +49,8 @@ public sealed partial class Media
 public partial class WarGame
 {
     void Ability(Fighter actor,int slot,float x,float y,float size){
-        if(media.Texture(actor.Icon(slot)) is not {} texture)return;
+        // A move whose painting has not arrived shows the family's first move in that slot.
+        if((media.Texture(actor.Icon(slot))??(slot is 1 or 2?media.Texture(Book.SkillIcon(actor.Kind,slot)):null)) is not {} texture)return;
         Put(new TextureRect{Texture=texture,TextureFilter=CanvasItem.TextureFilterEnum.LinearWithMipmaps,Material=media.SchoolArt(actor.School),
             ExpandMode=TextureRect.ExpandModeEnum.IgnoreSize,MouseFilter=MouseFilterEnum.Ignore},x,y,size,size);
     }

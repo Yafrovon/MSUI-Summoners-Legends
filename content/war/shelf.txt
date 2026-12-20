@@ -1,0 +1,308 @@
+# Family|slot|rule|subject|staging|cast
+# Descriptions of casts retired to the shelf. Their code is still in godot/scripts under a key that starts "shelf:".
+# Read by tools/cast_catalogue.py only. These 136 are the shared-builder cast spells of 19 December, withdrawn the same day.
+Human Wizard|1|Nova|violet nova|Stand|Icy violet snowflake nova. An orb is thrown among the enemy and bursts in a widening ring, with shards flying outward.
+Human Wizard|1|Drain|stolen spell|Stand|Blue hand stealing a spiral from a tome. Two strands fasten on the foe and what it holds runs back along them to the caster in bright beads.
+Human Wizard|1|Volley|purple missiles|Stand|Three purple crystal missiles shooting right. Missiles are thrown in two waves, three at each foe.
+Troll Magi|1|Blight|purple skull|Stand|Purple poison bubbling skull cloud. A bank rolls from the caster to the middle of the enemy line, spreads and settles on every foe.
+Riverpaw Gnoll|1|Roar|bark|Stand|Snarling spotted hyena barking to sky. The unit itself calls three times. Each call leaves its mouth as a ring and washes over its party.
+Dire Wolf|1|Howl|howl|Stand|Blue wolf howling under moon. The unit itself calls three times. Each call leaves its mouth as a ring and washes over its party.
+Murloc Tidecaller|0|basic|teal bubble|Stand|Teal webbed fingers firing bubble bolt. It gathers at the caster and is thrown at one foe, bursts on it and leaves its mark for a moment.
+Murloc Tidecaller|1|Mend|green droplet|Stand|Cupped fins around glowing green water droplet. Light gathers in the healer's hands and a ray goes to each ally.
+Murloc Tidecaller|1|Pulse|turquoise wave|Stand|Turquoise wave curling into an arrow. A wave comes up from behind the party, passes through them and carries each ally forward.
+Murloc Tidecaller|1|Purify|pearl|Stand|Sea spray washing a pearl. A cloud is raised over the party and rain falls on each ally.
+Forest Bear|1|Roar|call|Stand|Roaring grizzly with gold breath. The unit itself calls three times. Each call leaves its mouth as a ring and washes over its party.
+Storm Harpy|1|Gust|turquoise feather|Stand|Turquoise gust curved feather. A broad front is pushed from the caster across the whole enemy line.
+Storm Harpy|1|Drain|stolen whirlwind|Stand|Hooked bird claw stealing a whirlpool. Two strands fasten on the foe and what it holds runs back along them to the caster in bright beads.
+Storm Harpy|2|Prison|scream|Stand|Screaming bird radiating circles. The unit itself calls three times. Each call leaves its mouth as a ring and washes over the enemy.
+Feral Worgen|1|Howl|worgen howl|Stand|Black werewolf howling into eclipse. The unit itself calls three times. Each call leaves its mouth as a ring and washes over its party.
+Feral Worgen|1|Drain|ghost-fire gaze|Stand|Glowing wolf eyes trailing ghost fire. Two strands fasten on the foe and what it holds runs back along them to the caster in bright beads.
+Wind Spirit|0|basic|gold star|Stand|Wispy hand launching gold star. It gathers at the caster and is thrown at one foe, bursts on it and leaves its mark for a moment.
+Wind Spirit|1|Mend|green wind|Stand|Green healing wind spiral. Light gathers in the healer's hands and a spiral rises around each ally.
+Wind Spirit|1|Purify|parting clouds|Stand|Sun on white parted clouds. Light gathers in the healer's hands and a ray goes to each ally.
+Wind Spirit|1|Pulse|wind|Stand|Two wind spirals lifting leaves. A wave comes up from behind the party, passes through them and carries each ally forward.
+Felhound Keeper|0|basic|green curse|Stand|Horned demon dog green curse. It gathers at the caster and is thrown at one foe, bursts on it and leaves its mark for a moment.
+Felhound Keeper|1|Blight|green smoke|Stand|Toxic green smoke claw. A bank rolls from the caster to the middle of the enemy line, spreads and settles on every foe.
+Felhound Keeper|2|DrainLife|green spirit draw|Stand|Green tongues pulling out a spirit. Two strands fasten on the foe and what it holds runs back along them to the caster in bright beads.
+Dreadlord|1|Drain|purple grasp|Stand|Demonic purple hand gripping a glowing brain. Two strands fasten on the foe and what it holds runs back along them to the caster in bright beads.
+Dreadlord|1|Plague|black carrion breath|Stand|Horned mouth spewing black bats. A bank rolls from the caster to the middle of the enemy line, spreads and settles on every foe.
+Dragon Guardian|0|basic|blue orb|Stand|Blue dragon claw casting pale orb. It gathers at the caster and is thrown at one foe, bursts on it and leaves its mark for a moment.
+Dragon Guardian|1|Nova|nova|Stand|Dragon ice crystal nova. An orb is thrown among the enemy and bursts in a widening ring, with shards flying outward.
+Naga Siren|0|basic|violet pearl|Stand|Siren's violet lightning pearl. It gathers at the caster and is thrown at one foe, bursts on it and leaves its mark for a moment.
+Naga Siren|1|Purify|pearl light|Stand|Open shell radiating light beams. Light gathers in the healer's hands and a ray goes to each ally.
+Naga Siren|1|Pulse|golden waves|Stand|Cresting waves with golden music notes. A wave comes up from behind the party, passes through them and carries each ally forward.
+Jungle Stalker|2|DrainLife|purple light|Stand|Purple stalking panther trailing red light. Two strands fasten on the foe and what it holds runs back along them to the caster in bright beads.
+Ogre Brute|1|Roar|laugh|Stand|Laughing tusked ogre with sonic rings. The unit itself calls three times. Each call leaves its mouth as a ring and washes over its party.
+Thorn Satyr|0|basic|violet curse|Stand|Ram horn curse smoking violet. It gathers at the caster and is thrown at one foe, bursts on it and leaves its mark for a moment.
+Thorn Satyr|1|Drain|red wisps|Stand|Red horn drinking glowing spirit wisps. Two strands fasten on the foe and what it holds runs back along them to the caster in bright beads.
+Sunscale Raptor|1|Gust|yellow feather|Stand|Yellow feather cutting wind. A broad front is pushed from the caster across the whole enemy line.
+Sunscale Raptor|1|Volley|gold spikes|Stand|Gold spikes of light shooting forward. Missiles are thrown in two waves, three at each foe.
+Scarlet Inquisitor|0|basic|red hex|Stand|Red hood stern inquisitor glowing eyes. It gathers at the caster and is thrown at one foe, bursts on it and leaves its mark for a moment.
+Scarlet Inquisitor|1|Nova|red nova|Stand|Red spiked energy nova. An orb is thrown among the enemy and bursts in a widening ring, with shards flying outward.
+Stone Basilisk|0|basic|basilisk green curse|Stand|Green reptile eye firing gold curse. It gathers at the caster and is thrown at one foe, bursts on it and leaves its mark for a moment.
+Stone Basilisk|1|Strip|gravel|Stand|Lizard head spitting gravel. A cone of spray is thrown at one foe and its ward bursts off it in shards.
+Carrion Kite|1|Gust|gray wind|Stand|Gray vulture wing spinning wind. A broad front is pushed from the caster across the whole enemy line.
+Centaur Skirmisher|1|Volley|arrows|Stand|Cluster of barbed arrows raining down. Missiles are thrown in two waves, three at each foe, falling from above.
+Grove Dryad|0|basic|yellow firefly|Stand|Leaf wand casting yellow firefly. It gathers at the caster and is thrown at one foe, bursts on it and leaves its mark for a moment.
+Lost Banshee|0|basic|white curse|Stand|White ghost curse in teal fire. It gathers at the caster and is thrown at one foe, bursts on it and leaves its mark for a moment.
+Lost Banshee|1|Nova|purple shockwave|Stand|Expanding purple ghostly shockwave. An orb is thrown among the enemy and bursts in a widening ring, with shards flying outward.
+Lost Banshee|1|Drain|stolen echo|Stand|Pale ghost sucking in music notes. Two strands fasten on the foe and what it holds runs back along them to the caster in bright beads.
+Jungle Silverback|1|Roar|silverback call|Stand|Silver gorilla pounding chest. The unit itself calls three times. Each call leaves its mouth as a ring and washes over its party.
+Brine Hydra|0|basic|teal bolt|Stand|Teal lizard mouth firing water bolt. It gathers at the caster and is thrown at one foe, bursts on it and leaves its mark for a moment.
+Brine Hydra|1|Nova|blue explosion|Stand|Salty blue water explosion. An orb is thrown among the enemy and bursts in a widening ring, with shards flying outward.
+Brine Hydra|1|Strip|acid|Stand|Three heads spitting acid. A cone of spray is thrown at one foe and its ward bursts off it in shards.
+Brine Hydra|1|Volley|globes|Stand|Three flying water globes. Missiles are thrown in two waves, three at each foe.
+Grave Ghoul|1|Howl|ghoul call|Stand|Ghoul shrieking with toxic breath. The unit itself calls three times. Each call leaves its mouth as a ring and washes over its party.
+Highland Wyvern|1|Gust|ochre gust|Stand|Ochre windswept dragon wing. A broad front is pushed from the caster across the whole enemy line.
+Cliff Giant|1|Roar|roar|Stand|Roaring living mountain. The unit itself calls three times. Each call leaves its mouth as a ring and washes over its party.
+Cloud Serpent|0|basic|white lightning|Stand|White whiskered serpent launching lightning. It gathers at the caster and is thrown at one foe, bursts on it and leaves its mark for a moment.
+Cloud Serpent|1|Gust|cyan gust|Stand|Cyan swirling clouds. A broad front is pushed from the caster across the whole enemy line.
+Cloud Serpent|1|Volley|lightning|Stand|Lightning arrows from forked cloud. Missiles are thrown in two waves, three at each foe.
+Forest Grell|0|basic|grell green curse|Stand|Green goblin imp curse eyes. It gathers at the caster and is thrown at one foe, bursts on it and leaves its mark for a moment.
+Forest Grell|1|Plague|spores|Stand|Puffball mushroom releasing spores. A bank rolls from the caster to the middle of the enemy line, spreads and settles on every foe.
+Forest Grell|2|DrainLife|sap draw|Stand|Fanged leaf drinking a red drop. Two strands fasten on the foe and what it holds runs back along them to the caster in bright beads.
+Stone Gargoyle|1|Howl|gargoyle scream|Stand|Screaming gargoyle head with purple moonlight. The unit itself calls three times. Each call leaves its mouth as a ring and washes over its party.
+Glade Keeper|0|basic|green spark|Stand|Antler staff casting green spark. It gathers at the caster and is thrown at one foe, bursts on it and leaves its mark for a moment.
+Glade Keeper|1|Mend|golden light|Stand|Two golden leaves around healing light. Light gathers in the healer's hands and a ray goes to each ally.
+Glade Keeper|1|Pulse|breeze|Stand|Leaves spiraling on a breeze. A wave comes up from behind the party, passes through them and carries each ally forward.
+Sand Scarab|1|Strip|golden sand|Stand|Golden sand blasting away shield. A cone of spray is thrown at one foe and its ward bursts off it in shards.
+Swarm Gladiator|1|Rally|shout|Stand|Bronze insect gladiator shouting in red. The unit itself calls three times. Each call leaves its mouth as a ring and washes over its party.
+Hive Oracle|0|basic|oracle violet curse|Stand|Violet compound eye casting a curse. It gathers at the caster and is thrown at one foe, bursts on it and leaves its mark for a moment.
+Hive Oracle|1|Blight|green cloud|Stand|Green pollen cloud from hive. A bank rolls from the caster to the middle of the enemy line, spreads and settles on every foe.
+Hive Oracle|1|Drain|purple gaze draw|Stand|Glowing purple eye with swirling energy. Two strands fasten on the foe and what it holds runs back along them to the caster in bright beads.
+Dune Scorpid|0|basic|scorpid green curse|Stand|Scorpion tail dripping green curse. It gathers at the caster and is thrown at one foe, bursts on it and leaves its mark for a moment.
+Dune Scorpid|1|Blight|black cloud|Stand|Black scorpion in toxic dark cloud. A bank rolls from the caster to the middle of the enemy line, spreads and settles on every foe.
+Plains Kodo|1|Roar|kodo roar|Stand|Roaring armored rhino. The unit itself calls three times. Each call leaves its mouth as a ring and washes over its party.
+Thunder Lizard|1|Gust|orange wind|Stand|Orange frill lizard spitting wind. A broad front is pushed from the caster across the whole enemy line.
+Thunder Lizard|1|Volley|sparks|Stand|Spiny back shooting sparks. Missiles are thrown in two waves, three at each foe.
+Alchemist Slime|1|Strip|slime acid|Stand|Metal helmet melting in acid. A cone of spray is thrown at one foe and its ward bursts off it in shards.
+Alchemist Slime|1|Drain|slime blue orb|Stand|Slime tentacle absorbing a blue orb. Two strands fasten on the foe and what it holds runs back along them to the caster in bright beads.
+Hive Grub|0|basic|white hex|Stand|White grub mouth cursing. It gathers at the caster and is thrown at one foe, bursts on it and leaves its mark for a moment.
+Grove Hippogryph|0|basic|jade feather|Stand|Jade feather firing gold bolt. It gathers at the caster and is thrown at one foe, bursts on it and leaves its mark for a moment.
+Grove Hippogryph|1|Pulse|tailwind|Stand|Spread eagle wings soaring. A wave comes up from behind the party, passes through them and carries each ally forward.
+Cave Bat|1|Gust|purple gust|Stand|Flapping purple bat wings. A broad front is pushed from the caster across the whole enemy line.
+Cinder Imp|0|basic|red spark|Stand|Red claw shooting orange spark. It gathers at the caster and is thrown at one foe, bursts on it and leaves its mark for a moment.
+Cinder Imp|1|Nova|burst|Stand|Burst of fire shards. An orb is thrown among the enemy and bursts in a widening ring, with shards flying outward.
+Cinder Imp|1|Volley|imp sparks|Stand|Cluster of bursting fire sparks. Missiles are thrown in two waves, three at each foe.
+Cinder Imp|2|DrainLife|fiery soul draw|Stand|Imp drinking fiery soul. Two strands fasten on the foe and what it holds runs back along them to the caster in bright beads.
+Veil Dancer|0|basic|violet hex|Stand|Violet veil and hypnotic eyes. It gathers at the caster and is thrown at one foe, bursts on it and leaves its mark for a moment.
+Plague Hound|1|Howl|hound call|Stand|Green hound howling fumes. The unit itself calls three times. Each call leaves its mouth as a ring and washes over its party.
+Plague Hound|1|Plague|green mist|Stand|Dog head breathing green mist. A bank rolls from the caster to the middle of the enemy line, spreads and settles on every foe.
+Wandering Shade|0|basic|black curse|Stand|Black ghost hand casting purple eye curse. It gathers at the caster and is thrown at one foe, bursts on it and leaves its mark for a moment.
+Wandering Shade|2|DrainLife|black grasp|Stand|Black hands catching white spirit. Two strands fasten on the foe and what it holds runs back along them to the caster in bright beads.
+Restless Spirit|0|basic|pale comet|Stand|Pale spirit ball with comet tail. It gathers at the caster and is thrown at one foe, bursts on it and leaves its mark for a moment.
+Restless Spirit|1|Mend|green wisps|Stand|Healing green wisps circling. Light gathers in the healer's hands and a spiral rises around each ally.
+Restless Spirit|1|Pulse|blue footprints|Stand|Glowing blue ghost footprints. A wave comes up from behind the party, passes through them and carries each ally forward.
+Plague Walker|1|Blight|walker green cloud|Stand|Green zombie head in plague cloud. A bank rolls from the caster to the middle of the enemy line, spreads and settles on every foe.
+Plague Walker|1|Drain|green grasp|Stand|Green skeletal hand reaching. Two strands fasten on the foe and what it holds runs back along them to the caster in bright beads.
+Hatchling|0|basic|hatchling red spark|Stand|Tiny red dragon spark. It gathers at the caster and is thrown at one foe, bursts on it and leaves its mark for a moment.
+Hatchling|1|Nova|hatchling nova|Stand|Fireburst hatching eggshell. An orb is thrown among the enemy and bursts in a widening ring, with shards flying outward.
+Hatchling|1|Volley|flames|Stand|Three flames from baby dragon. Missiles are thrown in two waves, three at each foe.
+Peak Drake|0|basic|gold lightning|Stand|Gold drake lightning mouth. It gathers at the caster and is thrown at one foe, bursts on it and leaves its mark for a moment.
+Peak Drake|1|Nova|shockwave|Stand|Ice shockwave on mountain. An orb is thrown among the enemy and bursts in a widening ring, with shards flying outward.
+Peak Drake|1|Drain|thin air|Stand|Mountain air spiraling inward. Two strands fasten on the foe and what it holds runs back along them to the caster in bright beads.
+Peak Drake|1|Strip|wing gust|Stand|Dragon wing gust shatters shield. A cone of spray is thrown at one foe and its ward bursts off it in shards.
+Flame Channeler|0|basic|flame|Stand|Flame from robed hand. It gathers at the caster and is thrown at one foe, bursts on it and leaves its mark for a moment.
+Flame Channeler|1|Nova|orange starburst|Stand|Glowing orange starburst. An orb is thrown among the enemy and bursts in a widening ring, with shards flying outward.
+Flame Channeler|1|Volley|darts|Stand|Triple blazing darts. Missiles are thrown in two waves, three at each foe.
+Tempest|0|basic|blue spark|Stand|Electric blue tornado spark. It gathers at the caster and is thrown at one foe, bursts on it and leaves its mark for a moment.
+Tempest|1|Gust|white wind|Stand|White wind blast. A broad front is pushed from the caster across the whole enemy line.
+Tempest|1|Drain|gaze draw|Stand|Spiral eye of a hurricane. Two strands fasten on the foe and what it holds runs back along them to the caster in bright beads.
+Sapling|0|basic|seed|Stand|Glowing seed with light trail. It gathers at the caster and is thrown at one foe, bursts on it and leaves its mark for a moment.
+Sapling|1|Mend|green sparkles|Stand|Smiling sapling surrounded by green sparkles. Light gathers in the healer's hands and a spiral rises around each ally.
+Sapling|1|Purify|green rain|Stand|Rain washing a small green sprout. A cloud is raised over the party and rain falls on each ally.
+Ancient Protector|1|Roar|protector roar|Stand|Ancient tree with roaring face. The unit itself calls three times. Each call leaves its mouth as a ring and washes over its party.
+Thorn Lasher|0|basic|purple curse|Stand|Purple thorn whip casting curse. It gathers at the caster and is thrown at one foe, bursts on it and leaves its mark for a moment.
+Bog Giant|1|Plague|green spores|Stand|Green cloud of flying spores. A bank rolls from the caster to the middle of the enemy line, spreads and settles on every foe.
+Plainstrider|1|Gust|pink wind|Stand|Pink feathered wind. A broad front is pushed from the caster across the whole enemy line.
+Moon Owl|0|basic|spark|Stand|Crescent shaped magic spark. It gathers at the caster and is thrown at one foe, bursts on it and leaves its mark for a moment.
+Moon Owl|1|Purify|moonbeam|Stand|Moon beam on white feather. Light gathers in the healer's hands and a ray goes to each ally.
+Laughing Hyena|1|Howl|hyena laugh|Stand|Spotted hyena laughing. The unit itself calls three times. Each call leaves its mouth as a ring and washes over its party.
+Laughing Hyena|1|Drain|mocking gaze|Stand|Laughing hyena with spiral eyes. Two strands fasten on the foe and what it holds runs back along them to the caster in bright beads.
+Jungle Tiger|1|Howl|tiger howl|Stand|Gold black stripe tiger head howling. The unit itself calls three times. Each call leaves its mouth as a ring and washes over its party.
+Sea Serpent|0|basic|turquoise water|Stand|Turquoise dragon spitting water. It gathers at the caster and is thrown at one foe, bursts on it and leaves its mark for a moment.
+Sea Serpent|1|Gust|serpent wave|Stand|Cresting wave with fin. A broad front is pushed from the caster across the whole enemy line.
+Sea Serpent|1|Volley|serpent arrows|Stand|Water arrows in formation. Missiles are thrown in two waves, three at each foe.
+Flamewalker|0|basic|evil eye|Stand|Lava serpent evil eye. It gathers at the caster and is thrown at one foe, bursts on it and leaves its mark for a moment.
+Flamewalker|1|Nova|flamewalker nova|Stand|Magma nova. An orb is thrown among the enemy and bursts in a widening ring, with shards flying outward.
+Flamewalker|1|Strip|molten touch|Stand|Glowing hand melting plate armor. A cone of spray is thrown at one foe and its ward bursts off it in shards.
+Flamewalker|1|Plague|green sulfur cloud|Stand|Green eruption from lava vent. A bank rolls from the caster to the middle of the enemy line, spreads and settles on every foe.
+Alpine Wendigo|1|Roar|wendigo roar|Stand|Roaring white horned beast. The unit itself calls three times. Each call leaves its mouth as a ring and washes over its party.
+Berserker|1|Rally|berserker shout|Stand|Red berserker shouting with fire aura. The unit itself calls three times. Each call leaves its mouth as a ring and washes over its party.
+Sun Priest|0|basic|golden bolt|Stand|Sun staff shooting a golden bolt. It gathers at the caster and is thrown at one foe, bursts on it and leaves its mark for a moment.
+Sun Priest|1|Mend|healing hands|Stand|Glowing hands healing small sun. Light gathers in the healer's hands and a ray goes to each ally.
+Sun Priest|1|Purify|golden sunlight|Stand|Golden sunlight purifying a chalice. Light gathers in the healer's hands and a ray goes to each ally.
+Farstrider|1|Volley|farstrider arrows|Stand|Three arrows diverging from a bow. Missiles are thrown in two waves, three at each foe.
+Spellbinder|0|basic|violet missile|Stand|Arcane violet missile. It gathers at the caster and is thrown at one foe, bursts on it and leaves its mark for a moment.
+Spellbreaker|1|Drain|siphon|Stand|Arcane energy draining into a gauntlet. Two strands fasten on the foe and what it holds runs back along them to the caster in bright beads.
+Human Wizard|0|basic|blue comet|Stand|Blue comet from wizard fingers. It gathers at the caster and is thrown at one foe, bursts on it and leaves its mark for a moment.
+Spellbinder|1|Nova|cyan explosion|Stand|Cyan crystal explosion. An orb is thrown among the enemy and bursts in a widening ring, with shards flying outward.
+Human Wizard|1|Nova|crystal snowflake|Stand|A six-armed crystal snowflake as wide as the enemy line assembles arm by arm flat above it, turns once and drops, each arm tip pinning the floor beside a foe.
+Human Wizard|1|Drain|open tome|Stand|A great spellbook opens on its spine beside the target, a hand of light reaches out of the pages and plucks a glowing spiral off the target, and the book claps shut and flies back to the wizard.
+Human Wizard|1|Volley|crystal missiles|Stand|Three long faceted crystals form over the staff, cock back and fire in a fan, one into each foe. Three more form and fire for the second hit.
+Dire Wolf|1|Howl|fang cord|Stand|A rawhide cord strung with long fangs loops out from the wolf round the whole party at shoulder height and pulls taut on the howl. Every fang flashes and one drops to each ally as a glint.
+Murloc Tidecaller|0|basic|pufferfish bubble|Stand|A bubble swells between the fins round a spiny pufferfish, is flicked at the target and pops on it in a ring of spray.
+Murloc Tidecaller|1|Mend|glass float|Stand|A green glass fishing float in a net of knotted cord rises from a pool beside the ally and lights from inside. Droplets lift off it and settle on the ally one by one.
+Murloc Tidecaller|1|Pulse|driftwood waterwheel|Stand|A driftwood waterwheel rises from a pool behind the party, spins up on its axle and flings an arc of water off its paddles over each ally in turn.
+Murloc Tidecaller|1|Purify|salt crystals|Stand|A cluster of dark salt crystals grows up out of a brine pool among the party and bursts a spray over every ally. Flecks of grime are drawn back out of them into the crystals, which darken and sink.
+Troll Magi|1|Blight|tooth rattle|Stand|A giant gourd rattle strung with teeth rises over the enemy on its stick, shakes three times, and each shake drops a purple pall that settles on the foes and stays.
+Riverpaw Gnoll|1|Roar|bone chime pole|Stand|A tall reed pole hung with sun-bleached bones and rings is planted beside the gnoll. It shakes three times, the bones clatter, and each shake sends a ring across the party.
+Forest Bear|1|Roar|hollow log|Stand|A great hollow log lies in front of the bear like a horn. The bear growls into it three times, the log booms and each growl blows a gust of leaves out of the far end across the party.
+Storm Harpy|1|Drain|slag talon|Stand|A great hooked bird's foot reaches down from above the target, closes its claws on a spinning ring of embers, tears it free and carries it back to the harpy.
+Storm Harpy|1|Gust|feather twister|Stand|A leaning funnel of spinning rings studded with feathers and twigs touches down at one end of the enemy line, walks along it tugging a wisp from each foe and unravels.
+Storm Harpy|2|Prison|wing-bone flute|Stand|A giant hollow wing-bone flute hangs over the enemy. Its finger holes light one after another, and on the last a ring drops from its mouth over each foe and clamps shut.
+Feral Worgen|1|Drain|game bag|Stand|A hunter's game bag flies open beside the target, gulps a swirl of leaves out of it, cinches its drawstring shut and hops back to the worgen.
+Feral Worgen|1|Howl|clawed waystone|Stand|A waystone rises out of the ground beside the worgen, which rakes it top to bottom and leaves five glowing gouges. A gouge mark lifts off the stone and lands on each ally.
+Wind Spirit|0|basic|dandelion clock|Stand|A seed head forms in the spirit's hand, one puff blows a single barbed seed spinning into the target, and the bare stalk fades.
+Wind Spirit|1|Mend|glass wind chime|Stand|A chime of glass tubes hangs in the air over the ally. A breeze rings it tube by tube and each note drops a soft ring down over the ally.
+Wind Spirit|1|Pulse|leaf kite|Stand|A great box kite climbs behind the party on a taut line, swoops low over the allies and drags its long tail across each of them in turn.
+Wind Spirit|1|Purify|cloud gate|Stand|A lid of grey cloud hangs low over the party, splits down the middle and rolls apart in two halves. A sun disc behind it sheds a beam on each ally and flecks of murk rise off them into the gap.
+Felhound Keeper|0|basic|chain leash|Stand|A chain leash with a hooked clasp lashes out from the keeper's hand, cracks on the target and leaves a brand where it struck.
+Felhound Keeper|1|Blight|fel trough|Stand|An iron feeding trough of smouldering slop slides out along the ground under the enemy line and fumes rise through every foe and hang there.
+Felhound Keeper|2|DrainLife|hound feelers|Stand|Two long segmented feelers rise out of the ground beside the keeper, arc across the field and touch each foe in turn, drawing out a wisp. They curl back and drop the wisps on the keeper.
+Dreadlord|1|Drain|puppet crossbar|Stand|A puppeteer's crossbar descends over the target and its strings hook on. It lifts, a glowing wisp is pulled up the strings, and the crossbar tilts and flies back to the dreadlord with it.
+Dreadlord|1|Plague|organ pipes|Stand|A crooked rank of organ pipes rises behind the dreadlord and breathes out vapour pipe by pipe, each plume rolling onto one stretch of the enemy line.
+Dragon Guardian|0|basic|hoard coin|Stand|A single great coin is flipped off the guardian's claw, spins edge-on across the field and strikes the target flat with a ring of light.
+Dragon Guardian|1|Nova|sapphire spill|Stand|A heap of cut sapphires spills out of the air before the dragon. Each gem skitters to a foe's feet and bursts into a spike of ice crystal around its legs. The spikes craze and fall as glitter.
+Naga Siren|0|basic|spark eel|Stand|A small eel of jointed light whips out from the siren's hand, wraps once round the target, discharges and is gone.
+Naga Siren|1|Pulse|shell tambourine|Stand|A great hoop tambourine of black shell spins on edge through the party in a figure of eight. Each clash of its jingles drops a ring over one ally.
+Naga Siren|1|Purify|pearl string|Stand|A long string of pearls spirals up out of a pool in the middle of the party and its pearls light one after another. One pearl flies off to each ally and a fleck of grime lifts away where it lands.
+Jungle Stalker|2|DrainLife|black orchids|Stand|A black orchid sprouts beside each foe and opens on its petal hinges. A light is drawn out of the foe into each bloom, the blooms close and the lights race along a vine in the ground to the cat.
+Ogre Brute|1|Roar|belly plate|Stand|A round studded plate straps itself over the ogre's gut. He slaps it three times and each slap rolls a ring of water out over the party.
+Thorn Satyr|0|basic|curled ram horn|Stand|A curled ram horn forms at the satyr's lips and is blown once. A smoke ring rolls from its mouth, closes round the target like a collar and the horn crumbles to bark.
+Thorn Satyr|1|Drain|banded drinking horn|Stand|A silver-banded drinking horn on a tripod stands up beside the target and tips its mouth toward it, drawing out pale wisps. It swings on its pivot to face the satyr and pours the light back along the ground.
+Sunscale Raptor|1|Gust|sun plume|Stand|One giant flight feather stands quill-down beside the raptor and sweeps once on its quill like a fan blade. A crescent of wind rolls through the enemy and loose barbs drift down behind it.
+Sunscale Raptor|1|Volley|sail frill|Stand|A neck frill of jade spars fans open behind the raptor, rib by rib. Its leaf-green spikes launch in two volleys, one from each half of the fan, and stand quivering in the ground by each foe.
+Scarlet Inquisitor|0|basic|wax seal stamp|Stand|A brass seal stamp drops from above onto the target and presses once. It lifts away and leaves a glowing wax seal with two ribbons.
+Scarlet Inquisitor|1|Nova|morning star|Stand|A great iron morning star on a chain drops into the middle of the enemy and buries itself. Its spikes shoot outward along the floor as shards of rime, one to each foe.
+Stone Basilisk|0|basic|forked stone tongue|Stand|A long forked tongue of jointed stone darts from the basilisk's mouth and taps the target. It snaps back and leaves a patch of lichen where it touched.
+Stone Basilisk|1|Strip|stone mortar|Stand|A squat stone mortar carved as a lizard's open mouth rises beside the basilisk and tips back. It jerks forward and fires a burst of gravel that chips a plate off the target, and the plate shatters on the floor.
+Carrion Kite|1|Gust|dust devil|Stand|A dust devil of ochre rings spins up beside the kite as it beats its wings. It walks across the enemy line dragging grit and three feathers, then unravels from the top.
+Centaur Skirmisher|1|Volley|fringed quiver|Stand|A giant fringed quiver stands up behind the centaur and shrugs forward on its strap. A flight of barbed arrows leaps out and lands one on each foe, then it shrugs again for the second flight.
+Grove Dryad|0|basic|firefly|Stand|A fat firefly with beating leaf wings leaves the wand, flies one loop and bumps the target. Its lit abdomen bursts into pollen.
+Lost Banshee|0|basic|silver locket|Stand|A silver locket swings out on its chain from the banshee's hand and springs open. A teal flame darts from it to the target and the locket snaps shut.
+Lost Banshee|1|Drain|ear trumpet|Stand|A brass ear trumpet appears beside the target with its bell turned to it. Round notes are pulled out of the target into the bell and puff from the narrow end toward the banshee.
+Lost Banshee|1|Nova|weeping harp|Stand|A tall harp rises among the enemy and its strings are swept once by no hand. A ring of sound rolls out through every foe and the strings ice over and snap.
+Jungle Silverback|1|Roar|slit log drum|Stand|A hollow slit log on two crossed stakes stands up before the ape. It beats it three times with both fists, the log jumps at each beat and a ring crosses the party.
+Brine Hydra|0|basic|salt cube|Stand|The hydra spits one cubic salt crystal in a flat arc. It bursts on the target into smaller cubes that skitter away.
+Brine Hydra|1|Nova|halite pillar|Stand|A pillar of stacked salt crystals grows fast out of a brine puddle in the middle of the enemy. It shatters outward and a crust of cubes rimes each foe.
+Brine Hydra|1|Strip|caustic anemone|Stand|A large anemone rises from a puddle beside the target and its ring of tentacles folds over the target's guard plate. The plate pits and shrinks to nothing and the anemone draws back down.
+Brine Hydra|1|Volley|sunlit brine globes|Stand|Three globes of pale water with gold light inside rise from the hydra and circle once. Each bounces down the enemy line and strikes twice before it breaks into marble-white foam.
+Grave Ghoul|1|Howl|iron grave railings|Stand|A row of spear-tipped iron railings rises before the party and the ghoul rakes its claws along them. Each railing rings and the glint on its tip flies onto an ally's weapon.
+Highland Wyvern|1|Gust|membrane wing|Stand|One great wing of finger spars and stretched membrane unfolds behind the wyvern, spar by spar. It sweeps once and a wall of grit crosses the enemy.
+Cliff Giant|1|Roar|marble alphorn|Stand|A long horn of white marble banded with gold lowers its bell to the ground beside the giant. It sounds three times and each note rolls a ring of pale sky light across the party and lifts the dust.
+Cloud Serpent|0|basic|whisker pair|Stand|Two long gold whiskers whip forward from beside the serpent's head, their tips touch and a small arc jumps from them to the target.
+Cloud Serpent|1|Gust|cloud roll|Stand|A rolled bank of cloud unrolls along the enemy line like a carpet, then curls back on itself and drags a mote from each foe with it as it goes.
+Cloud Serpent|1|Volley|forked cloudlet|Stand|A small Y-shaped cloud forms above the caster with a rank of lightning arrows nocked along each prong. The left prong looses its rank onto every foe, then the right prong looses the second.
+Forest Grell|0|basic|sticky burr|Stand|The grell flicks a spiked burr the size of a fist. It sticks to the target, its hooks twitch once and it pops into green dust.
+Forest Grell|1|Plague|giant puffball|Stand|A giant puffball swells up out of the leaf litter among the enemy and wrinkles. It splits at the crown and coughs a spore cloud that settles on every foe, and the empty skin sags flat.
+Forest Grell|2|DrainLife|golden sundew|Stand|A tall golden sundew unfurls beside the caster, its tendril tips beaded with dew. Each tendril bends on its joint to touch a foe and draws a red drop up the stem into a marble-white bud, which blooms and showers light on the caster.
+Stone Gargoyle|1|Howl|stone pipe organ|Stand|A rank of seven stone organ pipes rises behind the party. The shutters at their mouths flap open one after another and each note throws a sharp glint onto an ally.
+Glade Keeper|0|basic|antler sprig|Stand|A small branch of antler grows forward from the keeper's staff, buds at its tip and flicks a firefly-green seed spark to the target.
+Glade Keeper|1|Mend|cupped leaves|Stand|Two broad golden leaves sprout from the moss either side of each ally and fold together around it like cupped hands. They open again and leave a bead of light on the ally as they wither.
+Glade Keeper|1|Pulse|maple keys|Stand|A cluster of giant winged seeds drops from above the party. Each one spins down on its single wing to an ally and bursts into dew on landing, and a breeze ring runs out through the grass.
+Sand Scarab|1|Strip|spinning top|Stand|A marble spinning top wound with gold cord whirls in beside the target and flings a ring of golden sand from its rim. The sand scours the target's wards and plates off piece by piece, and the top wobbles and falls on its side.
+Swarm Gladiator|1|Rally|arena trophy|Stand|A bronze post hung with a round shield and two crossed spears is driven into the sand beside the party. The shield is struck and rings, and a red chevron lands on each ally.
+Hive Oracle|0|basic|faceted lens|Stand|A violet lens cut in hexagonal facets swings out on a stalk before the oracle, gathers a point of light and flashes it onto the target.
+Hive Oracle|1|Blight|pollen sacs|Stand|Three wax pollen sacs swing in on silk threads above the enemy. Each splits along its seam and dusts pollen over the foes below, where it sets as a crust.
+Hive Oracle|1|Drain|antenna pair|Stand|Two long jointed antennae unfold from beside the oracle and arch over to touch the target's head. A spiral of light runs back along them to the oracle and they fold away.
+Dune Scorpid|0|basic|hollow molt|Stand|The scorpid flicks its own shed husk at the target. The empty shell lands on it, clutches with all its legs and crumbles into green dust.
+Dune Scorpid|1|Blight|buried jar|Stand|A cracked clay jar buried to its neck tilts up out of the sand among the enemy. Its lid rattles off and it belches a low dark cloud that settles on each foe.
+Plains Kodo|1|Roar|bullroarer|Stand|A carved wooden slat on a long cord whirls in a wide circle above the party. It makes three turns and each humming ring it throws washes down over the allies.
+Thunder Lizard|1|Gust|ribbed frill|Stand|A ribbed frill fans open on its spines beside the caster like an umbrella and snaps shut. The puff of wind rolls over the enemy and drags a mote back from each foe.
+Thunder Lizard|1|Volley|dorsal plates|Stand|A ridge of tall bony back plates rises from the floor beside the caster. Each plate charges from base to tip and throws a spark to a foe, the plates dim, charge again and throw the second.
+Alchemist Slime|1|Drain|glass siphon coil|Stand|A coil of clear glass tubing on a marble stand uncoils one end to the target. A pale sky bead is drawn out of it and runs back through every loop of the coil into a gold funnel at the caster.
+Alchemist Slime|1|Strip|porcelain bath|Stand|A porcelain tub rises under the target and acid wells up to its knees. The target's plates and wards slough off as soft shapes and sink, and the tub drains and drops away.
+Hive Grub|0|basic|wax pellet|Stand|The grub rears and spits a wax pellet. It sticks on the target and melts down it in green drips.
+Grove Hippogryph|0|basic|flight quill|Stand|The hippogryph flicks a wing and one long flight feather flies like a javelin, turning on its shaft, and sticks quivering in the target.
+Grove Hippogryph|1|Pulse|feather kite|Stand|A kite of feathers and twigs lifts off beside the caster and climbs its string in a spiral. Each loop sends a draught under one ally that lifts its feet.
+Cave Bat|1|Gust|roost lintel|Stand|A stone lintel on two posts rises behind the caster with five bats hanging from it. They drop, beat once in unison and a wall of pressure rolls over the enemy.
+Cinder Imp|0|basic|tinder match|Stand|The imp strikes a match as long as its arm on its own horn and flicks it. It tumbles end over end and flares on the target.
+Cinder Imp|1|Nova|glass bubble|Stand|A blob of molten glass is blown up into a bubble among the enemy, swells and bursts. The shards fall around each foe's feet and set solid.
+Cinder Imp|1|Volley|firecracker string|Stand|A string of paper crackers on a pole is tossed and drapes across the enemy line. It pops along half its length, then the second half goes.
+Cinder Imp|2|DrainLife|wick lamp|Stand|A long-spouted oil lamp of black glass stands before the imp. A fel-green flame is pulled from each foe along a wine-dark thread into the spout, the lamp flares and pours its light back over the imp.
+Veil Dancer|0|basic|lacquer fan|Stand|A lacquered fan snaps open rib by rib before the target to show one painted eye, holds, and claps shut on a puff of powder.
+Plague Hound|1|Howl|kennel|Stand|A leaning timber kennel rises beside the caster and its chain snaps taut. Green eye glints light in the dark door and one jumps to each ally.
+Plague Hound|1|Plague|slop trough|Stand|A rotten timber trough stands up on its legs before the caster and tips over. A low green fog spills out and rolls under every foe.
+Wandering Shade|0|basic|shadow hand|Stand|A long-fingered hand of black smoke reaches up out of the target's own shadow, its fingers hinge and snap once, and a violet mote bursts on the target.
+Wandering Shade|2|DrainLife|sash window|Stand|A tall white sash window stands before the caster with daylight falling through it. The shadows of its glazing bars stretch along the floor as long black fingers to each foe, close on a mote of pale light and draw back to the window, which brightens.
+Restless Spirit|0|basic|wisp|Stand|A wisp with a comet tail leaves the caster's hand, bobs twice as if choosing and darts into the target.
+Restless Spirit|1|Mend|wayside shrine|Stand|A small roofed stone shrine rises from mist before the party with an offering bowl in its niche. The bowl lights and a wisp circles out from it to each ally.
+Restless Spirit|1|Pulse|obsidian stepping stones|Stand|Black stepping stones rise one after another out of wine-dark mist in a path through the party. Fel-green footprints walk across them, and each ally is lifted as the steps pass.
+Plague Walker|1|Blight|dead-cart|Stand|A two-wheeled cart trundles in before the enemy and tips its bed on the axle. A grey-green dust rolls out under every foe and the cart rolls back.
+Plague Walker|1|Drain|soiled bandage|Stand|A bandage unrolls from the caster's wrist across the floor and knots onto the target's ankle. A green pulse runs back along it to the caster and the bandage rots away.
+Hatchling|0|basic|smoke ring|Stand|The hatchling hiccups a fat smoke ring. It wobbles across to the target, drops over it and snaps tight with a spark.
+Hatchling|1|Nova|straw nest ring|Stand|A ring of woven nest straw and twigs whips up out of the floor around the enemy and draws tight at their knees, stiffening as it sets.
+Hatchling|1|Volley|milk teeth|Stand|The hatchling spits three smoking milk teeth in an arc. They land among the foes and pop, bounce once and pop again.
+Peak Drake|0|basic|charged hailstone|Stand|The drake spits a fist-sized hailstone with a spark turning in its core. It strikes the target and shatters into a ring of crackling splinters.
+Peak Drake|1|Drain|flag cairn|Stand|A cairn of stacked stones rises beside the target with a pole of small flags on top. The flags stream out toward the caster and the target's breath follows the line of them as pale streaks.
+Peak Drake|1|Nova|snow cornice|Stand|A shelf of wind-packed snow builds out overhanging the enemy, cracks along its root and drops. It buries each foe to the knees in blocks.
+Peak Drake|1|Strip|ice lens|Stand|A lens of clear ice in a gold rim forms before the drake and tilts to catch the sun. A white beam sweeps once down the target and its plating flakes off as gold leaf.
+Flame Channeler|0|basic|ember beads|Stand|A string of prayer beads swings out from the caster's hand and the end bead lights, slips its cord and flies to the target.
+Flame Channeler|1|Nova|sealing wax and signet|Stand|A great stick of sealing wax tips over the enemy and a molten drop falls at each foe's feet. A brass signet stamps down on each and the wax sets hard.
+Flame Channeler|1|Volley|cinder orrery|Stand|A brass orrery spins up beside the caster and each of its three arms flings its glowing bead at the enemy. The arms come round again and fling a second set.
+Tempest|0|basic|ball lightning|Stand|A crackling ball with one bright ring around it leaves the caster, bounces twice along the floor and bursts on the target.
+Tempest|1|Drain|twister funnel|Stand|A narrow twister of stacked turning rings stands up on the target. It bends over at the waist to the caster and pours what it has drawn onto it.
+Tempest|1|Gust|storm sail|Stand|A square sail on a yard and a stump of mast rises beside the caster, bellies full with a crack and throws its wind across the enemy.
+Sapling|0|basic|samara seed|Stand|A one-winged maple seed spins off the sapling's crown, whirls across on its wing and cracks open on the target. The husk halves flutter down.
+Sapling|1|Mend|garden cloche|Stand|A glass bell with a brass knob lowers over each ally from above, mists green inside as the ally mends, then lifts off on its knob and is gone. A ring of damp soil stays a moment.
+Sapling|1|Purify|watering can|Stand|A dented tin watering can swings up beside the party on its hoop handle, tips over, and its rose showers every ally with bright drops. Grime runs off them into a dark ring on the soil.
+Ancient Protector|1|Roar|hollow trunk|Stand|A lightning-killed hollow trunk of black wood heaves up from the ground beside the party on root legs. Its split side gapes open on a hinge of bark and a gale blows out across the allies in three rings, carrying wine-red leaves.
+Thorn Lasher|0|basic|spiked burr|Stand|A tendril flicks a spiked burr the size of a fist. It sticks on the target, swells and bursts into a puff of pollen.
+Bog Giant|1|Plague|cattail stand|Stand|A stand of tall cattails shoots up from standing water among the enemy. The brown heads burst together into jade and straw fluff that blows flat across every foe on a wind. The bare stalks bow and sink.
+Plainstrider|1|Gust|feather dust-devil|Stand|A twisting column of straw, twigs and long pink plumes spins up from the dust beside the caster, walks through the enemy line and tugs a glowing thread off each foe as it passes. It unwinds and the plumes drift down.
+Moon Owl|0|basic|sickle feather|Stand|A curved pinion feather is flung spinning like a throwing stick. It clips the target with a pale flash and drifts down.
+Moon Owl|1|Purify|obsidian birdbath|Stand|A basin of black glass on a twisted stand rises from a dark pool beside the party, its water lit fel green. One wine-dark feather falls into it, rings spread from the basin across every ally, and their grime lifts off as motes that sink into the bowl.
+Laughing Hyena|1|Drain|sinew lariat|Stand|A sinew lariat whirls out from the hyena and its loop drops over the target. As it draws tight it pulls a glowing thread off the target, snaps back to the hyena and the thread sinks in.
+Laughing Hyena|1|Howl|knucklebone rattle|Stand|A hide rattle strung with knucklebones and beads rises beside the party and shakes three times. Each shake throws a sharp glint onto every ally.
+Jungle Tiger|1|Howl|jungle gong|Stand|A mossed bronze gong hung by vines in a stone frame rises beside the party. The tiger's roar rolls into it as a ring, the gong swings back and its note puts a keen glint on each ally.
+Sea Serpent|0|basic|black pearl|Stand|The serpent spits a dark pearl in a flat arc with a thread of spray behind it. It cracks on the target and the halves roll away.
+Sea Serpent|1|Gust|sail fin|Stand|A spined, webbed back fin as tall as a unit cuts up through a dark pool in the floor and sweeps through the enemy line. The wake it drags pulls a glowing thread off each foe, and the fin slides under again.
+Sea Serpent|1|Volley|swordfish|Stand|Swordfish leap in formation from a pool beside the caster, arc over the field and stab down bill-first, one on each foe. A second school follows the first. Each bill leaves a cold ripple that drags at the foe.
+Flamewalker|0|basic|obsidian tear|Stand|A drop of black glass with a molten core is flicked on a thread of smoke. It bursts on the target into cinders that cling.
+Flamewalker|1|Nova|pillow lava|Stand|The floor under the enemy bulges into glowing lobes of pillow lava that swell around each foe's legs. The lobes crust over black and set hard, cracking as they cool.
+Flamewalker|1|Plague|sulfur crystal cluster|Stand|A cluster of gold sulfur crystals as tall as a unit grows spire by spire out of a white crust under the enemy line. The spires crack together and a pale haze boils out of them over each foe. The crystals crumble to powder.
+Flamewalker|1|Strip|smelter's tongs|Stand|Great iron tongs glowing at the jaws reach up from a crack in the floor beside the target, close on a plate of its armour and pull it off, dripping. They drop it in a puddle of slag and sink.
+Alpine Wendigo|1|Roar|alphorn|Stand|A long spruce alphorn rises on a rest beside the party and shakes off its snow. It sounds once and three rings roll out of its bell across the allies.
+Berserker|1|Rally|trophy pole|Stand|A pole hung with broken helms and red rags is driven into the ground beside the party. The helms swing and clatter, the rags snap out, and a red edge runs up each ally.
+Sun Priest|0|basic|spinning sun-coin|Stand|A small rayed gold disc spins off the head of the staff like a skimmed coin and flashes on the target. It rings on the floor and fades.
+Sun Priest|1|Mend|sundial|Stand|A stone sundial rises among the party. Its gnomon swings upright and a wedge of light sweeps once round the dial like a passing hour. Each ally the light crosses is mended and keeps a thin gold rim.
+Sun Priest|1|Purify|burning glass|Stand|A great lens in a gold ring rises on a stand beside the party and tilts to catch a shaft of sun. The bright spot sweeps across every ally and their grime burns off as wisps.
+Farstrider|1|Volley|splitting great-arrow|Stand|One arrow as long as a tree is loosed over the field. In flight it opens lengthwise like a fan into one shaft for each foe, and they land together. A second great arrow follows and splits the same way.
+Spellbinder|0|basic|mirror card|Stand|A mirror-backed card flicks from the binder's fingers, spinning flat. It flashes the target's reflection, cuts it and shatters into glints.
+Spellbreaker|1|Drain|siphon gauntlet|Stand|A plated gauntlet of blue enamel as tall as the target forms beside it and opens its fingers at the knuckles. It closes on a glowing strand drawn out of the target and carries the strand back to the breaker's own fist.
+Thorn Lasher|0|basic|thorn whip|Stand|A whip of purple briar lies coiled in the air over the lasher, twelve lengths that taper, each with a pair of thorns. It uncoils joint by joint from the grip to the tip, the tip cracks on the target, and the whip curls back the way it came.
+Sea Serpent|0|basic|water trident|Stand|The serpent spits a trident made of sea water: a long shaft, a cross piece and three barbed tines, with a collar of foam where they join. It is driven into the target and falls apart in a sheet of spray.
+Forest Grell|0|basic|eye-bolas|Stand|Two green eyeballs with slit pupils, joined by a length of sinew, are whirled once and let fly. They turn about each other across the field, wind twice round the target and hang there, staring.
+Lost Banshee|0|basic|wailing mask|Stand|A white mask with slanted empty eyes and a long mouth, ringed in teal flame and trailing three tatters of shroud, flies wailing at the target. Its jaw drops as it comes and it leaves the foe burning teal.
+Wind Spirit|0|basic|pinwheel star|Stand|A hand of mist with four fingers closes round a gold star of five points laid over five shorter ones. The fingers flick open and the star goes spinning to the target, where it breaks into small four-pointed stars that wheel away.
+Sapling|0|basic|whirling seed|Stand|A seed with two papery wings is thrown and comes whirling down on the target like a maple key, lit from inside. Where it lands a shoot bursts up with two leaves, and withers as fast as it came.
+Thorn Satyr|1|Drain|drinking horn|Stand|The satyr holds out a red drinking horn banded in gold. Three wisps with trailing tails are drawn off the target and wind across into its mouth, the horn fills with light and is tipped back.
+Hive Oracle|1|Drain|spindle and thread|Stand|A spindle stands turning at the oracle's hand, a rod with a round whorl on it. A purple thread comes off the target's brow in loops and winds onto it, the spindle fattens, and a glowing eye is left open on the foe where the thread came out.
+Spellbreaker|1|Drain|open gauntlet|Stand|A great steel gauntlet hangs open before the spellbreaker: a flared cuff, a plated back, four jointed fingers and a thumb, with a blue stone set in its palm. A rope of the target's magic is torn out and drawn into the stone, and the gauntlet closes on it and crushes it in a flash.
+Laughing Hyena|1|Drain|hypnotic wheel|Stand|A black wheel with a yellow spiral wound out from its middle is spun up at the hyena's side and sent to hang before the target's face. It turns, the foe's wits run out of its head in beads and wind into the spiral, and the wheel rolls home with them.
+Wandering Shade|2|DrainLife|moth in cupped hands|Stand|A white moth of light is shaken out of the target and flutters up. Two black hands come out of the shadow on either side of it, close on it like a child's round a butterfly, and carry it back cupped between them to the shade.
+Forest Grell|2|DrainLife|flytrap on a vine|Stand|A vine runs out from the grell in a long curve, leaf by leaf, with a flytrap at its end: two toothed lobes on a hinge. The trap shuts on the target, a red swelling travels back down the vine to the grell, and the trap lets go.
+Flamewalker|1|Strip|burning handprint|Stand|The target's ward shows as a steel breastplate with two shoulder plates. A print of a hand in white fire, a palm and five fingers, is sent across and lands flat on the breast. The steel reddens out from it, the shoulders drop off, and the breastplate runs.
+Sand Scarab|1|Strip|sand drill|Stand|A drill of packed golden sand, three turning collars on a point, bores across from the scarab in a stream of grit. It grinds on the dome of the target's ward, and the dome wears thin and blows away downwind in flakes.
+Alchemist Slime|1|Strip|melting helm|Stand|Three gobs of acid are thrown and the target's ward shows itself as a great steel helm: a dome, a brim, a nose guard and a crest. The acid runs over it, the crest falls, the cheek plates slide off, and the dome sinks into a pool of bright metal.
+Sun Priest|1|Purify|overflowing chalice|Stand|A golden chalice turns in the air over the party: a wide bowl, a knop on its stem and a round foot. Light wells up in it, brims and spills over the rim in an arc to every ally, and the dark specks on them lift off in the pour.
+Naga Siren|1|Purify|conch horn|Stand|A great pink conch rises over the siren: five whorls winding down to a point, spikes round its shoulder and a wide flared lip. It is blown, light pours out of its mouth onto every ally, and dark drops shaken off them fall and splash.
+Murloc Tidecaller|1|Purify|pearl in spray|Stand|A scallop opens at the tidecaller's hands and a great pearl rises out of it on a column of spray. Jets of drops leap from the pearl to each ally and scrub it, and crusts of salt fall away from them.
+Grave Ghoul|1|Howl|ribcage of breath|Stand|The ghoul shrieks and a great ribcage of pale bone stands open before it, five pairs of ribs on a spine, with green breath pouring through. It heaves at each shriek, and a pair of ribs closes round the chest of every ally like a clasp.
+Cliff Giant|1|Roar|long horn|Stand|A wooden horn as long as the giant is tall comes down from its mouth to an upturned bell near the ground. Three calls roll out of the bell, pebbles jump round every ally at each one, and the echo comes back and closes on them.
+Feral Worgen|1|Howl|eclipse|Stand|A pale sun hangs over the worgen and a black disc slides across it. As the howl goes up the eclipse is total: a ring of fire with flames standing off it. Darkness falls over the party, a red shaft comes down on each ally and three black claws rise from the ground around it.
+Jungle Silverback|1|Roar|pounding fists|Stand|Two great silver fists, four knuckled fingers and a thumb each, hang either side of the gorilla and pound in toward its chest, left, right and both together. Each blow sends out a ring, and a small silver fist punches up from the ground beside every ally.
+Ancient Protector|1|Roar|bark staves|Stand|The old tree roars and slabs of its own bark fly off it, three for each ally, turning as they go. They close round the ally like the staves of a barrel, a twig band snaps tight about them, and they sink into its skin.
+Riverpaw Gnoll|1|Roar|snapping jaws of sound|Stand|Each yip leaves the gnoll's muzzle as a pair of fanged jaws. They snap their way through the air to an ally, come down on its head and bite shut, and red hackles stand up from the ground around it.
+Hive Oracle|1|Blight|hanging hive|Stand|A paper hive in five swelling bands with a hole at its foot is cast out over the enemy and hangs there. It shakes, bees come circling out of it, and green pollen sifts down in a column onto every foe.
+Dune Scorpid|1|Blight|scorpion in a cloud|Stand|A dark cloud rolls out from the scorpid with a black scorpion riding in it: a plated back, six legs, two arms with pincers that snap, and a tail arched over its head. It strikes down with the tail as it passes over the enemy, and the cloud settles on every foe.
+Troll Magi|1|Blight|bubbling skull|Stand|A tusked skull of bubbling venom swells at the witch doctor's hand, its eyes lit green. It drifts out over the enemy, drops its jaw and pours a stream of bubbles onto every foe, and a small skull bobs up over each one they burst on.
+Flame Channeler|1|Nova|rocket and its burst|Stand|A rocket on a stick, a red tube with a pointed cap, goes up from the channeler's hand on a tail of sparks, tips over above the enemy and bursts. Sixteen streaks of orange fire spread from it like a flower and droop onto every foe.
+Cinder Imp|1|Nova|obsidian urchin|Stand|A ball of black glass spines with fire showing between them is lobbed into the enemy. It splits where it lands: a pillar of flame goes up from the spot, and the spines fly out burning, one into every foe and the rest into the ground.
+Hatchling|1|Nova|hatching egg|Stand|A speckled egg is lobbed into the middle of the enemy and stands rocking on its end. Cracks run round it and show fire inside, and it hatches in a burst: pieces of shell fly into every foe and a ball of flame goes up where it stood.
+Sunscale Raptor|1|Volley|sun disc and spikes|Stand|A gold disc with six long spikes round its rim turns over the raptor. Three spikes leave it and stand quivering in the enemy, the disc turns and the other three follow.
+Farstrider|1|Volley|drawn bow|Stand|A long bow of pale light stands drawn beside the farstrider with three arrows on the one string. The string goes forward, the arrows spread to three foes, and the bow is drawn and loosed a second time.
+Cloud Serpent|1|Volley|forked storm cloud|Stand|A dark cloud in two lobes gathers over the serpent, flickering inside. Three crooked arrows of lightning, each with a head and a forked tail, leave its underside for the enemy, and three more follow.
+Storm Harpy|1|Gust|great feather|Stand|One feather as long as the enemy line grows out of a point in the air before the harpy, a quill with banded barbs down both sides. It sweeps across the line like a fan, drives a front of wind before it and leaves a small feather standing in the ground by every foe.
+Storm Harpy|2|Prison|cages of sound|Stand|The shriek stands in the air as a horn of toothed rings strung from the harpy's mouth toward the enemy, shaking at each scream. Then the rings leave the horn, drop over the foes and stack into a cage round each one, barred and capped.

@@ -107,9 +107,9 @@ saves/
 *.smpq
 # Reviewed project artwork and its Godot import settings only.
 !/godot/art/abilities/abilities-[0-1][0-9].png
-!/godot/art/abilities/abilities-20.png
+!/godot/art/abilities/abilities-2[0-2].png
 !/godot/art/abilities/abilities-[0-1][0-9].png.import
-!/godot/art/abilities/abilities-20.png.import
+!/godot/art/abilities/abilities-2[0-2].png.import
 !/godot/icon.png
 !/godot/icon.png.import
 !/godot/icon.svg.import

@@ -1,0 +1,59 @@
+# Family|Fire Water Wind Light Dark (pairs as in branches.txt, counting these moves after the family's earlier ones)|moves in painting order (rule:name:motif)
+# The support package. First move = sheet 21, cell 0. Keep rows and moves in painting order.
+Plains Kodo|11 13 00 21 12|Quicken:Stampede Call:Kodo horn blown above a line of dust trails|WarSong:Thunder Drums:Two great hide drums struck by crossed bone mallets
+Winged Battleguard|03 21 10 01 12|Aegis:Wing Guard:Amber insect wing folded like a shield over a smaller figure|StandFast:Amber Phalanx:Ring of amber spears locked around a glowing core
+Scale Warden|03 00 01 21 12|Mirror:Mirror Scales:Polished dragon scales turning a bolt back outward|SoulWard:Brood Oath:Dragon egg cradled in clawed hands with a small flame inside
+Timbermaw|10 01 31 20 02|Embolden:Spirit of the Claw:Ghostly bear claw raking above a carved totem|SoulWard:Ancestor Totem:Carved bear totem holding a spirit flame in its hollow
+Reef Myrmidon|00 21 01 03 12|Riposte:Trident Parry:Trident catching a blade and turning it aside in a spray|StandFast:Tidal Phalanx:Wall of coral shields with a wave standing behind it
+Jungle Silverback|00 13 22 11 12|Embolden:Pounding Fists:Two great fists pounding a broad chest with shock rings|WarSong:King of the Canopy:Silverback on a branch with one arm raised over the troop
+Spellbreaker|02 10 31 01 20|Mirror:Spell Reflection:Round mirrored shield bouncing a spell bolt back|StandFast:Null Field:Dome of pale light pinned by a planted glaive
+Ancient Protector|01 21 10 00 32|Aegis:Sheltering Bough:Great branch bending over a small sapling as a roof|SoulWard:Heartwood Seed:Glowing seed inside a split trunk wrapped in roots
+Briar Champion|02 11 31 20 01|Mirror:Briar Mail:Thorned vine armor with a broken arrow bouncing off|WarSong:Rose Banner:Banner bearing a rose raised over a ring of thorns
+Hive Sentinel|00 01 03 21 12|Aegis:Carapace Wall:Overlapping chitin plates forming a curved wall|StandFast:Hive Mind:Honeycomb dome with a single bright eye at its centre
+Centaur Skirmisher|03 10 01 23 12|Quicken:Gallop:Four hooves in full stride over streaking ground lines|WarSong:War Horn:Curled ram horn blown with banners streaming behind
+Farstrider|10 02 32 01 20|Embolden:Eagle Eye:Sharp eagle eye with a glint above an arrowhead|WarSong:Ranger's Call:Hunting horn and a green pennant over crossed arrows
+Laughing Hyena|10 01 02 20 32|Riposte:Snap Back:Hyena jaws snapping at a hand that reached too close|WarSong:Mad Chorus:Three laughing hyena heads howling in a ring
+Corsair|10 00 01 20 32|Quicken:All Hands:Ship's bell ringing above a spinning helm wheel|WarSong:Sea Shanty:Squeezebox and a tankard under a skull pennant
+Orc Raider|03 10 21 33 12|Embolden:Blood Fury:Clenched fist wreathed in red vapour before bared tusks|WarSong:Warlord's Banner:Tattered red banner on a spiked pole over crossed axes
+Murloc Tidecaller|30 00 11 32 21|Quicken:Rip Current:Curling current sweeping small fish forward
+Wind Spirit|10 30 21 00 32|Quicken:Tailwind:Three wind streaks pushing a feather ahead
+Naga Siren|30 00 31 12 20|Embolden:Siren Song:Open shell with rippling song rings and sharp notes
+Grove Dryad|00 20 10 02 21|Prolong:Evergreen:Pine sprig staying green inside a ring of falling leaves
+Glade Keeper|03 13 11 00 02|Sanctum:Sacred Grove:Ring of standing stones under a dome of leaves and light
+Grove Hippogryph|00 10 01 20 22|Embolden:Skyward Cry:Hippogryph head screeching upward with bright feather rays
+Restless Spirit|10 01 11 02 22|SoulWard:Unfinished Business:Ghostly hand holding a lit lantern over a gravestone
+Sapling|01 20 21 02 11|Prolong:Slow Growth:Tree rings widening outward from a small green shoot
+Moon Owl|30 31 11 00 20|Prolong:Moonlit Watch:Owl eyes under a crescent moon with a long shadow
+Sun Priest|03 11 13 00 02|Sanctum:Hallowed Ground:Sun disc above a circle of golden light on the floor
+Troll Magi|10 01 21 30 32|Brand:Voodoo Brand:Voodoo doll stamped with a glowing sigil
+Mine Spider|01 10 30 21 32|Dazzle:Blinding Silk:Web strands plastered across a pair of eyes
+Felhound Keeper|03 20 13 11 02|Thieve:Mana Feast:Felhound tendrils drinking glowing orbs
+Dreadlord|03 13 21 12 00|Forget:Mind Fog:Horned shadow hand closing over a fading face
+Thorn Satyr|01 21 10 30 32|Hush:Mocking Pipes:Pan pipes blowing sour notes that cross out a rune
+Scarlet Inquisitor|30 21 01 12 31|Brand:Heretic's Brand:Red-hot iron sigil pressed into parchment
+Stone Basilisk|30 31 10 21 01|Dazzle:Stone Gaze:Basilisk eye with a slit pupil turning an eye to stone
+Lost Banshee|10 03 11 02 13|Forget:Wail of Forgetting:Screaming ghost mouth with letters drifting away
+Forest Grell|11 20 01 22 00|Dazzle:Mischief Dust:Small hand flinging sparkling dust at an eye
+Hive Oracle|01 11 02 20 12|Thieve:Hive Tithe:Insect claws lifting glowing tokens into a honeycomb
+Dune Scorpid|00 10 20 30 31|Brand:Marking Sting:Scorpion tail leaving a glowing puncture mark
+Alchemist Slime|02 11 01 22 00|TimeBomb:Volatile Flask:Bubbling flask with a lit fuse for a cork
+Hive Grub|01 03 10 13 12|TimeBomb:Bloat Burst:Swollen grub glowing from within and about to pop
+Veil Dancer|10 01 20 12 21|Hush:Veil of Silence:Silk veil drawn across a pair of lips
+Wandering Shade|11 01 10 12 03|Forget:Fading Memory:Shadow figure dissolving into drifting smoke letters
+Crypt Weaver|02 00 12 01 20|TimeBomb:Egg Sac:Webbed egg sac pulsing with small lights
+Plague Walker|20 11 21 12 00|Hush:Festering Touch:Rotting hand smearing out a glowing ward
+Thorn Lasher|00 11 20 22 01|Dazzle:Pollen Burst:Flower bud bursting into a cloud of yellow pollen
+Flamewalker|00 02 01 22 11|TimeBomb:Smolder Mine:Cracked ember stone glowing in a ring of ash
+Human Wizard|00 30 21 32 11|Hush:Counterspell:Open hand snuffing a spell sigil between its fingers
+Storm Harpy|21 30 31 11 02|Dazzle:Blinding Screech:Harpy beak shrieking jagged rings at an eye
+Dragon Guardian|00 30 10 22 31|Brand:Dragon's Mark:Dragon claw print burning on a shield
+Brine Hydra|30 00 31 21 11|Brand:Corroding Spit:Hydra head spitting acid that eats through a plate
+Cloud Serpent|10 11 00 20 22|Dazzle:Mist Veil:Serpent coiling inside thick mist over an eye
+Thunder Lizard|30 31 00 20 10|Brand:Static Charge:Lightning sigil crackling on a scaled hide
+Cinder Imp|00 01 20 21 12|Brand:Scorch Mark:Small burning handprint on a wall
+Hatchling|20 10 11 01 22|Dazzle:Smoke Puff:Tiny dragon snout puffing a ball of smoke
+Peak Drake|00 30 10 21 31|Hush:Breathless Height:Mountain peak with a candle flame guttering out
+Flame Channeler|00 30 31 20 10|Brand:Ember Touch:Finger touching a rune that catches fire
+Tempest|20 10 00 22 11|Hush:Eye of Calm:Still circle at the centre of a spiral storm
+Sea Serpent|30 00 10 31 20|Dazzle:Brine Spray:Serpent tail slapping a sheet of spray at an eye
+Spellbinder|01 20 10 11 22|Hush:Spell Lock:Padlock closed through a floating rune ring

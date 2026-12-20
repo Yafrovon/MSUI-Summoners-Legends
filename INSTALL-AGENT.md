@@ -21,7 +21,7 @@ Set-Location SuperUI-War
 
 ## 1. Identify the checkout and inputs
 
-- Verify that `tools/build-game.ps1`, `tools/extract.py` and `godot/art/abilities/abilities-20.png` exist. The current build is on `main`. If the checkout predates these files, preserve local work and use a separate checkout of `main`.
+- Verify that `tools/build-game.ps1`, `tools/extract.py` and `godot/art/abilities/abilities-22.png` exist. The current build is on `main`. If the checkout predates these files, preserve local work and use a separate checkout of `main`.
 - Get the user's own **Vanilla 1.12.1** Data directory outside the checkout. Use the directory that directly contains `base.MPQ`, `dbc.MPQ`, `model.MPQ`, `texture.MPQ`, `terrain.MPQ`, `wmo.MPQ`, sound and patch archives. Use a consistent client set. The tested local client included patches through `patch-6.MPQ`. Different patches can change appearances or omit assets.
 - Do not obtain client archives from Git, a previous pack, a private server or a download mirror. No sibling source repository, SQL import or remote service is required for this build.
 - Install Git, the .NET **9 SDK**, Python 3.12 x64, Godot **4.6.3 .NET** and its matching export templates. Keep the full Godot distribution, including the GodotSharp directory. A graphical Windows session is needed for the off-screen render tests. Use a short path such as `C:\src\SuperUI-War`.

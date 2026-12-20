@@ -5,14 +5,25 @@ public enum Technique {
     Blight, Dig, Guard, Gust, Howl, Mend, Nova, Pounce, Rally, Web,
     Bash, Mark, Rip, Drain, Volley, Plague, Strip, Shield, Roar, Purify, Pulse,
     Break, Freeze, Storm, Seal, Frenzy, Venom, Execute, Ambush, DrainLife,
-    Snare, Prison, Meteor, Bastion, Renew, Revive, Haven
+    Snare, Prison, Meteor, Bastion, Renew, Revive, Haven,
+    // The support package. Second skills first, then signatures.
+    Embolden, Aegis, Riposte, Mirror, Quicken, Prolong, Dazzle, Brand, Hush,
+    StandFast, SoulWard, WarSong, Sanctum, TimeBomb, Forget, Thieve
 }
 
 public static class Techniques {
-    public static bool IsSecond(this Technique rule)=>rule<=Technique.Pulse;
+    public static bool IsSecond(this Technique rule)=>rule<=Technique.Pulse||rule is >=Technique.Embolden and <=Technique.Hush;
     public static bool Healing(this Technique rule)=>rule is Technique.Renew or Technique.Revive or Technique.Haven;
-    public static bool Buff(this Technique rule)=>rule is Technique.Rally or Technique.Guard or Technique.Howl or Technique.Shield or Technique.Roar;
-    public static bool Single(this Technique rule)=>rule is Technique.Execute or Technique.Ambush;
+    /// <summary>A second skill that only helps the unit's own side.</summary>
+    public static bool Buff(this Technique rule)=>rule is Technique.Rally or Technique.Guard or Technique.Howl or Technique.Shield or Technique.Roar
+        or Technique.Embolden or Technique.Aegis or Technique.Riposte or Technique.Mirror or Technique.Quicken or Technique.Prolong;
+    /// <summary>A signature that only helps the unit's own side and strikes nobody.</summary>
+    public static bool Supportive(this Technique rule)=>rule is Technique.StandFast or Technique.SoulWard or Technique.WarSong or Technique.Sanctum;
+    /// <summary>The strongest effects of the support package. They follow the fourth slot's rarity rule.</summary>
+    public static bool Rare(this Technique rule)=>rule is Technique.StandFast or Technique.SoulWard or Technique.Sanctum or Technique.Forget or Technique.Thieve;
+    /// <summary>Turns a signature rests after use.</summary>
+    public static int Rest(this Technique rule)=>rule switch{Technique.Sanctum=>5,Technique.StandFast or Technique.SoulWard=>4,_=>3};
+    public static bool Single(this Technique rule)=>rule is Technique.Execute or Technique.Ambush or Technique.Forget;
     public static string Effect(this Technique rule)=>rule switch{
         Technique.Bash=>"One foe • 85% stun and drain 25% bar",
         Technique.Mark=>"Provoke all • weaken ATK for 2 turns",
@@ -51,6 +62,22 @@ public static class Techniques {
         Technique.Blight=>"Block enemy healing",
         Technique.Dig=>"Provoke enemies",
         Technique.Gust=>"Slow and drain attack bars",
+        Technique.Embolden=>"Raise party critical damage for 2 turns",
+        Technique.Aegis=>"Take half the damage aimed at the weakest ally • shield it",
+        Technique.Riposte=>"Party counterattacks for 2 turns",
+        Technique.Mirror=>"Party reflects 30% of damage for 2 turns",
+        Technique.Quicken=>"Allies' skills ready a turn sooner • advance bars by 15%",
+        Technique.Prolong=>"Party buffs last a turn longer • small heal",
+        Technique.Dazzle=>"One foe • blind for 2 turns • pass it one of your debuffs",
+        Technique.Brand=>"One foe • brand it to take 25% more damage",
+        Technique.Hush=>"Hit all • block their buffs • their debuffs last a turn longer",
+        Technique.StandFast=>"Party cannot fall below 1 HP for a turn • shield",
+        Technique.SoulWard=>"Ward the weakest ally: it rises at 30% HP if it falls • heal it",
+        Technique.WarSong=>"Raise party attack and speed • foes must aim at the singer",
+        Technique.Sanctum=>"Party takes no damage for a turn • cleanse and heal",
+        Technique.TimeBomb=>"Hit all • plant a bomb that bursts in 2 turns and stuns",
+        Technique.Forget=>"Strip one foe and switch off its passive for 2 turns",
+        Technique.Thieve=>"Hit all • take up to two buffs from each foe",
         _=>throw new ArgumentOutOfRangeException(nameof(rule))
     };
     public static string Cast(this Technique rule)=>rule switch{
@@ -75,6 +102,22 @@ public static class Techniques {
         Technique.Haven=>"A carved timber totem opens its wings and sends a geyser up under each ally.",
         Technique.Revive=>"A phoenix breaks from its egg in an ash nest, spreads its wings and bursts into feathers of light.",
         Technique.Renew=>"Three saplings twine into a blossoming canopy that sheds petals and dew on the party.",
+        Technique.Embolden=>"A whetstone wheel spins up beside the party and throws a fan of sparks across every ally.",
+        Technique.Aegis=>"A tall tower shield plants itself in front of the weakest ally and a chain links it back to the caster.",
+        Technique.Riposte=>"A rack of crossed sabres rises behind the party and one blade swings out to stand guard by each ally.",
+        Technique.Mirror=>"A standing mirror in a brass frame turns to face the enemy and a pane of light settles before each ally.",
+        Technique.Quicken=>"A brass clock tower rises, its hands whirl forward a full turn and a chime ring rolls across the party.",
+        Technique.Prolong=>"A great candle burns beside the party, is turned over like a sandglass and burns tall again.",
+        Technique.Dazzle=>"A signal lamp swings open its shutters at the target and a hard white flare bursts in its face.",
+        Technique.Brand=>"A branding iron glows in a brazier, swings out and stamps a burning sigil that stays on the target.",
+        Technique.Hush=>"A great bell with a wrapped clapper swings silently over the enemy line and a grey ring settles on each foe.",
+        Technique.StandFast=>"A ring of spears and locked shields rises around the party and plants itself in the ground.",
+        Technique.SoulWard=>"A paper lantern rises over the weakest ally, hangs there and keeps a small flame alight.",
+        Technique.WarSong=>"A great war horn on a carved stand sounds three times and banners unfurl behind the party.",
+        Technique.Sanctum=>"Four standing stones rise around the party and a dome of pale light closes over them.",
+        Technique.TimeBomb=>"A round iron bomb with a sparking fuse rolls to the feet of each foe and sits there, hissing.",
+        Technique.Forget=>"A stone basin of still water rises under the target and its reflection drains away into it.",
+        Technique.Thieve=>"A many-armed brass idol rises behind the enemy line and its hands lift a light from each foe.",
         _=>throw new ArgumentOutOfRangeException(nameof(rule))
     };
 }
@@ -84,9 +127,14 @@ public sealed partial class Fighter {
     public Book.Kit Kit=>Book.Kits[Kind][(int)School];
     public Technique Second=>Kit.Second.Rule;
     public Technique Signature=>Kit.Signature.Rule;
-    public bool Helps(int slot)=>!IndependentBoss&&(slot==1&&(Second.Buff()||Family.Role=="Healer")||slot==2&&Signature.Healing());
+    public bool Helps(int slot)=>!IndependentBoss&&(slot==1&&(Second.Buff()||Family.Role=="Healer")||slot==2&&(Signature.Healing()||Signature.Supportive()));
+    /// <summary>What this member is: its family's role, or Support when its kit is a team buff with a team signature.
+    /// The role is the member's own, as its build is. Stats still follow the family.</summary>
+    public string Role=>IndependentBoss?Family.Role:Book.Role(Kind,School);
     public bool Alternate(int slot)=>!IndependentBoss&&(slot==1&&Kit.Second.Alternate||slot==2&&Kit.Signature.Alternate);
-    public string Motion(int slot)=>Alternate(slot)?(slot==1?Second:Signature).Cast():Book.Motion(Kind,slot,IndependentBoss?Model:0);
+    // A move with a cast of its own is described by that cast. The rest share a description by rule or by family.
+    public string Motion(int slot)=>slot==3?Fourth?.Effect??"":!IndependentBoss&&Book.Casts.TryGetValue((Family.Name,slot,slot==0?"basic":(slot==1?Second:Signature).ToString()),out var own)?own.Cast:
+        Alternate(slot)?(slot==1?Second:Signature).Cast():Book.Motion(Kind,slot,IndependentBoss?Model:0);
     public (int Slot,string Change) Gift{
         get{
             var gift=Book.Awakenings[Family.Name];

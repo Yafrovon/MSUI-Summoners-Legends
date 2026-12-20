@@ -208,20 +208,20 @@ public partial class WarGame
             var enemies=new Battle(trip,[Fighter.Create(p.Units[0],[])],0).Fighters.Where(f=>f.Enemy);
             Text("Opening wave    /    "+string.Join("   •   ",enemies.Select(e=>e.School)),49,318,743,42,18,Green);
         }
-        string[] roles=["All roles","ATK attacker","HP attacker","DEF attacker","Speed attacker","Shield support","Control","Party healer","HP healer","ATK healer"];
+        string[] roles=["All roles","ATK attacker","HP attacker","DEF attacker","Speed attacker","DEF shielder","ATK controller","HP medic","HP healer","ATK healer","Support"];
         Button(roles[partyFilter]+"   ›",447,106,183,45,()=>{partyFilter=(partyFilter+1)%roles.Length;teamOffset=0;Prepare();},partyFilter!=0,true,16);
         Button((partySchool==0?"All schools":((School)(partySchool-1)).ToString())+"   ›",640,106,150,45,()=>{
             partySchool=(partySchool+1)%6;teamOffset=0;Prepare();
         },partySchool!=0,true,16);
         var pool=p.Units.Where(a=>(partySchool==0||(int)a.School==partySchool-1)&&
-            (partyFilter==0||new Fighter{Kind=a.Kind,School=a.School}.Job==roles[partyFilter]))
+            (partyFilter==0||(partyFilter==roles.Length-1?a.Role=="Support":new Fighter{Kind=a.Kind,School=a.School}.Job==roles[partyFilter])))
             .OrderByDescending(a=>a.Level).ThenByDescending(a=>a.Stars).ToArray();
         if(pool.Length==0)Text("No allies match both filters.",68,434,689,55,18,Dim,true);
         if(pool.Length==0)Button("Reset filters",272,502,267,55,()=>{partyFilter=partySchool=0;Prepare();});
         int index=0;
         foreach(var ally in pool.Skip(teamOffset).Take(9)){
             int x=49+index%3*251,y=422+index/3*65;index++;
-            Button($"{ally.School}  {ally.Name}\nLv {ally.Level}   •   {Fighter.Create(ally,[]).Job}",x,y,239,55,()=>{
+            Button($"{ally.School}  {ally.Name}\nLv {ally.Level}   •   {(ally.Role=="Support"?"Support · ":"")}{Fighter.Create(ally,[]).Job}",x,y,239,55,()=>{
                 editTeam=team.Contains(ally.Id)?team.Where(id=>id!=ally.Id).ToArray():[..team,ally.Id];Prepare();
             },false,team.Length<trip.Count||team.Contains(ally.Id),15);
         }

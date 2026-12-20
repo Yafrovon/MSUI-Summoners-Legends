@@ -150,7 +150,7 @@ public partial class Valley:Node3D
     Vector3 eye,look;
     float focus,focusLength,age;
     Vector3 impact;
-    bool camp;
+    bool camp,sized;
     readonly List<(string Name,Aabb Bounds)> scenery=[];
     static readonly string[] Trees=["elwynntreemid01","durotarcliffrock01","kalidartree01","silverpinetree01","ironforgesnowtree01","barrenstree01","feralastree01","felwoodtree02"];
     static readonly string[] Grass=["ElwynnGrassBase","DurotarDirt","KalidarFerns","SilverPineBlight","IronForgeSnow01solid","BarrensBaseGrass","FeralasBrush","FelwoodDirt"];
@@ -165,7 +165,7 @@ public partial class Valley:Node3D
     public void Setup(Media resources,int theme=0,bool home=false,bool portrait=false,bool cave=false,Battle? battle=null,bool workshop=false)
     {
         int stage=battle?.Trip.Stage??0;
-        media=resources;camp=home;
+        media=resources;camp=home;sized=home||battle!=null;
         if(battle!=null)ClearStage=new(new(-8.25f,-4,-5.25f-StageExtension),new(16.5f,40,24+StageExtension));
         AddChild(Camera);
         sharedSkyPaint??=new ProceduralSkyMaterial{SkyTopColor=new("3e78bc"),SkyHorizonColor=new("ffe4bb")};
@@ -327,12 +327,20 @@ public partial class Valley:Node3D
         actor.AddChild(body);
         var bounds=Bounds(body);
         float width=Math.Max(bounds.Size.X,bounds.Size.Z);
-        float size=Math.Min(height/Math.Max(.3f,bounds.End.Y-pos.Y),(camp?1.53f:height>=5?8.2f:height>3?4.55f:height>2.3f?3.5f:2.32f)/Math.Max(.1f,width));
+        int kind=Array.FindIndex(Book.Families,f=>f.Models.Contains(model));
+        // Every unit is fitted into one box of height and width. A family's size factor scales both limits, so a
+        // drake stands larger than a wolf and a murloc smaller, in a fight and in camp. Named bosses keep their own
+        // sizes, and the single-unit views (journal, roster, workshop) keep the plain fit so nothing leaves its frame.
+        float grow=sized&&!natural&&kind>=0?Book.Sizes[kind]:1;
+        float size=Math.Min(height*grow/Math.Max(.3f,bounds.End.Y-pos.Y),(camp?1.53f:height>=5?8.2f:height>3?4.55f:height>2.3f?3.5f:2.32f)*grow/Math.Max(.1f,width));
+        // The enemy stands near the top of the view with about three units of room over its feet. An enlarged
+        // enemy is held to that, so a giant does not lose its head off the screen.
+        if(grow>1&&id<0&&!camp)size=Math.Min(size,3.05f/Math.Max(.3f,bounds.End.Y-pos.Y));
         body.Scale=Vector3.One*size;
         bodies[id]=(bounds.End.Y-pos.Y)*size;
-        HeadHeight[id]=Math.Clamp(bodies[id]+.13f,.85f,2.12f);
+        // A larger unit carries its name plate higher, up to what the top of the view allows over an enemy.
+        HeadHeight[id]=Math.Clamp(bodies[id]+.13f,.85f,grow>1?2.9f:2.12f);
         body.Rotation=new(0,face+Mathf.Pi,0);
-        int kind=Array.FindIndex(Book.Families,f=>f.Models.Contains(model));
         HashSet<int> equipped=[];
         void Equip(string name,int socket){
             if(equipped.Contains(socket)||!File.Exists(media.FileName(name+"-"+socket+".glb")))return;
@@ -413,7 +421,7 @@ public partial class Valley:Node3D
         bool support=Support(who,slot);
         // Passive procs, thorns and regeneration can also be in the combat log.
         var marks=action.Hits.Where(h=>(h.Target<0)==(support?who.Enemy:!who.Enemy)
-            &&(support?h.Message==action.Name||h.Message is "Cleanse" or "Immunity" or "Power" or "Guard" or "Focus"||h.Amount<0:h.Amount>=0))
+            &&(support?h.Message==action.Name||h.Message is "Cleanse" or "Shield"||Enum.TryParse<Aura>(h.Message,out var given)&&given<Aura.Weak||h.Amount<0:h.Amount>=0))
             .Select(h=>h.Target).Distinct().Where(Places.ContainsKey).ToArray();
         if(marks.Length==0)return;
         var beat=Timing(who,action,cinematic);

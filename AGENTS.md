@@ -3,7 +3,7 @@
 Read [the current product specification](docs/PRODUCT-SPEC.md) and
 [delivery and verification](docs/VERIFICATION.md) before game work.
 For a fresh checkout, packaging or a Git handoff, follow
-[the install guide](INSTALL-AGENT.md). Keep the 21 original ability sheets,
+[the install guide](INSTALL-AGENT.md). Keep the 23 original ability sheets,
 launcher icon and their import settings under version control. Run
 `python scripts/repository-guard.py --history` against the staged tree
 before publication. Never stage local MPQ data or generated media.

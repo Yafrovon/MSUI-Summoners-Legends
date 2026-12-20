@@ -4,6 +4,245 @@
 
 ## Playtest evidence
 
+### 20 December 2026 · Windows and Android export check
+
+Built a clean copy of the Git index with Godot 4.6.3 .NET and the installed SDKs. All 110 .NET tests and four repository workflow tests passed. The extractor and Godot client compiled. The catalog checked 817 paintings across 23 sheets, including the 72 support moves. Both export presets now include sheets 21 and 22 and the skill halo shader.
+
+The Windows release used existing local game media and a temporary profile. The Journal opened, the journey finished, repeat battle returned 20 wins and 20 drops, and the pacing and spell checks passed. The workshop reported `KITS PASS 708`. The color check rendered 817 tiles in five schools (4,085 renders), and the gallery built from all 46 capture pages.
+
+The Android debug APK passed package inspection for all 23 imported sheets and the required shaders. Godot logged its known EditorSettings shutdown message after export. This check did not include a phone run, a fresh MPQ extraction or a device performance measurement.
+
+### 20 December 2026 · Cast spells: subjects named twice, resolved
+
+Editor build on the test PC. Evidence paths start in `_work/review`.
+
+**Request.** To my question whether the subjects named twice should be put right next, Nico: "Resolve duplicates".
+
+**What counted as a duplicate.** Two casts in play whose subject is the same thing to name: a trident and a trident, a hive and a hive. A material or an adjective in common did not count (obsidian, storm, silk). The twenty-five pairs recorded on 19 December were the start; a word-by-word search of all 704 subjects in play found ten more of the same kind that the first list had missed (skull, cage, jaws, pearl, urchin, bow, the Hatchling's two eggs, the Harpy's two feathers, the Cloud Serpent's two clouds, the Gnoll's jaws beside the shared ones). The search is now part of the catalogue: `python tools/cast_catalogue.py --twins`.
+
+**What was done.** Thirty-five hand-built casts were given a new subject and built again, each written for its move, in `godot/scripts/SculptedHandCasts18.cs` to `SculptedHandCasts23.cs`. The table of old and new subjects is in [the product spec](PRODUCT-SPEC.md#cast-spells--19-december-2026). The casts that gave way stay compiled under `shelf:hand:` keys and their descriptions are in `content/war/shelf.txt` (308 rows). The Dragon Guardian's nova was renamed `frost crystal cluster` with no change to what it shows. Catalogue after the pass: 704 casts in use, 323 shelved.
+
+**Filmed.** Every one of the 35 by key, in montages `disposable/routine-dup18*.jpg` to `routine-dup23*.jpg`; `SCULPT PASS` each time, no `NONFINITE` line. Kept: `kept/Hand-casts-new-subjects-1-1x.mp4` (18 casts, `SCULPT PASS 18 of 18`) and `kept/Hand-casts-new-subjects-2-1x.mp4` (17 casts, `SCULPT PASS 17 of 17`).
+
+**What the frames showed, and what was changed for it.**
+
+- Foam horse: built of glowing water it was a white blob. Its body is now solid and only the mane and hooves glow (quality rule 24).
+- Leaping frog: as big as the foe's body where it landed; three quarters the size.
+- Pea pod: its lid opened upward and hid the peas from a raised camera; it now opens flat, away from the camera.
+- Amber hourglass and horseshoe lodestone: hidden behind a tall caster and its name plate; both stand half a unit further toward the enemy (rule 24).
+- Crucible: its pour was behind the foe's name plate; it now stops short of the foe, lower, and tips toward it.
+- Clashing cymbals: edge-on to the camera; the line they meet on is turned half toward it, and they are a third larger.
+- Slate bullroarer: small against the giant; half as big again.
+- Storm lassos: the rope was a hairline and only its beads showed; twice as thick.
+- Storm kite: built and filmed, then found to share its subject with the Cloud Serpent's own kite net; replaced by the storm pagoda and filmed again.
+- The other twenty-six read at first filming.
+
+**Weakest by my own reading.** The omen tablets are small on screen and their mark is hard to see at normal speed. The bursting tailcoat reads as a dark coat and a flying hat, but its split halves are hard to follow. The bullroarer is still slight beside a giant. The lassos read as beaded loops more than as rope. **Nico has judged none of the 35.**
+
+**Not resolved, by decision or for Nico's call.** Motifs that several families use in different builds (eyes in eight subjects, hands in seven, wings in seven, claws in nine, horns in eleven, and so on down the `--twins` list, 235 shared words in all, most of them materials and adjectives). Themes kept on purpose: the Dreadlord's bats beside the shared bat, the Tidecaller's two fish, the Moon Owl's feathers and feather mobile, the Thorn Satyr's ram horn. Pairs among the older object casts: two whips, the Reef Myrmidon's two tridents, two eclipses, two branding irons.
+
+**Regression on the finished build** (`./tools/verify-war.ps1 -Tours full,spells,batch,pace,spellkits,colors,skins,infusion,sculpt`): `QA JOURNEY complete True gold=14856 drops=1`, `SPELL PASS`, `BATCH True wins=20 drops=20`, `PACE PASS speed=1 actions=10 frames=668 win=True`, `KITS PASS 708`, `COLORS PASS 817 tiles, 4085 renders`, `SKINS PASS 100 bakes=1069`, `INFUSION PASS`, `SCULPT SHELVED 305`, `SCULPT PASS 705 of 705`, with no `SCULPT NONFINITE` line. 110 unit tests pass (88 core, 17 pack builder, 5 formats). `python scripts/repository-guard.py --history` passes on the staged tree. Nothing was committed.
+
+**Not checked.** Enemy casters, 2x and 3x speed, five-unit lines, bosses, Android and the release build, and frame time: several of the new casts carry 80 or more parts (the squirrels, the hail, the lassos and the tailcoat most).
+
+### 19 December 2026 · Cast spells: ten weak ones reworked
+
+Editor build on the test PC. Evidence paths start in `_work/review`.
+
+**Request.** Nico, to the list of casts I had called weak: "Fix the weak ones".
+
+**What changed** is in [the specification](PRODUCT-SPEC.md#cast-spells--19-december-2026): the breaker, the Banshee's ghosts, the Plague Hound's cloud, the Wyvern's wing, the Cliff Giant's horn, the Moon Owl's feathers, and four basics enlarged (crescent, antlered spark, eye-bolas, trident).
+
+**How it was checked.** Each filmed by key with `batch.ps1`, `SCULPT PASS` every time, montages `disposable/routine-weak*.jpg`. First pass: the breaker read as water, the feathers as feathers, the four basics were plainly bigger, the ghosts as pale figures. Three did not pass and were done again: the cloud read as biscuits on a plate (heaps of a second colour on a dark base; now one colour, quality rule 22); the wing was out of the top of the frame, and once lowered turned out to have been swinging down under the grass since batch 07, so that it was never in any frame taken after its beat (its stroke now ends level); the horn's bell ran off the bottom edge (moved toward the enemy). Second pass: all three read. Two films for Nico, `kept/Hand-casts-reworked-ten-1x.mp4` and `-half-speed.mp4`, `SCULPT PASS 10 of 10` both.
+
+**What I still think is the weakest of the ten:** the ghosts, which are figures now but soft ones, and the antlered spark, whose antlers are lost in its own glow. **Nico has not judged them.**
+
+**Regression after the rework:** `QA JOURNEY complete True gold=14856 drops=1`, `SPELL PASS`, `BATCH True wins=20 drops=20`, `PACE PASS speed=1 actions=10 frames=668 win=True`, `KITS PASS 708`. The full cast tour, the colour, skin and infusion tours were not run again after these ten changes; they passed on the build before them (entry below). The 88 core tests pass; the pack-builder and format tests were not run again.
+
+### 19 December 2026 · Cast spells: the other 127
+
+Editor build on the test PC. Evidence paths start in `_work/review`.
+
+**Request.** Nico, after the starter party's five: "Build all 127. You have the means. You know the criteria. Make it happen."
+
+**What was built.** 127 cast spells in sixteen files, `SculptedHandCasts02.cs` to `SculptedHandCasts17.cs`, one function a cast and no shared builder of looks ([the register](PRODUCT-SPEC.md#cast-spells--19-december-2026)). `tools`-side: `_work/design/adopt_cast.py` shelves the object cast each one replaces, writes its register row from the comment over its function and reports what is left; it ended `built 136, left 0`. The catalogue lists 992 casts, 704 in use and 288 on the shelf.
+
+**How each batch was checked.** Eight casts at a time: build, then `_work/review/sculpt/batch.ps1` films each cast by key and tiles four frames of it (eight and two before contact, two and eight after) into `disposable/routine-bNN-*.jpg`. Every batch ended `SCULPT PASS`. I looked at every montage and changed what did not read before writing the next batch. Three films for Nico at normal speed: `kept/Hand-casts-batches-02-06-1x.mp4` (40 casts, `SCULPT PASS 40 of 40`), `-07-11-1x.mp4` and `-12-17-1x.mp4`.
+
+**What the frames showed and what was changed.**
+
+- Batch 02: the Bear's rings were fat hoops (thinner tube, lower light); the Harpy's feather read as a centipede (round barbs replaced by a flat vane of overlapping blades); the Worgen's stalking head was a faint wisp (made solid and larger).
+- Batch 03: clouds, cage bars, tongues and a rift all failed in the same way, parts that vanished early or never grew. Cause: quality rule 20. Fixed in the kit (`HcGrow`, `HcSprout`) and in every file, including the Wizard's missiles, whose noses, tails and fins had been vanishing since they were approved; they now show. The Dreadlord's rift stood between the camera and its own hand and was moved.
+- Batch 05: the Basilisk's eye read as a dark mushroom; rebuilt twice (brighter ball, lids that slide apart).
+- Batch 06: arrows too thin to see (thickened); ghosts read as cones (fuller heads, a second sheet).
+- Batch 07: the Cloud Serpent's roll cloud was a row of balls (one thick roll with fourteen unequal heaps round it).
+- Batch 11: the Veil Dancer's silk was a row of stepping stones (24 overlapping panes); the Plague Hound's cloud ring filled the frame (quality rule 21).
+- Batches 04, 08, 09, 10, 12 to 17: read at first filming; no change beyond sizes.
+
+**What is still weak**, by my own reading of the frames: the Tidecaller's breaker, the Plague Hound's ring of cloud, the Wyvern's wing, the Cliff Giant's horn, the Banshee's ghosts, the Moon Owl's falling feathers (lumpy), and the smallest basics. **Nico has judged none of the 127.**
+
+**Subjects named twice (rule 7).** Resolved on 20 December, entry above; the list as it stood then: New cast beside a cast still in play: thorn whip / barbed vine whip and reed thorn whip; water trident / barbed and parrying tridents; flytrap on a vine / flytrap; hanging hive / hive; scorpion in a cloud / scorpion; eye-bolas / bolas; ribcage of breath / ribcage; wailing mask / mask, owl mask; conch horn / conch; coiled ram horn, drinking horn, long horn / eight other horns; spindle and thread / silk spindle; overflowing chalice / the boss's chalice; burning handprint / fire handprint; sun disc and spikes / sun disc; eclipse / eclipse orb; pinwheel star / pinwheel; sand drill / auger drill; whirling seed / winged seed; open gauntlet / black gauntlet, thorn gauntlet; pounding fists / pounding forearms; rocket / rocket rack; hypnotic wheel / trance wheel; bark staves / bark-slab stockade; melting helm / horned helm, pot helm; moth in cupped hands / night moth, clasping hands.
+
+**Regression on the finished build** (all 136 in, `./tools/verify-war.ps1 -Tours full,spells,batch,pace,spellkits,colors,skins,infusion,sculpt`): `QA JOURNEY complete True gold=14856 drops=1`, `SPELL PASS`, `BATCH True wins=20 drops=20`, `PACE PASS speed=1 actions=10 frames=668 win=True`, `KITS PASS 708`, `COLORS PASS 817 tiles, 4085 renders`, `SKINS PASS 100 bakes=1069`, `INFUSION PASS`, `SCULPT SHELVED 270`, `SCULPT PASS 705 of 705`, with no `SCULPT NONFINITE` line. 110 unit tests pass (88 core, 17 pack builder, 5 formats). The repository guard passes on the staged tree; nothing was committed.
+
+**Not checked.** Enemy casters, 2x and 3x, a five-unit line, a boss fight, Android, a release build, and frame time: several of these casts carry 80 or more parts and nothing was measured.
+
+### 19 December 2026 · Cast spells: a withdrawn attempt and nine built by hand
+
+Editor build on the test PC, as below. Evidence paths start in `_work/review`.
+
+**Request.** Nico asked which moves could become cast spells with their icons kept and their object casts retired, then said of the list in [CAST-CANDIDATES.md](CAST-CANDIDATES.md): "Build all 136".
+
+**What went wrong.** I built all 136 the same day on eight shared builders, began filming them and had looked at 30 when Nico stopped it: "many of the spells are copy between families ... (they are very flat)". Both were true. The frames I had looked at showed it and I had read them as acceptable: bolts of one element differ by a paint and a few motes, and nearly every piece was a light card. I withdrew all 136, put the 134 object casts they had replaced back in play and restored their descriptions. The 136 are kept under `shelf:flat:` keys.
+
+**What is built now.** The Human Wizard's four cast spells, each written for the move ([the specification](PRODUCT-SPEC.md#cast-spells--19-december-2026)). Filmed with `--tour sculpt --keys`, `SCULPT PASS 4 of 4`, frames kept as `kept/Hand-casts-human-wizard.jpg`: the comet shows a shard head, layered tails and splinters left standing in the grass; the nova shows six rows of ice spikes round the foes; the spectral hand shows at the target and on its way home. Nico watched them (`kept/Hand-casts-human-wizard-1x.mp4` and `-half-speed.mp4`): "they are close, but the missile is especially weak. think about frostbolt in the world ... they still need a bit more depth." The missiles were rebuilt larger, banking along their course, and all four were given a lamp that travels with them, a hanging wake, particles, a charge at the caster and a hit with a real flash and debris. The first wake burned out to white round six missiles and was redrawn as smoke over a soft glow. Filmed again, `SCULPT PASS 4 of 4`; Nico: "Much better. That's the standard."
+
+**Checks.** 110 tests pass. `QA JOURNEY complete True gold=14856 drops=1`, `SPELL PASS`, `BATCH True wins=20 drops=20`, `PACE PASS speed=1 actions=10 frames=668 win=True`, `KITS PASS 708`. The catalogue lists 860 casts, 704 in use and 156 on the shelf. The full cast tour on that build, before the pass for depth, ended `SCULPT SHELVED 139`, `SCULPT PASS 705 of 705`.
+
+**Five more, the starter party's.** The Murloc Tidecaller's Spark, Mend, Tide Rush and Salt Wash and the Dire Wolf's Howl, built one by one to the approved standard ([the specification](PRODUCT-SPEC.md#cast-spells--19-december-2026)); their five object casts went to the shelf. Filmed with `--tour sculpt --keys` at normal and half speed, `SCULPT PASS 5 of 5` both times: `kept/Hand-casts-starter-party-1x.mp4`, `-half-speed.mp4` and ten frames in `kept/Hand-casts-starter-party.jpg`. From the frames: the bubble shows its fish and pops in a ring; the cupped fins and the parted drops read; the pearl stands over its scallop and throws beads to each ally; the moon, the two spirit heads and the hoops of the howl read at a glance. Changed after the first frames: the bubble and the fins were too small, the moon stood off the left edge (rule 12), the salt wash showed nothing on the allies, and the breaker was rebuilt three times (rule 19). **The breaker still reads as clay more than water and is the weakest.** Nico has been sent the two videos and has not judged them.
+
+**Checks after the five.** 88 core tests pass. `QA JOURNEY complete True gold=14856 drops=1`, `SPELL PASS`, `BATCH True wins=20 drops=20`, `PACE PASS speed=1 actions=10 frames=668 win=True`, `KITS PASS 708`. The catalogue lists 865 casts, 704 in use and 161 on the shelf. **Not run on this build:** the full cast tour (the nine hand-built casts were filmed by key), the colour, skin and infusion tours, any speed but 1x and 0.5x, a five-unit line, and Android.
+
+**One thing I should not have done.** To free the engine after stopping the filming run I ended Godot by its program name and not by the process I had started. If Nico had his own Godot window open on this PC, that command would have closed it too.
+
+### 19 December 2026 · Support package
+
+Editor build on the test PC, Godot 4.6.3 Mono, OpenGL compatibility, Quadro RTX 4000, fixed 30 FPS, dummy audio. Evidence paths start in `_work/review`.
+
+**Request.** Nico asked for an audit of buffs and debuffs against the genre and a proposal, then decided: a sixth Support role, the twelve effects, both balance changes, and an icon prompt for him to paint from. He corrected the first plan: the stat base is each member's, not the family's. The rules are in [the specification](PRODUCT-SPEC.md#support-package--19-december-2026) and the icon request in [ICON-PROMPT.md](ICON-PROMPT.md).
+
+**Research.** Effect lists and values were read from Plarium's official list of buffs and debuffs for Raid and the Summoners War wiki's Abilities page. The per-member type was checked on a Summoners War database page: Fairy is Attack for Fire and Dark and Support for Water, Wind and Light.
+
+**Simulation.** 88 rule tests pass, 14 of them new in `SupportTests.cs`, with the 5 format and 17 pack-builder tests. The new ones show:
+
+| Test | What it proves |
+|---|---|
+| Provoke | A provoked unit strikes its provoker and not the Guard beside it. The effect ends when the provoker falls. |
+| Lost turn | A stunned unit keeps both rests, and they run down on its next free turn. |
+| Poison | Three doses burn 12% in one turn, the short dose runs out alone, a poisoner never reaches a fourth, a heal signature clears them all. |
+| Glance and Blind | Over 120 turns a blinded Warrior's glancing basic never broke defence and its clean hits did. |
+| Fury, Brand | Same seed, with and without: a critical hit grows by Fury's 30 points and a branded foe takes a quarter more. |
+| Endure, Soul Ward, Invincible | A unit at 5 health stays at 1, stands up at 30%, or takes nothing. |
+| Defend, Counter, Reflect, Threat | Half the strike goes to the defender, the struck unit answers, 30% comes back, the attack is drawn away. |
+| Buff Block, Bomb | A buff is refused and a debuff is not. A bomb bursts through a shield for the rest and stuns. A cleansed bomb does not burst. |
+| Oblivion | Last Bastion shields a Warrior struck below half health, and does not when it has Oblivion. |
+| Nine second skills, seven signatures | Each of the sixteen moves is cast by a member that has it and its effect is read back, with the longer rests of Stand Fast, Soul Ward and Sanctum. |
+| Roles and bases | Every member is Attack, HP or Defense. 45 to 70 Supports, none in a healer family, no family all Supports. The rare moves sit only where the rarity rule allows. Three icon cells are pinned to their moves. |
+
+Three older tests changed with the rules: the painting register now ends with 72 added tiles, a family may have up to four moves in a slot, and a rest check allowed one more turn.
+
+**Progression simulation.** `dotnet run --project tools/Game.Sim -c Release -- --ladder 64 20 _work/review/support-ladder`, 64 seeds, against the run kept in `_work/review/all-repeats` from 18 December. That older run also predates the fourth slots, so the difference is not the support package's alone.
+
+| Measure | 18 December | Now |
+|---|---:|---:|
+| Campaign stage wins | 67.84% of 414,720 | 68.52% |
+| Campaign turns per win | 26.5 | 22.8 |
+| Dungeon floor attempts for 15,360 clears | 16,337 | 15,591 |
+| Arena wins | 60.3% | 59.3% |
+| Sanctuary wins | 91.1% | 90.7% |
+| Tower wins | 59.4% | 57.9% |
+| World boss wins | 77.7% | 74.9% |
+| Raid wins | 69.2% | 67.0% |
+| Farming batches lost | 106 of 3,839 | 68 of 3,840 |
+| Fights stopped at the turn limit | 0 | 0 |
+
+Every story stage and dungeon floor was still cleared on every seed. Fights are a little shorter, the campaign and dungeons slightly easier and the other modes one to three points harder. Nothing was retuned.
+
+**A mistake caught by the tours.** The first placement changed the Water Tidecaller, a starter: its heal became Rip Current and its signature moved. The cast tour stopped on it, and the pace fight had grown from 10 actions to 15. The three starters and the units met on the reference routes are now locked in the placement script and the moves were placed again.
+
+**Tours.** On the corrected placement: `QA JOURNEY complete True gold=14856 drops=1`, `SKINS PASS 100 bakes=1069`, `INFUSION PASS`, `SPELL PASS`, `BATCH True wins=20 drops=20`, `PACE PASS speed=1 actions=10 frames=668 win=True`, the same pace as before the package, and `KITS PASS 708 unpainted=72`. The kits tour now plays 708 distinct moves, 72 more than before, and counts the 72 whose paintings have not arrived in place of failing on them; its frame limit went from 24,000 to 30,000. The cast tour then passed on the corrected placement: `SCULPT PASS 640 of 640`, with no non-finite pose. Eight older shared casts that had no caster are in use again as borrowed casts, and eight remain unused.
+
+**Icons.** Nico painted `abilities-21.png` and `abilities-22.png` from the prompt, both 1254 px square. I looked at each of the 72 cells beside the move it belongs to: all 72 show the requested motif, in the requested order, with no text and nothing crossing a seam. The sheets were imported with the same settings as the other 21 (mipmaps, 768 px limit).
+
+**Casts.** Nico: "build the casts ... and then remember to color palette them for their respective mons". All 72 placements now have a cast of their own, built by this session alone on four shared skeletons. Each was filmed with `--tour sculpt --keys` and three frames of it looked at: before the hit, at it and after. Every batch printed `SCULPT PASS n of n`.
+
+What the frames showed, and what was changed:
+
+| Seen | Change |
+|---|---|
+| Solids painted with the feather surface were see-through | Solids use opaque surfaces only |
+| The first six a fifth too small beside the units | Every support cast is drawn 1.22 times larger |
+| A ring raised round the party broke the floor open under its feet | A subject centred on the party stands over a pool of light |
+| The water wall hid its shields and read as stacked pillows | A thin translucent sheet behind the shields |
+| Thrown spells and per-foe objects were specks | Thrown spells are drawn 1.7 times larger where they stand. Bombs and padlocks are built on a stage of their own at the foe, 1.5 to 1.7 times life size |
+| The thrown flasks landed far past their targets | A carrier's origin is where its riders rest, not where its path starts |
+| The honeycomb coffer showed the camera a blank back | Cells on both faces |
+| The thorn cuirass read as a green ball and the chitin wall as a crate | Larger thorns; plates as lenses |
+
+Weak after the fixes, by my own reading: the ape on its bough reads as a dark figure more than a silverback; the standing stones are slabs and larger than meant; the dreadlord's fog is faint; the fel tendrils show as dashes. The frames are kept as `kept/Support-casts-*.jpg`, eleven montages.
+
+**Element colours.** Icons: the colours tour renders every icon in all five elements and checks each render's dominant colour, the 72 new ones included. Casts: three of the new casts were filmed in each of the five elements, `kept/Support-casts-five-elements.jpg`. The drums, their rings and the fused flasks take red and orange for Fire, blue for Water, green for Wind, pale gold for Light and violet-grey for Dark, as every other cast does.
+
+**Rules.** 110 tests pass (88 rule, 5 format, 17 pack builder). Tours on the build with all 72 casts and both sheets: `COLORS PASS 817 tiles, 4085 renders`, `QA JOURNEY complete True gold=14856 drops=1`, `SKINS PASS 100 bakes=1069`, `INFUSION PASS`, `SPELL PASS`, `BATCH True wins=20 drops=20`, `PACE PASS speed=1 actions=10 frames=668 win=True` and `KITS PASS 708`, with no painting missing. The full cast tour then passed: `SCULPT PASS 705 of 705`, with no non-finite pose and fifteen shelved shared casts left out. Nico then approved the two new sheets ("Okay, add them"): git's whitelist and the guard's art list now run to sheet 22, their hashes are in `scripts/approved-art.json`, and both sheets are staged with their import settings. `python scripts/repository-guard.py` and `--history` pass on the staged tree with 451 files. Nothing is committed.
+
+**Catalogue.** Nico asked that casts we stop using be kept and listed. `python tools/cast_catalogue.py` wrote `_work/atlas/casts.sqlite`: 720 casts, each with its file, method and line, 704 in use and 16 shelved, and 1,520 rows saying which cast each member's each move plays. No cast is borrowed any more.
+
+**Not checked.** Balance beyond the fixed fights and the simulation: enemies using the new moves on the party. A plate carrying more than five effects. 2x and 3x. Android and release builds. The new casts with five units a side, against a boss, or cast by the enemy. Nico has not seen any of it in motion.
+
+### 19 December 2026 · One cast for every move
+
+Editor build on the test PC, Godot 4.6.3 Mono, OpenGL compatibility, Quadro RTX 4000, fixed 30 FPS, dummy audio. Evidence paths start in `_work/review`.
+
+**Request.** Nico: "I say build all the families. No point to do 10 at a time." The design is [SPELL-DESIGN.md](SPELL-DESIGN.md). During the build he also asked for the skill bar to follow the acting unit, for a lit border on the skill in use, for a size list per family and for a fourth skill or active passive in a few families, and then told this session to stop using other agents and do the rest itself.
+
+**What was built.** 504 casts in `SculptedMoves00.cs` to `SculptedMoves32.cs`, about 34,000 lines, written by 33 parallel copies of this session, three families each, from a rules file and a brief generated from the design table. They built nothing; the parent registered the tables and built. The whole set compiled after two one-line fixes in one file. A move now looks for its own cast first (`kind:N:0`, `kind:N:1:Rule`, `kind:N:2:Rule`) and falls back to the shared cast of its rule. The spellbook text of each move comes from `content/war/casts.txt`, generated from the design.
+
+**Cost.** About 22 million agent tokens: design 1.6, builders 16.5, eleven frame reviewers 1.4, twelve fixers 1.8, one re-review 0.2 and three second-round fixers stopped within minutes. The estimate given to Nico beforehand was about 10 million. Each builder carried the whole session with it and cost about 500,000 tokens for about 15 casts.
+
+**Review.** Every one of the 504 was filmed as six frames and read by a reviewer agent from pages of three frames a cast, with the design sentence beside it. They reported about 50 clear faults and could not judge about 15 basics at that frame size. The commonest fault was a subject over the enemy running off the top of the screen; then subjects too small or hidden behind a unit or its name plate; then subjects hiding a unit; a few blown white or misbuilt.
+
+**Fixes.** Two rules went into the code for the two systemic faults. `FitToFrame` shrinks a stage whose solid parts would pass the top edge; on a re-film of sixteen such casts it brought the clock, the helm, the clasping hands and the falling stone head into frame and was not enough for six that were then fixed by hand. Run-in family basics are enlarged by 1.45; close-ups of eight basics before and after show the pauldron, the stone block, the quill ruff and the wake going from specks to readable props ([after](../_work/review/kept/Family-moves-basics.jpg)). A first version also enlarged thrown basics, which would have carried each shot past its target; it was caught from a fixer's note before any film and limited to run-in basics. 48 casts were then fixed one by one by twelve fixer agents and re-filmed ([pages 0 to 5](../_work/review/kept/Family-moves-after-fix-0.jpg)).
+
+**Known faults left.** A reviewer's verdict on the 48 after the fix: 31 fixed, 12 partly, 1 not fixed, 4 with a new fault. A second round by three more fixers was stopped almost at once when Nico ended agent use; one of them had already moved the Earth Warden's chisel clear of the enemy. The session then fixed the other 17 itself, one method at a time, rebuilt and re-filmed them ([page 0](../_work/review/kept/Family-moves-last-fixes-0.jpg), [1](../_work/review/kept/Family-moves-last-fixes-1.jpg), [2](../_work/review/kept/Family-moves-last-fixes-2.jpg)). By eye on those frames eleven now read: Kingslayer's crown hangs in front of the target under its name plate, the ape stands clear of both enemies, the estoc and its ring of jewels hang beside the target, the mantlet is tipped whenever it is at the enemy line, the twister is see-through, the tambourine is an open hoop, the comb shows its tines, the pail is unit-sized, the arrow has no white bar, the Frostsaber's basic is a single fang and the crocolisk's wake is back to a wave. Six are better and still weak:
+
+| Cast | As last filmed |
+|---|---|
+| `kind:10:1:Volley` Storm Harpy, quills | the bar reads in front of the line; the quills on it are hard to make out |
+| `kind:53:1:Bash` Winged Battleguard, forewing | still behind the name plates while it waits; reads only at the blow |
+| `kind:66:2:Snare` Veil Dancer, hoops | a dark roll by the caster and thin lines to the foes |
+| `kind:70:2:Bastion` Stitched Horror, hides | the flying hides are smaller and duller but still flat squares |
+| `kind:13:1:Purify` Wind Spirit, cloud | the sun and beams read; the cloud lid does not |
+| `kind:8:0` Mine Spider basic | sling and bead are larger and still slight |
+
+The basics the reviewers could not judge were not looked at one by one after the enlargement, apart from the eight in the close-up. The 456 casts that had no reported fault were seen once, by a reviewer agent, on three small frames each.
+
+**Skill bar.** A film of the opening fight shows the bar changing from Dire Wolf to Murloc Tidecaller to Human Warrior with each action, so it already followed the acting unit; the review films did not, and now do. The border on the skill in use went through three versions on frames: a translucent panel that Nico called dim, a style-box glow whose shadow filled the whole button, and the present shader, which lights only the border ([clip](../_work/review/kept/Skill-border.mp4)). Its first shader build failed to compile on a reserved function name and showed a white box on the frame; fixed and re-filmed. Seen on six enlarged frames only. Nico has not seen it.
+
+**Films.** [The moves of the three starter families at normal speed](../_work/review/kept/Family-moves-starters-1x.mp4), 16 casts. No reel of all 504 was made; it would run about 40 minutes. `--tour sculpt --keys kind:12:,kind:13:` films the casts of chosen families.
+
+**Regression.** The first full run on the finished casts failed: the cast tour played 628 of 628 and the spell-book previews 636, but Godot reported a part given a transform that was not a number, once in the first and twice in the second. Nothing crashed. The cause was in the kit: a streak takes its tilt from an arcsine, and rounding put the ratio a hair past one for a streak pointing straight up. `Streak` now clamps it and a scripted pose that is not finite hides its part for that frame and prints `SCULPT NONFINITE` once. After that, from the final build, `./tools/verify-war.ps1 -Tours skins,infusion,spells,full,batch,pace,spellkits,sculpt` passed with a clean exit: 100 families in five elements, the pointer journey, 20 low-power wins with 20 drops, the opening fight at 668 frames, 636 preview casts and 628 of 628 forced casts, with 16 shared casts reported as having no caster and no `SCULPT NONFINITE` line in any log. 91 unit tests passed. The build has no warnings. The repository guard passed. The tours check that a cast builds, plays and leaves nothing behind, not how it looks.
+
+**Unit sizes.** Nico then said to apply the size list. One factor per family now scales the fit in fights and in camp ([UNIT-SIZES.md](UNIT-SIZES.md)). Thirty of the most-changed families were filmed as party lead beside the murloc and the wolf ([a](../_work/review/kept/Unit-sizes-a.jpg), [b](../_work/review/kept/Unit-sizes-b.jpg)): by eye the kobold, murloc, grell, imp and hatchling are clearly smaller, the dragon, drake, giants, kodo, thunder lizard and hydra clearly larger with a slight overlap into the next unit, and the worm, bat, owl, kite and wyvern, which were specks, are visible. No factor was changed after the look. With the sizes in, all eight tours passed again with a clean exit and the same counts, and the 91 unit tests passed.
+
+**Fourth skills and passives.** Nico then asked for these to be built, and after seeing the list gave a rarity rule: a fourth slot only on natural 4-star families and up, on 3-star families only for Light and Dark members, with Last Bastion kept on the Warrior. The first build had twelve families, among them a new passive on the 2-star Dire Wolf and eight older passives shown on families from 2 to 4 stars. It was cut to six families: Blood Scent moved to the 4-star Frostsaber and the six older passives below 4 stars lost their slot and kept their rules. The rules are in `Battle.cs` under each name and the data in `content/war/fourth.txt`. Five unit tests cover them: the data has six families, none below 4 stars but the Warrior, and the rule function gives a slot at 4 stars and up, at 3 stars to Light and Dark only and never below; Hoard's Wrath damages every foe, hastens the party and rests five turns; Deep Roots is chosen when unshielded, shields, guards and rests four; Last Bastion fires below half health, does not fire while resting and fires again once rested; Blood Scent fires on an ally's kill for the Frostsaber, not again while resting, and the Dire Wolf has no slot. Two of the five failed at first on the tests' own timing assumptions, not on the rules. Filmed: [Hoard's Wrath](../_work/review/kept/Fourth-Hoards-Wrath.jpg) and [Deep Roots](../_work/review/kept/Fourth-Deep-Roots.jpg) with the four-button bar and the lit fourth slot, and [the Warrior's and the Frostsaber's passive casts](../_work/review/kept/Fourth-passive-casts.jpg) with a slot that reads "Ready" in green. By eye the hoard, its chest, the flung coins and the ingots read; the roots stand as a ring of posts round a very large Ancient; the tower shield reads as three steel planks; the scent wisps are slight. The first regression with the fourth slot failed: the pointer play-through stalled in its first fight because it tapped skills by fixed position and the Warrior's bar now has four buttons. It now taps where the suggested skill's button is. The regression on the build with the rarity rule then passed all eight tours: `QA JOURNEY complete True gold=14856 drops=1`, `SKINS PASS 100 bakes=1069`, `INFUSION PASS`, `SPELL PASS`, `BATCH True wins=20 drops=20`, `PACE PASS speed=1 actions=10 frames=668 win=True`, `KITS PASS 636` and `SCULPT PASS 633 of 633`, with no non-finite pose and fifteen older shared casts unused. Not seen: a passive firing in a real fight, the "Rests N" label, an always-on passive lighting its slot, enemies using a fourth skill, and the bar on a narrow phone screen with four buttons.
+
+**Element advantage.** Nico asked whether the triangle and the Light and Dark rule exist. They do, read from `Book.Affinity` and the strike rule in `Battle.cs` and not changed: Fire over Wind over Water over Fire, Light and Dark over each other, a glance half the time into a disadvantage, a crush half the time and 15 more critical chance with the advantage. No test was added for it.
+
+**Not checked.** Any of the 504 at 2x or 3x, cast by an enemy at the party, on five-unit lines, on giant bosses or in caves. Any of them in an element other than the one its tour case uses. Frame pacing and memory with 644 casts registered. Whether a cast shows its rule: the reviewers looked for faults, not for meaning. Android and release exports. The other seventy families at their new size, any family on the enemy side, five-unit lines and the camp with the new sizes. The fourth-skill proposal is a document only.
+
+```powershell
+./tools/verify-war.ps1 -Tours sculpt,skins,infusion,spells,full,batch,pace,spellkits
+dotnet test ScrollsAndSlots.sln --no-restore
+```
+
+### 19 December 2026 · Element palettes on casts
+
+Editor build on the test PC, Godot 4.6.3 Mono, OpenGL compatibility, Quadro RTX 4000, fixed 30 FPS, dummy audio. Evidence paths start in `_work/review`.
+
+**Request.** Nico asked whether spells are colour-shifted per element like the units, as a palette and not "just purple". They were not: only the light of a cast followed the element. [Element palettes on casts](PRODUCT-SPEC.md#element-palettes-on-casts--19-december-2026) records the decision and the method.
+
+**What was done.** `ElementTones.cs` regrades every piece colour of a sculpted cast when its stage is built. No cast was rewritten. The first version folded all hues into one arc and was read on frames of ten casts as pink and purple washes, which Nico also reported as flat. It was replaced by two ramps of twelve colours for each element, one for lights and one for lit parts. A second pass moved the element's second colour off the lit parts after a gold temple came out as a green temple for a Dark caster.
+
+**Seen on frames.** Ten casts were filmed in all five elements with `--tour sculpt --key K --element N`, one frame with the subject formed and one at the hit: wolf, boulders, conch, dice, star, owl, temple, scorpion, windmill and two shared moves. [Six of them in five elements](../_work/review/kept/Element-palettes-on-casts.jpg). By eye every one reads as its element. The conch, temple and scorpion keep two or three separate colours. The wolf and the owl are one colour and its shade in every element, because they were written that way.
+
+**Regression.** From the final build `./tools/verify-war.ps1 -Tours sculpt,skins,infusion,spells,full,batch,pace,spellkits` passed with a clean exit: 140 of 140 forced casts, 100 families in five elements, the pointer journey, 20 low-power wins with 20 drops, the opening fight at 668 frames and 636 preview casts. 91 unit tests passed. The build has no warnings. The repository guard passed.
+
+**Kit comb-over.** A count over `branches.txt`, `families.txt` and the cast registry: 624 named moves and 136 casts. 100 basics share 5 casts, 100 family second skills share 10, 160 alternate second skills share 11, 164 alternate signatures share 10 and the 100 family-original signatures have one each. Element splits are 3-2 with 2-2-1 for 76 families and 2-2-1 with 2-2-1 for 20.
+
+**Design table.** [SPELL-DESIGN.md](SPELL-DESIGN.md) was drafted by five parallel copies of this session, 20 families each, for about 1.6 million tokens, then merged. A script checked it against `branches.txt` and `families.txt`: 624 rows, every move present once with its owners, no subject twice, no new subject equal to a built one, one claimant for each claimed shared cast. Sixteen exact repeats between designers and two near repeats were rewritten by hand. Three families were read in full. The other 97 were not read, and nothing in the table has been built or judged for whether it can be built well.
+
+**Not checked.** The other 130 casts in other elements than the one their tour case uses. Any cast in motion in a second element. The 21 older boss and effect casts, which already took their colours from the element. Whether fel green, sea foam and pale sky appear often enough to matter, since they need a light written in a colour from the far side of the wheel. Nico has not seen any of it.
+
 ### 19 December 2026 · Family signatures and element colours
 
 Editor build on the test PC, Godot 4.6.3 Mono, OpenGL compatibility, Quadro RTX 4000, fixed 30 FPS, dummy audio. Evidence paths start in `_work/review`.

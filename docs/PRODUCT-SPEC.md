@@ -295,7 +295,7 @@ These are implementation choices for evaluation against the rules above.
 
 ATK includes training. Add another four power per skill level to hybrids and eight to purely HP- or DEF-based attacks. Buff skills retain their defined percentages. DEF buffs and breaks affect DEF attacks. The glyph suggestion evaluates complete kits with set bonuses, using the job's stats. Keep locked pieces fixed, skip reserved and favorite spares and never take another ally's equipment. Preview changes before applying. Show effective damage, healing, absorbed damage and debuff applications after individual battles.
 
-**U2 · Elemental assignments.** Each pair in [branches.txt](../content/war/branches.txt) selects the second move and signature for one member. Read Fire, Water, Wind, Light, Dark from left to right. Zero selects the family original in that slot. One and two select the alternatives for that slot in order. Use two or three options per slot in this build. Test the five pairs by their combat rules and by their artwork. Do not change a saved unit's family or school to update its skills.
+**U2 · Elemental assignments.** Each pair in [branches.txt](../content/war/branches.txt) selects the second move and signature for one member. Read Fire, Water, Wind, Light, Dark from left to right. Zero selects the family original in that slot. One and two select the alternatives for that slot in order. Use two or three options per slot in the first build. The support package adds at most one more per slot, in [additions.txt](../content/war/additions.txt), read the same way. Test the five pairs by their combat rules and by their artwork. Do not change a saved unit's family or school to update its skills.
 
 | Human Warrior | Basic | Second | Signature |
 |---|---|---|---|
@@ -338,6 +338,279 @@ Worldsplitter hits all enemies twice and attempts DEF break. Rally improves team
 **Rule that came out of it.** Anything the game makes that Godot counts by reference, such as a material, texture, sky or environment, is let go by the code that made it, on the main thread, when its scene or cast ends. Leaving it to the .NET collector frees it from another thread at a time of the collector's choosing, which is how a sky's lighting maps were stranded. One sky is shared by every scene.
 
 **Known weak spots.** Gear that is skin-coloured barely shifts (Defias trophy, Bone Guard), so skeletons read mostly through their ring and effects. Grey-skinned orcs and ogres take a light tint on the skin. Clockwork Walkers have a held face rectangle although they have no face. Whether enemies should shift as strongly as collected members is open.
+
+## Element palettes on casts · 19 December 2026
+
+**Decision (Nico, 19 December).** A family's spell follows the element of the member who casts it. It "should be color palleted in each elements direction, and in some cases, that means changing up the overall spell color mix". A flat wash of one hue is a fault.
+
+**Before.** Only the light of a cast followed the element: glows, rings and ground cracks took two palette colours. The subject kept its authored colours, so a wolf was the same pale blue for all five members.
+
+**Method.** [ElementTones.cs](../godot/scripts/ElementTones.cs) holds a palette for each element and `Sculpt` passes every piece colour through it as a stage is built, so no cast was rewritten. Each element has a ramp of twelve colours for lights and another for lit parts, indexed by the authored hue and blended as colours. A subject that has three colours of its own therefore keeps three different colours in every element. Lit parts stay nearer the element's home colours and the second colour is carried by light. Dark lit parts lean to one end of the element and bright ones to the other. Greys, bone, rock and smoke take a dark or a light neutral of the element at low saturation.
+
+| Element | Home colours | Lights from the far side of the wheel | Parts from the far side | Darks to lights |
+|---|---|---|---|---|
+| Fire | crimson, red, orange, gold | white heat | dark ember red | crimson to gold |
+| Water | royal blue, azure, teal, aqua | sea foam | pearl, driftwood | indigo to aqua |
+| Wind | leaf green, lime, jade | pollen yellow | straw, mint | pine to lime |
+| Light | amber, gold, ivory | pale sky | white marble, peach | amber to pale gold |
+| Dark | indigo, violet, purple, wine | fel green | pewter, plum | indigo to orchid |
+
+All values are provisional tuning. Named bosses keep their authored colours. The first version folded every hue into one arc around the element's hue and was replaced the same day because it gave pink and purple washes.
+
+**Limit.** The regrade cannot invent a mix. A subject written in one colour, such as the wolf, comes out in one colour and its shade. Nico saw this as flat. The fix for those belongs to the redesign below, where a move is drawn for the elements that own it.
+
+**Decision · unique looks per family (Nico, 19 December).** The combat rules already gave each family two or three second skills and two or three signatures, split across its five elements as 2-2-1 or 3-2, each with its own name and icon painting in [branches.txt](../content/war/branches.txt). The casts did not follow: 624 named moves were drawn by 136 casts, so Kingslayer, Bone Picker, Widow Kiss and Headtaker were one guillotine. Nico asked for the design of all 100 families and then for all of it to be built ("I say build all the families"). [SPELL-DESIGN.md](SPELL-DESIGN.md) is that design and it is built: 504 new casts in `SculptedMoves00.cs` to `SculptedMoves32.cs`, keyed `kind:N:0` for a family's basic, `kind:N:1:Rule` for a second skill and `kind:N:2:Rule` for an alternate signature. A move falls back to the shared cast of its rule only where the design handed that cast to the family. When two or three elements of a family have the same move it is one cast, regraded per element. Each move's description in the spellbook comes from [casts.txt](../content/war/casts.txt). Still open: the proposed names for the 100 basics and 100 family second skills are not applied, because the rules look moves up by name; and 16 shared casts have no caster left and are kept in the code until Nico says to drop them. Nico has not reviewed the 504 in motion.
+
+## Battle bar · 19 December 2026
+
+**What it shows.** The bar at the bottom belongs to the unit whose turn it is, enemy turns included, and is redrawn for the next unit when an action ends. That was already so in a fight. The review films forced one cast after another outside the turn order and never redrew it, which is what Nico saw as "the same bottom skills … regardless of who's attacking". The films now show the caster's bar.
+
+**Skill in use (Nico, 19 December).** The skill being used is marked on the bar while it plays. Nico rejected a wash over the button ("making it dim … doesn't feel like good design") and a filled halo ("the halo is full button. it should be around the border, with a rotating border kind of animation … triple AAA polish. Huge part of the feel"). It is now [skill_halo.gdshader](../godot/shaders/skill_halo.gdshader): nothing over the face of the button, a thin rim in the caster's element colour, two lights that circle the border with white-gold heads and long tails, a few motes shed behind them, and a short flash on arrival. Provisional tuning; Nico has not seen this version.
+
+## Sizes and fourth slots · 19 December 2026
+
+**Unit sizes (applied, Nico 19 December: "Apply the sizes").** Every unit used to be fitted into one box, so a murloc stood as tall as a human and winged or long creatures were shrunk to about 0.4 tall. [UNIT-SIZES.md](UNIT-SIZES.md) gives one factor per family, kept in [sizes.txt](../content/war/sizes.txt): 23 stay, 62 grow and 15 shrink, in fights and in camp. Bosses keep their own sizes, single-unit views keep the plain fit and an enlarged enemy is held to the room above it. Provisional tuning.
+
+**Fourth skills and passives (built; Nico, 19 December).** Nico: "some are always on passives, others have CDs once activated by some given thing", and then the rarity rule: "passives that can be active should be only on 4* and up, the 4th skills or active passives should only go at best 3* light and dark. Keeps things rare/interesting", with "keep last bastion on the warrior".
+
+**Rarity rule.** A fourth slot belongs to every member of a natural 4-star or 5-star family, and only to the Light and Dark members of a natural 3-star family. No family below 3 stars may have one. Last Bastion on the Human Warrior is the one named exception and every Warrior keeps it. The data loader refuses a row that breaks the rule and `Book.HasFourth` decides it per member. No 3-star family has a row yet, so the Light and Dark case is allowed for and unused.
+
+Six families have a fourth slot, listed in [fourth.txt](../content/war/fourth.txt). All numbers are provisional tuning.
+
+| Family | Stars | Kind | Name | Rule |
+|---|---:|---|---|---|
+| Dragon Guardian | 5 | active, cooldown 5 | Hoard's Wrath | Strikes every foe at 150% and gives the living party haste. The unit chooses it when it faces more than one foe. |
+| Ancient Protector | 5 | active, cooldown 4 | Deep Roots | 85% chance to provoke each foe for a turn; shields itself for a fifth of its health and gains guard. The unit chooses it when it has no shield. |
+| Frostsaber | 4 | fires, then rests 2 turns | Blood Scent | When its side fells a foe it gains half an attack bar. New. First built on the 2-star Dire Wolf and moved here under the rarity rule. |
+| Human Warrior | 3, exception | fires, then rests 6 turns | Last Bastion | A strike that leaves it below half health gives it a shield of 15% of its health. It was once a battle before; it now rests and can fire again. |
+| Human Wizard, Troll Magi | 4 | always on | Static Lock, Venom Pact | Unchanged rules, now shown in the slot. |
+
+The six older passives of families below 4 stars (Cull, Cornered, Disarray, Ossify, Second Wind, Siphon) work exactly as before and have no slot on the bar.
+
+- **Rules.** A fighter has four cooldowns. Rests run down on the owner's own turns, as cooldowns do. A passive can never be chosen. Silence and provoke block a fourth skill as they block any skill but the basic. Enemies of these families have the same slot.
+- **Bar.** A unit with a fourth slot shows four narrower buttons in the span of three. The fourth says "Always on", "Ready" or "Rests N" in green for a passive, and its stat or cooldown for a skill. It lights with the same border when it fires on its owner's own turn.
+- **Casts.** Hoard's Wrath is a gold hoard with a chest that is thrown open and an ingot for each foe. Deep Roots is a ring of roots round the caster holding a bark shield, with a root fist that beckons each foe. Last Bastion drops a steel tower shield in front of the warrior. Blood Scent runs three red wisps to the saber's muzzle over a paw mark. The two firing passives' casts play at their owner the moment they fire, outside any turn. The always-on passives have no cast of their own.
+- **Icons.** Each fourth slot shows the family's painted passive tile, or its leader tile where it has none (Frostsaber, Dragon Guardian, Ancient Protector). No new art.
+- **Not done.** The journal, roster and spell book still list three skills and show the passive on its own line as before. The two new skills have no awakening change. Balance was not studied beyond the regression.
+
+**Element advantage (checked for Nico, 19 December; unchanged).** Fire beats Wind, Wind beats Water, Water beats Fire, and Light and Dark each have the advantage over the other. Light and Dark are neutral against the three. Attacking into a disadvantage, half the strikes glance for 65% damage and a glancing strike cannot be critical. Attacking with the advantage adds 15 points of critical chance, and half the strikes that are not critical crush for 130%. A neutral strike never glances or crushes, so Light and Dark never glance against each other. There is no effect that raises the chance to glance.
+
+## Support package · 19 December 2026
+
+**Decisions (Nico, 19 December).** After the [audit and proposal](SUPPORT-PROPOSAL.md): "Add a sixth support role. That doesn't mean that other classes don't have some buffs/debuffs, as the genre does, just that we are saying 'THAT'S A SUPPORT'. But every mon must be HP/att/def based - that's the genre." The twelve effects as listed. Yes to both balance changes. Icons: "Provide me with a prompt for the spell icons, after you've named and decided, and I'll go make them." He then corrected the first plan, which gave each family one stat base: "no, not each family. Some families have mons that don't share."
+
+**Every member is built on HP, attack or defence.** The base is the member's own, read from its build in [builds.txt](../content/war/builds.txt): Striker, Skirmisher, Controller and Priest are attack, Bruiser, Warden and Medic are HP, Vanguard and Protector are defence. 273 members are attack, 129 HP and 98 defence, and 53 families mix bases. No member's stat line reads "Support" any more. A Medic's basic now scales with attack and HP as a Warden's does. This matches Summoners War, where the Fairy family is Attack for Fire and Dark and Support for Water, Wind and Light.
+
+**Support is a member's own role.** My reading of Nico's correction, not his words: the role is decided for each member as its base is, so a family is no longer all one thing. A member of any family but a healer family is a Support when its second skill is a team buff and its signature helps the team: a support signature, or Bastion's strike that raises team defence. 48 members of 22 families are Supports: 26 on defence, 12 on HP and 10 on attack. Their siblings keep the family's role, and no family is all Supports. Base stats still follow the family, so no owned unit's numbers changed with its label. The roster shows base, job and role. The party picker has a Support filter.
+
+**Four rule changes.**
+
+| Rule | Before | Now |
+|---|---|---|
+| Provoke | The provoked unit struck the first Guard on the other side | It strikes whoever provoked it. The effect ends when that unit falls. |
+| Lost turn | Skills kept resting while stunned, frozen or asleep | A unit that loses its turn does not rest its skills. |
+| Poison | One poison, 8.3% of max HP a turn | Up to three doses, each 4% a turn with its own time left. The plate shows the count. |
+| Glancing hit | Could land a debuff | Cannot land a debuff. |
+
+Nico approved the first two by name. The last two were in the same part of the proposal and are built with them; they are his to strike.
+
+**Twelve new effects, and Invincible in use.** All last two turns unless a move says otherwise. A buff is refused while Buff Block is on the unit.
+
+| Kind | Effect | What it does |
+|---|---|---|
+| Buff | Fury | Critical damage +30 points |
+| Buff | Endure | Health cannot drop below 1 |
+| Buff | Defend | The giver takes half of each strike aimed at this unit. Ends when the giver falls. |
+| Buff | Counter | Answers each enemy action that strikes it, once, with its basic at 75% |
+| Buff | Reflect | Sends back 30% of the health a strike takes |
+| Buff | Soul Ward | Falls, then stands up at 30% health, once |
+| Buff | Threat | Every single-target attack goes to this unit. A provoked attacker still goes for its provoker. |
+| Buff | Invincible | Takes no damage |
+| Debuff | Blind | Half its hits glance, at 65% damage and with no debuff |
+| Debuff | Brand | Takes 25% more damage |
+| Debuff | Buff Block | Cannot receive buffs |
+| Debuff | Bomb | When it runs out: damage equal to 120% of the planter's skill strength, ignoring defence, then a lost turn. A cleansed bomb never bursts. |
+| Debuff | Oblivion | Its passive and its fourth-slot passive do nothing |
+
+Instant effects added: steal buffs, pass a debuff to a foe, lengthen the party's buffs, lengthen a foe's debuffs, and rest allies' skills a turn sooner. The plates use spell icons already in the local pack. All numbers here are provisional tuning.
+
+**Sixteen moves on 72 placements.** Each placement has its own name and motif in [additions.txt](../content/war/additions.txt). 111 members hold a new move, 21 to 23 in each element. Every earlier move is still used by a member. The three starters and the units met on the reference routes keep their kits.
+
+| Slot | Rule | Effect | Members |
+|---|---|---|---:|
+| S2 | Embolden | Party Fury | 8 |
+| S2 | Aegis | Defend the weakest ally and shield it | 3 |
+| S2 | Riposte | Party Counter | 2 |
+| S2 | Mirror | Party Reflect | 3 |
+| S2 | Quicken | Allies' skills ready a turn sooner, bars +15% | 7 |
+| S2 | Prolong | Party buffs last a turn longer, small heal | 6 |
+| S2 | Dazzle | Strike one foe, Blind, pass it one of the caster's debuffs | 16 |
+| S2 | Brand | Strike one foe, Brand | 16 |
+| S2 | Hush | Strike all, Buff Block, their debuffs last a turn longer | 14 |
+| S3 | Stand Fast | Party Endure for a turn and a shield. Rests 4. | 4 |
+| S3 | Soul Ward | Ward the weakest ally for 3 turns and heal it. Rests 4. | 5 |
+| S3 | War Song | Party attack and speed up, Threat and a shield on the singer | 12 |
+| S3 | Sanctum | Party Invincible for a turn, cleanse and heal. Rests 5. | 4 |
+| S3 | Time Bomb | Strike all and plant a bomb on each | 8 |
+| S3 | Forget | Strip and strike one foe, Oblivion | 5 |
+| S3 | Thieve | Strike all, take up to two buffs from each | 4 |
+
+Fifteen Guard and Hunter families took a buff and a support signature, ten healer families one buff or ward, nineteen Hex families one specialist debuff and thirteen Mage families one. A shield or small heal from these moves is a share of the caster's own base stat. **Stand Fast, Soul Ward, Sanctum, Forget and Thieve follow the fourth slot's rarity rule**: natural 4-star families and up, or Light and Dark members of 3-star families. The loader refuses any other placement.
+
+**Against the proposal's targets.** Supports 48 of the 50 aimed for. Healers who also buff or ward: 20 of 50, as aimed. Hex and Mage members with a specialist debuff: 63, against 60. Different buffs 14 and debuffs 15, as aimed. **Members who give allies anything: 166, against a target of 230. Not met.** The package mostly turned members that already helped a little into Supports. Reaching 230 needs a second round of placements.
+
+**Icons.** Nico painted both sheets from [ICON-PROMPT.md](ICON-PROMPT.md) the same day. All 72 cells were checked by eye against their moves and match, in order. The sheets are imported with the settings of the other 21. Icons are tinted to the unit's element by the same shader as every other skill icon.
+
+**Casts.** Each of the 72 placements has a cast of its own, in `SculptedSupport0.cs` to `SculptedSupport4.cs`, on four shared skeletons: a subject that rises beside the party, one that rises facing the enemy, one that stands with a single ally, and a spell thrown from the hands (rule 17). 40 are party-side subjects, 11 are objects aimed at the enemy and 21 are hand-cast spells: silk, gaze beams, thrown dust, a screech, mist, a soot ball, brine, claw crescents, acid, lightning, a fire handprint, a fire trail, a veil, a rot wave, counter bolts, a downdraft, a storm eye, closing fog, a wail, a peeled shadow and fel tendrils. Every cast is written in its own colours and regraded by the caster's element like the rest (rule 13). The borrowing table in `SculptedSpells.cs` stays as the fallback for any future move that has no cast yet. The casts they borrowed are shelved again (rule 18).
+
+**Still owed.** Nico's review of all 72 in motion. The enemy side uses the same kits and has not been tuned against them.
+
+## Cast spells · 19 December 2026
+
+**Decision (Nico, 19 December).** "Lets now have you go through and identify which skills we can move to casts. No need for us to change the icons ... we can retire the spell effect but keep it for later", and on the list of 136: "Build all 136".
+
+**First attempt, withdrawn.** All 136 were built the same day on eight shared builders (bolt, volley, nova, blast, voice, drain, mist, ray), each move taking colours, paints and small details from the words of its icon. Nico saw them and objected: copies between families, and flat. He was right on both counts (rule 17 records why). The 136 are registered under `shelf:flat:` and play for no move. **The 134 object casts they had replaced are back in play**, with their descriptions.
+
+**What is live.** All 136 cast spells of the A list, built one by one. The first nine are described here; the other 127 are listed below. The Human Wizard's four are the approved standard ([SculptedHandCasts00.cs](../godot/scripts/SculptedHandCasts00.cs)):
+
+| Move | Body | What it does |
+|---|---|---|
+| Spark | A crystal comet: five shards that lock into a head inside two turning rings | Thrown with three tails, sheds splinters that stand in the grass, bursts into a six-armed frost star |
+| Nova | An ice seed, a double pyramid with a violet core | Lobbed into the enemy; six rows of ice spikes grow out of the floor from where it sinks, then crack and fall |
+| Arcane Missiles | Three finned crystal darts with lit cores, on a rack of light | Leave one by one on curving courses and splinter; three more follow |
+| Spellsteal | A spectral hand with a cuff, four two-jointed fingers and a thumb | Crosses to the foe, closes on a golden coil of its magic, pulls it out and carries it home |
+
+The three object casts these replace (snowflake, crystal missiles, tome) are on the shelf, and the shared dart has no user. After a pass for depth (rule 17) Nico approved them as the standard for the rest.
+
+The starter party's five followed to the same standard ([SculptedHandCasts01.cs](../godot/scripts/SculptedHandCasts01.cs)). Nico has not judged these yet.
+
+| Move | Body | What it does |
+|---|---|---|
+| Murloc Tidecaller · Spark | A wobbling bubble inside two hoops with a silver fish turning in it | Lobbed, raining drops; pops, a crown of water stands up round the target and the fish flops away |
+| Murloc Tidecaller · Mend | Two webbed fins cupped round one great dewdrop | The fins open, the drop parts into one for each ally, each lands on a head and runs down it in rings |
+| Murloc Tidecaller · Tide Rush | A breaker in two swept wings with a nose of foam | Rears up behind the party, rolls through it and lifts each ally as it passes |
+| Murloc Tidecaller · Salt Wash | A lumpy yellow sea sponge full of holes, in two halves that twist against each other (it replaced a pearl in a scallop on 20 December, because the Naga Siren's basic is a pearl too) | It swells and drips, is wrung like a cloth, and a jet of water goes to each ally; crusts of salt fall off them |
+| Dire Wolf · Howl | A cratered moon, and two spirit wolves' heads with ears, eyes and jaws that open | The wolf howls three hoops of breath, the spirits throw their heads back and answer, moonlight puts a crescent over each ally |
+
+Their five object casts (pufferfish bubble, glass float, waterwheel, salt crystals, fang cord) are on the shelf. **The breaker is the weakest of the five**: three shapes were tried (a row of swells read as a caterpillar, a comb of cones as a scaled back, a tall roll hid the party) and the fourth reads as a wave but as clay more than water.
+
+**The other 127.** Nico: "Build all 127. You have the means. You know the criteria. Make it happen." Built in sixteen batches ([SculptedHandCasts02.cs](../godot/scripts/SculptedHandCasts02.cs) to `SculptedHandCasts17.cs`), each cast written for its move, filmed and corrected before the next batch. The object cast each one replaces is on the shelf (rule 18); their full descriptions are in [casts.txt](../content/war/casts.txt). Placing and timing helpers that decide nothing about a spell's look are in [SculptedHandKit.cs](../godot/scripts/SculptedHandKit.cs).
+
+| Family | Move: body |
+|---|---|
+| Troll Magi | Blight: venom puffer |
+| Riverpaw Gnoll | War Yip: flung haunches |
+| Forest Bear | Deep Growl: golden breath and pawprints |
+| Storm Harpy | Wind Theft: taloned foot; Gust: driven hail; Siren Shriek: storm lassos |
+| Feral Worgen | Manhunter: stalking eyes; Howl: bursting tailcoat |
+| Wind Spirit | Spark: shuttlecock; Mend: rising coils; Fair Wind: twin twisters; Clear Skies: parted clouds |
+| Felhound Keeper | Hex: horned yoke; Blight: sickle claws in smoke; Soul Leech: leeching tongues |
+| Dreadlord | Mind Thief: hand through a rift; Carrion Breath: flight of bats |
+| Dragon Guardian | Spark: orb in three scales; Nova: frost crystal cluster |
+| Naga Siren | Spark: storm pearl in coral; Surf Dance: notes on wavelets; Pearl Song: sea-glass chimes |
+| Jungle Stalker | Night Prowl: shadow panther |
+| Ogre Brute | Belly Laugh: bouncing hoops of laughter |
+| Thorn Satyr | Hex: coiled ram horn; Spirit Tap: stoppered gourd |
+| Sunscale Raptor | Gust: tail fan and wind crescents; Sun Spikes: burning glass |
+| Scarlet Inquisitor | Hex: empty hood; Nova: morning star |
+| Stone Basilisk | Hex: lidded eye; Stone Spit: mouthful of gravel |
+| Carrion Kite | Gust: turning wing |
+| Centaur Skirmisher | Barbed Rain: falling barbed arrows |
+| Grove Dryad | Spark: firefly |
+| Lost Banshee | Hex: brass snuffer; Echo Theft: stolen notes; Nova: ring of fleeing ghosts |
+| Jungle Silverback | Chest Beat: clashing cymbals |
+| Brine Hydra | Spark: water lance; Nova: brine globe; Caustic Spray: three streams of acid; Brine Spit: lobbed drops |
+| Grave Ghoul | Howl: bagpipe of skin |
+| Highland Wyvern | Gust: wing of pale light |
+| Cliff Giant | Mountain Call: slate bullroarer |
+| Cloud Serpent | Spark: lightning serpent; Gust: roll cloud; Arc Spines: storm pagoda |
+| Forest Grell | Hex: leaping frog; Spore Pouch: puffball; Sap Feast: swelling mosquito |
+| Stone Gargoyle | Howl: moonlit window |
+| Glade Keeper | Spark: antlered spark; Mend: leaf bud; Forest Wind: stream of leaves |
+| Sand Scarab | Sand Blast: sand bellows |
+| Swarm Gladiator | Rally: laurel crowns |
+| Hive Oracle | Hex: swarm of facets; Blight: omen tablets; Mind Tap: amber hourglass |
+| Dune Scorpid | Hex: flung sting; Blight: barrel cactus |
+| Plains Kodo | Herd Call: spirit herd |
+| Thunder Lizard | Gust: opened frill; Volt Spines: spined sail |
+| Alchemist Slime | Ooze Tap: bounding slimelet; Dissolve: melting portcullis |
+| Hive Grub | Hex: gnawing ring |
+| Grove Hippogryph | Spark: gold-tipped quill; Swift Flight: soaring wings |
+| Cave Bat | Gust: wing clap |
+| Cinder Imp | Spark: burning coal; Nova: popping chestnuts; Firecrackers: string of firecrackers; Flame Feed: swallowed fire-soul |
+| Veil Dancer | Hex: winding silk |
+| Plague Hound | Howl: fume column and cloud cap; Rot Breath: breath full of bones |
+| Wandering Shade | Hex: hand with an eye; Essence Theft: thieving magpie |
+| Restless Spirit | Spark: plaited orb; Mend: circling wisps; Spirit Walk: walking footprints |
+| Plague Walker | Blight: rolling head; Septic Touch: unfolding bone arm |
+| Hatchling | Spark: flame dragonet; Nova: fire balloon; Spark Spit: bouncing flames |
+| Peak Drake | Spark: thrown thunderbolt; Thin Air: bell jar; Nova: burst snowball; Wing Buffet: ram of air |
+| Flame Channeler | Spark: caged flame; Nova: struck match; Cinder Bolts: fan of burning knives |
+| Tempest | Spark: storm top; Eye of Wind: cyclone seen from above; Gust: blown dandelion |
+| Sapling | Spark: pea pod; Mend: sproutlings; Fresh Rain: watering can |
+| Ancient Protector | Forest Cry: squirrels |
+| Thorn Lasher | Hex: bursting blackberry |
+| Bog Giant | Rot Spores: drifting spore jellies |
+| Plainstrider | Gust: rolling plume wheel |
+| Moon Owl | Spark: crescent and star; Moon Bath: falling white feathers |
+| Laughing Hyena | Mockery: fool's cap; Howl: cackle and thrown spots |
+| Jungle Tiger | Howl: roared stripes |
+| Sea Serpent | Spark: foam horse; Gust: fin in a bow wave; Sea Spears: wedge of water spears |
+| Flamewalker | Hex: lava eye amulet; Nova: magma dome; Sulfur Cloud: fumarole; Molten Touch: crucible in tongs |
+| Alpine Wendigo | Snow Roar: snowflakes and fur ruffs |
+| Berserker | Rally: thrown firebrands |
+| Sun Priest | Spark: sun and pillar; Mend: suns carried in two hands; Sun Bath: sunflower |
+| Farstrider | Split Shot: emptying quiver |
+| Spellbinder | Spark: sentence of rune stones; Nova: split geode |
+| Spellbreaker | Mana Burn: horseshoe lodestone |
+
+**Weak ones, reworked.** Ten read poorly in my first frames and Nico asked for them to be fixed ("Fix the weak ones"). What changed: the Tidecaller's breaker is glass over a solid swell, with lace, glints and small broken foam, where it had been three opaque rolls; the Plague Hound's cloud is one cap of a single colour (`fume column and cloud cap`), where it had been a ring of heaps; the Highland Wyvern's wing is a `wing of pale light` half as big again as the wyvern's own, ahead of it, and its beat ends level with the ground (it had been ending under the grass); the Cliff Giant's horn stands out in front of the giant with a bell twice the size; the Banshee's ghosts are figures with a hood, shoulders, arms and three rags, not cones; the Moon Owl's feathers have a smooth vane of fourteen blades; and the crescent, antlered spark, eye-bolas and trident are about half as big again. Nico has judged none of the 127, reworked or not.
+
+**Subjects named twice, resolved (20 December).** Rule 7 asks for no subject type twice. When the 127 were done about twenty-five of them shared a noun with an object cast still in play, and Nico asked for that to be put right ("Resolve duplicates"). A search of every subject in play, word by word, found ten more of the same kind, so thirty-five casts were given a new subject and built again to the standard of rule 17, in [SculptedHandCasts18.cs](../godot/scripts/SculptedHandCasts18.cs) to `SculptedHandCasts23.cs`. In every pair the newcomer gave way: the object cast was there first and is often the family's signature. What each became:
+
+| Was | Clashed with | Is now |
+|---|---|---|
+| Thorn Lasher's thorn whip | its own barbed vine whip, the Thorn Satyr's reed whip | bursting blackberry |
+| Sea Serpent's water trident | the Reef Myrmidon's two tridents | foam horse |
+| Forest Grell's eye-bolas | the Riverpaw Gnoll's bolas | leaping frog |
+| Forest Grell's flytrap on a vine | the Thorn Lasher's flytrap | swelling mosquito |
+| Lost Banshee's wailing mask | the Troll Magi's mask, the Moon Owl's owl mask | brass snuffer |
+| Wind Spirit's pinwheel star | the Flame Channeler's pinwheel | shuttlecock |
+| Sapling's whirling seed | the Grove Dryad's winged seed | pea pod |
+| Thorn Satyr's drinking horn | its own ram horn and the blown horns | stoppered gourd |
+| Cliff Giant's long horn | five blown horns on stands | slate bullroarer |
+| Naga Siren's conch horn | the Tidecaller's conch | sea-glass chimes |
+| Hive Oracle's spindle and thread | the Crypt Weaver's silk spindle | amber hourglass |
+| Hive Oracle's hanging hive | the Hive Wasp's hive | omen tablets |
+| Spellbreaker's open gauntlet | the Human Warrior's and the Briar Champion's gauntlets | horseshoe lodestone |
+| Laughing Hyena's hypnotic wheel | the Hive Oracle's trance wheel | fool's cap |
+| Wandering Shade's moth in cupped hands | the Glade Keeper's moth, the Banshee's hands, its own hand with an eye | thieving magpie |
+| Flamewalker's burning handprint | the Cinder Imp's fire handprint | crucible in tongs |
+| Sand Scarab's sand drill | the Clockwork Walker's auger drill | sand bellows |
+| Alchemist Slime's melting helm | the Dreadlord's and the Risen Watchman's helms | melting portcullis |
+| Sun Priest's overflowing chalice | a named boss's chalice | sunflower |
+| Grave Ghoul's ribcage of breath | the Bone Guard's ribcage | bagpipe of skin |
+| Feral Worgen's eclipse | the Hive Sentinel's eclipse orb, the Sun Priest's eclipsed sun | bursting tailcoat |
+| Jungle Silverback's pounding fists | its own pounding forearms | clashing cymbals |
+| Ancient Protector's bark staves | its own bark-slab stockade | squirrels |
+| Dune Scorpid's scorpion in a cloud | its own scorpion | barrel cactus |
+| Sunscale Raptor's sun disc and spikes | the Sun Priest's sun disc | burning glass |
+| Flame Channeler's rocket | the Clockwork Walker's rocket rack | struck match |
+| Troll Magi's bubbling skull | the Plague Walker's skull | venom puffer |
+| Riverpaw Gnoll's snapping jaws | the shared jaws the Dire Wolf bites with | flung haunches |
+| Storm Harpy's cages of sound | the Wandering Shade's cage | storm lassos |
+| Storm Harpy's great feather | its own feather fan | driven hail |
+| Murloc Tidecaller's pearl in spray | the Naga Siren's storm pearl | sea sponge |
+| Cinder Imp's obsidian urchin | the Deep Snapper's sea urchin | popping chestnuts |
+| Hatchling's hatching egg | its own speckled egg | fire balloon |
+| Farstrider's drawn bow | the Jungle Stalker's bow | emptying quiver |
+| Cloud Serpent's forked storm cloud | its own roll cloud | storm pagoda |
+
+Three of these changed twice on the way. The Cliff Giant was first to have a row of ringing stones, which would have hung and been struck exactly as the Naga's chimes are; the Cloud Serpent was given a storm kite and filmed before the word search showed that its own Snare is a net carried by kites; and the Ancient Protector's squirrels carried acorns until the same search showed its signature is acorns, so they carry walnuts. The Dragon Guardian's "crystal heart" was renamed `frost crystal cluster`, which is what it shows; it was never a heart, and only its name clashed with the Wyvern's obsidian heart. The thirty-five casts that gave way are kept on the shelf under `shelf:hand:` with what they showed (rule 18).
+
+**What still recurs.** Thirty-five rebuilds do not make 704 subjects all different, and three kinds of repeat remain, counted by `python tools/cast_catalogue.py --twins`. *Motifs*: a body part or a thing in the sky that several families use in different builds, among the new casts and the old alike (eyes in eight subjects, hands in seven, wings in seven, claws in nine, horns in eleven with five of them blown horns on stands, fangs in eight, quills in eight, eggs in six, coils in six, suns in five with four of them the Sun Priest's, stars in four, orbs in four, feathers in four, lances in four, arrows in four). *Themes kept on purpose*: the Dreadlord's flight of bats beside the shared bat the Cave Bat drains with; the Tidecaller's fish in a bubble beside its great flying fish; the Moon Owl's falling feathers beside its feather mobile; the Thorn Satyr's ram horn. *Pairs among the older object casts*, which this pass did not touch: the Thorn Lasher's and the Thorn Satyr's whips, the Reef Myrmidon's two tridents, the two eclipses, the two branding irons. Whether the motifs are to be thinned is Nico's call; none of the thirty-five has been judged by him.
+
+**Still owed.** Nico's review of the 127. The 68 B-list moves. Enemy casters, 2x and 3x, and five-unit lines have not been filmed for any of the 136, and frame time with these casts has not been measured: several carry 80 or more parts.
 
 ## Battle pacing · 19 December 2026
 
@@ -414,7 +687,7 @@ Read these before building or changing a spell. Each comes from a review by Nico
 1. **Ground.** Anything that rises from the ground or sinks back into it has a ground of its own. It opens before the subject arrives, reaches past the subject's footprint and outlasts it, so the subject has somewhere to come from and go back to. Earth breaks into glowing cracks over a hot stain. Water is a dark pool with a slow whirl and ripples. Use `Ground` in [SculptedSpells.cs](../godot/scripts/SculptedSpells.cs) and let the stage run about 0.3 seconds after the subject is gone. Nico, 19 December: the rock pile has it and the clam, conch and volcano lacked it, and it "really makes a huge difference in quality".
 2. **Impact.** Every landed hit shakes the camera, scaled by skill slot, critical hits and boss casters, and a critical hit or a signature holds the fight for a few hundredths of a second. The battle loop does this for every skill. A sculpted cast adds its own rumbles for what happens before the hit, such as a rise, a roll or an eruption, with `Quake`. The declared weight covers the first hit, so a move with later blows may add a small `Quake` on each. Heals and misses stay still. Players can turn it off in the camp preferences.
 3. **Weight matches the caster.** A named boss's signature must be the largest thing in its fight. Give it more turn time, a bigger subject and an aftermath that covers the party. Nico found the first volcano "a bit weak for an icon".
-4. **Subject.** One subject that can be named in one noun, built from solid parts, with light as the last layer and its own colour. The palette tints the light only.
+4. **Subject.** One subject that can be named in one noun, built from solid parts, with light as the last layer and its own colour. Write it once in the natural colours of the subject. The caster's element then regrades every colour (rule 13).
 5. **Beats.** Arrive, stand formed for a held beat, perform one decisive action, leave an aftermath, fade. Declare them with `Beats` so every battle speed keeps the hold and the action.
 6. **Assembly and motion.** Stagger construction by 20 to 50 ms per piece. Prefer joints that move, such as jaws, knuckles and lids, to more particles.
 7. **Variety.** No floating weapons for new pieces and no subject type twice. Class and theme colour matter.
@@ -423,12 +696,25 @@ Read these before building or changing a spell. Each comes from a review by Nico
 10. **States.** Stun, freeze and sleep are shown on the unit for as long as they last and only when they landed: the model darkens and slows and a spiral turns around the crown of its head, gold for stun, pale blue for freeze, violet for sleep. A cast never draws its own stun stars. Nico, 19 December: the stun was not visible.
 11. **Review.** Film a frame burst with `./tools/verify-war.ps1 -Tours sculpt` or one case with `--tour sculpt --case N`, tune from the frames, then film normal and half speed for Nico. Mark a spell reviewed only after he has seen it.
 12. **Placement.** A subject stands on open floor and inside the frame. The space behind the caster's own party is off the bottom-left of the view and the space around the party fills the near half of it, so stand a caster-side subject upstage of the caster or between the lines, and keep a subject near the party below about four units tall. Pick the spot with a clear-floor search such as `K9Open` and never by a fixed offset from a unit. Pale stone, bone, snow and feathers are tinted to about 0.6 or below, because the lit shader lifts them to white.
+13. **Element.** A cast takes its colours from the element of its caster, as a palette and never as one hue. Every colour of every piece passes through `ElementTones` when its stage is built: lights and lit parts have separate ramps, dark and bright parts lean to different ends of the element, and stone, bone and smoke keep little colour so they stay the contrast. A subject written in one colour still comes out in two tones at most, so give a new subject at least three colours of its own that sit apart on the wheel. Set `Natural` on a piece only when its colour is its identity. Named bosses are not regraded. Check a new piece with `--tour sculpt --key K --element 0..4`. Nico, 19 December: casts should be "color palleted in each elements direction" without being "just purple", and one-tone casts look flat.
+14. **Fit.** A subject stays inside the frame. The enemy stands near the top of the view: about three units above its feet is the top edge, and its name plate covers what is 1.9 to 2.4 units up. Build what goes over an enemy under three units, or beside it. As a net under this, `FitToFrame` shrinks a stage whose solid parts would pass the top edge, about the floor under it and to no less than six tenths. It reads rest poses and paths, not hinges or scripted poses, and a part that only passes through the sky on its way in still counts, so let tall parts grow in place.
+15. **Basics read.** A basic is the move a player sees most. Its prop must read at a glance beside the target: at least half a unit across, a colour that stands off grass, and on the camera's side of the unit or beside it, never behind its name plate. A run-in family basic is enlarged by 1.45 about its own place on the floor. Review frames on 19 December showed the first 100 as specks.
+16. **Numbers stay numbers.** A part's place and turn must be finite on every frame and for every layout. A streak between two points gets its angle from an arcsine, which is not a number when rounding puts the ratio a hair past one, as for a streak that points straight up; `Streak` now clamps it and gives a streak with no length a direction. A scripted pose that divides by a distance must allow for that distance being zero. The first full regression of the family moves failed on this with three renderer errors and no crash.
+
+17. **A cast spell is still modelled, and still its own.** A move may be thrown, breathed, shouted or reached out with, so that nothing stands on the floor; rule 1 then asks for no ground. Every other rule holds, rule 4 and rule 7 above all: **one body per move, built from solid parts, with light as the last layer.** The first attempt broke both. To build 136 in a sitting it ran every move of a kind through one shared builder and drew it with camera-facing light cards and streaks, so two bolts were one cast in two colours, and all of them were flat. Nico, 19 December: "many of the spells are copy between families. How does that actually follow our uniqueness rule and fidelity prompt? (they are very flat)". They were withdrawn the same day. What a cast spell needs: a solid body whose parts assemble at the caster (shards that lock, a hand with jointed fingers, a finned dart); a tail or wake in layers; things it sheds on the way that land and stay; light on the floor under it; a hit that breaks into pieces and leaves a mark; and a size that reads beside a unit, about half a unit for the body at least. No shared builder decides what a move looks like: helpers may place and time, the parts are written for the move. **Depth.** Nico judged the first hand-built four "close" but wanting depth: "think about frostbolt in the world, and how this isn't there". Four things closed the gap and are now required of every cast spell, each one call: a real lamp that rides the missile and lights the grass and the units (`HcLamp`); a wake with volume that hangs after the missile has passed, a lit cloud inside a darker one (`HcWake`); particles left in the air behind it (`Sparks` on the core); and a hit the world sees, a lamp that flares and real debris (`HcBurst`); with a charge at the caster first, a rune on the floor, motes winding to the hand and a lamp coming up (`HcCharge`). Keep the wake drawn as smoke over a soft glow: added light in a row burns out to white. He approved the result on 19 December: "Much better. That's the standard." Model: the Human Wizard's four in [SculptedHandCasts00.cs](../godot/scripts/SculptedHandCasts00.cs). Which moves could become casts is listed in [CAST-CANDIDATES.md](CAST-CANDIDATES.md).
+18. **A cast that loses its last user is shelved, not deleted.** Its code stays in the scripts and stays compiled. `python tools/cast_catalogue.py` writes a SQLite catalogue to `_work/atlas/casts.sqlite` with one row a cast: key, subject, family, slot, rule, file, method, line, weight, staging, status (in use, borrowed or shelved), users, and what it shows, and a second table of which cast every member's every move plays. A cast retired by hand keeps its registration with `shelf:` before its key (`shelf:hand:` for a hand-built cast spell that gave its move to another, `shelf:flat:` for the withdrawn shared-builder ones, so that two retired casts of one move never share a key), and what it showed is kept in [shelf.txt](../content/war/shelf.txt). `--twins` lists every word that two subjects in play share (rule 23). The database is a local index rebuilt from the code and is not checked in. Nico, 19 December: "dont throw away spells we stop using ... some kind of sqlite table that says what we have, where (the actual spell code), and keep it for use later".
+19. **Seen from the side, and never a string of equals.** The camera stands to one side of the line between the two parties, raised (I first wrote that it stands behind the party; the frames of batch 02 showed otherwise). A face, an eye or a flat disc that must be seen is built toward the camera or half toward it, with `HcCam`, and not toward the enemy, where it is edge-on. Anything that travels from the party toward the enemy shows the viewer its side and its top, so what names it goes there: a wave's foam on its crest, not on its face. A row of equal parts reads as a creature and not as the thing meant (a caterpillar, a scaled back, a string of beads): vary size, spacing and height, or make it one long body.
+20. **Growing a part does not set its end.** A part's `Duration` drives its growth, its untimed path, its travel and its swing together. `Sprout` followed by `SpUntil` therefore stretches the growing over the part's whole life, and `Sprout` after `SpUntil` ends the part when the growing ends: the Wizard's missiles lost their noses, tails and fins that way and nobody saw it until batch 03 showed tongues that never thickened. Use `HcGrow` (start, time to grow, end) or `HcSprout` on a part whose end is already set. The same goes for a carrier: an `Animate` that sets a part's basis must put its scale back.
+21. **A cast that hangs over the party or the enemy is small.** What hangs in the air above a line of units is nearer the camera than they are and covers them and their plates. A ring of cloud three units across filled the frame. Keep such a body under two units across unless it is a boss's.
+22. **One cloud is one colour, and a stroke ends where it can be seen.** Heaps of a second colour laid on a base read as things on a dish; give a mass one colour and let only its underside be dark. And follow a moving part to the end of its stroke: a wing that beats down past level is under the grass for every frame after the beat, which is when the frames are taken.
+23. **Name the subject against the catalogue before building it.** Thirty-five hand-built casts had to be built twice because their subject was chosen from the family's theme alone and another cast in play already had it. Before a subject is settled, run `python tools/cast_catalogue.py --twins` or search [casts.txt](../content/war/casts.txt) for its noun, and read the family's own other casts and its signature first: two of one thing on one unit is the worst case, because both are seen in one fight. A material or an adjective in common is not a clash (obsidian, storm, silk); the thing named is. Compare the motion too: a row of stones hung from a beam and struck in turn is the chimes again, whatever it is called. When two do clash, the newcomer gives way and goes on the shelf.
+24. **A glow makes a part light, and a held thing stands clear of its holder.** A part given a glow value is drawn as added light, and where such parts overlap they burn out to white: a horse built of glowing water was a white blob until its body was made solid and only its foam left to glow. Build bodies without a glow and keep it for flame, sparks and the last layer. And a thing held at the caster's hand is hidden by a tall caster and by its name plate: stand it half a unit further toward the enemy than the hand, and keep what is done over a foe below its plate or on the camera's side of its chest. Two discs that face each other show the camera their edges; turn the line between them half toward it (rule 19).
 
 **Review of the slice (Nico, 19 December).** Favourites, as the standard to match: Arugal's moon and its blast, the Flamewaker's rock pile ("absolutely stunning", his top pick for quality and theme), and the two casts in Garr's fight. Lucifron's clam fits its theme. The clam, the conch and the volcano needed ground, which they now have, as do the chalice and the wolf. Sulfuras was rebuilt larger with a longer turn of 3.4 seconds: the hammer's brand, a rising cone, an eruption, a molten flood under the party and a bomb for each foe. He had not yet seen these changes when this was written.
 
 ### Coverage of the full rework · 19 December
 
-Nico asked for every skill of every family and element to be rebuilt. A member's kit is one family basic, one second skill and one signature, and its element selects which second skill and signature it has. Shared moves keep one cast across families, as U2 allows, so that the same rule looks the same wherever it appears. Only the family-original signatures are unique to a family.
+Nico asked for every skill of every family and element to be rebuilt. A member's kit is one family basic, one second skill and one signature, and its element selects which second skill and signature it has. The first version of this rework shared one cast by rule across families, and only the family-original signatures were unique. Nico rejected that the same day. [SPELL-DESIGN.md](SPELL-DESIGN.md) now gives every named move its own cast and all of them are built: the registry holds 644 casts, which are the 100 family signatures, 504 family moves and the 40 older shared casts, of which 20 are still used by the family each was handed to, 4 are named bosses' and 16 have no caster left. The table below is the state before that and is kept for the record.
 
 | Part of a kit | Distinct casts | Rebuilt | Members' moves covered |
 |---|---:|---:|---|

@@ -17,7 +17,7 @@ public class DepthTests
     }
     [Fact]
     public void EveryAbilityMapsToAPaintingAndItemsAreIsolated(){
-        Assert.Equal(Enumerable.Range(0,421).Concat(Enumerable.Range(432,324)),Book.Artwork.Values.Select(a=>a.Tile).Order());
+        Assert.Equal(Enumerable.Range(0,421).Concat(Enumerable.Range(432,324)).Concat(Enumerable.Range(Book.AddedTiles,72)),Book.Artwork.Values.Select(a=>a.Tile).Order());
         Assert.All(Book.Artwork.Keys,key=>Assert.StartsWith("skill-",key));
         for(int k=0;k<Book.Families.Length;k++){
             var f=Book.Families[k];var trait=Book.Traits[k];
@@ -39,8 +39,9 @@ public class DepthTests
         for(int kind=0;kind<Book.Families.Length;kind++){
             var members=Enum.GetValues<School>().Select(e=>Member(kind,e)).ToArray();
             Assert.Single(members.Select(a=>a.Skill(0)).Distinct());
-            Assert.InRange(members.Select(a=>a.Second).Distinct().Count(),2,3);
-            Assert.InRange(members.Select(a=>a.Signature).Distinct().Count(),2,3);
+            // Two or three of each from the first build, and at most one more of each from the support package.
+            Assert.InRange(members.Select(a=>a.Second).Distinct().Count(),2,4);
+            Assert.InRange(members.Select(a=>a.Signature).Distinct().Count(),2,4);
             Assert.Equal(5,members.Select(a=>(a.Second,a.Signature)).Distinct().Count());
             Assert.Equal(5,members.Select(a=>(a.Icon(1),a.Icon(2))).Distinct().Count());
             Assert.Equal(5,members.Select(a=>(a.Describe(1),a.Describe(2))).Distinct().Count());
@@ -56,7 +57,7 @@ public class DepthTests
                 }
             }
         }
-        Assert.Equal(624,used.Count);
+        Assert.Equal(696,used.Count);
     }
     [Fact]
     public void WarriorPairsShareTheCorrectMovesInCombat(){

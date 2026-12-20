@@ -122,6 +122,7 @@ public partial class WarGame
         }
     }
     (Fighter actor,int slot)[]? checksByIcon;
+    int unpainted;
     void TourKits(){
         // Render each reviewed kit through the same controls used by the
         // roster, then exercise combat timing at triple speed (fixed 30 Hz).
@@ -145,12 +146,16 @@ public partial class WarGame
         }
         int tick=(frames-37)%length,n=(frames-37)/length;
         checksByIcon??=UniqueCasts().ToArray();
-        if(n==checksByIcon.Length){GD.Print("KITS PASS ",n);CloseGame();return;}
+        if(n==checksByIcon.Length){GD.Print("KITS PASS ",n,unpainted>0?$" unpainted={unpainted}":"");CloseGame();return;}
         if(tick==0){
             var (f,slot)=checksByIcon[n];
             Workshop(f,slot);
             Pace(1/3f);
-            if(media.Texture(f.Icon(previewSlot))==null)throw new InvalidDataException(f.Skill(previewSlot));
+            // A support-package move may still be waiting for its painting. Any other move must have one.
+            if(media.Texture(f.Icon(previewSlot))==null){
+                if(Book.Artwork[f.Icon(previewSlot)].Tile<Book.AddedTiles)throw new InvalidDataException(f.Skill(previewSlot));
+                unpainted++;
+            }
         }
         if(tick==14&&!valley.GetChildren().Any(n=>n is Arpg.Client.Vfx.VfxNode or Sculpt))
             throw new InvalidDataException($"No effects for {performer.Skill(previewSlot)}");

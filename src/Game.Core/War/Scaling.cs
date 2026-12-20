@@ -4,23 +4,32 @@ namespace War;
 // own build. Encounter enemies keep encounter stats even with inflated boss HP.
 public enum Build { Striker, Skirmisher, Bruiser, Vanguard, Protector, Controller, Medic, Warden, Priest }
 public enum SkillBasis { ATK, HP, DEF, Speed, Guard, Vital, Buff, Recipient, Caster, Faith }
+/// <summary>The stat a member is built on. Every member has one, whatever its role.</summary>
+public enum Base { ATK, HP, DEF }
 public sealed partial class Fighter
 {
     public bool Encounter;
     public int Training;
     public Build Build=>Book.Archetypes[Kind][(int)School];
-    public string Category=>Build switch{
-        Build.Vanguard or Build.Protector=>"Defense",
-        Build.Bruiser=>"HP",
-        Build.Striker or Build.Skirmisher=>"Attack",
-        _=>"Support"};
+    public Base Base=>Build switch{
+        Build.Vanguard or Build.Protector=>Base.DEF,
+        Build.Bruiser or Build.Warden or Build.Medic=>Base.HP,
+        _=>Base.ATK};
+    public string Category=>Base switch{Base.DEF=>"Defense",Base.HP=>"HP",_=>"Attack"};
     public string Job=>Build switch{
-        Build.Vanguard=>"DEF attacker",Build.Protector=>"Shield support",
+        Build.Vanguard=>"DEF attacker",Build.Protector=>"DEF shielder",
         Build.Bruiser=>"HP attacker",Build.Striker=>"ATK attacker",Build.Skirmisher=>"Speed attacker",
-        Build.Controller=>"Control",Build.Medic=>"Party healer",Build.Warden=>"HP healer",_=>"ATK healer"};
+        Build.Controller=>"ATK controller",Build.Medic=>"HP medic",Build.Warden=>"HP healer",_=>"ATK healer"};
+    /// <summary>A shield or small heal a support move gives, as a share of the caster's own base stat.
+    /// The three bases give about the same amount at equal level.</summary>
+    public int Stock(int percent)=>Encounter?Max*percent/(Boss?400:100):Base switch{
+        Base.HP=>Max*percent/100,Base.DEF=>Def*percent*11/100,_=>Atk*percent*5/100};
     public SkillBasis Scaling(int slot){
-        if(slot is <0 or >2)throw new ArgumentOutOfRangeException(nameof(slot));
+        if(slot is <0 or >3)throw new ArgumentOutOfRangeException(nameof(slot));
         if((Boss||MidBoss)&&Model is 2353 or 3222 or 11121 or 12110)return SkillBasis.ATK;
+        if(slot==2&&Signature.Supportive())return SkillBasis.Buff;
+        // A fourth skill scales as a striking signature does.
+        if(slot==3)slot=2;
         if(slot==1&&Second.Buff())return SkillBasis.Buff;
         if(slot>0&&Family.Role=="Healer")return Encounter?SkillBasis.Recipient:Build switch{
             Build.Priest=>SkillBasis.Faith,Build.Warden=>SkillBasis.Caster,_=>SkillBasis.Recipient};
@@ -29,7 +38,7 @@ public sealed partial class Fighter
             Build.Bruiser=>slot==0?SkillBasis.Vital:SkillBasis.HP,
             Build.Vanguard or Build.Protector=>slot==0?SkillBasis.Guard:SkillBasis.DEF,
             Build.Skirmisher=>slot==0?SkillBasis.ATK:SkillBasis.Speed,
-            Build.Warden=>SkillBasis.Vital,
+            Build.Warden or Build.Medic=>SkillBasis.Vital,
             _=>SkillBasis.ATK};
     }
     public string StatLabel(int slot)=>Scaling(slot) switch{
@@ -51,6 +60,7 @@ public sealed partial class Fighter
         SkillBasis.Guard=>Attack*.5+Armor+Training*4,
         SkillBasis.Speed=>Attack*(.55+.0035*Pace),
         SkillBasis.ATK=>Attack,_=>0};
-    public int RecoveryPool(Fighter recipient)=>Scaling(2) switch{
-        SkillBasis.Faith=>(int)(5*Attack),SkillBasis.Caster=>Max,_=>recipient.Max};
+    // By build and not by the signature's scaling, so a healer whose signature is a ward still heals as its build does.
+    public int RecoveryPool(Fighter recipient)=>Family.Role!="Healer"||Encounter||IndependentBoss?recipient.Max:Build switch{
+        Build.Priest=>(int)(5*Attack),Build.Warden=>Max,_=>recipient.Max};
 }

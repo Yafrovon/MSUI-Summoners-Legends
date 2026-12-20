@@ -43,6 +43,8 @@ public sealed class Piece
     public Action<Piece,float>? Animate;
     /// <summary>Dropped at the fastest battle speed, which keeps one clear aftermath.</summary>
     public bool Lavish;
+    /// <summary>Keeps its authored colour whatever the caster's element: gold stays gold.</summary>
+    public bool Natural;
     public Node3D Node=>Pivot;
     internal Node3D Pivot=null!;
     internal ShaderMaterial? Material;
@@ -126,6 +128,9 @@ public partial class Sculpt:Node3D
     public float Length;
     /// <summary>Poses <see cref="Frame"/> from the authored clock, for a rig that follows a hand.</summary>
     public Action<Sculpt,float>? Rig;
+    /// <summary>The caster's element palette. Every piece's colour passes through it as the stage is built.</summary>
+    public Func<Color,bool,Color>? Tone;
+    Color Toned(Piece p,Color c,bool solid)=>Tone==null||p.Natural?c:Tone(c,solid);
     float age;
     public void Delay(float seconds)=>age=-Math.Max(0,seconds);
     public void Lasts(float seconds)=>Length=Math.Max(Length,seconds);
@@ -163,7 +168,10 @@ public partial class Sculpt:Node3D
     public Piece Streak(string name,Vector3 tail,Vector3 head,float width,Color tint,float alpha,Surface surface=Surface.Wake)
     {
         var d=head-tail;
-        var euler=new Vector3(0,-Mathf.RadToDeg(MathF.Asin(d.Z/d.Length())),Mathf.RadToDeg(MathF.Atan2(d.Y,d.X)));
+        // Two ends on one spot have no direction. A streak drawn to a unit standing where it starts, as happens
+        // when a cast is its own target's neighbour, would otherwise give its part a transform that is not a number.
+        if(d.LengthSquared()<1e-8f)d=X*1e-3f;
+        var euler=new Vector3(0,-Mathf.RadToDeg(MathF.Asin(Math.Clamp(d.Z/d.Length(),-1,1))),Mathf.RadToDeg(MathF.Atan2(d.Y,d.X)));
         return Add(name,Shape.Beam,(tail+head)*.5f,d.Length(),width,tint,surface,euler,alpha);
     }
     public Piece Light(string name,Vector3 at,float diameter,Color tint,Surface surface,float alpha)
@@ -214,6 +222,33 @@ public partial class Sculpt:Node3D
         p.Origin=p.Path[0];
     }
 
+    /// <summary>The highest point each solid part reaches, in the stage's own axes, from its rest pose, its path
+    /// and its carriers' paths. Hinges, spins and scripted poses are not followed.</summary>
+    public IEnumerable<Vector3> SolidReach()
+    {
+        IEnumerable<Vector3> Spots(Piece p)
+        {
+            IEnumerable<Vector3> own=p.Path.Count>0?p.Path:[p.Origin];
+            if(p.Travel!=Vector3.Zero)own=own.Append(p.Origin+p.Travel);
+            if(p.Parent==null)return own;
+            var held=Spots(p.Parent).ToArray();
+            var root=p.Parent.Origin;
+            return own.SelectMany(o=>held.Select(q=>q+o-root));
+        }
+        foreach(var p in Pieces){
+            if(p.Unseen||!Solid(p.Kind)||p.Kind==Shape.Beam)continue;
+            float grow=p.Scale*Math.Max(1,Math.Max(p.GrowFrom,p.GrowTo));
+            Vector3 reach;
+            if(p.Offset!=Vector3.Zero&&p.Facing==Facing.Custom){
+                // A limb runs from its foot along its own axis.
+                var rest=new Basis(Z,Mathf.DegToRad(p.Euler.Z))*new Basis(Y,Mathf.DegToRad(p.Euler.Y))*new Basis(X,Mathf.DegToRad(p.Euler.X));
+                reach=rest*Z*Math.Abs(p.Height)*grow;
+                if(reach.Z<0)reach=Vector3.Zero;
+            }else reach=Z*(.5f*Math.Max(Math.Abs(p.Width),Math.Abs(p.Height))*grow);
+            foreach(var spot in Spots(p))yield return spot+reach;
+        }
+    }
+
     public override void _Ready()
     {
         AddChild(Frame);
@@ -240,7 +275,7 @@ public partial class Sculpt:Node3D
         mask??=GD.Load<Shader>("res://shaders/sculpt_mask.gdshader");
         var material=new ShaderMaterial{Shader=p.Blend switch{Blend.Solid=>solid,Blend.Additive=>glow,_=>mask}};
         material.SetShaderParameter("art",Surfaces.Texture(p.Surface));
-        material.SetShaderParameter("tint",p.Colour);
+        material.SetShaderParameter("tint",Toned(p,p.Colour,p.Blend==Blend.Solid));
         material.SetShaderParameter("scroll",p.UvScroll);
         if(p.Blend!=Blend.Solid){
             material.SetShaderParameter("alpha",p.Alpha);
@@ -258,7 +293,7 @@ public partial class Sculpt:Node3D
         if(p.Sparks is {} s){
             var spark=new StandardMaterial3D{
                 ShadingMode=BaseMaterial3D.ShadingModeEnum.Unshaded,BlendMode=BaseMaterial3D.BlendModeEnum.Add,
-                BillboardMode=BaseMaterial3D.BillboardModeEnum.Particles,AlbedoColor=s.Colour,
+                BillboardMode=BaseMaterial3D.BillboardModeEnum.Particles,AlbedoColor=Toned(p,s.Colour,false),
                 Transparency=BaseMaterial3D.TransparencyEnum.Alpha,VertexColorUseAsAlbedo=true};
             var draw=new QuadMesh{Size=Vector2.One*.07f*s.Size,Material=spark};
             var ramp=new Gradient{Colors=[Colors.White,new Color(1,1,1,0)],Offsets=[0,1]};
@@ -274,6 +309,7 @@ public partial class Sculpt:Node3D
     // A stage makes a material for every piece. Let go of them here, on the main thread, as the stage leaves: left to
     // the collector they are freed on its thread at a time of its choosing, and the painted surfaces they hold were
     // then reported as leaked at exit once a long session collected in the middle of a fight.
+    static bool warned;
     readonly List<Resource> owned=[];
     public override void _ExitTree()
     {
@@ -312,6 +348,9 @@ public partial class Sculpt:Node3D
             if(p.Sizes.Count>0)size*=Key(p.Sizes,local);
             p.Pivot.Basis=basis.Scaled(Vector3.One*Math.Max(.0001f,size));
             p.Animate?.Invoke(p,local);
+            // A scripted pose can divide by a distance that is zero for one layout. Hide the part for that frame
+            // rather than hand the renderer a transform that is not a number.
+            if(!p.Pivot.Transform.IsFinite()){p.Pivot.Transform=Transform3D.Identity;p.Pivot.Visible=false;if(!warned){warned=true;GD.Print($"SCULPT NONFINITE {p.Name}");}continue;}
             if(p.Material==null)continue;
             float fade=(p.FadeIn>0?Math.Min(1,local/p.FadeIn):1)*(p.FadeOut>0?Math.Clamp((end-t)/p.FadeOut,0,1):1);
             if(fade!=p.Shown){p.Shown=fade;p.Material.SetShaderParameter(Fade,fade);}

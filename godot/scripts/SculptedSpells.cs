@@ -20,17 +20,36 @@ public partial class Valley
     // gentle heal to about 0.3 for the heaviest landing.
     sealed record Sculptor(string Key,string Subject,Func<Valley,Casting,float> Build,float Weight,CastMode Mode=CastMode.Stand);
 
-    // Keys: "kind:N" is family N's original signature, "rule:T" a second skill or
-    // alternate signature shared by rule, "basic:Name" a basic, "boss:M" or
-    // "boss:M:slot" a named boss's move.
+    // Keys: "kind:N" is family N's original signature. "kind:N:0" is its own basic, "kind:N:1:Rule" one of its
+    // second skills and "kind:N:2:Rule" one of its alternate signatures. "rule:T" and "basic:Name" are the older
+    // casts shared by rule, which a family uses until its own is built or when it has taken one over. "boss:M"
+    // or "boss:M:slot" is a named boss's move.
     static readonly Dictionary<string,Sculptor> Sculptors=
-        new[]{SliceTable(),BasicsTable(),Kinds10Table(),Kinds1Table(),Kinds2Table(),Kinds3Table(),Kinds4Table(),Kinds5Table(),Kinds6Table(),Kinds7Table(),Kinds8Table(),Kinds9Table(),RulesATable(),RulesBTable(),SecondsATable(),SecondsBTable(),SecondsCTable(),SecondsDTable()}.SelectMany(t=>t).ToDictionary(x=>x.Key);
+        new[]{SliceTable(),BasicsTable(),FourthsTable(),Support0Table(),Support1Table(),Support2Table(),Support3Table(),Support4Table(),CastsATable(),CastsBTable(),CastsCTable(),CastsDTable(),HandCasts00Table(),HandCasts01Table(),HandCasts02Table(),HandCasts03Table(),HandCasts04Table(),HandCasts05Table(),HandCasts06Table(),HandCasts07Table(),HandCasts08Table(),HandCasts09Table(),HandCasts10Table(),HandCasts11Table(),HandCasts12Table(),HandCasts13Table(),HandCasts14Table(),HandCasts15Table(),HandCasts16Table(),HandCasts17Table(),HandCasts18Table(),HandCasts19Table(),HandCasts20Table(),HandCasts21Table(),HandCasts22Table(),HandCasts23Table(),Kinds10Table(),Kinds1Table(),Kinds2Table(),Kinds3Table(),Kinds4Table(),Kinds5Table(),Kinds6Table(),Kinds7Table(),Kinds8Table(),Kinds9Table(),Moves00Table(),Moves01Table(),Moves02Table(),Moves03Table(),Moves04Table(),Moves05Table(),Moves06Table(),Moves07Table(),Moves08Table(),Moves09Table(),Moves10Table(),Moves11Table(),Moves12Table(),Moves13Table(),Moves14Table(),Moves15Table(),Moves16Table(),Moves17Table(),Moves18Table(),Moves19Table(),Moves20Table(),Moves21Table(),Moves22Table(),Moves23Table(),Moves24Table(),Moves25Table(),Moves26Table(),Moves27Table(),Moves28Table(),Moves29Table(),Moves30Table(),Moves31Table(),Moves32Table(),RulesATable(),RulesBTable(),SecondsATable(),SecondsBTable(),SecondsCTable(),SecondsDTable()}.SelectMany(t=>t).ToDictionary(x=>x.Key);
     public static IEnumerable<string> SculptedKeys=>Sculptors.Keys;
-    public static string CastKey(Fighter f,int slot)=>
-        NativeBoss(f)?slot==2?$"boss:{f.Model}":$"boss:{f.Model}:{slot}":
-        slot==0?"basic:"+f.Skill(0):
-        slot==1||f.Alternate(2)?"rule:"+(slot==1?f.Second:f.Signature):
-        "kind:"+f.Kind;
+    public static School? ToneAs;
+    public static string CastKey(Fighter f,int slot)
+    {
+        if(NativeBoss(f))return slot==2?$"boss:{f.Model}":$"boss:{f.Model}:{slot}";
+        string own=slot is 0 or 3?$"kind:{f.Kind}:{slot}":$"kind:{f.Kind}:{slot}:{(slot==1?f.Second:f.Signature)}";
+        if(Sculptors.ContainsKey(own))return own;
+        // A fourth skill without a cast of its own would play the signature's.
+        if(slot==3)slot=2;
+        // A support-package move without a cast of its own borrows the nearest older shared cast for now.
+        if(slot>0&&StandIns.TryGetValue(slot==1?f.Second:f.Signature,out var borrowed))return "rule:"+borrowed;
+        return slot==0?"basic:"+f.Skill(0):slot==1||f.Alternate(2)?"rule:"+(slot==1?f.Second:f.Signature):"kind:"+f.Kind;
+    }
+    /// <summary>Stand-ins, not designs: each of these sixteen moves is owed a cast of its own in every family that has it.</summary>
+    static readonly Dictionary<Technique,Technique> StandIns=new(){
+        [Technique.Embolden]=Technique.Howl,[Technique.Aegis]=Technique.Guard,[Technique.Riposte]=Technique.Rally,
+        [Technique.Mirror]=Technique.Shield,[Technique.Quicken]=Technique.Roar,[Technique.Prolong]=Technique.Mend,
+        [Technique.Dazzle]=Technique.Bash,[Technique.Brand]=Technique.Strip,[Technique.Hush]=Technique.Plague,
+        [Technique.StandFast]=Technique.Haven,[Technique.SoulWard]=Technique.Revive,[Technique.WarSong]=Technique.Renew,
+        [Technique.Sanctum]=Technique.Haven,[Technique.TimeBomb]=Technique.Meteor,[Technique.Forget]=Technique.Execute,
+        [Technique.Thieve]=Technique.DrainLife};
+    /// <summary>Whether a move still plays a borrowed cast.</summary>
+    public static bool Borrowed(Fighter f,int slot)=>slot is 1 or 2&&!NativeBoss(f)&&StandIns.ContainsKey(slot==1?f.Second:f.Signature)&&
+        !Sculptors.ContainsKey($"kind:{f.Kind}:{slot}:{(slot==1?f.Second:f.Signature)}");
     static Sculptor? Sculpted(Fighter f,int slot)=>Sculptors.GetValueOrDefault(CastKey(f,slot));
     /// <summary>The subject of a rebuilt cast, or null while it still uses the older light-only kind.</summary>
     public static string? Subject(Fighter f,int slot)=>Sculpted(f,slot)?.Subject;
@@ -65,12 +84,14 @@ public partial class Valley
         public Color Main=>Pal.Mid;
         public Color Light=>Pal.Light;
         public SculptClock Clock=null!;
+        /// <summary>The element palette every stage of this cast is coloured through. Null for a named boss.</summary>
+        public Func<Color,bool,Color>? Tone;
         public readonly List<Sculpt> Stages=[];
         /// <summary>Declares the beats: formed, start of the decisive action, its end and the last fade.</summary>
         public void Beats(float formed,float act,float settle,float end)=>Clock=new(K,Contact,Length,formed,act,settle,end);
         public Sculpt Stage(float offset,Vector3 at,float yaw=0,float scale=1)
         {
-            var s=new Sculpt{Clock=Clock,Offset=offset,Position=at,Rotation=new(0,yaw,0),Scale=Vector3.One*scale};
+            var s=new Sculpt{Clock=Clock,Tone=Tone,Offset=offset,Position=at,Rotation=new(0,yaw,0),Scale=Vector3.One*scale};
             Stages.Add(s);
             return s;
         }
@@ -80,9 +101,51 @@ public partial class Valley
     {
         var source=Places[who.Id];
         var centre=marks.Aggregate(Vector3.Zero,(sum,m)=>sum+Places[m])/marks.Length;
-        return new Casting{Who=who,Pal=VfxPalette.For(palette[(int)who.School]),Marks=marks,Source=source,Centre=centre,
+        // A review film can ask for another element's colours without changing which cast the member knows.
+        var school=ToneAs??who.School;
+        return new Casting{Who=who,Pal=VfxPalette.For(palette[(int)school]),Tone=NativeBoss(who)?null:(c,solid)=>ElementTones.Apply(school,c,solid),Marks=marks,Source=source,Centre=centre,
             Line=centre-source,Contact=beat.Contact,Length=beat.Length,K=k,
             Spread=Math.Max(2.2f,marks.Max(m=>Places[m].DistanceTo(centre))+1.6f)};
+    }
+    // QUALITY RULE: a subject stays inside the frame. The enemy stands near the top of the view, so anything
+    // built over it has little headroom. A stage whose solid parts would pass the top edge is shrunk about the
+    // floor under it, to no less than six tenths, before it is shown. A stage that follows a hand is left alone.
+    void FitToFrame(Sculpt stage)
+    {
+        if(stage.Rig!=null||!Camera.IsInsideTree())return;
+        var reach=stage.SolidReach().ToArray();
+        if(reach.Length==0)return;
+        Vector3 World(Vector3 point)=>stage.Transform*(stage.Frame.Basis*point);
+        var middle=reach.Aggregate(Vector3.Zero,(sum,point)=>sum+point)/reach.Length;
+        var floor=World(middle with{Z=0});
+        float margin=GetViewport().GetVisibleRect().Size.Y*.012f,foot=Camera.UnprojectPosition(floor).Y;
+        float top=reach.Select(World).Where(point=>!Camera.IsPositionBehind(point)).Select(point=>Camera.UnprojectPosition(point).Y).DefaultIfEmpty(foot).Min();
+        if(top>=margin||foot<=margin)return;
+        float fit=Math.Clamp((foot-margin)/(foot-top),.6f,1);
+        stage.Position=floor+(stage.Position-floor)*fit;
+        stage.Scale*=fit;
+    }
+    // QUALITY RULE: a basic is the move a player sees most, so its one prop has to read at a glance. Review
+    // frames showed the family basics as specks beside the target. Each is enlarged about its own place on the
+    // floor before the frame fit is applied.
+    const float BasicScale=1.45f;
+    // Only a basic built around the blow at the target. A thrown basic is staged at the caster, and growing that
+    // stage would carry its shot past the target.
+    static bool FamilyBasic(Sculptor sculptor)=>sculptor.Mode==CastMode.Close&&sculptor.Key.StartsWith("kind:")&&sculptor.Key.EndsWith(":0")&&sculptor.Key.Count(c=>c==':')==2;
+    void Stage(Sculptor sculptor,Casting cast)
+    {
+        bool basic=FamilyBasic(sculptor);
+        foreach(var stage in cast.Stages){
+            if(basic&&stage.Rig==null){
+                // A stage at the world origin holds world points, so it grows about the floor under its parts.
+                var pivot=stage.Position;
+                if(pivot.LengthSquared()<.01f&&stage.SolidReach().ToArray() is {Length:>0} reach)
+                    pivot=stage.Transform*(stage.Frame.Basis*((reach.Aggregate(Vector3.Zero,(sum,point)=>sum+point)/reach.Length) with{Z=0}));
+                stage.Position=pivot+(stage.Position-pivot)*BasicScale;
+                stage.Scale*=BasicScale;
+            }
+            FitToFrame(stage);AddChild(stage);
+        }
     }
     void SculptedStrike(Sculptor sculptor,Fighter who,int[] marks,Beat beat,float k,bool cinematic,bool support)
     {
@@ -90,7 +153,7 @@ public partial class Valley
         var cast=NewCasting(who,marks,beat,k);
         if(!support)Infuse(who,beat.Contact*k);
         float release=sculptor.Build(this,cast);
-        foreach(var stage in cast.Stages)AddChild(stage);
+        Stage(sculptor,cast);
         // The caster holds a ready stance and swings so the blow lands on the release.
         string swing=weapons.ContainsKey(id)?"Attack1H":"AttackUnarmed";
         float rate=1.1f/Math.Max(k,.55f),clip=ClipLength(id,swing)/rate;
@@ -103,13 +166,22 @@ public partial class Valley
         cues.TweenCallback(Callable.From(()=>{if(who.Alive)Play(id,"Stand",1,.15f);}));
         if(cinematic){focus=focusLength=beat.Length*k;impact=cast.Centre;}
     }
+    /// <summary>Plays the cast of a passive that has just fired, at its owner. It is not an action: nobody swings
+    /// and the turn's clock is not used.</summary>
+    public void Proc(Fighter who,float k)
+    {
+        if(NativeBoss(who)||!Places.ContainsKey(who.Id)||!Sculptors.TryGetValue($"kind:{who.Kind}:3",out var sculptor))return;
+        var cast=NewCasting(who,[who.Id],new Beat(1.2f,.25f,false),k);
+        sculptor.Build(this,cast);
+        Stage(sculptor,cast);
+    }
     // A cast whose caster closes in: the usual run and swing, with the stage built around the hit.
     void SculptedImpact(Sculptor sculptor,Fighter who,int[] marks,Beat beat,float k)
     {
         var cast=NewCasting(who,marks,beat,k);
         cast.Beats(beat.Contact*.5f,beat.Contact-.12f,beat.Contact+.1f,beat.Length+.5f);
         sculptor.Build(this,cast);
-        foreach(var stage in cast.Stages)AddChild(stage);
+        Stage(sculptor,cast);
     }
 
     // Real light and loose debris ride the older effect clock, started at an authored moment.

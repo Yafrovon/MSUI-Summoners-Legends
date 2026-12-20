@@ -1,5 +1,5 @@
 # Family|leader|activity|stat|percent|passive|trigger
-Human Warrior|Hold the Line|Global|DEF|12|Last Bastion|Once per battle, survive a strike below half HP to gain a 15% max HP shield.
+Human Warrior|Hold the Line|Global|DEF|12|Last Bastion|When struck below half HP, gain a 15% max HP shield. Rests for six turns.
 Human Wizard|Arcane Thesis|Dungeon|ATK|18|Static Lock|Signature empties the attack bar of each slowed target.
 Troll Magi|Blood Pact|Arena|ATK|18|Venom Pact|Deal 25% more damage to poisoned targets.
 Riverpaw Gnoll|Trail Leader|Campaign|SPD|12|Cull|Deal one third more damage to foes below half HP.

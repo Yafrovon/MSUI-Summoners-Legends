@@ -31,7 +31,7 @@ def build(roles, output, standalone=False):
         raise ValueError('Missing or duplicate symbol')
     indexes = set()
     pages = []
-    for page in range(42):
+    for page in range(46):
         file = output.parent / 'abilities' / f'abilities-{page:02}.png'
         with file.open('rb') as f:
             if struct.unpack('>II', f.read(24)[16:]) != (1280, 720):
@@ -66,7 +66,7 @@ def build(roles, output, standalone=False):
         if len(tiles) != len(effects):
             raise ValueError(f'Wrong tile count for {family}')
         data.append(dict(family=family, tiles=tiles, members=members, effects=effects))
-    if indexes != set(range(300)) | set(range(432,756)):
+    if indexes != set(range(300)) | set(range(432,828)):
         raise ValueError('Unassigned active icon')
     encoded = json.dumps(data, ensure_ascii=False).replace('<', r'\u003c')
     html = HTML.replace('__DATA__', encoded).replace('__PAGES__', json.dumps(pages))
@@ -116,7 +116,7 @@ main{padding:18px 12px}h1{font-size:30px}.controls{gap:6px}input{flex-basis:100%
 </style>
 <main>
 <header><div><small>SuperUI War &nbsp; / &nbsp; Collection</small>
-<h1>Ability gallery</h1><p>100 families · 4 boss kits · 745 symbols rendered in game</p></div>
+<h1>Ability gallery</h1><p>100 families · 4 boss kits · 817 symbols rendered in game</p></div>
 """ + MOVIE + """</header>
 <div class="controls"><input type="search" id="query" aria-label="Filter by family, member, ability or job" placeholder="Search family, member, skill or job">
 <select id="family" aria-label="Family or boss"></select><button id="prev" aria-label="Previous family">←</button><button id="next" aria-label="Next family">→</button></div>

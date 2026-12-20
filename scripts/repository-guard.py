@@ -13,7 +13,7 @@ import subprocess
 import sys
 
 ROOT=Path(__file__).resolve().parents[1]
-ART_PATHS={'godot/icon.png',*(f'godot/art/abilities/abilities-{i:02}.png' for i in range(21))}
+ART_PATHS={'godot/icon.png',*(f'godot/art/abilities/abilities-{i:02}.png' for i in range(23))}
 SCREENSHOTS={f'docs/screenshots/{name}.png' for name in (
     'warrior-water','warrior-dark','senjin-village','northshire','shadowfang-keep','molten-core')}
 RETIRED_SCREENSHOTS={'docs/screenshots/collection.png'}

@@ -33,6 +33,136 @@ public class WarTests
         Assert.Equal(4,b.Trip.Waves);
         Assert.All(Book.Traits,t=>Assert.Equal(t.Passive=="",t.Trigger==""));
     }
+    // Foes that no single action can fell, so a fight lasts as long as a test needs it to.
+    static Battle Lasting(Battle b){foreach(var e in b.Fighters.Where(f=>f.Enemy))e.Max=e.Hp=10_000_000;return b;}
+    // Plays the fight on until the given party member is about to act and is free to choose.
+    static Fighter Turn(Battle b,int id){
+        for(int guard=0;guard<200;guard++){
+            var actor=b.Actor;
+            if(actor.Id==id&&!actor.Disabled&&!actor.Has(Aura.Silence)&&!actor.Has(Aura.Provoke))return actor;
+            // Keep everyone standing so the fight lasts until the turn comes round.
+            foreach(var f in b.Fighters)f.Hp=f.Max;
+            b.Act();
+        }
+        throw new InvalidOperationException("The turn never came");
+    }
+    [Fact]
+    public void SixFamiliesHaveAFourthSlotAndItIsRare(){
+        Assert.Equal(6,Book.Fourths.Count(f=>f!=null));
+        Assert.Equal(2,Book.Fourths.Count(f=>f?.Kind==Book.FourthKind.Active));
+        Assert.Equal(2,Book.Fourths.Count(f=>f?.Kind==Book.FourthKind.Trigger));
+        Assert.Equal(2,Book.Fourths.Count(f=>f?.Kind==Book.FourthKind.Passive));
+        // A passive the rules already had is shown under the same name.
+        Assert.All(Enumerable.Range(0,Book.Families.Length).Where(i=>Book.Fourths[i]!=null&&Book.Traits[i].Passive!=""),
+            i=>Assert.Equal(Book.Traits[i].Passive,Book.Fourths[i]!.Name));
+        // No family below four stars has one, but for the Warrior's Last Bastion, which every Warrior keeps.
+        Assert.All(Enumerable.Range(0,Book.Families.Length).Where(i=>Book.Fourths[i]!=null&&Book.Families[i].Stars<4),
+            i=>Assert.Equal(("Human Warrior",true),(Book.Families[i].Name,Book.Fourths[i]!.Everyone)));
+        // The rule itself: four stars and up for every member, three stars for Light and Dark only, nothing below.
+        var slot=new Book.Fourth(Book.FourthKind.Active,"Test",3,"");
+        Assert.True(Book.HasFourth(slot,5,School.Fire));Assert.True(Book.HasFourth(slot,4,School.Wind));
+        Assert.True(Book.HasFourth(slot,3,School.Light));Assert.True(Book.HasFourth(slot,3,School.Dark));
+        Assert.False(Book.HasFourth(slot,3,School.Fire));Assert.False(Book.HasFourth(slot,3,School.Water));
+        Assert.False(Book.HasFourth(slot,2,School.Dark));Assert.False(Book.HasFourth(null,5,School.Light));
+        Assert.True(Book.HasFourth(slot with{Everyone=true},2,School.Fire));
+        // A low-star family's old passive still works in the rules. It only has no slot.
+        var gnoll=Member(4,3);
+        Assert.Equal((3,"Cull"),(gnoll.Slots,gnoll.Trait.Passive));
+        var dragon=Member(1,16);var warrior=Member(2,0);var kobold=Member(3,5);
+        Assert.Equal((4,4,3),(dragon.Slots,warrior.Slots,kobold.Slots));
+        // Only an active fourth skill can be chosen. A passive never can.
+        Assert.True(dragon.Can(3));Assert.False(warrior.Can(3));Assert.False(kobold.Can(3));
+        Assert.Equal("Hoard's Wrath",dragon.Skill(3));
+        Assert.NotEmpty(dragon.Describe(3));Assert.NotEmpty(dragon.FourthIcon);
+        // The warrior has a passive tile of its own. The dragon has none and shows its leader tile.
+        Assert.NotEqual(warrior.Icon(3),warrior.FourthIcon);Assert.Equal(dragon.Icon(3),dragon.FourthIcon);
+    }
+    [Fact]
+    public void HoardsWrathStrikesEveryFoeHastensThePartyAndRestsFiveTurns(){
+        var b=Lasting(new Battle(new Trip(Mode.Campaign,0,1),[Member(1,16),Member(2,5)],11));
+        var dragon=Turn(b,1);
+        var foes=b.Fighters.Where(f=>f.Enemy&&f.Alive).Select(f=>f.Id).ToArray();
+        var log=b.Act(3);
+        Assert.Equal((3,"Hoard's Wrath"),(log.Skill,log.Name));
+        Assert.All(foes,id=>Assert.Contains(log.Hits,h=>h.Target==id&&h.Amount>0));
+        Assert.All(b.Fighters.Where(f=>!f.Enemy&&f.Alive),f=>Assert.True(f.Has(Aura.Haste)));
+        Assert.Equal(5,dragon.Cool[3]);
+        Assert.False(dragon.Can(3));
+        // The rest runs down one turn at a time on the dragon's own turns.
+        Turn(b,1);
+        int resting=dragon.Cool[3];
+        b.Act(0);
+        Assert.Equal(resting-1,dragon.Cool[3]);
+        Assert.InRange(resting,1,5);
+    }
+    [Fact]
+    public void DeepRootsProvokesShieldsAndGuardsThenRestsFourTurns(){
+        var b=Lasting(new Battle(new Trip(Mode.Campaign,0,1),[Member(1,81),Member(2,5)],12));
+        var ancient=Turn(b,1);
+        ancient.Shield=0;
+        var foes=b.Fighters.Where(f=>f.Enemy&&f.Alive).ToArray();
+        // With no shield the unit chooses the wall for itself.
+        Assert.Equal(3,b.Suggest());
+        var log=b.Act();
+        Assert.Equal((3,"Deep Roots"),(log.Skill,log.Name));
+        Assert.Equal(ancient.Max/5,ancient.Shield);
+        Assert.True(ancient.Has(Aura.Guard));
+        Assert.Equal(4,ancient.Cool[3]);
+        // Each foe is provoked, or the log says why it was not.
+        Assert.All(foes,f=>Assert.True(f.Has(Aura.Provoke)||log.Hits.Any(h=>h.Target==f.Id&&h.Message is "Resist" or "Immune")||
+            !log.Hits.Any(h=>h.Target==f.Id)));
+    }
+    [Fact]
+    public void LastBastionFiresBelowHalfHealthThenRestsAndFiresAgain(){
+        var b=new Battle(new Trip(Mode.Campaign,0,1),[Member(1,0)],13);
+        var warrior=b.Fighters.Single(f=>!f.Enemy);
+        ActionLog Struck(){
+            for(int guard=0;guard<200;guard++){
+                foreach(var e in b.Fighters.Where(f=>f.Enemy))e.Hp=e.Max;
+                bool enemyTurn=b.Actor.Enemy&&!b.Actor.Disabled;
+                // Just over half, so the next blow that lands takes him under it.
+                warrior.Hp=warrior.Max/2+1;warrior.Shield=0;
+                var log=b.Act();
+                if(enemyTurn&&log.Hits.Any(h=>h.Target==warrior.Id&&h.Amount>0))return log;
+            }
+            throw new InvalidOperationException("The warrior was never struck");
+        }
+        var first=Struck();
+        Assert.Contains(first.Hits,h=>h.Target==warrior.Id&&h.Message=="Last Bastion");
+        Assert.True(warrior.Cool[3]>0);
+        // While it rests a second blow does not fire it.
+        warrior.Cool[3]=6;
+        var second=Struck();
+        Assert.DoesNotContain(second.Hits,h=>h.Message=="Last Bastion");
+        // Once rested it fires again in the same battle, which it never did when it was once a battle.
+        warrior.Cool[3]=0;
+        var third=Struck();
+        Assert.Contains(third.Hits,h=>h.Target==warrior.Id&&h.Message=="Last Bastion");
+        Assert.True(warrior.Shield>0||third.Hits.Any(h=>h.Target==warrior.Id&&h.Message=="Blocked"));
+    }
+    [Fact]
+    public void BloodScentFiresOnAKillByItsSideThenRestsTwoTurns(){
+        // The Frostsaber, a natural four-star, has it. The two-star Dire Wolf does not.
+        Assert.Equal((4,3),(Member(1,86).Slots,Member(1,4).Slots));
+        var b=Lasting(new Battle(new Trip(Mode.Campaign,0,1),[Member(1,86),Member(2,5)],14));
+        var saber=b.Fighters.Single(f=>f.Id==1);
+        ActionLog Kill(int rest){
+            // The kobold makes the kill, so the test also shows the saber answers an ally's kill and not only its own.
+            Turn(b,2);
+            var prey=b.Fighters.First(f=>f.Enemy&&f.Alive);
+            prey.Hp=1;prey.Shield=0;prey.Effects.Clear();
+            saber.Cool[3]=rest;
+            return b.Act(0,prey.Id);
+        }
+        var first=Kill(0);
+        Assert.Contains(first.Hits,h=>h.Target==saber.Id&&h.Message=="Blood Scent");
+        Assert.Equal(2,saber.Cool[3]);
+        // A second kill while it rests gives nothing.
+        Assert.False(b.Cleared);
+        var second=Kill(2);
+        Assert.DoesNotContain(second.Hits,h=>h.Message=="Blood Scent");
+        Assert.Equal(2,saber.Cool[3]);
+    }
     [Fact]
     public void RaidHandoffsPreserveCooldownsAndOnlyAwardTwoSeals(){
         var party=Enumerable.Range(1,9).Select(id=>Member(id)).ToArray();

@@ -48,6 +48,32 @@ public static class Book
     static readonly Dictionary<string,string[]> Motions=Rows("motions").ToDictionary(r=>r[0],r=>r[1..4]);
     public static readonly Dictionary<string,(int Slot,string Change)> Awakenings=Rows("awakening")
         .ToDictionary(r=>r[0],r=>(int.Parse(r[1]),r[2]));
+    /// <summary>The cast of each move that has one of its own: its subject, whether the unit runs in, and what it shows.</summary>
+    public static readonly Dictionary<(string Family,int Slot,string Rule),(string Subject,bool Close,string Cast)> Casts=Rows("casts")
+        .ToDictionary(r=>(r[0],int.Parse(r[1]),r[2]),r=>(r[3],r[4]=="Close",r[5]));
+    public enum FourthKind{Active,Trigger,Passive}
+    /// <summary>A family's fourth slot: a skill it can choose, a passive that fires on an event and then rests, or a
+    /// passive that is always on. Everyone marks an exception that every member has whatever the family's stars.</summary>
+    public record Fourth(FourthKind Kind,string Name,int Cooldown,string Effect,bool Everyone=false);
+    public static readonly Fourth?[] Fourths=ReadFourths();
+    static Fourth?[] ReadFourths(){
+        var rows=Rows("fourth").ToDictionary(r=>r[0],r=>new Fourth(Enum.Parse<FourthKind>(r[1]),r[2],int.Parse(r[3]),r[4],r.Length>5&&r[5]=="all"));
+        if(rows.Keys.FirstOrDefault(name=>Families.All(f=>f.Name!=name)) is {} stray)throw new InvalidDataException("Fourth slot given for an unknown family: "+stray);
+        if(Families.FirstOrDefault(f=>f.Stars<3&&rows.TryGetValue(f.Name,out var low)&&!low.Everyone) is {} common)
+            throw new InvalidDataException("A fourth slot is too rare for a family below 3 stars: "+common.Name);
+        return Families.Select(f=>rows.GetValueOrDefault(f.Name)).ToArray();
+    }
+    /// <summary>The rarity rule: a fourth slot belongs to every member of a natural 4-star or 5-star family and only to
+    /// the Light and Dark members of a natural 3-star family.</summary>
+    public static bool HasFourth(Fourth? slot,int stars,School school)=>
+        slot!=null&&(slot.Everyone||stars>=4||stars==3&&school is School.Light or School.Dark);
+    /// <summary>How much larger or smaller than the common fit each family is shown, in the order of Families.</summary>
+    public static readonly float[] Sizes=ReadSizes();
+    static float[] ReadSizes(){
+        var factors=Rows("sizes").ToDictionary(r=>r[0],r=>float.Parse(r[1],System.Globalization.CultureInfo.InvariantCulture));
+        if(factors.Keys.FirstOrDefault(name=>Families.All(f=>f.Name!=name)) is {} stray)throw new InvalidDataException("Size given for an unknown family: "+stray);
+        return Families.Select(f=>factors.GetValueOrDefault(f.Name,1f)).ToArray();
+    }
     public static string Motion(int kind,int slot,int encounter=0)=>
         (Motions.TryGetValue(encounter.ToString(),out var casts)?casts:Motions[Families[kind].Name])[slot];
     // Layout is independent of the source icon filename. Keep each legacy
@@ -59,7 +85,16 @@ public static class Book
     public record Move(string Name,string Icon,Technique Rule,bool Alternate);
     public record Kit(Move Second,Move Signature);
     public static readonly Kit[][] Kits=ReadKits();
+    /// <summary>The first tile of the support package's paintings: sheet 21, cell 0.</summary>
+    public const int AddedTiles=21*36;
     static Kit[][] ReadKits(){
+        // The support package: moves added to a family after the first 324 alternates were painted. Their tiles
+        // follow in the order of additions.txt, so the earlier paintings keep their cells.
+        var added=new Dictionary<string,(string Pairs,(string Entry,int Tile)[] Moves)>();
+        int next=AddedTiles;
+        foreach(var row in Rows("additions"))
+            added.Add(row[0],(row[1],row.Skip(2).Select(entry=>(entry,next++)).ToArray()));
+        if(added.Keys.FirstOrDefault(name=>Families.All(f=>f.Name!=name)) is {} stray)throw new InvalidDataException("Moves added for an unknown family: "+stray);
         // The twelve original sheets have eleven unused cells at the end.
         int tile=12*36;
         var kits=new Dictionary<string,Kit[]>();
@@ -76,20 +111,45 @@ public static class Book
                 Paintings.Add(key,new Painting(tile++,row[0],parts[1],parts[2]));
                 (rule.IsSecond()?seconds:signatures).Add(new(parts[1],key,rule,true));
             }
-            var pairs=row[1].Split(' ').Select(pair=>new Kit(seconds[pair[0]-'0'],signatures[pair[1]-'0'])).ToArray();
+            string choice=row[1];
+            if(added.TryGetValue(row[0],out var extra)){
+                choice=extra.Pairs;
+                foreach(var (entry,cell) in extra.Moves){
+                    var parts=entry.Split(':');
+                    var rule=Enum.Parse<Technique>(parts[0]);
+                    var key="skill-branch-"+cell;
+                    Paintings.Add(key,new Painting(cell,row[0],parts[1],parts[2]));
+                    (rule.IsSecond()?seconds:signatures).Add(new(parts[1],key,rule,true));
+                }
+            }
+            var pairs=choice.Split(' ').Select(pair=>new Kit(seconds[pair[0]-'0'],signatures[pair[1]-'0'])).ToArray();
+            bool healer=family.Role=="Healer";
             if(pairs.Length!=5||pairs.Select(k=>(k.Second.Rule,k.Signature.Rule)).Distinct().Count()!=5||
                 pairs.Select(k=>k.Second).Distinct().Count()!=seconds.Count||
                 pairs.Select(k=>k.Signature).Distinct().Count()!=signatures.Count||
                 pairs.Any(k=>!k.Second.Rule.IsSecond()||k.Signature.Rule.IsSecond()||
-                    k.Signature.Rule.Healing()!=(family.Role=="Healer")))
+                    (healer?!(k.Signature.Rule.Healing()||k.Signature.Rule is Technique.Sanctum or Technique.SoulWard):k.Signature.Rule.Healing())))
                 throw new InvalidDataException("Invalid skill assignments for "+row[0]);
+            // The strongest support effects are as rare as a fourth slot.
+            for(int school=0;school<5;school++)
+                if((pairs[school].Second.Rule.Rare()||pairs[school].Signature.Rule.Rare())&&
+                    !(family.Stars>=4||family.Stars==3&&(School)school is School.Light or School.Dark))
+                    throw new InvalidDataException($"{row[0]} {(School)school} is too common for {pairs[school].Second.Name} / {pairs[school].Signature.Name}");
             kits.Add(row[0],pairs);
         }
         return Families.Select(f=>kits[f.Name]).ToArray();
     }
+    /// <summary>A member's role. A healer family's members are healers. Any other member whose second skill is a
+    /// team buff and whose signature helps the team (a support signature, or Bastion's wall) is a Support.
+    /// The rest keep the family's role.</summary>
+    public static string Role(int kind,School school){
+        var family=Families[kind];var kit=Kits[kind][(int)school];
+        return family.Role!="Healer"&&kit.Second.Rule.Buff()&&(kit.Signature.Rule.Supportive()||kit.Signature.Rule==Technique.Bastion)?"Support":family.Role;
+    }
     public static string SkillIcon(int kind,int slot,int encounterModel=0){
         var set=encounterModel>0&&Icons.TryGetValue(encounterModel.ToString(),out var native)?native:Icons[Families[kind].Name];
-        return "skill-"+set[slot];
+        // Slot 3 is the leader tile and slot 4 the passive tile. A family without a passive tile shows its leader tile.
+        return "skill-"+set[Math.Min(slot,set.Length-1)];
     }
     public static readonly Region[] Regions=Rows("routes").Select(r=>new Region(r[0],r[1],
         int.Parse(r[2]),Enum.Parse<Set>(r[3]),r[4].Split(';'))).ToArray();

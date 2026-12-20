@@ -25,26 +25,33 @@ public partial class WarGame
         new("boss:12110",Mode.Raid,20,3,false,0,12110,School.Fire,2),
         new("boss:11121",Mode.Raid,20,5,false,0,11121,School.Fire,2),
     ];
-    // Hits that land on one foe. The rest strike the whole opposing side or bless the whole party.
-    static readonly HashSet<string> SingleTarget=["kind:22","kind:12","rule:Bash","rule:Rip","rule:Drain","rule:Strip",
-        "rule:Execute","rule:Ambush","rule:Pounce"];
+    // Rules whose hit lands on one foe. The rest strike the whole opposing side or bless the whole party.
+    static readonly HashSet<Technique> SingleRules=[Technique.Bash,Technique.Rip,Technique.Drain,Technique.Strip,
+        Technique.Execute,Technique.Ambush,Technique.Pounce,Technique.Frenzy,Technique.Dazzle,Technique.Brand,Technique.Forget];
     SculptCase[]? sculptCases;
     SculptCase[] SculptCases()
     {
         if(sculptCases!=null)return sculptCases;
         var cases=RouteCases.ToList();
+        int shelved=0;
         var schools=Enum.GetValues<School>();
         foreach(var key in Valley.SculptedKeys.Where(k=>cases.All(c=>c.Key!=k))){
             SculptCase? found=null;
             for(int kind=0;kind<Book.Families.Length&&found==null;kind++)
                 foreach(var school in schools){
                     var f=new Fighter{Id=1,Hp=1,Kind=kind,School=school};
-                    int slot=Enumerable.Range(0,3).FirstOrDefault(s=>Valley.CastKey(f,s)==key,-1);
+                    int slot=Enumerable.Range(0,f.Slots).FirstOrDefault(s=>Valley.CastKey(f,s)==key,-1);
                     if(slot<0)continue;
                     found=new(key,Mode.Campaign,0,1,true,kind,0,school,slot);break;
                 }
-            cases.Add(found??throw new InvalidDataException($"No member of the roster casts {key}"));
+            // A shared cast is left without a caster once every family that used it has a cast of its own.
+            if(found!=null)cases.Add(found);
+            else if(key.StartsWith("rule:")||key.StartsWith("basic:"))GD.Print("SCULPT UNUSED "+key);
+            // A cast retired to the shelf keeps its code and has no caster by design.
+            else if(key.StartsWith("shelf:"))shelved++;
+            else throw new InvalidDataException($"No member of the roster casts {key}");
         }
+        if(shelved>0)GD.Print("SCULPT SHELVED ",shelved);
         return sculptCases=cases.ToArray();
     }
     void SculptTour()
@@ -54,6 +61,8 @@ public partial class WarGame
         int span=speed<1?300:140;
         int tick=(frames-1)%span,number=(frames-1)/span;
         var all=SculptCases();
+        // --keys kind:12:,kind:13: films only the casts whose key starts with one of the prefixes.
+        if(Arg("keys")!=""){var wanted=Arg("keys").Split(',');all=all.Where(c=>wanted.Any(c.Key.StartsWith)).ToArray();}
         // Film one case by index or key, a run of them from an index, or the whole set.
         int only=Arg("key")!=""?Array.FindIndex(all,c=>c.Key==Arg("key")):int.Parse(Arg("case","-1"));
         if(Arg("key")!=""&&only<0)throw new InvalidDataException("Unknown cast "+Arg("key"));
@@ -65,7 +74,10 @@ public partial class WarGame
         if(tick==0){
             p.Progress[0]=280;
             while(p.Units.Count<9)p.Recruit(p.Units.Count,School.Wind);
-            var lead=p.Recruit(study.Party?study.Kind:0,study.School);
+            // --element N shows the same cast in another element's colours, on a member of that element.
+            School? shown=Arg("element")==""?null:(School)int.Parse(Arg("element"));
+            Valley.ToneAs=shown;
+            var lead=p.Recruit(study.Party?study.Kind:0,shown??study.School);
             lead.Awakened=true;
             trip=study.Mode==Mode.Campaign?new Trip(Mode.Campaign,study.Area,1):new Trip(study.Mode,study.Area);
             var party=p.Party(trip).ToList();
@@ -89,13 +101,18 @@ public partial class WarGame
             bool helps=Valley.Support(actor,slot);
             var hits=b.Fighters.Where(f=>f.Alive&&f.Enemy==(helps?actor.Enemy:!actor.Enemy))
                 .Select(f=>new Hit(f.Id,helps?-150:150,helps?actor.Skill(slot):"")).ToList();
-            // Basics, the listed rules and every three-hit family signature strike one foe.
-            if(slot==0||SingleTarget.Contains(study.Key)||slot==2&&!actor.IndependentBoss&&actor.Signature==Technique.Frenzy)hits=hits.Take(1).ToList();
-            sculptState=study.Key switch{"rule:Pounce" or "rule:Bash" or "rule:Prison" or "rule:Ambush"=>1,"rule:Nova"=>2,"rule:Web"=>3,
-                _=>slot==2&&!actor.IndependentBoss&&actor.Signature==Technique.Freeze?2:0};
+            // Basics, single-target rules and the two single-target route signatures strike one foe.
+            Technique? rule=study.Model!=0||slot is 0 or 3?null:slot==1?actor.Second:actor.Signature;
+            if(slot==0||study.Key is "kind:22" or "kind:12"||rule is {} one&&SingleRules.Contains(one))hits=hits.Take(1).ToList();
+            sculptState=rule switch{Technique.Pounce or Technique.Bash or Technique.Prison or Technique.Ambush=>1,
+                Technique.Nova or Technique.Freeze=>2,Technique.Web=>3,_=>0};
             ActionLog cast=new(actor.Id,slot,actor.Skill(slot),hits);
             var beat=Valley.Timing(actor,cast,false);
             GD.Print($"SCULPT {number} {study.Key} {Valley.Subject(actor,slot)} · {actor.Skill(slot)} by {actor.Name} targets={hits.Count} contact={beat.Contact/speed:F2} length={beat.Length/speed:F2}");
+            // The film shows the caster's own bar with the skill in use lit, as a real turn does.
+            shownActor=actor;BattleUI();MarkSkill(actor,slot);
+            // A passive is not an action: its cast plays at its owner with no swing and nobody is struck.
+            if(slot==3&&actor.Fourth!.Kind!=Book.FourthKind.Active){valley.Proc(actor,1/speed);sculptHit=-1;sculptCast=null;return;}
             valley.Strike(actor,cast,beat.Length/speed,false);
             sculptHit=tick+(int)MathF.Round(beat.Contact/speed*30);
             sculptCast=cast;

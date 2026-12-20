@@ -10,6 +10,7 @@ public sealed class Ally
     public School School;
     public bool Awakened, Trophy, Locked;
     [JsonIgnore] public Family Family=>Book.Families[Kind];
+    [JsonIgnore] public string Role=>Book.Role(Kind,School);
     [JsonIgnore] public int Model=>Family.Models[Trophy?2:Awakened?1:0];
     [JsonIgnore] public string Name=>Awakened?new[]{"Ash","Tide","Gale","Dawn","Dusk"}[(int)School]+
         (Book.Variants[Kind]?.Stem??new[]{"ward","weaver","caller","fang","stride","helm","song","paw","silk","blade","wing","bone","mane","veil","bane","reign","scale","wake","claw","fist","thorn","talon","knife","watch"}[Kind]):Family.Name;

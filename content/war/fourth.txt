@@ -1,0 +1,11 @@
+# Family|kind|name|cooldown in the family's own turns|what it does|who (optional)
+# Active: a fourth skill the unit chooses. Trigger: a passive that fires on the event named, then rests for its cooldown.
+# Passive: always on. The rules for each are in Battle.cs under the same name. See PRODUCT-SPEC, "Sizes and fourth slots".
+# Who has it: every member of a natural 4-star or 5-star family, and only the Light and Dark members of a natural
+# 3-star family. A row may not name a family below 3 stars. "all" in the last column is an exception for every member.
+Dragon Guardian|Active|Hoard's Wrath|5|Strike all foes • the party gains haste
+Ancient Protector|Active|Deep Roots|4|Provoke all foes • shield and guard itself
+Frostsaber|Trigger|Blood Scent|2|When its side fells a foe: gain half an attack bar
+Human Warrior|Trigger|Last Bastion|6|Struck below half health: gain a shield of 15% max health|all
+Human Wizard|Passive|Static Lock|0|Signature empties the attack bar of each slowed target
+Troll Magi|Passive|Venom Pact|0|Deal 25% more damage to poisoned targets

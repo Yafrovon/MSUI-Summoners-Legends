@@ -2,7 +2,9 @@ using ScrollsAndSlots.Game.Core;
 
 namespace War;
 
-public enum Aura { Power, Guard, Haste, Focus, Immunity, Invincible, Regen, Weak, Break, Slow, Poison, HealBlock, Freeze, Stun, Sleep, Silence, Provoke }
+// Buffs come before Weak and debuffs from Weak on. Keep that order: cleansing, stripping and the plates rely on it.
+public enum Aura { Power, Guard, Haste, Focus, Immunity, Invincible, Regen, Fury, Endure, Defend, Counter, Reflect, SoulWard, Threat,
+    Weak, Break, Slow, Poison, HealBlock, Freeze, Stun, Sleep, Silence, Provoke, Blind, Brand, BuffBlock, Bomb, Oblivion }
 public sealed partial class Fighter
 {
     // Counts persist on the fighter when a wave ends or a raid squad hands off.
@@ -13,11 +15,22 @@ public sealed partial class Fighter
     public bool Enemy=>Id<0;
     public bool Alive=>Hp>0;
     public bool Boss,MidBoss,Awakened;
-    public int[] Cool=[0,0,0];
+    // Turns until each slot is ready again. Slot 3 is the fourth skill, or the rest of a passive that has fired.
+    public int[] Cool=[0,0,0,0];
     public Dictionary<Aura,int> Effects=[];
     public Dictionary<Set,int> Sets=[];
+    /// <summary>Who provoked this unit and who defends it, by id. The damage a planted bomb will do.</summary>
+    public int Taunter,Guardian,Charge;
+    /// <summary>Turns left on each dose of poison, three at most. Each dose burns on its own.</summary>
+    public List<int> Doses=[];
+    public const int MaxDoses=3;
     public bool Has(Aura a)=>Effects.ContainsKey(a);
-    public void Buff(Aura a,int ticks=2)=>Effects[a]=Math.Max(ticks,Effects.GetValueOrDefault(a));
+    /// <summary>Puts an effect on the unit, or refreshes it. False when a buff was refused by Buff Block.</summary>
+    public bool Buff(Aura a,int ticks=2){
+        if(a<Aura.Weak&&Has(Aura.BuffBlock))return false;
+        Effects[a]=Math.Max(ticks,Effects.GetValueOrDefault(a));
+        return true;
+    }
     public bool Disabled=>Has(Aura.Freeze)||Has(Aura.Stun)||Has(Aura.Sleep);
     public int Pace=>Math.Max(1,Speed*(Has(Aura.Haste)?130:100)/(Has(Aura.Slow)?140:100));
     public Family Family=>Book.Families[Kind];
@@ -29,19 +42,23 @@ public sealed partial class Fighter
         11121=>new[]{"Magma Blast","Lava Surge","Sulfuras"}[i],
         3222=>new[]{"Spectral Cut","Veil of Shadow","Haunted Feast"}[i],
         12110=>new[]{"Stone Fist","Eruption","Magma Shackles"}[i],
-        _=>i==2?Kit.Signature.Name:i==1?Kit.Second.Name:Family.Skills[i]};
+        _=>i==3?Fourth!.Name:i==2?Kit.Signature.Name:i==1?Kit.Second.Name:Family.Skills[i]};
     public Book.Trait Trait=>Book.Traits[Kind];
     public string Icon(int slot)=>IndependentBoss?Book.SkillIcon(Kind,slot,Model):slot switch{
         1=>Kit.Second.Icon,2=>Kit.Signature.Icon,_=>Book.SkillIcon(Kind,slot)};
-    public bool BastionUsed;
-    public string Describe(int i)=>i==2?(Family.Role=="Hex"?"Strip • ":"")+Signature.Effect():
+    /// <summary>The tile of the fourth slot: the family's passive tile, or its leader tile when it has none.</summary>
+    public string FourthIcon=>Book.SkillIcon(Kind,4);
+    /// <summary>The family's fourth slot, if it has one. A named boss has its own kit and none.</summary>
+    public Book.Fourth? Fourth=>!IndependentBoss&&Book.HasFourth(Book.Fourths[Kind],Family.Stars,School)?Book.Fourths[Kind]:null;
+    public int Slots=>Fourth==null?3:4;
+    public string Describe(int i)=>i==3?Fourth!.Effect:i==2?(Family.Role=="Hex"&&Signature is not (Technique.Thieve or Technique.Forget)?"Strip • ":"")+Signature.Effect():
         i==1?Second.Effect():Skill(i) switch{
             "Sunder"=>Awakened&&Style==0?"Single hit • 100% DEF break attempt":"Single hit • 80% defense break",
             "Rend"=>Awakened&&Style==12?"Single hit • 100% ATK down attempt":"Single hit • 75% attack down",
             "Hex"=>Awakened&&Style==20?"Poison for three turns":"Poison for two turns",
             "Spark"=>"60% chance to slow","Fang"=>Awakened&&Style==18?"Gain 35% attack bar":"Gain 22% attack bar",
             _=>throw new InvalidDataException(Skill(i))};
-    public bool Can(int i)=>i is >=0 and <=2 && Cool[i]==0 && (i==0||(!Has(Aura.Silence)&&!Has(Aura.Provoke)));
+    public bool Can(int i)=>i is >=0 and <=3 && (i<3||Fourth?.Kind==Book.FourthKind.Active) && Cool[i]==0 && (i==0||(!Has(Aura.Silence)&&!Has(Aura.Provoke)));
     public static Fighter Create(Ally a,IEnumerable<Glyph> worn)
     {
         var stats=new int[11];
@@ -251,19 +268,39 @@ public sealed class Battle
                 bool urgent=allies.Any(x=>x.Alive&&(x.Hp*100<x.Max*(Plan==Tactic.Sustain?52:68)||
                     x.Effects.Keys.Any(e=>e>=Aura.Weak))||!x.Alive&&Actor.Signature==Technique.Revive);
                 if(Actor.Can(2)&&urgent)return 2;
-                if(Actor.Can(1)&&allies.Any(x=>x.Alive&&x.Hp*100<x.Max*82))return 1;
+                if(Actor.Can(1)&&(Actor.Second switch{
+                    Technique.Embolden=>!Actor.Has(Aura.Fury),
+                    Technique.Quicken=>allies.Any(x=>x.Alive&&x!=Actor&&(x.Cool[1]>0||x.Cool[2]>0)),
+                    Technique.Prolong=>allies.Any(x=>x.Alive&&(x.Hp*100<x.Max*82||x.Effects.Keys.Any(e=>e<Aura.Weak))),
+                    _=>allies.Any(x=>x.Alive&&x.Hp*100<x.Max*82)}))return 1;
                 return 0;
             }
             if(Actor.Can(1)&&(Actor.Second switch{
                 Technique.Rally=>!Actor.Has(Aura.Power),Technique.Roar=>!Actor.Has(Aura.Haste),
                 Technique.Shield=>Actor.Shield==0&&allies.Any(x=>x.Alive&&x.Hp<x.Max/2),
+                Technique.Embolden=>!Actor.Has(Aura.Fury),Technique.Riposte=>!Actor.Has(Aura.Counter),
+                Technique.Mirror=>!Actor.Has(Aura.Reflect),
+                Technique.Aegis=>allies.Any(x=>x.Alive&&x!=Actor&&!x.Has(Aura.Defend)&&x.Hp*100<x.Max*70),
+                Technique.Quicken=>allies.Any(x=>x.Alive&&x!=Actor&&(x.Cool[1]>0||x.Cool[2]>0)),
                 _=>false}))return 1;
             if(Actor.Skill(0)=="Sunder"&&Fighters.FirstOrDefault(x=>x.Boss&&x.Alive) is {} boss&&
                !boss.Has(Aura.Break)&&!boss.Has(Aura.Immunity)&&
                (Fighters.Count(x=>x.Enemy&&x.Alive)==1||Focus(Actor,boss)))return 0;
         }
-        if(Actor.Can(2))return 2;
-        if(Actor.Can(1) && (Actor.Skill(1)!="Mend"||Fighters.Any(x=>x.Enemy==Actor.Enemy&&x.Hp<x.Max)))return 1;
+        // A fourth skill: the wall when the unit has no shield, the area strike when it has more than one foe to hit.
+        if(Actor.Can(3)&&(Actor.Fourth!.Name=="Deep Roots"?Actor.Shield==0:Fighters.Count(x=>x.Enemy!=Actor.Enemy&&x.Alive)>1||!Actor.Can(2)))return 3;
+        // A support signature waits for its moment. Every other signature is used as soon as it is ready.
+        var side=Fighters.Where(x=>x.Enemy==Actor.Enemy&&x.Alive).ToArray();
+        if(Actor.Can(2)&&(Actor.IndependentBoss||Actor.Signature switch{
+            Technique.StandFast or Technique.Sanctum=>side.Any(x=>x.Hp*100<x.Max*55),
+            Technique.SoulWard=>side.Any(x=>!x.Has(Aura.SoulWard)&&x.Hp*100<x.Max*75),
+            Technique.WarSong=>!Actor.Has(Aura.Power),
+            _=>true}))return 2;
+        if(Actor.Can(1) && (Actor.IndependentBoss||Actor.Second switch{
+            Technique.Mend or Technique.Prolong=>side.Any(x=>x.Hp<x.Max),
+            Technique.Aegis=>side.Any(x=>x!=Actor&&!x.Has(Aura.Defend)),
+            Technique.Quicken=>side.Any(x=>x!=Actor&&(x.Cool[1]>0||x.Cool[2]>0)),
+            _=>true}))return 1;
         return 0;
     }
     bool Focus(Fighter actor,Fighter captain)=>Trip.Mode==Mode.Dungeon&&
@@ -287,8 +324,13 @@ public sealed class Battle
         }
         if(target==0&&slot==2&&a.Signature==Technique.Execute)
             victim=foes.Where(x=>x.Hp*2<x.Max).MinBy(x=>x.Hp)??victim;
-        if(a.Has(Aura.Provoke))victim=foes.FirstOrDefault(x=>x.Family.Role=="Guard")??foes[0];
+        // Threat draws every single-target attack. A provoked unit goes for whoever provoked it instead.
+        if(foes.FirstOrDefault(x=>x.Has(Aura.Threat)) is {} bait)victim=bait;
+        if(a.Has(Aura.Provoke))victim=foes.FirstOrDefault(x=>x.Id==a.Taunter)??victim;
         var hits=new List<Hit>();
+        // Foes this unit's last strike glanced off: a debuff cannot land on a glancing hit. Units that have countered this action.
+        var glanced=new HashSet<Fighter>();
+        var answered=new HashSet<int>();
         a.Bar=Math.Max(0,a.Bar-1000);
         Turns++;WaveActions++;a.Actions++;
         string name=a.Skill(slot);
@@ -302,21 +344,76 @@ public sealed class Battle
         }
         void Inflict(Fighter f,Aura effect,int chance,int duration=2)
         {
-            if(!f.Alive||!Chance(chance))return;
+            if(!f.Alive||glanced.Contains(f)||!Chance(chance))return;
             if(f.Has(Aura.Immunity)||(f.Boss||f.MidBoss) && effect is Aura.Stun or Aura.Freeze or Aura.Sleep or Aura.Provoke){
                 hits.Add(new(f.Id,0,"Immune"));return;
             }
             if(Chance(Math.Clamp(f.Resist-a.Accuracy,15,100))){hits.Add(new(f.Id,0,"Resist"));return;}
             a.Debuffs++;f.Buff(effect,duration);hits.Add(new(f.Id,0,effect.ToString()));
+            if(effect==Aura.Provoke)f.Taunter=a.Id;
+            if(effect==Aura.Poison){
+                // Each application is a dose of its own. A fourth replaces the dose closest to running out.
+                if(f.Doses.Count<Fighter.MaxDoses)f.Doses.Add(duration);
+                else f.Doses[f.Doses.IndexOf(f.Doses.Min())]=duration;
+                f.Effects[Aura.Poison]=f.Doses.Max();
+            }
         }
+        // A buff with its line in the log. Buff Block turns it away.
+        void Grant(Fighter f,Aura effect,int turns=2)=>hits.Add(new(f.Id,0,f.Buff(effect,turns)?effect.ToString():"Blocked"));
         static void Cleanse(Fighter f){
             foreach(var e in f.Effects.Keys.Where(e=>e>=Aura.Weak).ToArray())f.Effects.Remove(e);
+            f.Doses.Clear();f.Charge=0;
+        }
+        // Takes health away. Endure holds the unit at 1 and a Soul Ward stands it up again, once.
+        int Lose(Fighter to,int dmg){
+            int actual=Math.Clamp(dmg,0,to.Hp-(to.Has(Aura.Endure)?1:0));
+            to.Hp-=actual;to.Taken+=actual;
+            if(!to.Alive&&to.Has(Aura.SoulWard)){
+                to.Effects.Remove(Aura.SoulWard);to.Hp=Math.Max(1,to.Max*30/100);hits.Add(new(to.Id,0,"SoulWard"));
+            }
+            if(!to.Enemy&&!to.Alive)LostAlly=true;
+            return actual;
+        }
+        bool Awake(Fighter f)=>!f.Has(Aura.Oblivion);
+        // What a family's signature adds on top of its rule: on each foe, on the caster, or on each ally of a healer.
+        void FoeRider(Fighter f){
+            switch(a.Variant?.Effect){
+                case "Stagger":f.Bar=Math.Max(0,f.Bar-200);break;
+                case "Rupture":Inflict(f,Aura.Break,60);break;
+                case "Mire":Inflict(f,Aura.Slow,60);break;
+                case "Blunt":Inflict(f,Aura.Weak,60);break;
+                case "Blight":Inflict(f,Aura.HealBlock,60);break;
+                case "Venom":Inflict(f,Aura.Poison,60);break;
+                case "Seal":Inflict(f,Aura.Silence,60);break;
+                case "Knock":Inflict(f,Aura.Stun,35,1);break;
+            }
+        }
+        void OwnRider(){
+            switch(a.Variant?.Effect){
+                case "Rush":a.Bar+=200;break;
+                case "Siphon":Heal(a,a.Max*12/100);break;
+                case "Armor":a.Buff(Aura.Guard);break;
+                case "Shell":a.Shield+=a.Max*12/100;break;
+                case "Frenzy":a.Buff(Aura.Focus);break;
+            }
+        }
+        void AllyRider(Fighter f){
+            switch(a.Variant?.Effect){
+                case "Tempo":f.Bar+=100;break;
+                case "Grace":f.Buff(Aura.Regen);break;
+                case "Shelter":f.Shield+=a.Max*8/100;break;
+            }
         }
         void Dispel(Fighter f){
             f.Shield=0;
             foreach(var e in f.Effects.Keys.Where(e=>e<Aura.Weak).ToArray())f.Effects.Remove(e);
         }
         void CheckHealth(Fighter to){
+            // A fallen provoker frees those it provoked and a fallen defender no longer defends.
+            if(!to.Alive)foreach(var f in Fighters.Where(x=>x.Enemy!=to.Enemy&&x.Taunter==to.Id||x.Enemy==to.Enemy&&x.Guardian==to.Id)){
+                if(f.Enemy!=to.Enemy){f.Effects.Remove(Aura.Provoke);f.Taunter=0;}
+                else {f.Effects.Remove(Aura.Defend);f.Guardian=0;}
+            }
             if(to.Boss&&to.Alive&&!Enraged&&to.Hp*2<=to.Max&&Trip.Mode==Mode.Dungeon&&Trip.Floor>=10){
                 Enraged=true;
                 to.Bar+=300;
@@ -348,12 +445,13 @@ public sealed class Battle
         {
             if(!from.Alive||!to.Alive)return;
             int edge=Book.Affinity(from.School,to.School);
-            bool glance=edge<0 && Chance(50);
+            bool glance=(edge<0||from.Has(Aura.Blind)) && Chance(50);
+            if(from==a&&!reaction){if(glance)glanced.Add(to);else glanced.Remove(to);}
             bool crit=!glance && Chance(from.Crit+(edge>0?15:0)+(from.Has(Aura.Focus)?30:0));
             bool crush=!crit&&!glance&&edge>0&&Chance(50);
             double armor=to.Def*(to.Has(Aura.Break)?.35:1)*(to.Has(Aura.Guard)?1.6:1);
             double amount=from.Strength(reaction?0:slot)*power*.01*
-                (crit?1+from.Damage*.01:glance?.65:crush?1.3:1)*450/(450+armor)*(.94+rng.NextUnitDouble()*.12);
+                (crit?1+(from.Damage+(from.Has(Aura.Fury)?30:0))*.01:glance?.65:crush?1.3:1)*450/(450+armor)*(.94+rng.NextUnitDouble()*.12);
             int dmg=to.Has(Aura.Invincible)?0:Math.Max(1,(int)amount);
             dmg=dmg*(10+Fatigue)/10;
             if(to.Boss&&EnemyRule==0&&Fighters.Count(x=>x.Alive&&x.Enemy)>1)dmg/=2;
@@ -367,24 +465,38 @@ public sealed class Battle
             if(to.Boss&&Mechanic==10&&to.Hp*2>to.Max&&!to.Has(Aura.Break))dmg=dmg*7/10;
             if(to.MidBoss&&Trip.Mode==Mode.Raid)
                 dmg=dmg*(100-25*Fighters.Count(x=>x.Enemy&&x.Alive&&x!=to))/100;
-            if(dmg>0){
+            if(dmg>0&&Awake(from)){
                 if(from.Kind==3&&to.Hp*2<to.Max){dmg+=dmg/3;Trigger(from);}
                 if(from.Kind==2&&to.Has(Aura.Poison)){dmg+=dmg/4;Trigger(from);}
                 if(from.Kind==7&&from.Hp*2<from.Max){dmg+=from.Def/2;Trigger(from);}
             }
+            if(to.Has(Aura.Brand))dmg+=dmg/4;
+            // A defender takes half of what is aimed at its ward.
+            if(dmg>1&&to.Has(Aura.Defend)&&Fighters.FirstOrDefault(x=>x.Id==to.Guardian&&x.Enemy==to.Enemy&&x.Alive&&x!=to) is {} keeper){
+                int share=dmg/2;dmg-=share;
+                int held=Math.Min(keeper.Shield,share);keeper.Shield-=held;keeper.Absorbed+=held;
+                from.Dealt+=Lose(keeper,share-held);hits.Add(new(keeper.Id,share-held,"Defend"));CheckHealth(keeper);
+            }
             int blocked=Math.Min(to.Shield,dmg);to.Shield-=blocked;dmg-=blocked;
-            int actual=Math.Min(to.Hp,dmg);
-            from.Dealt+=actual;to.Taken+=actual;to.Absorbed+=blocked;
-            to.Hp-=actual;
-            if(!to.Enemy&&!to.Alive)LostAlly=true;
+            int actual=Lose(to,dmg);
+            from.Dealt+=actual;to.Absorbed+=blocked;
             if(dmg>0)to.Effects.Remove(Aura.Sleep);
             string label=dmg==0?"Blocked":reaction?"Counter":crit?"Critical":glance?"Glance":crush?"Crush":"";
             hits.Add(new(to.Id,dmg,label,crit));
             CheckHealth(to);
-            if(dmg>0&&to.Kind==0&&!to.BastionUsed&&to.Alive&&to.Hp*2<to.Max){
-                to.BastionUsed=true;to.Shield+=to.Max*15/100;Trigger(to);
+            // Last Bastion fires when a strike leaves its owner below half health, then rests.
+            if(dmg>0&&Awake(to)&&to.Fourth is {Name:"Last Bastion"} bastion&&to.Cool[3]==0&&to.Alive&&to.Hp*2<to.Max){
+                to.Cool[3]=bastion.Cooldown;to.Shield+=to.Max*15/100;Trigger(to);
             }
+            // Blood Scent fires for every rested owner on the side that made the kill.
+            if(actual>0&&!to.Alive)
+                foreach(var hunter in Fighters.Where(x=>x.Alive&&x.Enemy==from.Enemy&&x.Cool[3]==0&&Awake(x)&&x.Fourth is {Name:"Blood Scent"})){
+                    hunter.Bar+=500;hunter.Cool[3]=hunter.Fourth!.Cooldown;Trigger(hunter);
+                }
             if(from.Sets.GetValueOrDefault(Set.Bloodthirst)>0)Heal(from,dmg/4);
+            if(!reaction&&actual>0&&to.Has(Aura.Reflect)&&from.Alive){
+                int back=Lose(from,actual*30/100);hits.Add(new(from.Id,back,"Reflect"));CheckHealth(from);
+            }
             if(reaction||!to.Alive)return;
             if(from.Sets.GetValueOrDefault(Set.Dominion)>0)Inflict(to,Aura.Stun,20,1);
             if(to.Boss&&++bossHits%3==0){
@@ -393,16 +505,22 @@ public sealed class Battle
             }
             bool counter=to.Boss&&EnemyRule==2&&bossHits%3==0;
             if(to.Boss&&Mechanic==7&&thorns){counter=true;thorns=false;}
-            if(!to.Disabled && (counter||Chance(15*to.Sets.GetValueOrDefault(Set.Retribution))))Strike(to,from,85,true);
+            // The Counter buff answers once an action with the basic at 75% of its strength.
+            bool answer=to.Has(Aura.Counter)&&!to.Disabled&&answered.Add(to.Id);
+            if(!to.Disabled && (counter||answer||Chance(15*to.Sets.GetValueOrDefault(Set.Retribution))))Strike(to,from,answer?94:85,true);
         }
         void Trigger(Fighter f){
-            if(!hits.Any(h=>h.Target==f.Id&&h.Message==f.Trait.Passive))hits.Add(new(f.Id,0,f.Trait.Passive));
+            string passive=f.Fourth?.Name??f.Trait.Passive;
+            if(!hits.Any(h=>h.Target==f.Id&&h.Message==passive))hits.Add(new(f.Id,0,passive));
         }
-        if(a.Has(Aura.Poison)&&!a.Has(Aura.Invincible)){int dmg=Math.Min(a.Hp,a.Max/12);a.Taken+=dmg;a.Hp-=dmg;hits.Add(new(a.Id,dmg,"Poison"));CheckHealth(a);}
-        if(!a.Enemy&&!a.Alive)LostAlly=true;
+        // Each dose of poison burns 4% of max HP. A poison put on without a dose counts as one.
+        if(!a.Has(Aura.Poison))a.Doses.Clear();
+        int doses=a.Doses.Count;
+        if(a.Has(Aura.Poison)&&!a.Has(Aura.Invincible)){int dmg=Lose(a,a.Max/25*Math.Max(1,doses));hits.Add(new(a.Id,dmg,"Poison"));CheckHealth(a);}
         if(a.Alive&&a.Has(Aura.Regen))Heal(a,a.Max/8);
         var expiring=a.Effects.ToArray();
-        for(int j=1;j<=2;j++)a.Cool[j]=Math.Max(0,a.Cool[j]-1);
+        // A unit that loses its turn does not rest its skills.
+        if(!skip)for(int j=1;j<=3;j++)a.Cool[j]=Math.Max(0,a.Cool[j]-1);
         if(!a.Alive||skip)name=skip?"Controlled":"Poison";
         else {
             if(a.Boss&&EnemyRule==3)Heal(a,a.Max/10);
@@ -433,8 +551,20 @@ public sealed class Battle
                     case 18 when bossTurns%2==0:foreach(var f in foes)Inflict(f,Aura.Silence,75,1);break;
                 }
             }
-            if(slot>0)a.Cool[slot]=slot==1?2:3;
-            if((a.Boss||a.MidBoss)&&a.Model is 2353 or 11121 or 3222 or 12110){
+            if(slot>0)a.Cool[slot]=slot==1?2:slot==2?(a.IndependentBoss?3:a.Signature.Rest()):a.Fourth!.Cooldown;
+            if(slot==3){
+                switch(a.Fourth!.Name){
+                    case "Hoard's Wrath":
+                        foreach(var f in foes){Strike(a,f,150);if(!a.Alive)break;}
+                        if(a.Alive)foreach(var ally in allies.Where(x=>x.Alive))Grant(ally,Aura.Haste);
+                        break;
+                    case "Deep Roots":
+                        foreach(var f in foes)Inflict(f,Aura.Provoke,85,1);
+                        a.Shield+=a.Max/5;a.Buff(Aura.Guard);hits.Add(new(a.Id,0,"Shield"));
+                        break;
+                    default:throw new InvalidDataException(a.Fourth.Name);
+                }
+            }else if((a.Boss||a.MidBoss)&&a.Model is 2353 or 11121 or 3222 or 12110){
                 if(slot==0){
                     Strike(a,victim,125);
                     Inflict(victim,a.School==School.Fire?Aura.Break:Aura.Weak,65);
@@ -460,7 +590,14 @@ public sealed class Battle
             }else if(slot==1){
                 if(a.Alternate(1)){
                     if(a.Awakened&&a.Gift.Slot==1)a.Bar+=150;
-                    if(a.Helps(1)){
+                    if(a.Second==Technique.Aegis){
+                        // The caster stands for its weakest ally, or shields itself when it fights alone.
+                        var ward=allies.Where(f=>f.Alive&&f!=a).MinBy(f=>f.Hp*100L/f.Max)??a;
+                        ward.Shield+=a.Stock(12);
+                        if(ward!=a&&ward.Buff(Aura.Defend))ward.Guardian=a.Id;
+                        hits.Add(new(ward.Id,0,name));
+                    }else if(a.Helps(1)){
+                        bool mender=a.Family.Role=="Healer";
                         foreach(var ally in allies.Where(f=>f.Alive)){
                             switch(a.Second){
                                 case Technique.Roar:ally.Buff(Aura.Haste);ally.Bar+=150;break;
@@ -469,13 +606,34 @@ public sealed class Battle
                                     Cleanse(ally);Heal(ally,a.RecoveryPool(ally)*2/5);break;
                                 case Technique.Pulse:
                                     Heal(ally,a.RecoveryPool(ally)/3);ally.Bar+=200;break;
+                                case Technique.Embolden:ally.Buff(Aura.Fury);break;
+                                case Technique.Riposte:ally.Buff(Aura.Counter);break;
+                                case Technique.Mirror:ally.Buff(Aura.Reflect);break;
+                                case Technique.Quicken:
+                                    // The caster's own second skill keeps its full rest.
+                                    for(int j=ally==a?2:1;j<=2;j++)ally.Cool[j]=Math.Max(0,ally.Cool[j]-1);
+                                    ally.Bar+=150;break;
+                                case Technique.Prolong:
+                                    foreach(var key in ally.Effects.Keys.Where(e=>e<Aura.Weak&&e is not (Aura.Invincible or Aura.Endure)).ToArray())ally.Effects[key]++;
+                                    Heal(ally,mender?a.RecoveryPool(ally)/5:a.Stock(12));break;
                             }
                             hits.Add(new(ally.Id,0,name));
                         }
-                    }else if(a.Second is Technique.Bash or Technique.Strip or Technique.Rip or Technique.Drain){
+                    }else if(a.Second is Technique.Bash or Technique.Strip or Technique.Rip or Technique.Drain or Technique.Dazzle or Technique.Brand){
                         if(a.Second==Technique.Strip)Dispel(victim);
-                        Strike(a,victim,a.Second==Technique.Rip?110:205);
+                        Strike(a,victim,a.Second switch{Technique.Rip=>110,Technique.Dazzle or Technique.Brand=>180,_=>205});
                         if(a.Alive)switch(a.Second){
+                            case Technique.Dazzle:
+                                Inflict(victim,Aura.Blind,90);
+                                // One of the caster's own weakening effects goes with the flare.
+                                var burden=a.Effects.Keys.FirstOrDefault(e=>e>=Aura.Weak&&e is not (Aura.Stun or Aura.Freeze or Aura.Sleep or Aura.Provoke or Aura.Bomb),(Aura)(-1));
+                                if((int)burden>=0){
+                                    int left=a.Effects[burden];a.Effects.Remove(burden);
+                                    if(burden==Aura.Poison)a.Doses.Clear();
+                                    Inflict(victim,burden,100,left);
+                                }
+                                break;
+                            case Technique.Brand:Inflict(victim,Aura.Brand,90);break;
                             case Technique.Bash:
                                 Inflict(victim,Aura.Stun,85,1);victim.Bar=Math.Max(0,victim.Bar-250);break;
                             case Technique.Strip:Inflict(victim,Aura.Break,90);break;
@@ -486,9 +644,14 @@ public sealed class Battle
                         }
                     }else foreach(var foe in foes){
                         if(!a.Alive)break;
-                        Strike(a,foe,a.Second==Technique.Volley?65:115);
+                        Strike(a,foe,a.Second switch{Technique.Volley=>65,Technique.Hush=>90,_=>115});
                         if(!a.Alive)break;
                         switch(a.Second){
+                            case Technique.Hush:
+                                // Weakening effects already on the foe last a turn longer. Lost turns do not.
+                                foreach(var key in foe.Effects.Keys.Where(e=>e>=Aura.Weak&&e is not (Aura.Stun or Aura.Freeze or Aura.Sleep or Aura.Provoke or Aura.Bomb)).ToArray())foe.Effects[key]++;
+                                for(int j=0;j<foe.Doses.Count;j++)foe.Doses[j]++;
+                                Inflict(foe,Aura.BuffBlock,80);break;
                             case Technique.Volley:Strike(a,foe,65);Inflict(foe,Aura.Slow,60);break;
                             case Technique.Plague:Inflict(foe,Aura.Poison,85);Inflict(foe,Aura.HealBlock,75);break;
                             case Technique.Mark:Inflict(foe,Aura.Provoke,80,1);Inflict(foe,Aura.Weak,75);break;
@@ -504,7 +667,7 @@ public sealed class Battle
                         if(form==7)f.Shield+=a.Max*8/100;
                         if(form==9&&f==a)f.Buff(Aura.Haste);
                         var effect=name switch {"Mend"=>Aura.Immunity,"Howl"=>Aura.Focus,"Rally"=>Aura.Power,_=>Aura.Guard};
-                        f.Buff(effect,form==17?3:2);hits.Add(new(f.Id,0,effect.ToString()));
+                        Grant(f,effect,form==17?3:2);
                     }
                 }else if(name=="Pounce"){
                     Strike(a,victim,form==3?260:220);Inflict(victim,Aura.Stun,75,1);
@@ -522,6 +685,35 @@ public sealed class Battle
                     if(name=="Gust")f.Bar=Math.Max(0,f.Bar-(form==10?500:350));
                   }
                 }
+            }else if(a.Signature.Supportive()){
+                var living=allies.Where(x=>x.Alive).ToArray();
+                bool mender=a.Family.Role=="Healer";
+                // A protector shields the party with its signature whatever the signature is.
+                if(!a.Encounter&&a.Build==Build.Protector)foreach(var ally in living){
+                    ally.Shield+=a.Def;hits.Add(new(ally.Id,0,"Shield"));
+                }
+                switch(a.Signature){
+                    case Technique.StandFast:
+                        foreach(var f in living){f.Shield+=a.Stock(15);Grant(f,Aura.Endure,1);}
+                        break;
+                    case Technique.WarSong:
+                        foreach(var f in living){Grant(f,Aura.Power);Grant(f,Aura.Haste);}
+                        a.Shield+=a.Stock(15);Grant(a,Aura.Threat);
+                        break;
+                    case Technique.Sanctum:
+                        foreach(var f in living){
+                            Cleanse(f);Heal(f,mender?a.RecoveryPool(f)/4:a.Stock(10));Grant(f,Aura.Invincible,1);
+                        }
+                        break;
+                    case Technique.SoulWard:
+                        var ward=living.Where(x=>!x.Has(Aura.SoulWard)).MinBy(x=>x.Hp*100L/x.Max)??living.MinBy(x=>x.Hp*100L/x.Max)!;
+                        Heal(ward,mender?a.RecoveryPool(ward)*3/10:a.Stock(25));Grant(ward,Aura.SoulWard,3);
+                        break;
+                }
+                // The family's rider still holds on a signature that strikes nobody.
+                foreach(var f in living)AllyRider(f);
+                foreach(var f in foes)FoeRider(f);
+                OwnRider();
             }else if(a.Family.Role=="Healer"){
                 foreach(var f in allies){
                     if(!f.Alive&&a.Signature!=Technique.Revive)continue;
@@ -530,11 +722,7 @@ public sealed class Battle
                     if(!f.Alive)continue;
                     if(a.Signature==Technique.Haven){f.Buff(Aura.Immunity);f.Shield+=a.Max/5;}
                     if(a.Signature==Technique.Renew)f.Buff(Aura.Regen);
-                    switch(a.Variant?.Effect){
-                        case "Tempo":f.Bar+=100;break;
-                        case "Grace":f.Buff(Aura.Regen);break;
-                        case "Shelter":f.Shield+=a.Max*8/100;break;
-                    }
+                    AllyRider(f);
                     hits.Add(new(f.Id,0,"Cleanse"));
                 }
             }else{
@@ -544,19 +732,35 @@ public sealed class Battle
                 foreach(var f in foes.OrderByDescending(x=>x==victim)){
                     if((a.Signature.Single()||a.Signature==Technique.Frenzy)&&f!=victim)continue;
                     if(!f.Alive)continue;
-                    if(a.Family.Role=="Hex"||a.Signature==Technique.Ambush)Dispel(f);
+                    if(a.Signature==Technique.Thieve){
+                        // The thief keeps what it takes, for the turns each buff had left.
+                        foreach(var key in f.Effects.Keys.Where(e=>e<Aura.Weak&&e!=Aura.Defend).Take(2).ToArray()){
+                            int left=f.Effects[key];f.Effects.Remove(key);
+                            if(a.Buff(key,left))hits.Add(new(a.Id,0,key.ToString()));
+                        }
+                    }else if(a.Family.Role=="Hex"||a.Signature is Technique.Ambush or Technique.Forget)Dispel(f);
                     var (count,power)=a.Signature switch{
                         Technique.Break=>(2,92),Technique.Frenzy=>(3,108),Technique.Ambush=>(2,152),
                         Technique.Execute=>(1,f.Hp*2<f.Max?440:290),Technique.Meteor=>(1,209),
-                        Technique.Bastion=>(1,160),_=>(1,175)};
+                        Technique.Bastion=>(1,160),Technique.TimeBomb=>(1,100),Technique.Forget=>(1,240),
+                        Technique.Thieve=>(1,120),_=>(1,175)};
                     for(int j=0;j<count;j++)Strike(a,f,power);
                     if(!a.Alive)break;
-                    if(a.Kind==1 && f.Has(Aura.Slow)){f.Bar=0;Trigger(a);}
-                    if(a.Kind==10){Inflict(f,Aura.Weak,80);if(f.Has(Aura.Weak))Trigger(a);}
-                    if(a.Kind==11){a.Shield+=Math.Clamp(a.Max/2-a.Shield,0,a.Def);Trigger(a);}
-                    if(a.Kind==18&&f.Hp==0){a.Bar+=450;Trigger(a);}
-                    if(a.Kind==20){int before=a.Hp;Heal(a,a.Max/12);if(a.Hp>before)Trigger(a);}
+                    if(Awake(a)){
+                        if(a.Kind==1 && f.Has(Aura.Slow)){f.Bar=0;Trigger(a);}
+                        if(a.Kind==10){Inflict(f,Aura.Weak,80);if(f.Has(Aura.Weak))Trigger(a);}
+                        if(a.Kind==11){a.Shield+=Math.Clamp(a.Max/2-a.Shield,0,a.Def);Trigger(a);}
+                        if(a.Kind==18&&f.Hp==0){a.Bar+=450;Trigger(a);}
+                        if(a.Kind==20){int before=a.Hp;Heal(a,a.Max/12);if(a.Hp>before)Trigger(a);}
+                    }
                     switch(a.Signature){
+                        case Technique.TimeBomb:
+                            // The burst is set when the bomb is planted and ignores defence when it goes off.
+                            bool armed=f.Has(Aura.Bomb);
+                            Inflict(f,Aura.Bomb,85);
+                            if(f.Has(Aura.Bomb)&&(!armed||f.Charge==0))f.Charge=Math.Max(1,(int)(a.Strength(2)*1.2));
+                            break;
+                        case Technique.Forget:Inflict(f,Aura.Oblivion,90);break;
                         case Technique.Break:Inflict(f,Aura.Break,95);break;
                         case Technique.Freeze:Inflict(f,Aura.Freeze,70,1);break;
                         case Technique.Storm:f.Bar=Math.Max(0,f.Bar-400);a.Buff(Aura.Haste);break;
@@ -568,33 +772,30 @@ public sealed class Battle
                         case Technique.Prison:Inflict(f,Aura.Stun,65,1);f.Cool[1]++;break;
                         case Technique.Meteor:Inflict(f,Aura.Weak,80);break;
                     }
-                    switch(a.Variant?.Effect){
-                        case "Stagger":f.Bar=Math.Max(0,f.Bar-200);break;
-                        case "Rupture":Inflict(f,Aura.Break,60);break;
-                        case "Mire":Inflict(f,Aura.Slow,60);break;
-                        case "Blunt":Inflict(f,Aura.Weak,60);break;
-                        case "Blight":Inflict(f,Aura.HealBlock,60);break;
-                        case "Venom":Inflict(f,Aura.Poison,60);break;
-                        case "Seal":Inflict(f,Aura.Silence,60);break;
-                        case "Knock":Inflict(f,Aura.Stun,35,1);break;
-                    }
+                    FoeRider(f);
                 }
                 if(a.Alive&&a.Signature==Technique.DrainLife)Heal(a,a.Max/4);
                 if(a.Alive&&a.Signature==Technique.Bastion)
-                    foreach(var ally in allies.Where(x=>x.Alive)){
-                        ally.Buff(Aura.Guard);hits.Add(new(ally.Id,0,"Guard"));
-                    }
-                if(a.Alive)switch(a.Variant?.Effect){
-                    case "Rush":a.Bar+=200;break;
-                    case "Siphon":Heal(a,a.Max*12/100);break;
-                    case "Armor":a.Buff(Aura.Guard);break;
-                    case "Shell":a.Shield+=a.Max*12/100;break;
-                    case "Frenzy":a.Buff(Aura.Focus);break;
-                }
+                    foreach(var ally in allies.Where(x=>x.Alive))Grant(ally,Aura.Guard);
+                if(a.Alive)OwnRider();
             }
         }
         foreach(var (key,initial) in expiring)
-            if(a.Effects.TryGetValue(key,out int current)&&current==initial&&--a.Effects[key]==0)a.Effects.Remove(key);
+            if(a.Effects.TryGetValue(key,out int current)&&current==initial&&--a.Effects[key]==0){
+                a.Effects.Remove(key);
+                // A bomb that runs out bursts: damage that ignores defence, then a lost turn.
+                if(key==Aura.Bomb&&a.Alive&&a.Charge>0){
+                    int burst=a.Has(Aura.Invincible)?0:a.Charge;a.Charge=0;
+                    int held=Math.Min(a.Shield,burst);a.Shield-=held;a.Absorbed+=held;
+                    hits.Add(new(a.Id,Lose(a,burst-held),"Bomb"));CheckHealth(a);
+                    if(a.Alive&&!a.Has(Aura.Immunity)&&!a.Boss&&!a.MidBoss)a.Buff(Aura.Stun,1);
+                }
+            }
+        // The doses the unit carried into this turn are a turn older. Poison lasts as long as its longest dose.
+        if(a.Doses.Count>0){
+            for(int j=Math.Min(doses,a.Doses.Count)-1;j>=0;j--)if(--a.Doses[j]<=0)a.Doses.RemoveAt(j);
+            if(a.Doses.Count==0)a.Effects.Remove(Aura.Poison);else a.Effects[Aura.Poison]=a.Doses.Max();
+        }
         if(!Finished&&!Cleared){
             extra=!extra&&a.Alive&&!skip&&Chance(a.Sets.GetValueOrDefault(Set.Frenzy)*20);
             if(extra){a.Bar+=1000;hits.Add(new(a.Id,0,"Extra turn"));}

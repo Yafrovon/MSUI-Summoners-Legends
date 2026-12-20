@@ -1,0 +1,102 @@
+# Family|size factor. How much larger or smaller than the common fit a family is shown in a fight and in camp.
+# The common fit is 1.86 tall and at most 2.32 wide. Named bosses and mid-bosses are not affected. See docs/UNIT-SIZES.md.
+Human Warrior|1
+Human Wizard|1
+Troll Magi|1.1
+Riverpaw Gnoll|1
+Dire Wolf|1
+Kobold Miner|0.85
+Murloc Tidecaller|0.8
+Forest Bear|1
+Mine Spider|1.3
+Orc Raider|1.08
+Storm Harpy|1
+Bone Guard|1
+Feral Worgen|1.12
+Wind Spirit|1.1
+Felhound Keeper|1.2
+Dreadlord|1.4
+Dragon Guardian|1.9
+Naga Siren|1.2
+Jungle Stalker|1.15
+Ogre Brute|1.4
+Thorn Satyr|1.05
+Sunscale Raptor|1.2
+Defias Bandit|1
+Scarlet Inquisitor|1
+Bristleback|0.85
+Reef Crab|1.15
+Stone Basilisk|1.8
+Carrion Kite|2
+Centaur Skirmisher|1.2
+Marsh Crocolisk|2
+Grove Dryad|1.05
+Timbermaw|1.1
+Lost Banshee|1
+Jungle Silverback|1.25
+Brine Hydra|1.7
+Treant|1.4
+Grave Ghoul|1
+Quillboar Scout|0.95
+Highland Wyvern|2.5
+Harvest Reaper|1.3
+Clockwork Walker|1
+Granite Watcher|1.3
+Cliff Giant|2
+Cloud Serpent|1.6
+Reef Turtle|1.15
+Forest Grell|0.75
+Stone Gargoyle|1.4
+Glade Keeper|1.3
+Hive Wasp|0.9
+Hive Sentinel|1.15
+Sand Scarab|1.1
+Swarm Gladiator|1.25
+Hive Oracle|1.3
+Winged Battleguard|1.5
+Dune Scorpid|1
+Plains Kodo|1.8
+Thunder Lizard|1.8
+Spineback|1.9
+Alchemist Slime|0.9
+Hive Grub|1
+Tunnel Worm|2
+Deep Snapper|0.85
+Grove Hippogryph|1.7
+Cave Bat|1.8
+Cinder Imp|0.7
+Briar Champion|1.1
+Veil Dancer|1.5
+Plague Hound|0.85
+Wandering Shade|1
+Restless Spirit|1
+Stitched Horror|1.4
+Crypt Weaver|1.25
+Plague Walker|1
+Risen Watchman|1
+Hatchling|0.7
+Peak Drake|2
+Scale Warden|1.6
+Flame Channeler|1.5
+Tempest|1.3
+Earth Warden|1.3
+Sapling|0.85
+Ancient Protector|1.8
+Thorn Lasher|1.2
+Bog Giant|1.6
+Plainstrider|0.9
+Moon Owl|2
+Frostsaber|1.3
+Laughing Hyena|0.9
+Jungle Tiger|1.2
+Sea Serpent|2.5
+Reef Myrmidon|1.3
+Flamewalker|1.3
+Alpine Wendigo|1.45
+Cave Trogg|0.9
+Berserker|1.1
+Corsair|1
+Sun Priest|1
+Farstrider|1
+Spellbinder|1
+Spellbreaker|1
