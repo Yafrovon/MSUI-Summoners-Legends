@@ -15,8 +15,8 @@ If you haven't downloaded the project yet, use the [prompt that includes the rep
 If the project is already open, use its root directory and keep any local changes. For a new installation, run these commands from a writable parent folder using the player's existing GitHub access.
 
 ```powershell
-git clone https://github.com/Yafrovon/SuperUI-War.git
-Set-Location SuperUI-War
+git clone https://github.com/Yafrovon/MSUI-Summoners-Legends.git
+Set-Location MSUI-Summoners-Legends
 ```
 
 ## 1. Identify the checkout and inputs
@@ -25,7 +25,7 @@ Set-Location SuperUI-War
 - Verify that `tools/build-game.ps1`, `tools/extract.py` and `godot/art/abilities/abilities-22.png` exist. The current build is on `main`. If the checkout predates these files, preserve local work and use a separate checkout of `main`.
 - Get the user's own **Vanilla 1.12.1** Data directory outside the checkout. Use the directory that directly contains `base.MPQ`, `dbc.MPQ`, `model.MPQ`, `texture.MPQ`, `terrain.MPQ`, `wmo.MPQ`, sound and patch archives. Use a consistent client set. The tested local client included patches through `patch-6.MPQ`. Different patches can change appearances or omit assets.
 - Do not obtain client archives from Git, a previous pack, a private server or a download mirror. No sibling source repository, SQL import or remote service is required for this build.
-- Install Git, the .NET **9 SDK**, Python 3.12 x64, Godot **4.6.3 .NET** and its matching export templates. Keep the full Godot distribution, including the GodotSharp directory. A graphical Windows session is needed for the off-screen render tests. Use a short path such as `C:\src\SuperUI-War`.
+- Install Git, the .NET **9 SDK**, Python 3.12 x64, Godot **4.6.3 .NET** and its matching export templates. Keep the full Godot distribution, including the GodotSharp directory. A graphical Windows session is needed for the off-screen render tests. Use a short path such as `C:\src\MSUI-Summoners-Legends`.
 - If user data is unavailable, run the source checks below and report that playable media still needs the Data folder. Leave any existing working media intact.
 
 ## 2. Configure the shell

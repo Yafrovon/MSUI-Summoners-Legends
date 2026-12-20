@@ -17,7 +17,7 @@ Use a **Windows PC** to build either version. You'll need your own **World of Wa
 
 ```text
 Install MSUI: Summoner's Legends on this Windows PC. Use the existing project folder
-or clone https://github.com/Yafrovon/SuperUI-War.git from main.
+or clone https://github.com/Yafrovon/MSUI-Summoners-Legends.git from main.
 Read INSTALL-AGENT.md in the project root and follow it.
 My Vanilla 1.12.1 Data folder is D:\Games\Vanilla\Data.
 Build the game, verify it launches and tell me which file to open.
@@ -57,8 +57,8 @@ Open the .NET editor once and install its matching export templates through **Ed
 Open PowerShell 7 in the folder where you want to keep the project. If you already have the repository, open PowerShell in its root and skip the first two commands.
 
 ```powershell
-git clone https://github.com/Yafrovon/SuperUI-War.git
-Set-Location SuperUI-War
+git clone https://github.com/Yafrovon/MSUI-Summoners-Legends.git
+Set-Location MSUI-Summoners-Legends
 ```
 
 In the same window, change the two paths below to match your Godot executable and Vanilla `Data` folder, then run the block.
