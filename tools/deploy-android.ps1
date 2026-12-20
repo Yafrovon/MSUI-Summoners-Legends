@@ -4,7 +4,7 @@ $ErrorActionPreference = "Stop"
 . (Join-Path $PSScriptRoot "common.ps1")
 
 if (-not $ApkPath) {
-    $ApkPath = Join-Path $script:RepositoryRoot "builds\android\superui-war-debug.apk"
+    $ApkPath = Join-Path $script:RepositoryRoot "builds\android\msui-summoners-legends-debug.apk"
 }
 $apk = (Resolve-Path -LiteralPath $ApkPath -ErrorAction Stop).Path
 $media = Join-Path $script:RepositoryRoot '_work/war-media'

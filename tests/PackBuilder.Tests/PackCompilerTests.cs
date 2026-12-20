@@ -97,7 +97,7 @@ public sealed class PackCompilerTests
         IOException exception = await Assert.ThrowsAsync<IOException>(() =>
             new PackCompiler().BuildAsync(CreateRecipe(), input, output, replace: true));
 
-        Assert.Contains("not a recognized Scrolls & Slots pack", exception.Message, StringComparison.Ordinal);
+        Assert.Contains("not a recognized MSUI: Summoner's Legends pack", exception.Message, StringComparison.Ordinal);
         Assert.Equal("do not delete", await File.ReadAllTextAsync(sentinel, Encoding.UTF8));
     }
 

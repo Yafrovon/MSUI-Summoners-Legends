@@ -282,7 +282,7 @@ public sealed class PackCompiler(PngRecolorService? pngRecolorService = null)
         if (!IsOwnedPack(outputRoot, existing))
         {
             throw new IOException(
-                $"Refusing to replace '{outputRoot}': it is not a recognized Scrolls & Slots pack. " +
+                $"Refusing to replace '{outputRoot}': it is not a recognized MSUI: Summoner's Legends pack. " +
                 "Choose a new output directory or remove the unrelated directory yourself.");
         }
 

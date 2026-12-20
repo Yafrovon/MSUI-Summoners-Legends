@@ -46,7 +46,7 @@ data = dict(
     other=sum(int(r['Clear']) for r in rows('other')))
 target.parent.mkdir(parents=True,exist_ok=True)
 html="""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Combat progression</title>
+<title>Combat progression · MSUI: Summoner's Legends</title>
 <style>
 *{box-sizing:border-box}body{margin:0 auto;padding:3.6vw;max-width:1290px;background:#0b1724;color:#f7f1e7;font:16px/1.55 system-ui}
 h1,h2{font-family:Georgia,serif;font-weight:400;margin:8px 0}h1{font-size:clamp(32px,5vw,60px)}h2{font-size:29px}
@@ -56,7 +56,7 @@ button.on{color:#0b1724;background:#ffcf81}article{overflow:auto;padding-bottom:
 table{border-spacing:3px;width:100%;font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap;text-align:right}td,th{background:#122637;padding:6px 9px;border-radius:3px}th{font-weight:550;color:#c0d6e4}td:first-child,th:first-child{text-align:left;position:sticky;left:0}td[data-tip]{cursor:pointer}td[data-tip]:focus{outline:2px solid white}
 header{font-size:13px;font-weight:600;letter-spacing:2px;color:#86d7c7}aside span{padding:10px 22px 12px 0;color:#b6cbda}aside b{display:block;font-size:27px}
 #info{min-height:48px;border-left:3px solid #efb655;padding:6px 12px;color:#ffdfab;background:#192c3a;position:sticky;top:0;z-index:1}summary{cursor:pointer}
-</style><header>SUPERUI WAR &nbsp; / &nbsp; COMBAT TESTS</header>
+</style><header>MSUI: Summoner's Legends &nbsp; / &nbsp; COMBAT TESTS</header>
 <h1>From first victory to repeat clears</h1><aside id="overview"></aside>
 <p>Every account starts with the same three allies and six standard summons. The player earns each level, awakening, recruit and glyph. The route permits farming, changing leaders and training reserves after losses.</p>
 <section><h2>Dungeon clear rates</h2><p>Choose a point in the campaign. Select a cell for its win count, average actions and losses by wave. Each test uses a copy of the earned party, even on locked floors. These fights give no rewards.</p>

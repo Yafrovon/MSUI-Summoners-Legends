@@ -14,7 +14,7 @@ if (-not (Test-Path (Join-Path $script:RepositoryRoot '_work/war-media/friz.ttf'
     throw 'Local media missing. Run tools/build-game.ps1 -ClientData <Vanilla Data folder>.'
 }
 if ($Release) {
-    $exe = Join-Path $script:RepositoryRoot 'builds/windows/ScrollsAndSlots.exe'
+    $exe = Join-Path $script:RepositoryRoot 'builds/windows/MSUI-Summoners-Legends.exe'
 } else {
     $exe = Resolve-GodotConsole
     Use-WorkspaceGodotUserDirectory

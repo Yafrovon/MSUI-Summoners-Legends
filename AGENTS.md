@@ -1,4 +1,4 @@
-# SuperUI-War
+# MSUI: Summoner's Legends
 
 Read [the current product specification](docs/PRODUCT-SPEC.md) and
 [delivery and verification](docs/VERIFICATION.md) before game work.

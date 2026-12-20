@@ -1,4 +1,4 @@
-# Game tools
+# MSUI: Summoner's Legends · Game tools
 
 - `doctor.ps1 -RequireAndroid` checks .NET, Godot, SDK, JDK and ADB.
 - `./tools/build-game.ps1 -ClientData 'D:\Games\Vanilla\Data'` builds both the private media and Windows client. See [installation](../INSTALL-AGENT.md) for options and troubleshooting.

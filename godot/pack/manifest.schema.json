@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://scrolls-and-slots.local/schemas/pack-manifest-v1.json",
-  "title": "Scrolls & Slots PackBuilder manifest",
+  "title": "MSUI: Summoner's Legends PackBuilder manifest",
   "type": "object",
   "additionalProperties": false,
   "required": ["schemaVersion", "packVersion", "generator", "source", "contentId", "assets"],

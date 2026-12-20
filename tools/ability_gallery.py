@@ -78,7 +78,7 @@ def build(roles, output, standalone=False):
 MOVIE = '<a href="Shadowfang-B12-Kits.mp4">Watch Shadowfang B12 ↗</a>'
 HTML = """<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ability gallery · SuperUI War</title>
+<title>Ability gallery · MSUI: Summoner's Legends</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(ellipse at 70% 0,#163347,transparent 65%),#06111e;color:#eaf2fc;font:16px/1.45 system-ui;min-height:100vh}
@@ -115,7 +115,7 @@ main{padding:18px 12px}h1{font-size:30px}.controls{gap:6px}input{flex-basis:100%
 .tile .sprite{transform-origin:top left;transform:scale(var(--shrink))}aside{padding:16px}.title{margin:12px 0 0}}
 </style>
 <main>
-<header><div><small>SuperUI War &nbsp; / &nbsp; Collection</small>
+<header><div><small>MSUI: Summoner's Legends &nbsp; / &nbsp; Collection</small>
 <h1>Ability gallery</h1><p>100 families · 4 boss kits · 817 symbols rendered in game</p></div>
 """ + MOVIE + """</header>
 <div class="controls"><input type="search" id="query" aria-label="Filter by family, member, ability or job" placeholder="Search family, member, skill or job">

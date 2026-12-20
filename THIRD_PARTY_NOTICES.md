@@ -1,6 +1,6 @@
 # Third-party notices
 
-Scrolls & Slots is licensed under GNU GPL version 2. See `LICENSE`. The works
+MSUI: Summoner's Legends is licensed under GNU GPL version 2. See `LICENSE`. The works
 listed here retain their own copyright and license terms. No World of Warcraft
 client files or other Blizzard game data are included in this repository or
 covered by its license.

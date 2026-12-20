@@ -1,6 +1,6 @@
-# SuperUI-War · Product specification
+# MSUI: Summoner's Legends · Product specification
 
-**Revision 1 · 17 December 2026 · Working title “Scrolls & Slots”**
+**Revision 1 · 17 December 2026 · Title updated 20 December 2026**
 
 This is the current design reference for the whole game. The September concept and the runnable desktop prototype describe an earlier design. See [delivery and verification](VERIFICATION.md) for what exists, how to migrate it and what counts as finished.
 

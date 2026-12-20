@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://scrolls-and-slots.local/schemas/pack-recipe-v1.json",
-  "title": "Scrolls & Slots PackBuilder recipe",
+  "title": "MSUI: Summoner's Legends PackBuilder recipe",
   "type": "object",
   "additionalProperties": false,
   "required": ["schemaVersion", "packVersion", "source"],

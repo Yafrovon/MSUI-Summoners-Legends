@@ -1,8 +1,14 @@
-# Delivery and verification
+# MSUI: Summoner's Legends · Delivery and verification
 
 [Product specification](PRODUCT-SPEC.md) · [Economy tests](#economy-tests) · [Visual and device tests](#visual-and-device-tests) · [Capture retention](#capture-retention)
 
 ## Playtest evidence
+
+### 20 December 2026 · Title and save compatibility
+
+On Windows, the exported client's window title matched **MSUI: Summoner's Legends**. In a temporary profile, Godot resolved `user://chronicle-v2.json` to the same path with the previous and current project settings. The release passed the journey, Journal and 4,085 icon render checks. All 110 .NET tests passed.
+
+Android SDK inspection of the exported debug APK confirmed the same launcher label and the existing package ID `com.yafrovon.superuiwar`. Installation over a prior build on a physical phone remains untested.
 
 ### 20 December 2026 · Windows and Android export check
 

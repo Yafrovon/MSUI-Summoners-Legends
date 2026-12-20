@@ -177,7 +177,7 @@ internal static class PackDoctor
 
     private static byte[] BuildTriangleGlb(bool externalUri = false)
     {
-        const string embeddedJson = "{\"asset\":{\"version\":\"2.0\",\"generator\":\"Scrolls & Slots Vanilla Spike\"},\"scene\":0,\"scenes\":[{\"nodes\":[0]}],\"nodes\":[{\"mesh\":0,\"name\":\"ProofTriangle\"}],\"meshes\":[{\"primitives\":[{\"attributes\":{\"POSITION\":0},\"indices\":1}]}],\"buffers\":[{\"byteLength\":42}],\"bufferViews\":[{\"buffer\":0,\"byteOffset\":0,\"byteLength\":36,\"target\":34962},{\"buffer\":0,\"byteOffset\":36,\"byteLength\":6,\"target\":34963}],\"accessors\":[{\"bufferView\":0,\"componentType\":5126,\"count\":3,\"type\":\"VEC3\",\"max\":[0.8,1.6,0],\"min\":[-0.8,0,0]},{\"bufferView\":1,\"componentType\":5123,\"count\":3,\"type\":\"SCALAR\",\"max\":[2],\"min\":[0]}]}";
+        const string embeddedJson = "{\"asset\":{\"version\":\"2.0\",\"generator\":\"MSUI: Summoner's Legends Vanilla Spike\"},\"scene\":0,\"scenes\":[{\"nodes\":[0]}],\"nodes\":[{\"mesh\":0,\"name\":\"ProofTriangle\"}],\"meshes\":[{\"primitives\":[{\"attributes\":{\"POSITION\":0},\"indices\":1}]}],\"buffers\":[{\"byteLength\":42}],\"bufferViews\":[{\"buffer\":0,\"byteOffset\":0,\"byteLength\":36,\"target\":34962},{\"buffer\":0,\"byteOffset\":36,\"byteLength\":6,\"target\":34963}],\"accessors\":[{\"bufferView\":0,\"componentType\":5126,\"count\":3,\"type\":\"VEC3\",\"max\":[0.8,1.6,0],\"min\":[-0.8,0,0]},{\"bufferView\":1,\"componentType\":5123,\"count\":3,\"type\":\"SCALAR\",\"max\":[2],\"min\":[0]}]}";
         var json = externalUri
             ? embeddedJson.Replace("\"byteLength\":42}", "\"byteLength\":42,\"uri\":\"../outside.bin\"}", StringComparison.Ordinal)
             : embeddedJson;

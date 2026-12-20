@@ -34,7 +34,6 @@ public partial class WarGame:Control
     {
         GetTree().AutoAcceptQuit=true;
         GetTree().QuitOnGoBack=false;
-        DisplayServer.WindowSetTitle("Scrolls & Slots  •  Azeroth");
         Engine.MaxFps=OS.HasFeature("android")?60:120;
         VfxQuality.Detect();
         media=new();

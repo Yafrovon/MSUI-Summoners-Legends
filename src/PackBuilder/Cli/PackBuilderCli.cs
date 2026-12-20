@@ -167,7 +167,7 @@ public static class PackBuilderCli
     {
         output.WriteLine(
             """
-            Scrolls & Slots PackBuilder
+            MSUI: Summoner's Legends PackBuilder
 
             Usage:
               packbuilder build --recipe <recipe.json> --output <pack-dir> [--input <dir>] [--force]

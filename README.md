@@ -1,8 +1,8 @@
 <img src="godot/icon.png" width="104" align="right" alt="Gold summoning sigil around a blue crystal">
 
-# SuperUI-War
+# MSUI: Summoner's Legends
 
-SuperUI-War is a turn-based collector RPG for Windows and Android. Build a party from 100 families across five elements, equip six glyphs and take on 40 campaign regions, 20 dungeons and seven raids.
+**MSUI: Summoner's Legends** is a turn-based collector RPG for Windows and Android. Build a party from 100 families across five elements, equip six glyphs and take on 40 campaign regions, 20 dungeons and seven raids.
 
 ## Start here
 
@@ -16,7 +16,7 @@ Use a **Windows PC** to build either version. You'll need your own **World of Wa
 > Use an assistant that can run commands on your PC and access this repository. Copy the prompt below and replace the example folder with yours. Share the path and keep the MPQ files on your PC.
 
 ```text
-Install SuperUI-War on this Windows PC. Use the existing project folder
+Install MSUI: Summoner's Legends on this Windows PC. Use the existing project folder
 or clone https://github.com/Yafrovon/SuperUI-War.git from main.
 Read INSTALL-AGENT.md in the project root and follow it.
 My Vanilla 1.12.1 Data folder is D:\Games\Vanilla\Data.
@@ -79,13 +79,15 @@ Keep a graphical Windows session available for portrait rendering. If a step fai
 
 ## Play
 
-Double-click `ScrollsAndSlots.exe` in `builds\windows` or run the command below from the project folder. **Scrolls & Slots** is the working title you'll see in the window and on Android. It's the same game.
+Double-click `MSUI-Summoners-Legends.exe` in `builds\windows` or run the command below from the project folder.
 
 ```powershell
-.\builds\windows\ScrollsAndSlots.exe
+.\builds\windows\MSUI-Summoners-Legends.exe
 ```
 
 Keep the EXE, PCK and data directory together under `builds/windows`. The client resolves `_work/war-media` relative to the executable. To use a different local media directory, point `WAR_MEDIA` at the folder containing `manifest.sha256`. To play from the Godot project, run `.\tools\run-game.ps1`.
+
+**Upgrading an existing installation?** Update your Windows shortcut to the new EXE. Your current save stays in its original folder. On Android, use the same signing key and install over the existing app to keep your progress.
 
 Start in Northshire. **Summon** opens a scroll and **Adventure** takes you into the campaign. Tap an enemy to focus it. Choose your skills or enable **Auto**. Equip a drop through **Glyphs** and claim milestones at the **Chronicle**.
 
@@ -99,7 +101,7 @@ Start with [Manual Windows setup](#manual-windows-setup). Install JDK 17, the An
 .\tools\build-game.ps1 -ClientData $client -Android
 ```
 
-This produces `builds/android/superui-war-debug.apk`. **The APK needs the local game data too.** Connect one arm64 Android device over USB, authorize USB debugging and run the following command to install both the app and its data.
+This produces `builds/android/msui-summoners-legends-debug.apk`. **The APK needs the local game data too.** Connect one arm64 Android device over USB, authorize USB debugging and run the following command to install both the app and its data.
 
 ```powershell
 .\tools\deploy-android.ps1

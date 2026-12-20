@@ -41,7 +41,7 @@ public partial class GameApp : Control
     public override void _Ready()
     {
         SetProcess(true);
-        DisplayServer.WindowSetTitle("Scrolls & Slots — Northshire Prototype");
+        DisplayServer.WindowSetTitle("MSUI: Summoner's Legends — Northshire Prototype");
         _canvas = new GameCanvas
         {
             Name = "PaintedWorld",
@@ -131,7 +131,7 @@ public partial class GameApp : Control
 
     private void BuildStart()
     {
-        AddLabel("SCROLLS & SLOTS", new Rect2(70, 80, 700, 80), 54, Parchment, bold: true);
+        AddLabel("MSUI: Summoner's Legends", new Rect2(70, 80, 860, 80), 48, Parchment, bold: true);
         AddLabel("THE NORTHSHIRE CHRONICLE", new Rect2(75, 146, 500, 34), 17, Gold, bold: true);
         AddLabel("A summons RPG in a living Azeroth-inspired world", new Rect2(75, 186, 550, 34), 20, new Color("#d7d2c3"));
 
@@ -151,7 +151,7 @@ public partial class GameApp : Control
     private void BuildTopNavigation()
     {
         AddPanel(new Rect2(0, 0, 1280, 76), new Color("#121720f4"), new Color("#8e6e3d"), 1, 0);
-        AddLabel("SCROLLS & SLOTS", new Rect2(30, 17, 245, 38), 24, Parchment, bold: true);
+        AddLabel("MSUI: Summoner's Legends", new Rect2(30, 17, 245, 38), 16, Parchment, bold: true);
         AddLabel("NORTHSHIRE", new Rect2(282, 23, 72, 26), 10, Gold, bold: true);
         AddNav("HUB", 365, GameView.Hub);
         AddNav("CAMPAIGN", 485, GameView.Campaign);
