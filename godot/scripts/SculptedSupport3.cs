@@ -102,13 +102,17 @@ public partial class Valley
         Brief(f.Floor($"Brand ring {m}",foot+SZ*.11f,2,tint,Surface.Sundial,.7f),at+.03f,.8f,.5f);
         Brief(f.Light($"Brand flare {m}",chest,2.4f,Colors.White.Lerp(tint,.5f),Surface.Starburst,.85f),at-.02f,.28f,.3f);
     }
-    // Buff Block: a grey hoop round the head with a stroke through it, for the rest of the cast.
+    // No blessing takes: a grey pall is drawn in from all round, sinks into the chest and lies there.
     void SpHushed(Sculpt f,int m,Vector3 foot,float at,Color tint)
     {
-        var head=foot+SZ*(SpEyes(m)+.1f);
-        var hoop=f.Add($"Hush hoop {m}",Shape.Torus,head,.52f,.52f,tint,Surface.Plain,default,.8f);
-        hoop.Thickness=.1f;hoop.Segments=20;hoop.Facing=Facing.FaceCamera;Brief(Sprout(hoop,at,.12f),at,.8f,.3f);
-        Brief(f.Streak($"Hush stroke {m}",head+new Vector3(-.45f,0,-.45f),head+new Vector3(.45f,0,.45f),.3f,tint,.85f,Surface.Edge),at+.05f,.75f,.4f);
+        var chest=foot+SZ*(SpEyes(m)*.62f);
+        for(int i=0;i<6;i++){
+            var o=SX.Rotated(SZ,i*1.047f+.4f);var from=chest+o*.95f+SZ*(.35f-.13f*(i%4));
+            var pall=f.Light($"Pall {m}/{i}",from,.72f,tint,Surface.Smoke,.8f);
+            Brief(pall,at+.03f*i,.34f,.2f);pall.Travel=(chest-from)*.86f;pall.Lavish=i%2==1;
+        }
+        Brief(f.Light($"Dulled {m}",chest,1.5f,tint*.6f,Surface.Veil,.7f),at+.18f,.62f,.45f).Blend=Blend.Alpha;
+        Brief(f.Floor($"Pall ground {m}",foot+SZ*.08f,1.9f,tint,Surface.Smoke,.6f),at,.8f,.4f);
     }
 
     // ── Mine Spider · Blinding Silk · silk shot ──────────────────────────────
@@ -233,7 +237,7 @@ public partial class Valley
     // target and the last one bursts white against its eyes.
     float F10BlindingScreech(Casting c)
     {
-        Color sound=Rgb(.95f,.75f,.3f),throat=Rgb(.9f,.3f,.35f),white=Rgb(.95f,.95f,1);
+        Color sound=Rgb(.95f,.75f,.3f),echo=Rgb(.3f,.85f,.6f),throat=Rgb(.9f,.3f,.35f),white=Rgb(.95f,.95f,1);
         return SpCast(c,.95f,(f,hand,hit)=>{
             var maw=f.Light("Throat",hand+SZ*.2f,1,throat,Surface.Corona,.7f);
             maw.Sizes.AddRange([(0,.3f),(hit-.35f,1),(hit-.2f,1.8f),(hit+.2f,.6f)]);SpUntil(maw,hit+.3f,.2f);
@@ -242,13 +246,13 @@ public partial class Valley
             for(int i=0;i<4;i++){
                 var ring=f.Light($"Screech {m}/{i}",mouth,.6f,i==3?white:sound,Surface.Fracture,.9f);
                 ring.Path.AddRange([mouth,face]);Brief(ring,hit-.34f+.08f*i,.26f,.3f);ring.GrowTo=2.6f;ring.SpinDegreesPerSecond=200;ring.Lavish=i==1;
-                var edge=f.Light($"Wave {m}/{i}",mouth,.7f,sound,Surface.Wave,.8f);
+                var edge=f.Light($"Wave {m}/{i}",mouth,.7f,echo,Surface.Wave,.8f);
                 edge.Path.AddRange([mouth,face]);Brief(edge,hit-.34f+.08f*i,.26f,.3f);edge.GrowTo=2.8f;edge.Lavish=i%2==0;
             }
             Brief(f.Light($"Whiteout {m}",face,3,white,Surface.Starburst,.95f),hit-.03f,.3f,.3f);
             SpBlinded(f,m,foot,hit+.04f,white*.6f);
             for(int i=0;i<3;i++){
-                var shake=f.Light($"Ringing {m}/{i}",face,.8f,sound,Surface.Wave,.7f);
+                var shake=f.Light($"Ringing {m}/{i}",face,.8f,echo,Surface.Wave,.7f);
                 Brief(shake,hit+.1f+.14f*i,.4f,.6f);shake.GrowTo=2.2f;shake.Lavish=i>0;
             }
         });

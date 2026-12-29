@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Legends · Family comparisons</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#eee7d6;background:#101b20;font:15px/1.5 system-ui,sans-serif;--gold:#efcb83;--edge:#385057;--quiet:#b3c4c4}
+main{max-width:1360px;padding:24px 4%;margin:auto}h1,h2,h3{font:normal 36px/1.12 Georgia,serif;margin:.28em 0}h3{font-size:23px}
+p{margin:.45em 0 1em}small,label,.tag{color:var(--quiet);font-size:13px}.tag{font:bold 11px system-ui;text-transform:uppercase;letter-spacing:2px;color:var(--gold)}
+form,header,.tabs,.row,.facts{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header,.row{justify-content:space-between}header{margin-bottom:18px}header p{color:var(--quiet);max-width:460px;margin:0}
+form{margin-bottom:18px;align-items:end}label{flex:auto}label:first-child{flex:4}input,select,button{background:#182a30;border:1px solid var(--edge);border-radius:6px;color:inherit;min-height:44px;font:inherit;padding:9px 12px;cursor:pointer}select,input{display:block;width:100%;margin-top:4px;color:#f5eddc;font-size:15px}input{cursor:text}button:hover,button:focus-visible{border-color:var(--gold)}button[aria-pressed=true]{color:var(--gold);background:#303732;border-color:#ba985f}
+.layout{display:grid;grid-template-columns:minmax(260px,30%) 1fr;gap:24px}aside{min-width:0}#list{overflow:auto;max-height:73vh;padding-right:6px;margin-top:8px;scrollbar-color:#596763 transparent}#list button{display:block;text-align:left;width:100%;margin-bottom:6px}#list b{font-size:15px}#list small{display:block}article{min-width:0;overflow-wrap:anywhere}
+a,.gold{color:var(--gold)}a{text-underline-offset:3px}a:hover{color:white}.note{border-left:3px solid #be9750;background:linear-gradient(90deg,#283534,#1a2b2f);padding:16px 20px;margin:14px 0 18px}
+.note p:last-child,section p:last-child{margin-bottom:0}.tabs button{flex:auto}.tabs{margin:10px 0 14px;gap:6px}section{background:#18292f;border:1px solid var(--edge);padding:17px;border-radius:8px}
+.facts{align-items:flex-start;margin:14px 0}.facts div{flex:1;min-width:196px;border-top:1px solid var(--edge);padding-top:10px}.facts span{display:block}
+.skill{padding:10px 0;border-bottom:1px solid var(--edge)}.skill small{display:block;margin-top:4px}.highlight{color:#abdcd3}details{margin-top:14px}summary{cursor:pointer;color:var(--gold);padding:6px 0}footer{border-top:1px solid var(--edge);padding:16px 0;color:var(--quiet);font-size:13px;margin-top:22px}
+@media(max-width:760px){main{padding:16px}.layout{display:block}#list{display:flex;max-height:none;gap:6px;margin:6px 0 16px}#list button{min-width:210px;max-width:230px}h1,h2{font-size:30px}label:first-child{flex:1 0 100%}label{min-width:90px}.tabs button{padding:6px 2px;font-size:13px;flex:1 1 0;min-width:0}.tabs{flex-wrap:nowrap;gap:4px}section{padding:12px}}
+</style>
+<main>
+<header><div><div class="tag">Summoner’s Legends &nbsp; / &nbsp; Combat design</div><h1>Family comparisons</h1></div>
+<p><a href="Awakened-Names.html">Awakened names</a> &nbsp;·&nbsp; 150 families &nbsp;·&nbsp; 750 members &nbsp;·&nbsp; 26 spell studies<br>Proposed natural grades. All performance figures refer to earlier kits or external matches.</p></header>
+<form id="filters">
+<label>Find a name, family, peer, skill or effect<input id="search" type="search" placeholder="Try Whitemane, Hathor or Sleep"></label>
+<label>Natural grade<select id="grade"><option value="">Any grade</option></select></label>
+<label>Element<select id="color"><option value="">All five</option></select></label>
+<label>Review<select id="scope"><option value="plan">Proposed roster</option><option value="study">Spell studies</option><option value="outlier">High / low score</option><option value="arena">RTA data</option><option value="cross">Different element</option><option value="premium">Premium peer</option><option value="reserve">Reserves</option></select></label>
+<button type="reset">Reset</button></form>
+<div class="layout"><aside><small id="count" aria-live="polite"></small><div id="list"></div></aside><article id="detail"></article></div>
+<footer>Reference skills come from the <a href="https://swarfarm.com/api/v2/monsters/">SWARFARM export</a>. CD shows base → trained cooldown. “t” marks reported turns for selected effects. Tags can combine conditional outcomes. Check the linked skill before tuning.
+Our scores come from mirrored 3v3 auto teams with existing kits. <a href="https://swarena.gg/faq">Swarena</a> covers selected public RTA battles in Season 39. Match counts are unavailable here. A dash means no observation. Neither sample measures dungeon performance.</footer>
+</main><script>
+const {families,members,spells,studies}=/*DATA*/;
+const colors=['Fire','Water','Wind','Light','Dark'], $=id=>document.getElementById(id);
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const link=(url,name)=>'<a target="_blank" rel="noopener" href="'+esc(url)+'">'+esc(name)+'</a>';
+const names={'Scarlet Inquisitor':'Whitemane','Scarlet Commander':'Mograine','Scarlet Champion':'Herod'};
+const byId=new Map(), bySkill=new Map();
+for(const s of spells){
+  if(!byId.has(s.member_id))byId.set(s.member_id,[]);
+  byId.get(s.member_id).push(s);
+  bySkill.set(s.member_id+'-'+s.skill_id,s);
+}
+for(const m of members){
+  m.study=studies.find(s=>s.family===m.family&&s.element===m.element);
+  m.kit=byId.get(m.peer_id)||[];
+}
+for(const f of families){
+  f.title=f.family+(names[f.family]?' · '+names[f.family]:'');
+  f.group=members.filter(m=>m.family===f.family).sort((a,b)=>colors.indexOf(a.element)-colors.indexOf(b.element));
+}
+for(let i=1;i<=5;i++)$('grade').add(new Option(i+' ★',i));
+for(const c of colors)$('color').add(new Option(c,c));
+let chosen='Scarlet Inquisitor',element='Wind',results=[];
+function skill(s){
+  return '<div class="skill"><div class="row"><b>S'+s.slot+' &nbsp; '+link(s.source,s.name)+'</b><small>'+
+   [s.passive?'Passive':'',s.area?'Area':'',s.hits?s.hits+' hit'+(s.hits===1?'':'s'):'',s.base_cd?'CD '+s.base_cd+' → '+s.trained_cd:''].filter(Boolean).join(' · ')+
+   '</small></div><small>'+esc([...new Set((s.tags||'No structured tags').split(' · '))].join(' · '))+'</small></div>';
+}
+function render(){
+  const list=$('list'),detail=$('detail');
+  list.replaceChildren();
+  const n=results.reduce((v,r)=>v+r.matches.length,0);
+  $('count').textContent=results.length+' families · '+n+' matching members';
+  if(!results.length){detail.textContent='No matches. Try a different grade or reset the filters.';return}
+  const {f,matches}=results.find(r=>r.f.family===chosen)||results[0];
+  chosen=f.family;
+  for(const row of results){
+    const r=row.f,b=document.createElement('button');
+    b.setAttribute('aria-pressed',r===f);
+    b.innerHTML='<b>'+esc(r.family)+'</b><small>'+[...new Set((r.group.length? r.group.map(m=>m.stars):[r.default_stars]))].sort().join('/')+'★ · '+esc(r.peer_family)+' · '+esc(r.focus)+'</small>';
+    b.onclick=()=>{chosen=r.family;element=r.donor_element;render()};
+    list.append(b);
+  }
+  const active=list.querySelector('[aria-pressed=true]');
+  if(active.offsetTop-list.offsetTop<list.scrollTop||active.offsetTop-list.offsetTop+active.offsetHeight>list.scrollTop+list.clientHeight)
+    list.scrollTop=active.offsetTop-list.offsetTop;
+  if(list.scrollWidth>list.clientWidth)list.scrollLeft=active.offsetLeft-list.offsetLeft;
+  const anchor=bySkill.get(f.donor_id+'-'+f.skill_id);
+  detail.innerHTML='<div class="tag">'+(f.pool==='Plan'?'Family starting point':'Reserve only')+'</div><h2>'+esc(f.title)+'</h2>'+
+    '<div class="note"><div class="row"><b class="gold">'+esc(f.peer_family)+' · '+esc(f.donor_element)+' '+esc(f.donor)+' · '+f.default_stars+'★</b><b>'+esc(f.focus)+'</b></div>'+
+    skill(anchor)+'<p>'+esc(f.proposal)+'</p></div>';
+  if(!matches.length)return;
+  const m=matches.find(x=>x.element===element)||matches[0];
+  element=m.element;
+  const tabs=document.createElement('div');tabs.className='tabs';
+  for(const x of matches){
+    const b=document.createElement('button');b.title=x.awakened_name;b.textContent=x.element+' '+x.stars+'★';b.style.whiteSpace=innerWidth<761?'pre-line':'normal';if(innerWidth<761)b.textContent=b.textContent.replace(" ","\n");b.setAttribute('aria-pressed',x===m);
+    b.onclick=()=>{element=x.element;render()};tabs.append(b);
+  }
+  detail.append(tabs);
+  const sec=document.createElement('section'), t=m.study, s=t&&bySkill.get(t.donor_id+'-'+t.skill_id);
+  sec.innerHTML='<div class="tag">'+esc(m.match)+' · Grade comparison</div><h3>'+m.element+' '+esc(m.awakened_name)+' &nbsp; ↔ &nbsp; '+link(m.source,m.peer)+'</h3>'+
+    '<small>'+m.peer_stars+'★ '+m.peer_element+' '+esc(m.peer_family)+' · '+esc(m.archetype)+'</small>'+
+    '<div class="facts"><div><small>LEGENDS · EARLIER ATLAS</small><span>'+esc(m.atlas_signature||'New proposal')+(m.atlas_build?' · '+esc(m.atlas_build):'')+'</span><small>'+
+    (m.atlas_score_pct==null?'No team sample':m.atlas_score_pct+'% team score · '+m.atlas_games+' games · '+m.atlas_band)+'</small></div>'+
+    '<div><small>SW · RTA SEASON 39</small><span>'+(m.season?link(m.arena_url,m.win_pct+'% wins')+' · '+m.play_pct+'% play · '+m.ban_pct+'% bans':'— No observation')+'</span></div></div>'+
+    (s?'<div class="tag">Spell study · '+esc(s.color)+' '+esc(s.donor)+'</div>'+(s===anchor?'':skill(s))+'<p>'+esc(t.pattern)+'</p><p class="highlight"><b>Trial</b> &nbsp;'+esc(t.trial)+'</p>':'<p class="highlight">Family proposal only. No individual spell change selected.</p>')+
+    '<details '+(s?'':'open')+'><summary>'+esc(m.peer)+' · reference kit</summary>'+m.kit.map(skill).join('')+'</details>';
+  detail.append(sec);
+}
+function update(){
+  const q=$('search').value.trim().toLowerCase(),g=$('grade').value,c=$('color').value,scope=$('scope').value;
+  results=[];
+  for(const f of families){
+    if((scope==='reserve')!==(f.pool==='Reserve'))continue;
+    const all=[f.title,f.focus,f.donor,f.spell,f.peer_family].join(' ').toLowerCase().includes(q);
+    if(f.pool==='Reserve'){
+      if(all&&(!g||g==f.default_stars)&&(!c||c===f.donor_element))results.push({f,matches:[]});
+      continue;
+    }
+    const matches=f.group.filter(m=>(!g||m.stars==g)&&(!c||c===m.element)&&
+      (scope==='plan'||scope==='outlier'&&['High','Low'].includes(m.atlas_band)||scope==='arena'&&m.season||scope==='study'&&m.study||
+       scope==='cross'&&m.match==='Different element'||scope==='premium'&&m.match==='Premium peer')&&
+      (all||[m.awakened_name,m.peer,m.peer_family,m.atlas_signature,...m.kit.map(s=>s.name+' '+s.tags)].join(' ').toLowerCase().includes(q)));
+    if(matches.length)results.push({f,matches});
+  }
+  render();
+}
+$('filters').oninput=update;
+$('filters').onsubmit=e=>e.preventDefault();
+$('filters').onreset=()=>{chosen='Scarlet Inquisitor';element='Wind';setTimeout(update,0)};
+const start=members.find(m=>encodeURIComponent(m.awakened_name)===location.hash.slice(1));
+if(start){chosen=start.family;element=start.element}
+update();
+</script></html>

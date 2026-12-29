@@ -1,0 +1,226 @@
+family|title|path|primary|secondary|material
+Scarlet Commander|Scalding Rebuke|weld|seal|rim5|coal
+Scarlet Commander|Safe Conduct|drape|flag2|bar2|gold
+Scarlet Commander|Ride to Relief|snake|hoof4|stream2|light
+Scarlet Commander|No Further|slam|shoulder|dust5|iron
+Scarlet Commander|Debt of Iron|orbit|scale2|chain6|blood
+Scarlet Champion|Last Revolution|cleave|crescent2|chip5|coal
+Scarlet Champion|Millstone|wheel|disc2|tooth9|stone
+Scarlet Champion|Procession|tide|carpet|stud7|blood
+Scarlet Champion|Answer in Steel|hook|cuff|spike3|iron
+Scarlet Champion|Three Bells|pulse|ring3|spark6|gold
+Dire Wolf|Throat Seeker|bite|fang4|scar2|venom
+Dire Wolf|White Sentinel|fan|fur9|rim|light
+Human Warrior|Shieldwall Turn|weld|plate5|boss3|cold
+Human Warrior|Black Standard|raise|flag|pole|night
+Feral Worgen|Run to Ground|flurry|claw3|dust5|wind
+Feral Worgen|Cornered Beast|hook|fur7|scar4|night
+Grove Hippogryph|Sky Ferry|lift|wing2|stream3|cold
+Grove Hippogryph|Nest Watch|sprout|nest|twig7|gold
+Core Hound|Kiln Bite|clamp|jaw2|tooth6|coal
+Core Hound|Two on Watch|orbit|flame2|eye2|cold
+Core Hound|Split Trail|snake|vein2|stream|wind
+Core Hound|Guard the Den|raise|arch2|brick5|stone
+Core Hound|Hungry Twins|bite|jaw2|fang8|blood
+Dwarf Rifleman|Hold Fire|dart|slug|trail|coal
+Dwarf Rifleman|Through the Buckle|drill|bore|ring4|cold
+Dwarf Rifleman|Last Warning|arc|line|feather2|wind
+Dwarf Rifleman|Watchtower|raise|plank4|slit2|gold
+Dwarf Rifleman|Powder Keg|sprout|horn|fuse6|coal
+Phoenix|Last Ember|pulse|egg|crack5|coal
+Phoenix|Rain of Cinders|lift|ash9|drop5|light
+Phoenix|Return Flight|arc|wing2|feather6|wind
+Phoenix|Sun Egg|clamp|egg|veil2|gold
+Phoenix|Funeral Pyre|raise|log5|flame4|blood
+Kobold Miner|Cave In|fall|beam3|slab5|stone
+Kobold Miner|Fault Line|split|crack5|shard3|cold
+Kobold Miner|Runaway Cart|roll|cart|wheel2|iron
+Kobold Miner|Spare Candle|sprout|wick|flame2|light
+Kobold Miner|Claim Jumper|slam|boot|chip7|gold
+Mine Spider|Web Cradle|lift|web6|silk3|night
+Mine Spider|Venom Sac|spit|bulb|drop5|venom
+Mine Spider|Tripwire|hook|wire2|spike3|iron
+Mine Spider|Safety Line|drag|thread3|coil|light
+Mine Spider|Wrapped Prey|weld|silk7|band4|bone
+Hive Grub|Blister|pulse|sac|boil4|coal
+Hive Grub|Sour Bite|bite|fang2|acid4|venom
+Hive Grub|Molt|drape|shell2|scale5|bone
+Hive Grub|Earwig|drill|coil4|hook2|night
+Plague Walker|Sickly Fog|tide|smoke7|bead3|venom
+Plague Walker|Lead Feet|clamp|boot2|drop4|iron
+Plague Walker|Stale Air|fan|gust4|film3|wind
+Plague Walker|Last Meal|bite|jaw4|thread5|blood
+Plague Walker|Blight Carrier|arc|spore6|stream|venom
+Risen Watchman|Rally Bones|raise|spine|rib6|bone
+Risen Watchman|Rusted Pike|lunge|thorn|rust6|iron
+Risen Watchman|Sweep Aside|cleave|cuff|dust6|sand
+Risen Watchman|Halt|split|line4|spark5|light
+Risen Watchman|Defiant Remains|weld|spine|joint7|bone
+Plainstrider|Flying Kick|flurry|toe3|slash2|coal
+Plainstrider|Buck|hook|hoof|grit7|sand
+Plainstrider|Dust Run|roll|curl3|dust8|wind
+Plainstrider|Long Reach|lunge|neck|beak|gold
+Plainstrider|Feather Flick|arc|quill5|notch2|night
+Riverpaw Gnoll|Scrap Fight|slam|plate2|bolt4|iron
+Riverpaw Gnoll|Soft Throat|bite|hook3|cut2|blood
+Riverpaw Gnoll|Scavenger|sprout|bone4|band2|sand
+Riverpaw Gnoll|Jawbreaker|hook|knuckle4|shard5|light
+Riverpaw Gnoll|Weak Spot|drill|seam|spark4|night
+Defias Bandit|Red Sash|drag|sash|braid3|blood
+Defias Bandit|Loose Purse|lob|purse|coin6|gold
+Defias Bandit|Roadblock|raise|plank5|nail4|iron
+Defias Bandit|Chalk Mark|orbit|chalk|line3|light
+Defias Bandit|Open Vein|cleave|cut|vein4|blood
+Reef Crab|Cold Clamp|clamp|claw2|frost5|cold
+Reef Crab|Hooked Claw|hook|pincer|thorn3|brine
+Reef Crab|Hard Carapace|weld|shell|thorn8|stone
+Reef Crab|Nutcracker|bite|socket2|split3|bone
+Cave Bat|Blood Sip|bite|beak|bead2|blood
+Cave Bat|Donor|drag|stream3|drop4|brine
+Cave Bat|Flutter|tide|wing2|shard7|wind
+Cave Bat|Echo Map|pulse|echo4|spike5|light
+Cave Bat|After Sound|clamp|echo2|void|night
+Murloc Tidecaller|Shoal Song|snake|scale6|curl3|brine
+Murloc Tidecaller|School of Fish|orbit|quill5|eye3|gold
+Murloc Tidecaller|Pearl Diver|lift|veil4|drop7|brine
+Murloc Tidecaller|Mud Bubble|pulse|sac|film3|stone
+Forest Bear|Winter Den|sprout|arch3|dust6|cold
+Forest Bear|River Maul|hook|claw4|stream2|brine
+Forest Bear|Den Mother|drape|fur8|tooth4|sand
+Forest Bear|Wounded Pride|pulse|scar4|bead8|blood
+Orc Raider|Axe Relay|arc|cut2|trail4|iron
+Orc Raider|Raid the Stores|split|cart|plank6|sand
+Orc Raider|Ride Together|tide|hoof6|stream3|wind
+Orc Raider|No Quarter|cleave|plate|seam3|blood
+Bone Guard|Hook of the Fallen|drag|hook|bone4|bone
+Bone Guard|Grave Chill|tide|spike5|frost7|cold
+Bone Guard|Rattletrap|clamp|jaw2|joint5|iron
+Bone Guard|Ossuary|raise|arch4|rib7|light
+Bone Guard|Dead Man's Grip|bite|knuckle4|cuff|night
+Jungle Stalker|Brush Ambush|lunge|twig7|slit2|moss
+Jungle Stalker|Claw Flurry|flurry|claw5|cut3|brine
+Jungle Stalker|Flying Pounce|slam|fur4|spike3|wind
+Jungle Stalker|Still as Grass|drape|veil3|eye2|moss
+Jungle Stalker|Feed the Pride|pulse|vein6|hook4|blood
+Sunscale Raptor|Ripping Talons|flurry|toe2|scar3|blood
+Sunscale Raptor|Pinned Wing|hook|notch4|quill2|cold
+Sunscale Raptor|Fatal Stride|charge|hoof3|spike|wind
+Sunscale Raptor|Scent of Blood|snake|thread5|drop3|blood
+Sunscale Raptor|Stolen Heat|drag|scale6|flame3|coal
+Bristleback|Tusk Barrage|lunge|horn3|shard6|bone
+Bristleback|Furrow|charge|thorn4|grit6|stone
+Bristleback|Uproot|lift|twig8|curl3|moss
+Bristleback|Herd Rush|tide|fur5|hoof6|gold
+Bristleback|Tusk Trap|clamp|hook6|tooth3|iron
+Carrion Kite|Pick Clean|hook|quill3|cut4|blood
+Carrion Kite|Snatch|drag|toe4|stream2|wind
+Carrion Kite|Draft|lift|coil3|feather6|wind
+Carrion Kite|Second Helpings|orbit|wing3|void2|night
+Carrion Kite|Spoils of War|split|nest|bead5|gold
+Marsh Crocolisk|Death Roll|roll|jaw2|scale6|brine
+Marsh Crocolisk|Cold Blood|pulse|vein4|frost5|cold
+Marsh Crocolisk|Drag Under|sink|curl6|tooth3|brine
+Marsh Crocolisk|Bank Watch|sprout|eye2|twig8|moss
+Marsh Crocolisk|Mired|clamp|slab3|socket2|stone
+Quillboar Scout|Triple Barb|dart|quill3|scar3|blood
+Quillboar Scout|Scout Ahead|snake|line3|slit|wind
+Quillboar Scout|Pinning Quill|lunge|quill|socket2|iron
+Quillboar Scout|Prickly Hide|fan|fur6|spike7|bone
+Quillboar Scout|Barbed Tip|drag|thorn2|notch5|night
+Human Wizard|Ebb and Flow|tide|curl4|stream5|brine
+Human Wizard|Glass Prison|weld|plate6|shard8|cold
+Human Wizard|Starfall|fall|spark7|vein5|gold
+Human Wizard|Rebuttal|drag|line5|crack3|arc
+Troll Magi|Spirit Siphon|drag|veil2|thread6|night
+Troll Magi|Mute Chorus|clamp|ring4|slit5|wind
+Felhound Keeper|Kennel Raid|split|chain4|fang3|coal
+Felhound Keeper|Muzzle|clamp|cuff2|bar4|iron
+Felhound Keeper|Unleashed|lunge|chain5|cut3|stone
+Felhound Keeper|Soul Feed|drag|thread7|flame2|venom
+Felhound Keeper|Iron Leash|hook|chain7|hook|iron
+Dreadlord|Forget|sink|film5|line3|night
+Dreadlord|Stolen Will|orbit|eye2|veil4|blood
+Dreadlord|Night Terrors|fan|void5|wing3|night
+Dreadlord|Pale Covenant|drape|carpet|seal2|bone
+Dreadlord|Empty Court|sink|arch3|spike6|night
+Dragon Guardian|Vault Seal|weld|wheel3|stud7|gold
+Dragon Guardian|Fractured Vault|split|crack6|coin4|coal
+Dragon Guardian|Hoardkeeper|roll|bar5|bead7|gold
+Dragon Guardian|Golden Chains|clamp|chain6|rim3|gold
+Dragon Guardian|Black Treasury|fall|coin8|void3|night
+Naga Siren|Coral Chorus|raise|horn6|bead5|brine
+Naga Siren|Saltwater Hymn|tide|stream5|ring3|brine
+Naga Siren|Singing Reef|pulse|twig6|drop5|moss
+Naga Siren|Breath Below|lift|sac|film3|brine
+Naga Siren|Dissonance|split|echo4|seam5|night
+Wind Spirit|Second Wind|lift|wing3|film2|wind
+Wind Spirit|Air Pocket|pulse|sac|ring2|brine
+Wind Spirit|Cleansing Breeze|fan|thread6|veil2|wind
+Wind Spirit|Backdraft|drag|smoke4|curl3|coal
+Storm Harpy|Cross Gale|split|gust2|quill4|wind
+Storm Harpy|Jetstream|dart|trail3|bore2|cold
+Storm Harpy|Featherstorm|tide|feather8|cut4|wind
+Storm Harpy|Storm Signal|raise|quill5|spark6|arc
+Storm Harpy|Caged Thunder|pulse|socket2|coil3|arc
+Ogre Brute|Ground Pound|slam|knuckle6|slab4|stone
+Ogre Brute|Belly Flop|slam|sac|ring4|brine
+Ogre Brute|Rockslide|fall|slab6|grit8|stone
+Ogre Brute|Both Hands|clamp|knuckle8|cuff2|iron
+Ogre Brute|Big Brother|weld|plate4|stud6|gold
+Thorn Satyr|Briar Snare|clamp|thorn6|twig3|moss
+Thorn Satyr|Bitter Pollen|fan|spore8|dust6|venom
+Thorn Satyr|Wilt|sink|twig7|fur4|moss
+Thorn Satyr|Sour Harvest|drag|bulb|thorn3|blood
+Stone Basilisk|Heavy Lids|drape|film4|scale3|stone
+Stone Basilisk|Glassy Hide|weld|scale7|rim3|cold
+Stone Basilisk|Cracking Gaze|dart|crack4|slit2|arc
+Stone Basilisk|Creeping Stone|sprout|plate7|vein4|stone
+Centaur Skirmisher|Triple Canter|charge|hoof3|ring3|sand
+Centaur Skirmisher|Running Shot|arc|quill|trail4|wind
+Centaur Skirmisher|Pathfinder|snake|line4|ash3|light
+Centaur Skirmisher|Final Lap|roll|crescent3|hoof5|blood
+Grove Dryad|Clear Sap|drag|drop4|thread3|moss
+Grove Dryad|Morning Dew|fall|drop8|twig4|brine
+Grove Dryad|Spring Step|lift|twig4|leaf5|moss
+Grove Dryad|Reflower|sprout|bulb|leaf6|light
+Grove Dryad|Closed Bud|clamp|leaf5|rim2|moss
+Timbermaw|Rolling Beat|tide|ring5|dust4|stone
+Timbermaw|Shared Breath|arc|smoke3|vein4|wind
+Timbermaw|Totem Wall|raise|pole5|eye2|moss
+Timbermaw|War Drum|pulse|disc2|cuff5|blood
+Timbermaw|Spirit Hide|drape|fur9|veil2|light
+Lost Banshee|Shattered Hymn|fan|shard6|echo3|arc
+Lost Banshee|Name Forgotten|drag|seam3|ash6|night
+Lost Banshee|Scream|tide|echo7|slit3|cold
+Lost Banshee|Borrowed Life|drag|knuckle5|veil3|blood
+Lost Banshee|Last Word|hook|line4|cut3|night
+Jungle Silverback|Double Fist|slam|knuckle2|ring4|stone
+Jungle Silverback|Chest Drum|pulse|cuff2|leaf7|moss
+Jungle Silverback|Under the Canopy|drape|leaf7|twig4|moss
+Jungle Silverback|Canopy Crash|fall|beam2|braid4|stone
+Jungle Silverback|Family Fury|cleave|fur7|plate2|blood
+Brine Hydra|Salt Lock|weld|frost7|scale4|brine
+Brine Hydra|Drowning Grip|clamp|coil4|fang4|brine
+Brine Hydra|Tidal Pull|drag|curl5|grit6|brine
+Brine Hydra|Voiceless Sea|drape|film5|thread4|cold
+Brine Hydra|Seven Fathoms|bite|jaw3|stream3|night
+Treant|Root Bond|weld|twig5|vein2|moss
+Treant|Green Heart|pulse|bulb|vein7|moss
+Treant|Tangled Feet|sprout|hook5|twig7|stone
+Treant|Living Fence|raise|thorn8|plank3|moss
+Treant|Leech Root|drag|twig4|drop5|blood
+Grave Ghoul|Corpse Gas|tide|smoke4|boil7|venom
+Grave Ghoul|Grave Robbery|split|bulb|bone5|gold
+Grave Ghoul|Carrion Bite|bite|tooth5|notch2|bone
+Grave Ghoul|Last Supper|sink|plate4|fang3|blood
+Grave Ghoul|Spoiled Meat|spit|sac|acid5|venom
+Highland Wyvern|Twin Stings|flurry|spike2|scar4|venom
+Highland Wyvern|Downdraft|slam|wing2|gust5|wind
+Highland Wyvern|Hunting Cry|fan|beak|echo6|gold
+Highland Wyvern|Second Pass|arc|wing2|hook3|night
+Harvest Reaper|Split Chaff|cleave|tooth7|twig5|gold
+Harvest Reaper|Last Sheaf|clamp|braid4|twig7|sand
+Harvest Reaper|Winnow|fan|gust6|grit8|wind
+Harvest Reaper|Backspin|wheel|cut4|nail3|iron
+Clockwork Walker|Overpressure|tide|smoke6|drop3|coal
+Clockwork Walker|Steam Drill|drill|bore3|coil5|brine

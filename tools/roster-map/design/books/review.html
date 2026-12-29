@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Legends · Spellbook review</title>
+<style>
+*{box-sizing:border-box}body{--gold:#f3c987;--line:#394b50;--pale:#b9c9c9;--panel:#182b31;--ink:#f1ecdf;background:#101c21;color:var(--ink);font:15px/1.48 system-ui,sans-serif;margin:0}
+main{max-width:1420px;margin:auto;padding:24px 4%}h1,h2,h3{font:normal 35px/1.18 Georgia,serif;margin:6px 0}h3{font-size:23px}p{margin:6px 0 12px}
+button,input,select{appearance:auto;background:var(--panel);color:inherit;font:inherit;border:1px solid var(--line);padding:8px 12px;min-height:44px;border-radius:6px;max-width:100%;cursor:pointer}
+input{cursor:text}button:hover,button[aria-pressed=true],button:focus-visible{border-color:var(--gold);background:#333933;color:var(--gold)}
+label,small,.muted,footer{font-size:13px;color:var(--pale)}.eyebrow{font-weight:700;letter-spacing:1.8px;color:var(--gold);font-size:11px;text-transform:uppercase}
+header,.row,form,.tabs,.pairs{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header p{color:var(--pale);max-width:440px}form{align-items:end;margin:18px 0 22px}label{flex:1}label.search,label.series{flex:2}
+select,input{width:100%;font-size:15px;color:var(--ink);display:block;margin-top:4px}
+.layout{display:grid;grid-template-columns:minmax(225px,24%) minmax(0,1fr);gap:24px}aside,article{min-width:0}#list{margin:9px 0;overflow:auto;max-height:81vh;scrollbar-color:#536467 transparent;position:relative;padding-right:4px}
+#list button{text-align:left;display:block;width:100%;margin-bottom:6px}small{display:block}#list small{margin-top:4px;font-size:12px}
+.tabs{gap:6px;margin:13px 0}.tabs button{flex:1 1 0;min-width:0}.tabs b{font:19px Georgia,serif;display:block}.tabs small{color:var(--accent)}
+.top{padding:12px 16px;border:1px solid var(--line);background:var(--panel);border-radius:8px}
+.switch{display:flex;gap:4px}.switch button{padding:7px 12px}
+.skill{padding:14px 0;border-bottom:1px solid var(--line)}.skill span{font:21px Georgia,serif}.skill small{margin-top:4px}.skill p:last-child{margin-bottom:0}.skill.sig{background:linear-gradient(90deg,#23373c,transparent);border-left:3px solid var(--gold);padding-left:15px}
+em{font:600 13px system-ui;color:var(--gold);margin-right:9px}.note{padding:12px 16px;margin-top:14px;border-left:3px solid #88ccbc;background:#1c3536}
+.pairs{align-items:flex-start;margin:14px 0}.pairs div{flex:1;min-width:180px}
+summary{padding:10px 0;cursor:pointer;color:var(--gold)}details{border-top:1px solid var(--line)}.compare{padding:10px 0;border-bottom:1px solid var(--line)}
+a{color:var(--gold)}footer{margin-top:26px;border-top:1px solid var(--line);padding:14px 0}
+@media(max-width:820px){main{padding:15px}.layout{display:block}#list{display:flex;max-height:none;gap:6px}#list button{min-width:200px;width:200px}label.search,label.series{flex:1 0 100%}form{gap:7px}label{min-width:110px}.tabs{flex-wrap:wrap}.tabs button{flex:1 1 30%;padding:6px 3px;min-height:72px;overflow-wrap:anywhere}.tabs b{font-size:17px}h1,h2{font-size:29px}.switch{flex-wrap:wrap}.switch button{padding:7px 9px}}
+</style>
+<main>
+<header><div><div class="eyebrow">Summoner’s Legends &nbsp; / &nbsp; Combat design</div><h1>Spellbooks</h1></div>
+<p>Design review &nbsp;·&nbsp; 150 families · 750 members<br>All 15 batches are proposals. No changes are live.</p></header>
+<form>
+<label class="series">Review batch<select id="batch"><option value="main">01–10 · First 100 families</option><option value="next" selected>11–15 · Final 50 families</option><option value="all">All 150 families</option></select></label>
+<label class="search">Name, family, spell or effect<input id="q" type="search" placeholder="Try Fira, DEF break or poison"></label>
+<label>Job<select id="job"><option value="">All jobs</option></select></label>
+<label>Grade<select id="grade"><option value="">All grades</option></select></label>
+<button type="reset">Reset</button></form>
+<div class="layout"><aside><small id="count" aria-live="polite"></small><div id="list"></div></aside><article id="card"></article></div>
+<footer>Proposals only. P is strike power, S is support scaling and R is healing power. A bare damage percentage of P is one hit. Chance defaults to a 100% attempt before resistance. Control lasts one turn unless specified. Select a target even for an area spell. <a href="Spellbook-batches/Rules.md">Rules and timing</a> · <a href="Legends-Cousins.html">Comparison atlas</a></footer>
+</main>
+<script>
+const [titles,units,tests]=/*BOOKS*/;
+const $=id=>document.getElementById(id), esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'), norm=v=>v.toLowerCase().replace(/['’]/g,'');
+const pad=n=>String(n).padStart(2,'0'),ink=['#ffa089','#8acaff','#a0e4b2','#fcdd8e','#d7adff'];
+const groups=new Map(),aliases={'Scarlet Inquisitor':'Whitemane','Scarlet Commander':'Mograine','Scarlet Champion':'Herod'};
+for(const m of units){
+ if(!groups.has(m.family))groups.set(m.family,[]);
+ groups.get(m.family).push(m);
+ m.search=norm([m.family,m.element,m.name,m.job,m.stat,m.build,aliases[m.family],...m.skills.flatMap(s=>[s.title,s.effect]),m.change,...m.traits.flatMap(t=>[t.name,t.effect])].join(' '));
+}
+titles.forEach((t,i)=>$('batch').add(new Option(pad(i+1)+' · '+t,String(i+1))));
+for(const j of [...new Set(units.map(m=>m.job))].sort())$('job').add(new Option(j,j));
+for(let i=1;i<=5;i++)$('grade').add(new Option(i+'★',String(i)));
+let name='Barlow',form='Awakened',rows=[],compare=false;
+function move(s){
+ const formula=['See effect','Fixed effect',s.effect].includes(s.formula)?'':esc(s.formula)+' · ';
+ return '<div class="skill '+(s.slot===3?'sig':'')+'"><div class="row"><span><em>S'+s.slot+'</em>'+esc(s.title)+'</span><small>'+esc(s.kind)+' · '+esc(s.target==='Passive'?'Automatic':s.target)+' · '+(s.rest?'Rest '+s.rest:s.slot===1?'No rest':s.kind==='Passive'?'See trigger':'See limit')+'</small></div><p>'+formula+esc(s.effect)+'</p></div>';
+}
+function render(){
+ const l=$('list'),card=$('card');
+ l.replaceChildren();card.replaceChildren();
+ const count=rows.reduce((a,r)=>a+r.members.length,0);
+ $('count').textContent=rows.length+(rows.length===1?' family · ':' families · ')+count+(count===1?' matching member':' matching members');
+ if(!rows.length){card.textContent='No matches. Try resetting the filters.';return}
+ const f=rows.find(x=>x.members.some(m=>m.name===name))||rows[0],u=f.members.find(x=>x.name===name)||f.members[0];
+ name=u.name;
+ for(const r of rows){
+  const b=document.createElement('button');b.setAttribute('aria-pressed',r===f);
+  b.innerHTML='<b>'+esc(r.family)+'</b><small>'+pad(r.members[0].batch)+' · '+r.members.map(m=>m.stars).filter((v,i,a)=>i===a.indexOf(v)).sort().join('/')+'★ · '+r.members.length+' members</small>';
+  b.onclick=()=>{name=r.members[0].name;render()};l.append(b);
+ }
+ const active=l.querySelector('[aria-pressed=true]');
+ if(active.offsetTop<l.scrollTop||active.offsetTop+active.offsetHeight>l.scrollTop+l.clientHeight)l.scrollTop=active.offsetTop;
+ if(l.scrollWidth>l.clientWidth)l.scrollLeft=active.offsetLeft;
+ card.innerHTML='<div class="row"><div class="eyebrow">'+pad(u.batch)+' / '+esc(titles[u.batch-1])+'</div><a href="Spellbook-batches/'+pad(u.batch)+'.md">Read batch</a></div><h2>'+esc(u.family)+'</h2><p>'+esc(u.intent)+'</p>';
+ const tabs=document.createElement('div');tabs.className='tabs';
+ for(const [i,x] of groups.get(u.family).entries()){
+  const b=document.createElement('button');b.setAttribute('aria-pressed',x===u);b.style.setProperty('--accent',ink[i]);
+  b.innerHTML='<small>'+x.element+' '+x.stars+'★</small><b>'+esc(x.name)+'</b><small>'+esc(x.job)+'</small>';
+  b.title='Show '+x.name;
+  b.onclick=()=>{if(!f.members.includes(x)){ $('job').value='';$('grade').value='';$('q').value='';}name=x.name;update()};tabs.append(b);
+ }
+ card.append(tabs);
+ const pick=tabs.querySelector('[aria-pressed=true]');if(tabs.scrollWidth>tabs.clientWidth)tabs.scrollLeft=pick.offsetLeft-tabs.offsetLeft-40;
+ const box=document.createElement('div');
+ box.innerHTML='<div class="top"><div class="row"><div><div class="eyebrow">'+esc(u.element)+' · '+u.stars+'★ · '+esc(u.job)+'</div><h3>'+esc(u.name)+' · '+esc(u.build)+'</h3></div><div class="switch"><button id="base">Base</button><button id="awake">Awakened</button><button id="compare">Compare five</button></div></div><small>P = '+esc(u.power)+' &nbsp; · &nbsp; S = '+esc(u.stock)+' &nbsp; · &nbsp; R = '+esc(u.recovery)+'</small></div>';
+ card.append(box);
+ for(const [id,v] of [['base','Base'],['awake','Awakened']]){
+  $(id).setAttribute('aria-pressed',form===v);$(id).onclick=()=>{form=v;render()};
+ }
+ $('compare').setAttribute('aria-pressed',compare);$('compare').onclick=()=>{compare=!compare;render()};
+ const body=document.createElement('div');
+ if(compare){
+  body.innerHTML='<p class="muted">All five siblings · '+form+' · signature and tradeoff</p>'+groups.get(u.family).map(x=>'<div class="compare"><b>'+esc(x.name)+' · '+x.element+' · '+esc(x.job)+'</b><small>P = '+esc(x.power)+' · S = '+esc(x.stock)+' · R = '+esc(x.recovery)+'</small>'+move(x.skills.find(s=>s.slot===3&&s.form===form))+'<p><b>'+esc(x.awakening)+'</b> · '+esc(x.change)+'</p><p>'+esc(x.play)+' <b>Counter</b> · '+esc(x.answer)+'</p></div>').join('');
+ }else{
+  body.innerHTML=u.skills.filter(s=>s.form===form).map(move).join('')+
+    '<div class="note"><b>'+esc(u.awakening)+' · '+(form==='Base'?'On awakening':'Applied')+'</b><br>'+esc(u.change)+'</div>'+
+    '<div class="pairs"><div><div class="eyebrow">How to use</div>'+esc(u.play)+'</div><div><div class="eyebrow">Opponent’s answer</div>'+esc(u.answer)+'</div></div>'+
+    u.traits.filter(t=>form==='Awakened'||t.unlock==='Base').map(t=>'<p><b>'+esc(t.kind)+' · '+esc(t.name)+'</b> &nbsp;'+esc([t.scope,t.effect].filter(Boolean).join(' · '))+'</p>').join('')+
+    '<details><summary>Reference and proposed test</summary><p>'+esc(u.reference)+'<br><a href="'+esc(u.url)+'" target="_blank" rel="noopener">'+esc(u.study)+'</a></p><p>'+esc(u.benchmark)+'</p><small>Earlier signature · '+esc(u.previous||'New proposal')+' &nbsp; / &nbsp; Earlier 3v3 team score · '+(u.score==null?'No sample':u.score+'%')+'. No proposed kit has been simulated.</small></details>';
+ }
+ const test=tests[u.batch-1];
+ if(u.trial)body.insertAdjacentHTML('beforeend','<details class="trial"'+(compare?' open':'')+'><summary>'+esc(u.family)+' · Sibling playtest</summary><p>'+esc(u.trial)+'</p></details>');
+ body.insertAdjacentHTML('beforeend','<details><summary>Batch '+pad(u.batch)+' · Playtest plan</summary><p>'+esc(test.case)+'</p><b>Expected</b><p>'+esc(test.expected)+'</p><b>Reject if</b><p>'+esc(test.reject)+'</p></details>');
+ card.append(body);
+}
+function update(){
+ const b=$('batch').value,q=norm($('q').value.trim()),j=$('job').value,g=$('grade').value;
+ rows=[];
+ for(const [family,all] of groups){
+  const members=all.filter(x=>(b==='all'||b==='main'&&x.batch<=10||b==='next'&&x.batch>10||x.batch==b)&&(!j||j===x.job)&&(!g||x.stars==g)&&x.search.includes(q));
+  if(members.length)rows.push({family,members});
+ }
+ render();
+}
+document.querySelector('form').oninput=update;
+document.querySelector('form').onsubmit=e=>e.preventDefault();
+document.querySelector('form').onreset=()=>{name='Barlow';form='Awakened';compare=false;setTimeout(update,0)};
+window.addEventListener('resize',render);
+update();
+</script></html>

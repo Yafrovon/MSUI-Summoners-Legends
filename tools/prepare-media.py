@@ -5,9 +5,11 @@ import json
 from pathlib import Path
 import shutil
 import struct
+import subprocess
 
 root = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--locations-only",action="store_true")
 parser.add_argument("--rebuild",action="store_true")
 parser.add_argument("--client-data",type=Path,required=True)
 parser.add_argument("source", type=Path, nargs="?", default=root/"_work/extracted")
@@ -24,7 +26,7 @@ def assets(folder):
 
 def read_object(folder, item):
     file = (work/folder/item["objectPath"]).resolve()
-    if not file.is_relative_to(work.resolve()) and not file.is_relative_to((out.parent/'npc-recipes/compiled').resolve()):
+    if not any(file.is_relative_to(base.resolve()) for base in (work,out.parent/'npc-recipes/compiled',out.parent/'story-source/actors')):
         raise ValueError(file)
     data = file.read_bytes()
     if hashlib.sha256(data).hexdigest() != item["sha256"]:
@@ -107,7 +109,41 @@ def export(folder, item, key, texture_index=None):
     prepared.add(target)
 
 
+from camp_maps import camp_maps, story_locations
+
+def story_maps():
+    places = story_locations()
+    camp_maps(work,out,prepared,read_object,export,range(len(places)),places)
+
+def story_cast():
+    # Keep the dramatic clips separate from the globally cached combat models.
+    cast = root/"_work/story-source"
+    builder = root/"tools/extractor/Arpg.PackBuilder/bin/Release/net9.0/Arpg.PackBuilder.dll"
+    ids = json.loads((root/"tools/extractor/recipes/story-cast.json").read_bytes())
+    cast.mkdir(parents=True,exist_ok=True)
+    selector = cast/"displays.txt"
+    selector.write_text(",".join(map(str,ids)))
+    subprocess.run(["dotnet",builder,"vanilla-creatures","--output",cast/"actors","--pack-id","story-cast",
+                    "--displays-file",selector,"--client-data",args.client_data.resolve(),"--force"],check=True)
+    actors = {x["metadata"]["displayId"]:x for x in assets(cast/"actors")}
+    for model in ids:
+        export(cast/"actors",actors[model],f"speaker-{model}")
+
+
+story_cast()
+if args.locations_only:
+    story_maps()
+    # Retain the existing verified inventory when refreshing only this subset.
+    manifest = out/"manifest.sha256"
+    prior = {n:h for h,n in (line.split("  ",1) for line in manifest.read_text().splitlines())
+             if not n.startswith("story-")}
+    prior.update({p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in prepared})
+    manifest.write_text("".join(h+"  "+n+"\n" for n,h in sorted(prior.items())),encoding="utf8",newline="\n")
+    raise SystemExit
+
 creatures = {x["metadata"]["displayId"]: x for x in assets("packs/world-creatures")}
+if 2405 in creatures:
+    export("packs/world-creatures", creatures[2405], "2405")
 for row in (root/"content/war/families.txt").read_text(encoding="utf8").splitlines():
     if row and not row.startswith("#"):
         for model in row.split("|")[1].split():
@@ -176,16 +212,53 @@ from expeditions import expeditions
 expeditions(work,out,prepared,read_object,args.rebuild)
 from landscape import landscape
 landscape(work,out,prepared,export)
-from camp_maps import camp_maps
 camp_maps(work,out,prepared,read_object,export)
+story_maps()
 # Ability paintings ship with Godot. The private legacy icon catalog is optional.
 if (out.parent / 'icon-source/catalog.js').is_file() and work != root/'_work/extracted':
     from skill_icons import assign
     assign(root,out,prepared)
 if (out / "family-portraits.png").is_file():
     prepared.add(out / "family-portraits.png")
+    for form in ("family", "recruit"):
+        for suffix in ("", "-fire", "-wind", "-light", "-dark"):
+            sheet = out / f"{form}-portraits{suffix}.png"
+            if sheet.is_file():
+                prepared.add(sheet)
 else:
     print("Finish the collection journal by running ./tools/verify-war.ps1 -Tours portraits")
+effects = [out/name for name in ("effects.wav", "effects-stereo.wav", "effects.json")]
+if all(path.is_file() for path in effects):
+    prepared.update(effects)
+# Locally authored opening art and stereo stems stay outside the checkout.
+# A private material override keeps the collectible Human Wizard unchanged.
+mara = out / "muster-mara.png"
+subprocess.run(["dotnet", root / "tools/extractor/Arpg.PackBuilder/bin/Release/net9.0/Arpg.PackBuilder.dll",
+                "war-mara", args.client_data.resolve(), mara], check=True)
+prepared.add(mara)
+for part in ("homecoming","threshold","watcher","price","silence","point", "skiff", "rescued", "invite", "waitpath", "shield", "braced", "bench",
+             "refugees", "plague", "ruin", "breach",
+             "depart", "solitude", "roam", "wolfpact", "winter", "reunion", "harbor", "meeting", "lesson", "friends", "flight", "legion", "farewell", "slide", "reply", "father",
+             "pass", "road", "bugler", "sky", "watch", "stand", "marshal", "ashes", "horn", "dawn"):
+    painting = out / f"muster-{part}.png"
+    if painting.is_file():
+        prepared.add(painting)
+for beat in ("memory", 1, 2):
+    for track in ("voice", "score", "foley"):
+        stem = out / f"muster-{beat}-{track}.wav"
+        if stem.is_file():
+            prepared.add(stem)
+for cue in out.glob("growth-*.wav"):
+    prepared.add(cue)
+dialogue = [f"{area}-{line}" for area in range(1,11) for line in range(7)]
+dialogue += [f"home-{area}-{line}" for area in range(11,41) for line in range(8)]
+for tag in ["call-3","call-4","call-5","call-6",*dialogue, *range(1, 11), "knock", "reply", "mail-1", "leaf-1", "cloth-1", "bow-2", "edge-3",
+            "heal-1", "foot-1", "foot-3", "muster-quay", "gust-1", "fire-3", "ward-2"]:
+    cue = out / f"road-{tag}.wav"
+    if cue.is_file():
+        prepared.add(cue)
+from reward_icons import prepare_icons
+prepared.update(prepare_icons(root,args.client_data.resolve(),out))
 required = {"friz.ttf", "kalimdor.png", "azeroth.png", "2523-0.mp3", "852-0.wav"}
 for row in (root/"content/war/routes.txt").read_text(encoding="utf8").splitlines():
     if row and not row.startswith("#"):

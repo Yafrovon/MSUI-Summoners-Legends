@@ -8,6 +8,13 @@ public partial class WarGame
     int originalSite;
     string beforeJournal="";
     void LibraryTour(){
+        void SelectFamily(int kind){
+            int index=Array.IndexOf(CollectionIndex.Families,kind);
+            cardScroll!.Stop();
+            cardScroll.Move(Math.Max(0,index/3-2)*JournalStride);
+            Tap("journal",53+index%3*94,132+index/3*JournalStride-journalScroll);
+            if(journalKind!=kind)throw new InvalidDataException("Journal scroll selection");
+        }
         void Record(string key){
             using var image=GetViewport().GetTexture().GetImage();
             image.SavePng(Path.Combine(Arg("evidence"),key+".png"));
@@ -18,6 +25,8 @@ public partial class WarGame
         }
         switch(frames){
             case 6:beforeJournal=Profiles.Encode(p);Tap("home",234,661);break;
+            case 18:Tap("collection",178,647);break;
+            case 28:SelectFamily(0);break;
             case 40:Record("Journal-Warrior");break;
             case 48:
                 using(var press=new InputEventMouseButton{Position=new(370,299),ButtonIndex=MouseButton.Left,Pressed=true})
@@ -28,7 +37,7 @@ public partial class WarGame
                     GetViewport().PushInput(release,true);
                 if(facing<2.5f)throw new InvalidDataException("Journal turntable");
                 Record("Journal-Rotation");break;
-            case 106:Tap("journal",46,130);break;
+            case 106:SelectFamily(0);break;
             case 119:Tap("journal",1152,38);break;
             case 156:Record("Journal-Compare");break;
             case 198:Tap("journal",631,332);break;
@@ -43,14 +52,13 @@ public partial class WarGame
                 Record("Journal-Raid");Tap("journal",398,619);break;
             case 394:Record("Journal-Recruit");Tap("journal",568,619);break;
             case 405:Tap("journal",668,44);break;
-            case 420:Tap("journal",146,216);break;
+            case 420:SelectFamily(4);break;
             case 463:if(journalKind!=4||schoolIndex!=2)throw new InvalidDataException("Wind wolf");
                 Record("Journal-Wolf");break;
-            case 480:Tap("journal",237,406);break;
-            case 520:Record("Journal-Bone");Tap("journal",152,410);break;
+            case 480:SelectFamily(11);break;
+            case 520:Record("Journal-Bone");SelectFamily(10);break;
             case 563:Record("Journal-Harpy");break;
-            case 584:case 601:case 618:case 635:case 652:Tap("journal",256,680);break;
-            case 674:Tap("journal",59,419);break;
+            case 674:SelectFamily(99);break;
             case 709:
                 if(journalKind!=99)throw new InvalidDataException("Last family");
                 Record("Last-family");Tap("journal",1089,368);break;

@@ -1,0 +1,151 @@
+family|element|member|style|motion|candidate
+Scarlet Inquisitor|Fire|Isolde|s|A kiln-hot stroke coils inward then cauterizes|
+Scarlet Inquisitor|Water|Beatrice|h|Enamel tiles exhale the curse as blue steam|
+Scarlet Inquisitor|Wind|Agatha|h|A rose window swallows voices and folds shut|
+Scarlet Inquisitor|Light|Lucienne|s|Threads of daylight stitch a fallen outline upright|
+Scarlet Inquisitor|Dark|Severine|s|A whispered spiral sews one shadow to its heels|
+Scarlet Commander|Fire|Roderic|h|A wax seal blisters under the intercepted blow|
+Scarlet Commander|Water|Edmund|o|Two courier pennons part for the escorted ally|
+Scarlet Commander|Wind|Baldwin|s|Galloping sunlight pours into a trailing wake|
+Scarlet Commander|Light|Leofric|p|Shoulder takes the line as a white heel skids|
+Scarlet Commander|Dark|Mortimer|h|Counterweights fill with blood and discharge through a fist|
+Scarlet Champion|Fire|Halden|p|A low pivot winds into one sweeping heel|
+Scarlet Champion|Water|Ulric|p|Two opposing turns grind through the guard|
+Scarlet Champion|Wind|Bastian|h|A scarlet carpet unrolls under the sweep|
+Scarlet Champion|Light|Conradin|p|A braced elbow springs back along the incoming angle|
+Scarlet Champion|Dark|Gervais|s|Three pressure fronts burst at ascending heights|
+Dire Wolf|Fire|Fenric|p|A hooked lunge tears toxic strands free|
+Dire Wolf|Water|Oona|=|Dens supply the ambush. Check two contacts|kind:4:2:Ambush
+Dire Wolf|Wind|Kest|=|Running wolf sweeps both feet|kind:4
+Dire Wolf|Light|Bracken|s|A pale hackle ridge cuts across the incoming path|
+Dire Wolf|Dark|Varg|=|Feeding stone draws the victim’s strength|kind:4:2:DrainLife
+Human Warrior|Fire|Garrick|=|Check cleave and delayed fracture separately|kind:0
+Human Warrior|Water|Oswin|h|Shield bosses interlock over the stunned ward|
+Human Warrior|Wind|Cedric|=|Execution falls on one foe|kind:0:2:Execute
+Human Warrior|Light|Roland|=|Rampart grounds the party after the outward slam|kind:0:2:Bastion
+Human Warrior|Dark|Rourke|h|A soot-black field streams off a ragged standard|
+Feral Worgen|Fire|Rafe|=|Doors burst in the line of the rush|kind:12:2:Ambush
+Feral Worgen|Water|Lowell|=|Great paw drives the pounce|kind:12
+Feral Worgen|Wind|Merrick|p|Raking descent carves parallel furrows|
+Feral Worgen|Light|Barrett|=|Wellhead spills moonlight outward|kind:12:2:DrainLife
+Feral Worgen|Dark|Silas|p|Spine arches then lashes outward from a crouch|
+Grove Hippogryph|Fire|Sorrel|=|Feathers descend around the party|kind:62
+Grove Hippogryph|Water|Isarn|s|A saddle-shaped updraft carries a single shadow|
+Grove Hippogryph|Wind|Taliesin|=|Curved pinions close on the party|kind:62:2:Haven
+Grove Hippogryph|Light|Aster|o|A hanging aerie tightens its root cradle|
+Grove Hippogryph|Dark|Caelum|=|Perch lifts only the returning ally|kind:62:2:Revive
+Core Hound|Fire|Furnace|h|Two clay muzzles crack under uneven pressure|
+Core Hound|Water|Cobalt|s|Paired watchfires lean toward the injured side|
+Core Hound|Wind|Sinter|s|Two lava streams race across a dividing ridge|
+Core Hound|Light|Aurex|o|Basalt lintels close over the two dens|
+Core Hound|Dark|Slag|p|Two staggered jaw snaps tear through barrier remnants|
+Dwarf Rifleman|Fire|Bram|p|A braced barrel settles into a single smoke kick|
+Dwarf Rifleman|Water|Keldan|s|A narrow pressure bore drills through plated light|
+Dwarf Rifleman|Wind|Flint|p|A warning tracer grazes the ground then rises|
+Dwarf Rifleman|Light|Torvald|o|A folding shooting blind opens on its lookout|
+Dwarf Rifleman|Dark|Dolm|h|A powder horn sweats sparks along a fuse|
+Phoenix|Fire|Astra|h|A black coal splits to reveal a living pulse|
+Phoenix|Water|Elya|s|Healing soot falls upward from poisoned shoulders|
+Phoenix|Wind|Oriol|s|A wingtip vortex throws a soul forward|
+Phoenix|Light|Calida|h|A translucent yolk cushions the final strike|
+Phoenix|Dark|Veyra|o|A funeral bier collapses into ravenous coals|
+Kobold Miner|Fire|Nibs|o|A pit roof buckles down in staggered courses|
+Kobold Miner|Water|Dipper|s|A zigzag mineral fault slams shut|
+Kobold Miner|Wind|Pickles|o|A runaway mine trolley sheds wheels on impact|
+Kobold Miner|Light|Tupp|h|A short wick spends its wax to relight a ward|
+Kobold Miner|Dark|Soot|p|A boot stamps a claim into loose gravel|
+Mine Spider|Fire|Crimp|h|Silk hammock yanks the ankles overhead|
+Mine Spider|Water|Purl|o|A translucent venom bladder pinches open|
+Mine Spider|Wind|Skein|p|A knee-high filament snaps taut underfoot|
+Mine Spider|Light|Bobbin|s|A silver rescue strand jerks a falling shadow upward|
+Mine Spider|Dark|Spindle|p|A spinning body cinches the prey in corsets|
+Hive Grub|Fire|Grubbin|s|A blister swells under translucent skin|
+Hive Grub|Water|Bloop|=|Bloated larvae rupture at contact|kind:59:2:TimeBomb
+Hive Grub|Wind|Niblet|p|Mandibles crush a tart acidic pellet|
+Hive Grub|Light|Pudding|h|A dry larval cast splits along its spine|
+Hive Grub|Dark|Muck|s|A corkscrew parasite vanishes into the ear|
+Plague Walker|Fire|Clive|s|A low miasma settles in uneven eddies|
+Plague Walker|Water|Otis|h|Lead drips into heavy ankle moulds|
+Plague Walker|Wind|Wilf|s|Trapped air turns ochre before bursting|
+Plague Walker|Light|Merry|p|An empty belly contracts around stolen warmth|
+Plague Walker|Dark|Barnaby|s|Virulent spores hop downwind from a wound|
+Risen Watchman|Fire|Vance|o|A charnel muster reassembles under a raised hand|
+Risen Watchman|Water|Bertram|p|A rusting thrust sheds scales in the wound|
+Risen Watchman|Wind|Emmett|p|A wide forearm ploughs dust sideways|
+Risen Watchman|Light|Aldric|s|A sentry line freezes bright under moving feet|
+Risen Watchman|Dark|Wulfric|h|A loose vertebral stack locks back into place|
+Plainstrider|Fire|Pogo|p|Toes scissor forward in a long airborne kick|
+Plainstrider|Water|Wally|p|A back kick sends turf flying behind|
+Plainstrider|Wind|Dash|s|A dust funnel overtakes the lead runner|
+Plainstrider|Light|Peep|p|A neck lashes out beyond normal striking distance|
+Plainstrider|Dark|Scruff|p|Tail quills snap loose in a crossing flick|
+Riverpaw Gnoll|Fire|Gnasher|p|A dirty shoulder check kicks up scrap metal|
+Riverpaw Gnoll|Water|Brugg|p|A ripping head toss opens a red seam|
+Riverpaw Gnoll|Wind|Riff|o|A scavenged marrow bundle breaks apart|
+Riverpaw Gnoll|Light|Lops|p|A rising uppercut snaps shut the jaw|
+Riverpaw Gnoll|Dark|Grizzik|s|A weak seam lights from hip to neck|
+Defias Bandit|Fire|Redmond|h|A red sash pulls the victim off balance|
+Defias Bandit|Water|Hobbes|o|A cut coin purse spills toward the thief|
+Defias Bandit|Wind|Kit|o|A sprung road barricade unfolds across the lane|
+Defias Bandit|Light|Larkin|s|A chalk cross scratches itself around the quarry|
+Defias Bandit|Dark|Sly|p|A thin arterial trail follows the retreating hand|
+Reef Crab|Fire|Clack|o|Barnacle cups unfold outward to shield the allied side|
+Reef Crab|Water|Otto|s|A salt rime sets around closing joints|
+Reef Crab|Wind|Skipper|p|A sideways hook catches the heel|
+Reef Crab|Light|Pearl|h|Spines telescope over vulnerable seams|
+Reef Crab|Dark|Midge|p|A double squeeze sheds hard shell fragments|
+Cave Bat|Fire|Squeak|p|A diving bite leaves a single dark drop|
+Cave Bat|Water|Echo|s|Blood beads run from the wound toward a donor|
+Cave Bat|Wind|Ziggy|s|A wingbeat scatters disorienting light splinters|
+Cave Bat|Light|Pipistrel|s|Contour lines trace hidden bodies through air|
+Cave Bat|Dark|Murk|s|A delayed sonic hollow pinches shut|
+Murloc Tidecaller|Fire|Gribbit|=|Conch showers every ally|kind:6
+Murloc Tidecaller|Water|Murlo|s|Fins of current weave through the shoal|
+Murloc Tidecaller|Wind|Brrgl|h|A glimmering bait ball divides among friends|
+Murloc Tidecaller|Light|Glippa|p|A diver surfaces towing the missing shadow|
+Murloc Tidecaller|Dark|Oggle|s|A mud blister seals over a wound|
+Forest Bear|Fire|Hobb|=|Timber splits across the opposing rank|kind:7
+Forest Bear|Water|Ursa|o|Snow piles around a curled sleeper|
+Forest Bear|Wind|Barley|p|A wet paw rolls pebbles into a heavy blow|
+Forest Bear|Light|Mellor|h|A pelt unfurls between cub and danger|
+Forest Bear|Dark|Orso|p|Clotted blood flings off a rearing shoulder|
+Orc Raider|Fire|Gorvak|=|Standard whips up the attack|kind:9:2:WarSong
+Orc Raider|Water|Drekul|p|A handoff follows a spinning chop|
+Orc Raider|Wind|Hargan|o|Ration crates burst and spill to the victor|
+Orc Raider|Light|Moktar|s|Hoof wakes join into one charging front|
+Orc Raider|Dark|Zurgash|p|A finishing stroke presses through the guard|
+Bone Guard|Fire|Torren|p|A bony crook snags one retreating figure|
+Bone Guard|Water|Osric|s|Rime creeps from open graves|
+Bone Guard|Wind|Halvard|o|A jaw trap trips in a shower of knuckles|
+Bone Guard|Light|Edrin|h|Reliquary niches shelter the allied line|
+Bone Guard|Dark|Morcant|p|A severed grip closes around a leading wrist|
+Jungle Stalker|Fire|Kadjo|h|Leaves split around a charging outline|
+Jungle Stalker|Water|Mosi|p|Rapid rakes cross in uneven pairs|
+Jungle Stalker|Wind|Ruma|p|A long leap folds both legs against the chest|
+Jungle Stalker|Light|Taji|s|A stalking silhouette sinks below the grass|
+Jungle Stalker|Dark|Baku|s|A predator’s pulse runs through every wounded scent|
+Sunscale Raptor|Fire|Kiri|p|Rear talons rip down a vertical line|
+Sunscale Raptor|Water|Tavo|p|A sweeping toe pins one wing|
+Sunscale Raptor|Wind|Zeka|p|Strides lengthen into a low passing cut|
+Sunscale Raptor|Light|Iksu|s|A red scent trail draws inward from the wounded|
+Sunscale Raptor|Dark|Szik|s|Sunlight drains through cooling scales|
+Bristleback|Fire|Grunter|p|Short upward tusk strikes climb the guard|
+Bristleback|Water|Bolo|p|A digging charge opens a furrow underfoot|
+Bristleback|Wind|Nutter|o|A root mass comes out in one violent jerk|
+Bristleback|Light|Oats|h|A spectral sounder drives through the flank|
+Bristleback|Dark|Tusk|o|Rearward facing hooks rise against a pursuit|
+Carrion Kite|Fire|Rufus|p|A plucking dive peels the last layer|
+Carrion Kite|Water|Croak|p|Hooked toes lift a prize behind the heel|
+Carrion Kite|Wind|Quaver|s|Spiralling carrion thermals pull loose feathers high|
+Carrion Kite|Light|Lark|h|A scavenger shadow wheels back to the carcass|
+Carrion Kite|Dark|Ragwing|o|An overturned spoil basket surrenders its contents|
+Marsh Crocolisk|Fire|Gorger|p|A jaw lock rolls the victim under itself|
+Marsh Crocolisk|Water|Latch|s|A heartbeat visibly slows under cold scales|
+Marsh Crocolisk|Wind|Mako|s|Bog water draws every footprint below the surface|
+Marsh Crocolisk|Light|Oldsnap|h|Reed eyes open when the bank is crossed|
+Marsh Crocolisk|Dark|Gulch|o|Wet clay hardens around one sinking boot|
+Quillboar Scout|Fire|Ruzka|p|A spine flick delivers three punctures|
+Quillboar Scout|Water|Tukka|s|A low scouting wake reveals the quarry|
+Quillboar Scout|Wind|Krik|p|A single needle nails a hem to dirt|
+Quillboar Scout|Light|Pokka|h|Bristles snap upright against an attacker|
+Quillboar Scout|Dark|Zurg|p|A barbed cut pulls a second edge on withdrawal|

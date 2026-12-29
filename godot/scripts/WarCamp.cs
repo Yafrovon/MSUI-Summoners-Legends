@@ -13,13 +13,14 @@ public partial class WarGame
     Button? works,overview;
     int shownCamp;
     bool arranging;
-    long Minute=>qa?1000:DateTimeOffset.UtcNow.ToUnixTimeSeconds()/60;
+    long Minute=>qa&&!menuPreview?1000:DateTimeOffset.UtcNow.ToUnixTimeSeconds()/60;
     void RememberHome()=>homeUndo=(p.Layout().ToList(),p.Decorations.GetValueOrDefault(p.Camp));
     void LeaveCamp(){
         if(page=="home"&&valley!=null&&!arranging)views[shownCamp]=valley.CurrentView;
         fingers.Clear();emptySites.Clear();overview=null;
     }
     public override void _Input(InputEvent input){
+        if(cancelDialog==null&&cardScroll?.Handle(input)==true){GetViewport().SetInputAsHandled();return;}
         if(page=="journal"&&!comparing){TurnJournalModel(input);return;}
         if(page!="home"||move>=0)return;
         // The first finger is handled by Godot's normal touch-to-mouse path.
@@ -64,7 +65,7 @@ public partial class WarGame
         }
     }
     void Operate(int i){
-        switch(i){case 0:Summon();break;case 1:Chronicle();break;case 2:Glyphs();break;case 3:Roster();break;case 4:Modes();break;}
+        switch(i){case 0:Summon();break;case 1:Chronicle();break;case 2:OpenGear(null);break;case 3:OpenCollection(true);break;case 4:Modes();break;}
     }
     void UpdateHome(){
         if(p.CampMinute<Minute&&works!=null&&IsInstanceValid(works)){
@@ -143,7 +144,7 @@ public partial class WarGame
                 if(move==5){move=i;Home();return;}
                 SetSite(node.Position);
             },move==i,true,arranging?16:18);
-            b.Icon=media.Texture("source-"+new[]{1449,596,5277,6673,853}[i]);
+            b.Icon=media.Texture(LandmarkIcon(i));
             b.ExpandIcon=true;b.AddThemeConstantOverride("icon_max_width",31);
             b.TooltipText=names[i];
             homeLabels.Add((b,node.Position));
@@ -161,7 +162,7 @@ public partial class WarGame
         valley.Populate(p.DisplayParty().ToArray());
         UpdateHome();
         Box(22,16,374,73,"101c29ee");
-        ImageAt("source-"+new[]{1022,6673,740,686,116,871,596,172,921,1449,974,122}[p.Camp],34,27,50,50);
+        ImageAt("mark-camp-"+p.Camp,34,27,50,50);
         Text(Book.Camps[p.Camp],100,19,286,40,27,Gold);
         Text($"{valley.Figures.Count} RESIDENTS    /    {p.Units.Count} ALLIES",102,56,280,25,15,Dim);
         if(move>=0)return;
@@ -180,21 +181,24 @@ public partial class WarGame
         for(int i=0;i<5;i++){
             int n=i,tier=p.Buildings[i],y=110+84*i;
             Box(38,y,1204,75);
-            ImageAt("source-"+new[]{1449,921,5277,6673,853}[i],52,y+11,53,53);
+            ImageAt(LandmarkIcon(i),52,y+11,53,53);
             Text(titles[i],122,y+5,278,39,23,Gold);
             Text($"Rank {tier+1} of 4",123,y+42,222,25,16,Dim);
             Text(Profile.Benefit(i,tier),404,y+9,290,55,18);
             if(tier<3)Text("›   "+Profile.Benefit(i,tier+1),693,y+9,296,55,18,Green);
             Button(tier<3?$"Upgrade   {p.Cost(i):N0}g":"Max rank",985,y+10,240,55,()=>{
                 Confirm(titles[n],$"Spend {p.Cost(n):N0} gold for {Profile.Benefit(n,tier+1)} in all camps?",()=>{
-                    p.UpgradeBuilding(n,Minute);Buildings();
+                    p.UpgradeBuilding(n,Minute);Buildings();EventSound("forge",-7);
                 },Buildings);
             },false,tier<3&&p.Gold>=p.Cost(i),18);
         }
         string group=string.Join(", ",p.DisplayParty().Where(a=>a.Level<a.Stars*10).Take(3).Select(a=>a.Name));
-        Text($"Stored   {p.BankedGold:N0}/{p.IncomeCap:N0} gold     •     {p.BankedExperience}/{p.TrainingCap} XP each",49,542,835,46,23,Gold);
+        ImageAt("mark-gold",49,545,40,40);
+        Text($"{p.BankedGold:N0} / {p.IncomeCap:N0} gold",101,542,312,46,22,Gold);
+        ImageAt("mark-xp",434,545,40,40);
+        Text($"{p.BankedExperience} / {p.TrainingCap} XP each",487,542,379,46,22,Aqua);
         Text(group==""?"All residents at cap. Training XP stays banked.":"Training   "+group,49,594,862,42,19);
         Text("Pin residents to put them first in line. All camps share the same stores.",49,645,900,37,17,Dim);
-        Button("Collect all",930,559,290,78,()=>{p.Collect(Minute);Save();Buildings();},true,p.BankedGold>0||group!=""&&p.BankedExperience>0);
+        Button("Collect all",930,559,290,78,()=>{p.Collect(Minute);Save();Buildings();EventSound("coin",-8);},true,p.BankedGold>0||group!=""&&p.BankedExperience>0);
     }
 }

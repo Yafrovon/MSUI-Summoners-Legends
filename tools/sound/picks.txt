@@ -1,0 +1,1 @@
+# Layer|preferred take number. Omitted rows use the attack and decay ranking.

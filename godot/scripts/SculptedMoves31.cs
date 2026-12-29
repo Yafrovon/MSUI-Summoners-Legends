@@ -206,7 +206,7 @@ public partial class Valley
     // Light only. A slab of white flowstone rises with its painted face to the
     // view. Gold handprints and a hunt light up on it one after another, and a
     // gold handprint slaps down under each foe.
-    float F93Taunt(Casting c)
+    float F93Taunt(Casting c,bool study=false)
     {
         c.Tone=null;
         Color main=c.Main,light=c.Light;
@@ -217,17 +217,24 @@ public partial class Valley
         var spot=c.Who.Enemy?K9Open(c.Source+dir*2.2f,1.2f,dir):K9Open(c.Source+new Vector3(.9f,0,-2.3f),1.2f,new Vector3(0,0,-1));
         const float size=1.15f;
         var s=c.Stage(born,spot,Heading(new Vector3(.3f,0,1)),size);
-        Ground(s,Vector3.Zero,3,main,light,false,land+1.05f);
-        var rise=K9Rise(s,"Rise",Vector3.Zero,3,.04f,.3f,land+.62f,.32f);
+        Ground(s,Vector3.Zero,study?3.65f:3,main,light,false,land+(study?1.22f:1.05f));
+        var rise=K9Rise(s,"Rise",Vector3.Zero,3,study?.124f:.04f,.3f,land+(study?.53f:.62f),.32f);
         Piece R(Piece p)=>On(p,rise);
-        R(s.Ovoid("Slab",new(0,0,1.45f),SX,2.7f,.62f,stone,Surface.Ivory));
+        if(study){
+            for(int j=-2;j<=2;j++){
+                float h=2.71f-.16f*j+.09f*(j%2);
+                R(s.Add("Limestone",Shape.Cylinder,new(-.13f,j*.578f,h*.46f),.782f,h,shade,Surface.Masonry,new(j*3,0,0))).Segments=6;
+                R(s.Add("Pigment",Shape.Cylinder,new(.121f,j*.543f,1.31f),.677f,2.21f-j*.15f,niche,Surface.Runestone)).Segments=7;
+                R(s.Limb("Chalk seam",new(.42f,j*.544f,.18f),new(.42f,j*.547f,2.48f-j*.15f),.04f,shade,Surface.Masonry));
+            }
+        }else R(s.Ovoid("Slab",new(0,0,1.45f),SX,2.7f,.62f,stone,Surface.Ivory));
         R(s.Ovoid("Foot",new(0,0,.3f),SZ,2.3f,.8f,shade,Surface.Ivory));
-        R(s.Ovoid("Wall",new(.12f,0,1.45f),SX,2.2f,.5f,niche,Surface.Runestone));
+        if(!study)R(s.Ovoid("Wall",new(.12f,0,1.45f),SX,2.2f,.5f,niche,Surface.Runestone));
         for(int side=-1;side<=1;side+=2){
             R(s.Limb($"Column {side}",new(-.1f,side*1.35f,0),new(-.1f,side*1.3f,1.15f),.5f,shade,Surface.Ivory,kind:Shape.Cone)).Segments=8;
-            R(s.Ovoid($"Drape {side}",new(-.05f,side*.7f,2.7f),SZ,.7f,.4f,stone,Surface.Ivory)).Lavish=side>0;
+            if(!study)R(s.Ovoid($"Drape {side}",new(-.05f,side*.7f,2.7f),SZ,.7f,.4f,stone,Surface.Ivory)).Lavish=side>0;
         }
-        const float face=.4f;
+        float face=study?.512f:.4f;
         Piece Stroke(string name,float y0,float z0,float y1,float z1,float at){
             var line=R(s.Streak(name,new(face,y0,z0),new(face,y1,z1),.11f,gold,.95f,Surface.Plain));
             line.StartAt=at;line.FadeIn=.1f;
@@ -253,7 +260,7 @@ public partial class Valley
         Stroke("Beast horn",.15f,1.3f,0,1.6f,then+.03f);
         Stroke("Beast tail",.85f,1.25f,1,1.05f,then+.03f).Lavish=true;
         Brief(R(s.Light("Painted",new(face+.1f,0,1.5f),3.4f,sky,Surface.Corona,.7f)),land-.24f,.5f,.6f);
-        s.Lasts(land+1.05f);
+        s.Lasts(land+(study?1.22f:1.05f));
 
         var air=c.Stage(born,Vector3.Zero);
         var wall=W(spot)+SZ*(1.6f*size);

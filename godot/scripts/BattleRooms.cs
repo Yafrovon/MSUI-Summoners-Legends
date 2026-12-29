@@ -41,8 +41,8 @@ public partial class Valley
             int view=(t.Stage-1)*3+wave-1;
             var random=new Random(t.Area*673+view);
             env.FogDensity=.009f;
-            bool eerie=t.Area is 5 or 9 or 13 or 24 or 32 or 34 or 35 or 39;
-            bool hot=t.Area is 23 or 26 or 28 or 30 or 33 or 38;
+            bool eerie=Book.SourceArea(t.Area) is 5 or 9 or 13 or 24 or 32 or 34 or 35 or 39;
+            bool hot=Book.SourceArea(t.Area) is 23 or 26 or 28 or 30 or 33 or 38;
             env.FogLightColor=new(eerie?"657488":hot?"d29571":"93afc7");
             sun.LightColor=new(eerie?"a3c5ff":hot?"ffc594":wave==2?"ffcf94":"ffedcc");
             sun.LightEnergy=eerie?.57f:.81f;
@@ -198,17 +198,6 @@ public partial class Valley
                 if(wave==1)Place("silverpinetree01",side*7.9f,6.4f,9,side*.54f);
             }
             Light(new(1,2,4),"afbbff",1.9f,11);
-        }
-    }
-    public void Arrive(float duration){
-        foreach(var (id,actor) in Figures){
-            if(!actor.Visible||id==-1&&largeBoss)continue;
-            var dest=Places[id];
-            actor.Position=dest+new Vector3(id>0?-1.7f:1.5f,0,-.32f);
-            Play(id,"Run",1.25f);
-            var t=actor.CreateTween();
-            t.TweenProperty(actor,"position",dest,duration*.85f).SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.Out);
-            t.TweenCallback(Callable.From(()=>Play(id,"Stand")));
         }
     }
 }

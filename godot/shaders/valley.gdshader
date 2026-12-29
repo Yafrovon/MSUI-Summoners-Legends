@@ -7,6 +7,8 @@ uniform float courtyard;
 uniform float route;
 uniform bool studio;
 uniform bool settlement;
+uniform bool vineyard;
+uniform bool abbey;
 void fragment(){
     vec2 p=(UV-0.5)*80.;
     float r=length(p);
@@ -21,6 +23,16 @@ void fragment(){
     if(route==2.)earth=mix(texture(road,p/4.).rgb,texture(stone,p/4.).rgb,.42);
     if(route==3.)earth=mix(texture(stone,p/4.).rgb,texture(grass,p/4.).rgb,smoothstep(2.,3.4,abs(p.x)+k));
     ALBEDO=earth*tint*(.64+k*.55);
+    if(vineyard){
+        float depth=14.-p.y;
+        float bend=sin(depth*.35)*1.15;
+        float lane=abs(p.x+1.2+bend);
+        float track=1.-smoothstep(1.6,3.8,lane+k*1.6);
+        float wear=1.-smoothstep(.16,.68,abs(lane-.97)+k*.26);
+        float plaza=smoothstep(16.,25.,depth+2.*k);
+        vec3 paving=mix(texture(road,p/4.).rgb,texture(stone,p/4.).rgb,plaza);
+        ALBEDO=mix(texture(grass,p/4.).rgb,paving,max(track*.77,wear*.88))*tint*(.7+k*.52);
+    }
     if(settlement){
         float trail_dist=min(abs(r-6.7),min(abs(p.y+.4*sin(p.x)),abs(p.x+.22*sin(p.y))));
         float lane=1.-smoothstep(.65,1.68,trail_dist+k*.65);
@@ -28,6 +40,16 @@ void fragment(){
         float court=1.-smoothstep(2.4,2.78,r);
         base=mix(base,texture(stone,p/5.).rgb,court*.78);
         ALBEDO=base*tint*(.63+k*.52);
+    }
+    if(abbey){
+        float d=abs(p.x-.32*sin(p.y*.33));
+        float soil=texture(road,p/2.4).g;
+        float cuts=1.-smoothstep(.052,.185,abs(d-.87+soil*.081));
+        float wear=1.-smoothstep(1.65,2.8,d+soil*.8-.16);
+        vec3 turf=texture(grass,p/2.8).rgb*(.7+k*.6);
+        vec3 sand=texture(road,p/3.2).rgb*(.91+soil*.41-cuts*.37);
+        ALBEDO=mix(turf,sand,wear)*(.87+.24*texture(grass,p/1.2).r);
+        ALBEDO=mix(ALBEDO,texture(stone,p/3.).rgb,.59*(1.-smoothstep(3.8,4.3,r)));
     }
     // Keep bright snow and sand below the character highlights.
     float luminance=dot(ALBEDO,vec3(.2126,.7152,.0722));

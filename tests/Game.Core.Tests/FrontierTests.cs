@@ -120,6 +120,6 @@ public class FrontierTests
         p=Profiles.Decode(Profiles.Encode(p));
         Assert.False(p.Claim(18));
         Assert.False(p.Claim(24));
-        Assert.Equal(16,p.Scrolls);
+        Assert.Equal(16,p.ArcaneScrolls);
     }
 }

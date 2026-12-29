@@ -68,8 +68,14 @@ public partial class Valley
     }
     void LoadDistrict(int home){
         if(districtRoot!=null)return;
+        var district=ReadPlace("home-"+home,home==9);
+        var sites=district.sites.Select(s=>OnMap(s[0],s[1])).ToArray();
+        Lots=[..SiteOrder[home].Select(i=>sites[i]),..sites[5..War.Profile.SiteCount]];
+        accents=sites[War.Profile.SiteCount..];
+    }
+    District ReadPlace(string keyName,bool blue){
         districtRoot=new Node3D();AddChild(districtRoot);
-        string file=media.FileName("home-"+home);
+        string file=media.FileName(keyName);
         var district=JsonSerializer.Deserialize<District>(File.ReadAllBytes(file+".json"))!;
         using(var input=File.OpenRead(file+".grid")){
             input.ReadExactly(System.Runtime.InteropServices.MemoryMarshal.AsBytes(height.AsSpan()));
@@ -99,24 +105,24 @@ public partial class Valley
         if(district.water is float sea){
             var water=new ShaderMaterial{Shader=GD.Load<Shader>("res://shaders/shore.gdshader")};
             BindTexture(water,"noise_map",media.Texture("ElwynnCobbleStoneBase")!);
-            water.SetShaderParameter("deep",new Color(home==9?"193658":"18517a"));
-            water.SetShaderParameter("shallow",new Color(home==9?"427490":"4698b5"));
+            water.SetShaderParameter("deep",new Color(blue?"193658":"18517a"));
+            water.SetShaderParameter("shallow",new Color(blue?"427490":"4698b5"));
             districtRoot.AddChild(new MeshInstance3D{Mesh=new PlaneMesh{Size=new(250,250)},Position=Up*(sea-origin),
                 MaterialOverride=water,CastShadow=GeometryInstance3D.ShadowCastingSetting.Off});
         }
         foreach(var item in district.props.OrderBy(p=>p.key,StringComparer.Ordinal)){
+            if(!item.building&&OffStage(item.pos))continue;
             var obj=media.Model(item.key);
             var r=item.rot;var s=item.scale;var p=item.pos;
             obj.Transform=new(new Basis(new Quaternion(r[0],r[1],r[2],r[3]).Normalized()).Scaled(new(s[0],s[1],s[2])),new(p[0],p[1]-origin,p[2]));
             districtRoot.AddChild(obj);
+            if(storyAngle.HasValue)continue;
             var box=Bounds(obj);
             // WMOs cover holes in the terrain, including the tunnel at Booty Bay.
             // A single bounds test on the root would remove the entire town.
             if(!item.building&&box.End.Y>2.5f&&box.Size.Y>3&&box.Grow(36).HasPoint(Vector3.Zero))
                 borders.Add((obj,box));
         }
-        var sites=district.sites.Select(s=>OnMap(s[0],s[1])).ToArray();
-        Lots=[..SiteOrder[home].Select(i=>sites[i]),..sites[5..War.Profile.SiteCount]];
-        accents=sites[War.Profile.SiteCount..];
+        return district;
     }
 }

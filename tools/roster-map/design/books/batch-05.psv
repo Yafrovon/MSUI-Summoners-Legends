@@ -1,0 +1,51 @@
+family|element|name|intent|job|target|rest|signature|effect|play|awakening
+Stone Basilisk|Fire|Varkos|A stare hardens into stone. Disable the eyes before the gaze meets its victim.|Control|One foe|3|Petrify|220% P. Freeze for 2 turns at 80%.||
+Stone Basilisk|Water|Selkir|A stare hardens into stone. Disable the eyes before the gaze meets its victim.|Tempo|All foes|3|Heavy Lids|130% P. Remove 20 bar and slow for 2 turns.||
+Stone Basilisk|Wind|Drazzi|A stare hardens into stone. Disable the eyes before the gaze meets its victim.|Counter|Passive|4|Glassy Hide|When critically struck freeze the attacker at 85% for 1 turn.||
+Stone Basilisk|Light|Ithis|A stare hardens into stone. Disable the eyes before the gaze meets its victim.|Setup|One foe|3|Cracking Gaze|245% P. DEF break for 2 turns before damage if slowed, after otherwise.||
+Stone Basilisk|Dark|Nesh|A stare hardens into stone. Disable the eyes before the gaze meets its victim.|Disrupt|All foes|4|Creeping Stone|145% P. Delay S3 by 1 turn only on slowed foes.||
+Centaur Skirmisher|Fire|Temur|A rider signals a charge. Choose an order for the riders before release.|Setup|Party|3|War Horn|ATK up for 2 turns and advance the fastest ally 20 bar.||
+Centaur Skirmisher|Water|Borchu|A rider signals a charge. Choose an order for the riders before release.|Burst|One foe|3|Triple Canter|3 hits of 109% P. Last hit gains 60% P under haste.||
+Centaur Skirmisher|Wind|Altai|A rider signals a charge. Choose an order for the riders before release.|Breaker|One foe|3|Running Shot|Strip one buff and hit twice for 120% P. Remove 20 bar.||
+Centaur Skirmisher|Light|Yesun|A rider signals a charge. Choose an order for the riders before release.|Tempo|Passive|3|Pathfinder|After an ally grants party haste, advance the lowest bar ally by 40.||
+Centaur Skirmisher|Dark|Khasar|A rider signals a charge. Choose an order for the riders before release.|Finisher|One foe|3|Final Lap|290% P or 410% P against a wounded foe below half.||
+Grove Dryad|Fire|Calanthe|A blossom opens on a ward. Time the bloom around curses and lethal hits.|Cleanse|One ally|3|Clear Sap|Cleanse fully and restore 45% S to one ally.||
+Grove Dryad|Water|Nymira|A blossom opens on a ward. Time the bloom around curses and lethal hits.|Sustain|Party|3|Morning Dew|Heal for 20% S and regenerate for 2 turns.||
+Grove Dryad|Wind|Thessa|A blossom opens on a ward. Time the bloom around curses and lethal hits.|Tempo|Party|3|Spring Step|Heal for 25% S and advance cleansed allies 25 bar after removing one debuff each.||
+Grove Dryad|Light|Liora|A blossom opens on a ward. Time the bloom around curses and lethal hits.|Revival|Fallen ally|5|Reflower|Return one ally at 35% HP with regeneration for 2 turns.||
+Grove Dryad|Dark|Bryony|A blossom opens on a ward. Time the bloom around curses and lethal hits.|Guard|Passive|4|Closed Bud|When an ally falls below 40% HP shield it for 22% S and grant immunity for 1 turn.||
+Timbermaw|Fire|Orok|A drum calls the clan together. Split wounds or protect one member.|Tempo|All foes|3|Rolling Beat|145% P. Remove 25 bar and gain haste for 2 turns.||
+Timbermaw|Water|Nenuk|A drum calls the clan together. Split wounds or protect one member.|Rescue|Party|4|Shared Breath|Set each living ally to the party’s total current HP divided by total max HP, as a fraction of its own max HP, then shield for 10% S for 2 turns.||
+Timbermaw|Wind|Hamu|A drum calls the clan together. Split wounds or protect one member.|Guard|Party|3|Totem Wall|DEF up and shield for 14% S for 2 turns.||
+Timbermaw|Light|Pala|A drum calls the clan together. Split wounds or protect one member.|Counter|Passive|3|War Drum|After an ally loses bar to a foe advance all allies by 15 bar and hit the source for 140% P.||
+Timbermaw|Dark|Grumm|A drum calls the clan together. Split wounds or protect one member.|Revival|One ally|4|Spirit Hide|Cleanse one ally. For 2 turns its first death returns it at 25% HP and consumes the ward.||
+Lost Banshee|Fire|Leonora|A voice strips a blessing. Let enemies hide their best buff behind another.|Breaker|All foes|4|Shattered Hymn|Strip two buffs each and attempt silence for 1 turn if any were stripped from that foe.||
+Lost Banshee|Water|Edith|A voice strips a blessing. Let enemies hide their best buff behind another.|Denial|One foe|3|Name Forgotten|Remove all buffs. Oblivion for 2 turns. No damage.||
+Lost Banshee|Wind|Odette|A voice strips a blessing. Let enemies hide their best buff behind another.|Control|All foes|4|Scream|140% P. Stun at 75% and push selected S3 back 1 turn.||
+Lost Banshee|Light|Rosamund|A voice strips a blessing. Let enemies hide their best buff behind another.|Sustain|All foes|3|Borrowed Life|170% P. Heal the lowest ally for 25% of total damage up to 32% S.||
+Lost Banshee|Dark|Sybil|A voice strips a blessing. Let enemies hide their best buff behind another.|Disrupt|Passive|4|Last Word|When an enemy gains a shield strip it, then inflict Oblivion for 2 turns if stripped.||
+Jungle Silverback|Fire|Bondo|A chest beat challenges the largest threat. Test single-target guard against a sweep.|Setup|All foes|3|Double Fist|2 hits of 84% P. DEF break for 2 turns after hit one at 80%.||
+Jungle Silverback|Water|Uba|A chest beat challenges the largest threat. Test single-target guard against a sweep.|Peel|All foes|3|Chest Drum|120% P. Provoke for 1 turn and grant self DEF up for 2 turns.||
+Jungle Silverback|Wind|Kemba|A chest beat challenges the largest threat. Test single-target guard against a sweep.|Guard|One ally|3|Under the Canopy|Guard for 2 turns. Shield the ally for 18% S for 2 turns.||
+Jungle Silverback|Light|Nuru|A chest beat challenges the largest threat. Test single-target guard against a sweep.|Burst|All foes|3|Canopy Crash|190% P. Add 60% P to the selected foe if at full HP.||
+Jungle Silverback|Dark|Goro|A chest beat challenges the largest threat. Test single-target guard against a sweep.|Counter|Passive|3|Family Fury|When an ally loses over 25% max HP in one action retaliate for 215% P.||
+Brine Hydra|Fire|Krathos|Heads strike in order. Test an area command against a single dangerous spell.|Control|All foes|4|Salt Lock|150% P. Freeze at 75% on slowed foes, otherwise slow for 2 turns.||
+Brine Hydra|Water|Pelagos|Heads strike in order. Test an area command against a single dangerous spell.|Peel|One foe|3|Drowning Grip|250% P. Silence for 2 turns and remove 15 bar.||
+Brine Hydra|Wind|Vissara|Heads strike in order. Test an area command against a single dangerous spell.|Tempo|All foes|3|Tidal Pull|140% P. Remove 25 bar. Steal haste from the selected enemy.||
+Brine Hydra|Light|Echara|Heads strike in order. Test an area command against a single dangerous spell.|Denial|All foes|4|Voiceless Sea|Silence for 1 turn and block buffs for 2 turns at 80% per effect.||
+Brine Hydra|Dark|Kuul|Heads strike in order. Test an area command against a single dangerous spell.|Burst|One foe|3|Seven Fathoms|3 hits of 113% P. Each gains 24% P against a silenced enemy.||
+Treant|Fire|Oakley|Roots bind two positions. Choose who can stand still under pressure.|Guard|One ally|3|Root Bond|Guard for 2 turns. Heal the ward for 18% S.||
+Treant|Water|Osier|Roots bind two positions. Choose who can stand still under pressure.|Sustain|Party|3|Green Heart|Grant DEF up for 2 turns and heal for 20% S.||
+Treant|Wind|Wendel|Roots bind two positions. Choose who can stand still under pressure.|Tempo|All foes|3|Tangled Feet|135% P. Slow for 2 turns and remove 20 bar.||
+Treant|Light|Hawthorn|Roots bind two positions. Choose who can stand still under pressure.|Peel|Passive|3|Living Fence|When another ally is hit below half HP provoke the attacker and shield the ally for 18% S for 2 turns.||
+Treant|Dark|Grumble|Roots bind two positions. Choose who can stand still under pressure.|Bruiser|One foe|3|Leech Root|290% P. Heal for 45% of damage dealt.||
+Grave Ghoul|Fire|Gnaw|A feeding lunge punishes an exposed target. Deny the meal by shielding.|Poison|All foes|3|Corpse Gas|110% P. Poison for 2 turns and block healing for 1 turn.||
+Grave Ghoul|Water|Fletcher|A feeding lunge punishes an exposed target. Deny the meal by shielding.|Breaker|One foe|3|Grave Robbery|Steal two buffs then hit for 235% P.||
+Grave Ghoul|Wind|Giblet|A feeding lunge punishes an exposed target. Deny the meal by shielding.|Bruiser|One foe|3|Carrion Bite|265% P. Heal for 12% S or 24% S against a debuffed target.||
+Grave Ghoul|Light|Grin|A feeding lunge punishes an exposed target. Deny the meal by shielding.|Finisher|One foe|3|Last Supper|265% P or 395% P below half HP.||
+Grave Ghoul|Dark|Morsel|A feeding lunge punishes an exposed target. Deny the meal by shielding.|Denial|Passive|3|Spoiled Meat|When a foe receives direct healing, inflict Heal Block for 2 turns after that heal.||
+Highland Wyvern|Fire|Aska|A stinger threatens a second pass. Cleanse the mark to ground the attacker.|Finisher|One foe|3|Killing Dive|295% P or 430% P below half HP.||
+Highland Wyvern|Water|Toruk|A stinger threatens a second pass. Cleanse the mark to ground the attacker.|Poison|One foe|3|Twin Stings|Two hits of 121% P. Each attempts poison for 2 turns.||
+Highland Wyvern|Wind|Keela|A stinger threatens a second pass. Cleanse the mark to ground the attacker.|Tempo|One foe|3|Downdraft|235% P. Steal 30 bar from one foe.||
+Highland Wyvern|Light|Azra|A stinger threatens a second pass. Cleanse the mark to ground the attacker.|Setup|All foes|3|Hunting Cry|140% P. Brand the chosen foe for 2 turns and grant self haste for 2 turns.||
+Highland Wyvern|Dark|Drask|A stinger threatens a second pass. Cleanse the mark to ground the attacker.|Pursuit|Passive|3|Second Pass|When an ally hits a branded foe, sting it for 145% P and recover 8% S.||

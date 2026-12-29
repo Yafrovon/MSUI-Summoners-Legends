@@ -1,0 +1,78 @@
+Result skill	Primary change	Design reading	Pair hash
+1655	Scaling	Speed now increases damage.	0c68d593c457b1b4
+1654	Scaling	Damage ramps as the target loses HP.	ae5cf478a42e10e5
+2723	Debuff	Adds Oblivion to suppress passives.	d9bd7bb50d138bd9
+1657	Debuff	Adds two turns of defense reduction with a 30% roll per hit.	50d8341b400f6d8d
+2722	Debuff	Lowers defense for two turns alongside self-healing.	bd659bae9a3eb992
+3100	Chance	Buff removal and glancing rise from 50% to 75%.	1b2dad089262340d
+2983	Debuff	Adds a 50% roll for two turns of defense reduction.	0c220717c399bb0a
+1038	Debuff	Adds 75% Oblivion for two turns and own max HP scaling.	2c37dfb3d786001f
+1039	Control	Adds 15% stun for one turn and own max HP scaling.	76fab75e25ef1aee
+1040	Control	Adds 80% provoke for one turn and own max HP scaling.	50dc5104f0d3f2e6
+1041	Debuff	Adds two turns of defense reduction and own max HP scaling.	c7f63441a73adf8c
+1042	Debuff	Adds two turns of Brand and own max HP scaling.	f2ab26ad778cef64
+2643	Bypass	Ignores damage mitigation from enemy buffs.	685cbce4bd6e7092
+1409	Debuff	Each hit rolls 30% for one turn of healing prevention.	f879790dec75438f
+1411	Turn meter	Each hit rolls 30% to cut the enemy bar by 15%.	8c634a7196af7cce
+1410	Debuff	Each hit rolls 30% for two turns of slow.	75cf5f45bb00767a
+1975	Debuff	Each hit can now reduce attack for two turns.	d0000b41e7d6bf98
+411	Control	Critical hits stun.	c60e930670802f8e
+3837	Targeting	Trades spread damage for two focused strikes and two turns of defense reduction.	3bab431f9455e370
+4194	Chance	Damage-over-time chance per hit rises from 35% to 70%.	5ce1393c8190d05e
+3183	Buff theft	Each strike rolls 50% to steal one buff.	5426a0152b08bc0a
+497	Follow-up	Adds a 30% chance to strike again.	472eb0e30aec658b
+502	Chance	Defense reduction loses its 50% activation gate.	13f73d6ac5dd08f2
+503	Debuff	Adds three turns of damage over time.	545279e5c28a6a7b
+1920	Turn meter	Each hit rolls 50% to cut the enemy bar by 25%.	c6c31856be4aa4c7
+1921	Debuff	Each hit rolls 50% for two turns of slow.	b4289c91baeee8e7
+1922	Debuff	Each hit rolls 50% for one turn of damage over time.	587f8b2405f844be
+4213	Removal	Adds a 50% roll to strip one buff.	0f2ecd553159f296
+4214	Duration	Adds a 50% roll to extend non-incapacitating debuffs by one turn.	57b8d4c618fb9b6f
+1917	Chance	Single buff removal loses its 50% activation gate.	5d4aed1039703311
+805	Debuff	Adds a 15% roll for three turns of damage over time.	c8b043cdcfae11d1
+806	Control	Adds a 10% roll for one turn of freeze.	a6bd75964a91f3a5
+807	Debuff	Adds a 15% roll for two turns of glancing.	dfc69627a8f77e0f
+808	Debuff	Adds a 30% roll for two turns of healing prevention.	8f797d018d323b6a
+804	Recovery	Leeches half of damage dealt.	b2e723f9f49153b9
+3230	Control	Own turn only. Adds a 30% roll for one turn of stun.	24243b0cbdf93772
+3229	Turn meter	Own turn only. Adds a 30% roll to steal 30% of the enemy bar.	6b041d1a6a6926ac
+3231	Debuff	Own turn only. Adds a 30% roll for two turns of defense reduction.	4d7dd07abe8c88ae
+2642	Removal	Strip chance rises from 80% to 90%. Adds a 75% roll for one turn of team slow.	b4510ef745edf959
+1939	Protection	Gains one turn of immunity and own max HP scaling.	c5853c6ed39d47ba
+1938	Chance	Stun rises from 15% to 55%. The hit always crits.	1114f18360af638e
+1940	Debuff	Adds 25% defense reduction for two turns and own max HP scaling.	8a406a00549c82e2
+1941	Recovery	On own turn heals the lowest ally by 10%. Adds own max HP scaling.	994af0ffadd56412
+1942	Chance	Stun rises from 15% to 85%.	9023a7b5cad90128
+2724	Cleanse	Expands self cleanse to the whole team.	ea089856f2b8da38
+2134	Hit sequence	First hit strips two buffs, second cuts bar by 15%, third can stun.	3944c822f7ec99e1
+2981	Extra turn	Killing the target grants an immediate turn.	6f49d805c27cc6d6
+4197	Cooldown	Base cooldown falls from four turns to three.	f7d61e78d36328c7
+3178	Control	Adds a 50% roll for one turn of stun.	3c68fca925fd780a
+3177	Debuff	Adds a 50% roll for two turns of defense reduction.	440e1681124e3bd3
+3179	Turn meter	Rolls 50% to steal 30% bar. Speed replaces HP scaling.	cce8d70ca35fa5a8
+3180	Self buff	Gains one turn of speed.	de300afbc719cffb
+3181	Self buff	Gains one turn of attack. Speed replaces HP scaling.	075781f23f1ccbe6
+177	Control	Replaces two turns of slow with one turn of stun.	1e8839335ed08d1a
+624	Follow-up	Adds a 30% repeat attack and own max HP scaling.	3b3a5cbb339d6a0f
+922	Scaling	Healing shifts from HP to attack. Attack buff lasts three turns instead of two.	6f06edcd98ce4d75
+3997	Chance	All hits now crit.	d738c493015962a7
+4195	Protection	Full-health allies receive two turns of immunity.	28d764c633554f2a
+923	Turn meter	Full-health allies gain 25% bar. Healing shifts to attack scaling.	31e326f442bd891c
+4051	Scaling	Adds target max HP scaling.	2831820b0d4a3e68
+2132	Turn meter	Each hit cuts bar by 75% against slowed targets.	602290ab4b153ae6
+958	Hit sequence	Two hits become three with speed scaling.	b383bdd6fdc394c4
+2133	Scaling	Adds target max HP scaling.	30f2059836e870ad
+954	Turn meter	Gains 50% bar alongside the enemy reset.	6fddaa99d8a1b83a
+975	Passive conversion	Cleanse and full heal trigger on death. Adds 20% resistance to team bar loss.	3fd965d8d9e0e7fd
+977	Cleanse	Cleanses before healing. Using it on an ally refunds one turn of cooldown.	2859509dd9c81c2f
+979	Protection	Shield scales to 30% of own HP and adds critical protection.	ef0f7c1ad649f701
+981	Recovery	Healing rises from 20% to 30%, defense lasts three turns and full allies get immunity.	634741d0deeb8320
+983	Extra turn	Killing the target grants another turn.	5aeb395b0c0ad527
+994	Conditional chance	Attack reduction activates at 100% against higher attack.	56fd4ef6c3ea603d
+992	Conditional chance	Freeze activates at 100% against better HP status.	caba97c898508508
+990	Conditional chance	Slow activates at 100% against faster targets.	0a281aa2133e47d2
+988	Conditional chance	Strip activates at 100% against equal or greater buff count.	51d5dca22fe9dcab
+986	Conditional chance	Glancing activates at 100% against equal or greater debuff count.	6276e97e0aa5315e
+1471	Control	Adds a 50% roll for one turn of stun and speed scaling.	d3b75e4b45d8252e
+2317	Removal	Each hit rolls 85% to strip one buff.	a76a7e70377b3b14
+2138	Hit sequence	Two hits become three. Debuff odds rise from 50% to 75%.	46a04fb41276878d

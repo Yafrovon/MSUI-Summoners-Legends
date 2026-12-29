@@ -39,7 +39,7 @@ def techniques():
 def registered():
     """Every cast in a table, with the file and line of the method that builds it."""
     entry = re.compile(r'new\("([^"]+)","([^"]+)",\(v,c\)=>v\.(\w+)\(c\),([^,\)]+)(?:,CastMode\.(\w+))?\)')
-    method = re.compile(r"^\s*float (\w+)\(Casting c\)")
+    method = re.compile(r"^\s*float (\w+)\(Casting c[,)]")
     casts, places = [], {}
     for path in sorted(glob.glob(os.path.join(ROOT, "godot", "scripts", "Sculpted*.cs"))):
         lines = open(path, encoding="utf-8").read().split("\n")
@@ -72,6 +72,9 @@ def build():
     retired = {(row[0], int(row[1]), row[2]): row[5] for row in rows("shelf")}
     retired_subject = {(row[0], int(row[1]), row[2], row[3]): row[5] for row in rows("shelf")}
     casts, places = registered()
+    # The new-book preview and its alternatives have their own user matrix.
+    # Mixing them into the playable roster would mark every preview as unused.
+    casts = [cast for cast in casts if not cast[0].startswith(("book:", "shelf:book:", "catalog:"))]
     keys = {cast[0] for cast in casts}
     borrowed = stand_ins()
 

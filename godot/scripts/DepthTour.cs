@@ -15,14 +15,14 @@ public partial class WarGame
         switch(frames){
             case 6:Tap("home",765,660);break;
             case 29:Shot("gates");break;
-            case 40:Tap("modes",1030,316);break;
+            case 40:Tap("floors",216,443);break;
             case 63:
                 if(dungeonArea!=3||dungeonFloor!=12)throw new InvalidDataException("Shadowfang floor");
                 Shot("floor");break;
-            case 74:Tap("floors",774,366);break;
+            case 74:Tap("floors",915,433);break;
             case 95:if(dungeonFloor!=10)throw new InvalidDataException("B10 selection");break;
-            case 106:Tap("floors",1126,366);break;
-            case 125:Tap("floors",785,640);break;
+            case 106:Tap("floors",1181,433);break;
+            case 125:Tap("floors",1054,668);break;
             case 151:
                 if(trip!=Depths.Visit(3,12))throw new InvalidDataException("Wrong trip");
                 Shot("squad");depthStart=p.Records[trip.Key].Victories;break;
@@ -42,16 +42,18 @@ public partial class WarGame
         if(depthEnd==0)return;
         switch(frames-depthEnd){
             case 28:Shot("victory");break;
-            case 32:Tap("results",866,154);break;
+            case 32:if(revealing)Tap("results",500,500);break;
+            case 36:Tap("results",264,672);break;
             case 46:
                 if(page!="breakdown"||scorecard.Length!=5||scorecard.Sum(f=>f.Dealt)<=0)throw new InvalidDataException("Stats");
                 Shot("performance");Tap("breakdown",1111,67);break;
-            case 55:Tap("results",878,544);break;
-            case 61:Tap("floors",85,42);break;
-            case 68:Tap("modes",83,40);break;
+            case 55:Tap("results",1056,665);break;
+            case 61:
+                if(dungeonArea!=3||dungeonFloor!=12)throw new InvalidDataException("Return to B12");
+                Tap("floors",85,42);break;
             case 76:Tap("home",1050,661);break;
-            case 87:Tap("map",1077,493);break;
-            case 97:Tap("map",1077,493);break;
+            case 87:Tap("map",1036,199);break;
+            case 97:Tap("map",1184,199);break;
             case 116:
                 if(tier!=2)throw new InvalidDataException("Hell selector");
                 Shot("hell");break;

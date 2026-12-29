@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode unshaded,blend_mix,cull_disabled,depth_draw_never,shadows_disabled;
+#include "worn.gdshaderinc"
 // Alpha-blended cut-outs and ground stains: shadows, scorch marks, painted cards.
 uniform sampler2D art : repeat_enable, filter_linear_mipmap;
 uniform vec3 tint : source_color = vec3(1.0);
@@ -21,4 +22,5 @@ void fragment(){
     vec4 paint=texture(art,vec2(mirror?1.0-UV.x:UV.x,UV.y)+scroll*clock);
     ALBEDO=opaque_art?tint*paint.r*1.5:tint;
     ALPHA=clamp(paint.a*alpha*fade,0.0,1.0);
+    ALBEDO=elem_wear(ALBEDO,1.);
 }

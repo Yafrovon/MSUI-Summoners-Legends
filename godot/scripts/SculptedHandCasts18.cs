@@ -23,7 +23,7 @@ public partial class Valley
     // bead, on a thorned stalk with a green calyx. It is flung turning, drops
     // beads that stain the grass, and bursts on the target in a spray of
     // juice. A hoop of briar closes round the foe where it burst.
-    float F82HcBlackberry(Casting c)
+    float F82HcBlackberry(Casting c,bool study=false)
     {
         Color berry=Rgb(.3f,.08f,.42f),shine=Rgb(.62f,.32f,.8f),juice=Rgb(.8f,.16f,.55f),leaf=Rgb(.3f,.6f,.25f),cane=Rgb(.36f,.24f,.3f),deep=Rgb(.14f,.04f,.2f);
         float hit=c.Contact,born=Math.Max(.05f,hit-.66f),last=hit-born,go=last-.22f,held=last+.6f;
@@ -31,10 +31,18 @@ public partial class Valley
         var f=c.Stage(born,c.Centre);
         var (hand,ahead,left)=HcFrame(c);var cam=HcCam(c);var across=HcAcross(cam);
         int m=c.Marks[0];var chest=HcChest(c,m);var foot=HcFoot(c,m);
+        if(study){
+            f.Tone=null;
+            hand=SpMouth(c)+ahead*.61f;
+            var stalk=HcGrow(f.Limb("Fruit stem",SpMouth(c),hand,.172f,leaf,Surface.Bark),.008f,.124f,.564f);
+            stalk.Sizes.AddRange([(.42f,1),(.539f,.001f)]);
+            Brief(f.Light("Sap",SpMouth(c),1.86f,juice,Surface.Spark,.91f),0,.594f).Travel=ahead*.54f;
+        }
         HcCharge(f,c,hand,shine,juice,go);
         var course=HcLob(hand,chest,.6f);
         var fruit=HcRide(f,"Blackberry",course,0,go,last-go,ahead,7);
-        fruit.Sizes.AddRange([(0,.3f),(.26f,1.1f),(go,1.3f)]);
+        if(study)fruit.Sizes.AddRange([(0,.001f),(.111f,.048f),(.31f,1.61f),(go,1.78f)]);
+        else fruit.Sizes.AddRange([(0,.3f),(.26f,1.1f),(go,1.3f)]);
         HcLamp(fruit,c,shine,5,3,.1f,last);
         Piece Bk(Piece p,float from)=>HcSpan(On(p,fruit),from,last,.03f);
         var core=Bk(f.Ovoid("Core",hand,ahead,.5f,.8f,deep,Surface.Runestone),.02f);core.Sparks=(juice,36,1.5f,1.1f);
@@ -74,7 +82,7 @@ public partial class Valley
             float a=i*MathF.Tau/6;var out_=across*MathF.Cos(a)+SZ*MathF.Sin(a);
             var jet=f.Limb($"Juice {i}",chest+out_*.2f,chest+out_*(.9f+.25f*(i%2)),.2f,juice,Surface.Plasma,.9f,Shape.Cone);Brief(jet,last,.3f,.3f);jet.Lavish=i%2==1;
         }
-        HcBurst(c,HcWorld(m),born+last,5,20);
+        HcBurst(c,HcWorld(m),born+last,study?1.15f:5,study?7:20);
         Brief(f.Light("Burst",chest,3.2f,Colors.White.Lerp(juice,.4f),Surface.Starburst,.95f),last-.02f,.26f,.3f);
         var briar=f.Hub("Briar",chest);briar.StartAt=last;HcSpin(briar,SZ,2);briar.Sizes.AddRange([(0,1.7f),(.12f,1),(held-last-.12f,1),(held-last,.5f)]);
         var hoop=HcSpan(On(f.Add("Briar hoop",Shape.Torus,chest,.75f,.75f,cane,Surface.Bark),briar),last,held,.15f);hoop.Thickness=.05f;hoop.Segments=24;
@@ -328,7 +336,7 @@ public partial class Valley
     // bats it: it climbs, tips over and comes down nose first on the target.
     // The cork bounces off, the feathers fly loose, and a spark jumps from
     // the foe to the ground.
-    float F13HcShuttlecock(Casting c)
+    float F13HcShuttlecock(Casting c,float scale=1)
     {
         Color cork=Rgb(.8f,.64f,.4f),band=Rgb(.25f,.5f,.95f),quill=Rgb(.5f,.55f,.6f),vane=Rgb(.58f,.63f,.7f),gold=Rgb(1,.85f,.4f),spark=Rgb(.75f,.9f,1),mist=Rgb(.7f,.8f,.9f),dusk=Rgb(.2f,.28f,.4f);
         float hit=c.Contact,born=Math.Max(.05f,hit-.66f),last=hit-born,fly=.28f,go=last-fly;
@@ -337,9 +345,13 @@ public partial class Valley
         var (hand,ahead,left)=HcFrame(c);var cam=HcCam(c);
         int m=c.Marks[0];var chest=HcChest(c,m);var foot=HcFoot(c,m);
         var tee=hand+SZ*.25f;var course=HcLob(tee,chest,1);
+        if(scale>1){
+            var lob=course;
+            course=u=>lob(u)+cam*(4.336f*Crest(u));
+        }
         HcCharge(f,c,hand,band,spark,go);
         var bird=HcRide(f,"Shuttlecock",course,0,go,fly,ahead,9);
-        bird.Sizes.AddRange([(0,.2f),(.22f,1.2f),(go,1.35f)]);
+        bird.Sizes.AddRange([(0,.2f),(.22f,1.2f*scale),(go,1.35f*scale)]);
         HcLamp(bird,c,spark,5,3,.1f,last);
         var o=tee;
         Piece Sh(Piece p,float from)=>HcSpan(On(p,bird),from,last,.02f);
@@ -366,10 +378,10 @@ public partial class Valley
         HcBurst(c,HcWorld(m),born+last,5,16);
         Brief(f.Light("Pock",chest,3,Colors.White.Lerp(band,.3f),Surface.Starburst,.95f),last-.02f,.24f,.3f);
         var away=chest-ahead*.9f+SZ*.9f+left*.3f;var fell=(chest-ahead*1.5f+left*.5f) with{Z=.12f};
-        var bounced=f.Ovoid("Bounced cork",chest,SZ,.46f,.44f,cork,Surface.Plank);bounced.Path.AddRange([chest,away,fell,fell]);bounced.PathAt.AddRange([0,.16f,.36f,.6f]);HcSpan(bounced,last,last+.6f,.15f);bounced.SpinDegreesPerSecond=500;
+        var bounced=f.Ovoid("Bounced cork",chest,SZ,.46f*scale,.44f*scale,cork,Surface.Plank);bounced.Path.AddRange([chest,away,fell,fell]);bounced.PathAt.AddRange([0,.16f,.36f,.6f]);HcSpan(bounced,last,last+.6f,.15f);bounced.SpinDegreesPerSecond=500;
         for(int i=0;i<9;i++){
             float a=i*MathF.Tau/9;var out_=new Vector3(MathF.Cos(a),MathF.Sin(a),0);var top=chest+out_*.5f+SZ*(.5f+.2f*(i%3));var rest=foot+out_*(1+.2f*(i%2))+SZ*.08f;
-            var feather=f.Ovoid($"Loose feather {i}",chest,(out_+SZ*.5f).Normalized(),.13f,.56f,i%3==0?gold:vane,Surface.Folio);
+            var feather=f.Ovoid($"Loose feather {i}",chest,(out_+SZ*.5f).Normalized(),.13f*scale,.56f*scale,i%3==0?gold:vane,Surface.Folio);
             feather.Path.AddRange([chest,top,top.Lerp(rest,.35f)+HcAcross(out_)*.3f,top.Lerp(rest,.7f)-HcAcross(out_)*.3f,rest]);feather.PathAt.AddRange([0,.12f,.3f,.5f,.7f]);
             HcSpan(feather,last,last+.78f,.15f);feather.SwingDegrees=200*(i%2*2-1);feather.Lavish=i%2==1;
         }

@@ -86,24 +86,26 @@ public partial class Valley
         public SculptClock Clock=null!;
         /// <summary>The element palette every stage of this cast is coloured through. Null for a named boss.</summary>
         public Func<Color,bool,Color>? Tone;
+        public ElementWear.Look? Element;
         public readonly List<Sculpt> Stages=[];
         /// <summary>Declares the beats: formed, start of the decisive action, its end and the last fade.</summary>
         public void Beats(float formed,float act,float settle,float end)=>Clock=new(K,Contact,Length,formed,act,settle,end);
         public Sculpt Stage(float offset,Vector3 at,float yaw=0,float scale=1)
         {
-            var s=new Sculpt{Clock=Clock,Tone=Tone,Offset=offset,Position=at,Rotation=new(0,yaw,0),Scale=Vector3.One*scale};
+            var s=new Sculpt{Clock=Clock,Tone=Tone,Element=Element,Offset=offset,Position=at,Rotation=new(0,yaw,0),Scale=Vector3.One*scale};
             Stages.Add(s);
             return s;
         }
     }
 
-    Casting NewCasting(Fighter who,int[] marks,Beat beat,float k)
+    Casting NewCasting(Fighter who,int[] marks,Beat beat,float k,string key="")
     {
         var source=Places[who.Id];
         var centre=marks.Aggregate(Vector3.Zero,(sum,m)=>sum+Places[m])/marks.Length;
         // A review film can ask for another element's colours without changing which cast the member knows.
         var school=ToneAs??who.School;
-        return new Casting{Who=who,Pal=VfxPalette.For(palette[(int)school]),Tone=NativeBoss(who)?null:(c,solid)=>ElementTones.Apply(school,c,solid),Marks=marks,Source=source,Centre=centre,
+        ElementWear.Look? worn=NativeBoss(who)?null:ElementWear.For(school,key);ElementWear.Caster=worn;
+        return new Casting{Who=who,Element=worn,Pal=VfxPalette.For(palette[(int)school]),Tone=NativeBoss(who)?null:(c,solid)=>ElementTones.Apply(school,c,solid),Marks=marks,Source=source,Centre=centre,
             Line=centre-source,Contact=beat.Contact,Length=beat.Length,K=k,
             Spread=Math.Max(2.2f,marks.Max(m=>Places[m].DistanceTo(centre))+1.6f)};
     }
@@ -144,13 +146,13 @@ public partial class Valley
                 stage.Position=pivot+(stage.Position-pivot)*BasicScale;
                 stage.Scale*=BasicScale;
             }
-            FitToFrame(stage);AddChild(stage);
+            FitToFrame(stage);(stage.Socket??this).AddChild(stage);
         }
     }
     void SculptedStrike(Sculptor sculptor,Fighter who,int[] marks,Beat beat,float k,bool cinematic,bool support)
     {
         int id=who.Id;
-        var cast=NewCasting(who,marks,beat,k);
+        var cast=NewCasting(who,marks,beat,k,sculptor.Key);
         if(!support)Infuse(who,beat.Contact*k);
         float release=sculptor.Build(this,cast);
         Stage(sculptor,cast);
@@ -171,14 +173,14 @@ public partial class Valley
     public void Proc(Fighter who,float k)
     {
         if(NativeBoss(who)||!Places.ContainsKey(who.Id)||!Sculptors.TryGetValue($"kind:{who.Kind}:3",out var sculptor))return;
-        var cast=NewCasting(who,[who.Id],new Beat(1.2f,.25f,false),k);
+        var cast=NewCasting(who,[who.Id],new Beat(1.2f,.25f,false),k,sculptor.Key);
         sculptor.Build(this,cast);
         Stage(sculptor,cast);
     }
     // A cast whose caster closes in: the usual run and swing, with the stage built around the hit.
     void SculptedImpact(Sculptor sculptor,Fighter who,int[] marks,Beat beat,float k)
     {
-        var cast=NewCasting(who,marks,beat,k);
+        var cast=NewCasting(who,marks,beat,k,sculptor.Key);
         cast.Beats(beat.Contact*.5f,beat.Contact-.12f,beat.Contact+.1f,beat.Length+.5f);
         sculptor.Build(this,cast);
         Stage(sculptor,cast);

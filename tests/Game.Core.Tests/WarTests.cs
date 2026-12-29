@@ -5,6 +5,151 @@ namespace ScrollsAndSlots.Game.Core.Tests;
 public class WarTests
 {
     [Fact]
+    public void TheOpenHandUsesAContinuousRouteAndStableSourceIds(){
+        Assert.Equal(40,Book.StoryCount);
+        Assert.Equal(Book.StoryCount,Book.Chapters.Length);
+        Assert.Equal(40,Book.Locations.Distinct().Count());
+        Assert.Equal(30,Book.Journeys.Length);
+        Assert.All(Book.Journeys,j=>{
+            Assert.Equal(7,j.Notes.Length);
+            Assert.Equal(8,j.Reading.Length);
+            Assert.Equal(9,j.Lines.Length);
+            Assert.All(j.Lines,line=>Assert.InRange(line.Length,1,140));
+        });
+        Assert.Equal(Book.StoryCount,Book.Chapters.Select(row=>row[0]).Distinct().Count());
+        string[] maps=["elwynn","westfall","duskwood","redridge","dunmorogh","lochmodan","wetlands","arathi","hilsbrad","alterac"];
+        string[] sets=["Northshire Abbey","Saldean’s Farm","Darkshire","Lakeshire","Kharanos","Thelsamar","Menethil Harbor","Refuge Pointe","Southshore","The Uplands"];
+        for(int i=0;i<Book.Regions.Length;i++){
+            Assert.Equal(i,Book.RouteSlot(Book.SourceArea(i)));
+            Assert.Equal(7,Book.Regions[i].Stages.Length);
+            var boss=new Trip(Mode.Campaign,i,7);
+            Assert.Equal(Book.BossModels[0][Book.SourceArea(i)],boss.BossModel);
+            Assert.Equal(7*i+6,boss.Index);
+            if(i<maps.Length){
+                Assert.Equal(maps[i],Book.Regions[i].Map);
+                Assert.Equal(sets[i],Book.Locations[i]);
+            }
+            Assert.Equal(8,Book.Chapters[i].Length);
+            Assert.All(Book.Chapters[i],line=>Assert.False(string.IsNullOrWhiteSpace(line)));
+        }
+    }
+
+    [Fact]
+    public void TheNorthernSaveRetainsEachFrontierIncludingEarlierMigrations(){
+        int[] old=[0,6,13,11,2,8,15,19,16,18,1,3,4,5,7,9,10,12,14,17,..Enumerable.Range(20,20)];
+        for(int count=0;count<=280;count++){
+            var p=Profile.Start(173);
+            p.Progress=[count,count/2,count/3];
+            var file=System.Text.Json.Nodes.JsonNode.Parse(Profiles.Encode(p))!.AsObject();
+            file.Remove(nameof(Profile.OpenHandRoute));
+            var moved=Profiles.Decode(file.ToJsonString());
+            Assert.Equal(p.Progress,moved.Progress);
+            for(int i=0;i<40;i++){
+                int area=Book.RouteSlot(old[i]);
+                Assert.Equal((School)(i%3),Book.NativeSchool(area));
+                for(int tier=0;tier<3;tier++)
+                    Assert.Equal(Math.Clamp(p.Progress[tier]-7*i,0,7),moved.ClearedAt(area,tier));
+            }
+            if(count<280)Assert.True(new Trip(Mode.Campaign,Book.RouteSlot(old[count/7]),1+count%7).Open(moved));
+            Assert.Equal(Profiles.Encode(moved),Profiles.Encode(Profiles.Decode(Profiles.Encode(moved))));
+        }
+        var mixed=Profile.Start(173);
+        mixed.PreviousRoute=[14,0,0];
+        mixed.Progress[0]=15;
+        mixed.Wins.Add("Campaign-6-1-0");
+        var older=System.Text.Json.Nodes.JsonNode.Parse(Profiles.Encode(mixed))!.AsObject();
+        older.Remove(nameof(Profile.OpenHandRoute));
+        var twice=Profiles.Decode(older.ToJsonString());
+        Assert.Equal(8,twice.Frontier(0));
+        Assert.Equal(7,twice.ClearedAt(Book.RouteSlot(1),0));
+        Assert.Equal(15,twice.Progress[0]);
+    }
+
+    [Fact]
+    public void MovedRegionKeepsPartyBatchStarsChestAndStory(){
+        var p=Profile.Start(173);
+        p.Progress[0]=84;
+        p.SeenScenes.Add(21);
+        for(int stage=1;stage<=7;stage++){
+            p.Wins.Add($"Campaign-3-{stage}-0");
+            p.Medals[$"Campaign-3-{stage}-0"]=3;
+        }
+        p.Chests.Add(18);
+        int moved=Book.RouteSlot(3);
+        var t=new Trip(Mode.Campaign,moved,7);
+        p.LastTrip=t;
+        p.Repeat=new(t,p.Party(t),0,0,[],false);
+        var file=System.Text.Json.Nodes.JsonNode.Parse(Profiles.Encode(p))!.AsObject();
+        file.Remove(nameof(Profile.OpenHandRoute));
+        file["LastTrip"]!["Area"]=11;
+        file["Repeat"]!["Trip"]!["Area"]=11;
+        var after=Profiles.Decode(file.ToJsonString());
+        Assert.Equal(t,after.LastTrip);
+        Assert.Equal(t,after.Repeat!.Trip);
+        Assert.True(t.Open(after));
+        Assert.Equal(21,after.RegionStars(moved,0));
+        Assert.True(after.Collected(moved,0,0));
+        Assert.False(after.ClaimRegion(moved,0,0));
+        Assert.Contains((t with{Stage=1}).SourceIndex,after.SeenScenes);
+        Assert.Equal(77,after.Frontier(0));
+        Assert.Equal(0,after.ClearedAt(11,0));
+    }
+
+    [Fact]
+    public void OldDurotarClearsNeverBecomeWestfallClears(){
+        var p=Profile.Start(173);
+        p.Progress[0]=14;
+        p.LastTrip=new Trip(Mode.Campaign,1,7);
+        for(int i=1;i<=7;i++){
+            p.Wins.Add($"Campaign-1-{i}-0");
+            p.Medals[$"Campaign-1-{i}-0"]=3;
+        }
+        p.Chests.Add(6);
+        p.SeenScenes.Add(7);
+        var save=System.Text.Json.Nodes.JsonNode.Parse(Profiles.Encode(p))!.AsObject();
+        Assert.True(save.Remove(nameof(Profile.PreviousRoute)));
+        var moved=Profiles.Decode(save.ToJsonString());
+        Assert.Equal(7,moved.Frontier(0));
+        Assert.Equal(14,moved.Progress[0]);
+        Assert.Equal("Gazz'uz",moved.LastTrip!.Title);
+        Assert.Equal(21,moved.RegionStars(10,0));
+        Assert.True(moved.Collected(10,0,0));
+        Assert.False(moved.ClaimRegion(10,0,0));
+        Assert.True(moved.LastTrip.Open(moved));
+        var farm=new Trip(Mode.Campaign,1);
+        Assert.True(farm.Open(moved));
+        Assert.False((farm with{Stage=2}).Open(moved));
+        Assert.Equal(0,moved.RegionStars(1,0));
+        Assert.False(moved.Collected(1,0,0));
+        Assert.DoesNotContain(farm.SourceIndex,moved.SeenScenes);
+        Assert.Equal(Profiles.Encode(moved),Profiles.Encode(Profiles.Decode(Profiles.Encode(moved))));
+    }
+
+    [Fact]
+    public void EarlierSavesAndSceneCheckpointsPreservePartyAndSummonState(){
+        var p=Profile.Start(173);
+        var saved=System.Text.Json.Nodes.JsonNode.Parse(Profiles.Encode(p))!.AsObject();
+        Assert.True(saved.Remove(nameof(Profile.SeenScenes)));
+        var restored=Profiles.Decode(saved.ToJsonString());
+        Assert.Empty(restored.SeenScenes);
+        restored.SeenScenes.Add(new Trip().Index);
+        var resumed=Profiles.Decode(Profiles.Encode(restored));
+        Assert.Equal(0,Assert.Single(resumed.SeenScenes));
+        Assert.Empty(resumed.Wins);
+        resumed.SeenScenes.Clear();
+        Assert.Equal(Profiles.Encode(p),Profiles.Encode(resumed));
+    }
+
+    [Fact]
+    public void InvalidSceneIndicesCannotBecomeReplayUnlocks(){
+        var p=Profile.Start(173);
+        foreach(int index in new[]{-1,Book.Regions.Length*7}){
+            p.SeenScenes=[index];
+            Assert.Throws<InvalidDataException>(()=>Profiles.Decode(Profiles.Encode(p)));
+        }
+    }
+
+    [Fact]
     public void EverySkillHasAnIntentionalIcon(){
         var names=new HashSet<string>();
         foreach(int kind in Enumerable.Range(0,Book.Families.Length))
@@ -225,17 +370,17 @@ public class WarTests
     public void EveryVariantHasASourceAndOneRaidAppearance()
     {
         var p=Profile.Start(89);
-        p.Scrolls=p.Moon=25000;
+        p.NormalScrolls=p.ArcaneScrolls=p.Moon=25000;
         HashSet<(int,School)> recruits=[];
-        for(int i=0;i<50000;i++){
-            var a=p.Summon(i%2==1);
-            Assert.Equal(i%2==1,(int)a.School>=3);
+        foreach(var kind in Enum.GetValues<ScrollKind>())
+        for(int i=0;i<25000;i++){
+            var a=p.Summon(kind);
+            Assert.Equal(kind==ScrollKind.Lunar,(int)a.School>=3);
+            Assert.InRange(a.Stars,kind.Minimum(),kind.Minimum()+2);
             recruits.Add((a.Kind,a.School));
         }
-        foreach(var i in Book.SanctuaryFamilies){
-            Assert.Equal(1,Book.Families[i].Stars);
-            foreach(var color in Enum.GetValues<School>())recruits.Add((i,color));
-        }
+        foreach(var color in Enum.GetValues<School>())
+            foreach(var i in Book.SanctuaryPool(color))recruits.Add((i,color));
         Assert.Equal(5*Book.Families.Length,recruits.Count);
         Assert.Equal(Enumerable.Range(0,Book.Families.Length),Book.RaidLooks.SelectMany(set=>set).Order());
     }
@@ -294,11 +439,47 @@ public class WarTests
         return events;
     }
     [Fact]
+    public void FortyZoneTraversalKeepsFirstWinsAndEachBossOnItsOwnMap()
+    {
+        var p=Profile.Start(173);
+        // Exercise the campaign contract independently of progression balance.
+        while(p.Units.Count<5)p.Summon(ScrollKind.Arcane);
+        foreach(var unit in p.Units){
+            unit.Stars=6;unit.Level=60;unit.Awakened=true;unit.Training=6;
+            Stat[] mains=[Stat.ATK,Stat.Speed,Stat.DEF,Stat.Attack,Stat.HP,Stat.Health];
+            for(int i=0;i<6;i++)p.Bag.Add(new Glyph{Id=p.NextId++,Slot=i+1,Stars=6,Level=15,
+                Main=mains[i],Owner=unit.Id,Set=Set.Fortitude,Grade=Grade.Rare});
+        }
+        for(int slot=0;slot<Book.StoryCount;slot++){
+            for(int stage=1;stage<=7;stage++){
+                var t=new Trip(Mode.Campaign,slot,stage);
+                Assert.Equal(t.Index,p.Frontier(0));
+                Assert.True(t.Open(p));
+                Assert.False((t with{Tier=1}).Open(p));
+                Assert.False(new Trip(Mode.Campaign,slot+1).Open(p));
+                var b=p.Begin(t,p.Party(t));
+                if(stage==7)Assert.Contains(b.Fighters,f=>f.Boss&&f.Model==t.BossModel);
+                Run(b);
+                var reward=p.Settle(b);
+                Assert.True(reward.Win&&reward.First,t.Title);
+                Assert.Equal(stage,p.ClearedAt(slot,0));
+                Assert.Equal(t.Set,p.Bag.Single(g=>g.Id==reward.GlyphId).Set);
+            }
+            p=Profiles.Decode(Profiles.Encode(p));
+            var replay=new Trip(Mode.Campaign,slot,7);
+            var again=p.Begin(replay,p.Party(replay));
+            Run(again);
+            Assert.False(p.Settle(again).First);
+        }
+        Assert.Equal(280,p.Progress[0]);
+    }
+
+    [Fact]
     public void RealJourneyAndReplay()
     {
         for(ulong start=0;start<15;start++){
             var p=Profile.Start(start);
-            p.Summon(false);
+            p.Summon(ScrollKind.Arcane);
             Assert.True(p.Claim(0));Assert.False(p.Claim(0));
             for(int stage=1;stage<=7;stage++){
                 var t=new Trip(Stage:stage);var team=p.Party(t);
@@ -341,7 +522,7 @@ public class WarTests
         p.Repeat=new(t,team,0,0,[],false);
         for(int i=0;i<6;i++){
             var battle=p.Begin(t,team);
-            p.Summon(false);
+            p.Summon(ScrollKind.Arcane);
             Run(battle);Assert.True(p.Settle(battle).Win);
         }
         var seventh=p.Begin(t,team);
@@ -459,6 +640,31 @@ public class WarTests
             File.WriteAllText(path,"{\"Version\":3}");
             Assert.Throws<InvalidDataException>(()=>Profiles.Load(path,out _));
         }finally{File.Delete(path);File.Delete(path+".bak");}
+    }
+    // The look of the ground markers is saved, never costs a save and is separate for each style.
+    [Fact]
+    public void GroundMarkersKeepTheirSettings()
+    {
+        var p=Profile.Start(77);
+        Assert.Equal(0,p.MarkStyle);Assert.Equal([100,100,100],[p.MarkStrength(0),p.MarkStrength(1),p.MarkStrength(2)]);
+        p.SetMarkStrength(0,60);p.MarkStyle=1;p.SetMarkStrength(1,900);p.SetMarkStrength(2,-5);
+        var kept=Profiles.Decode(Profiles.Encode(p));
+        Assert.Equal(1,kept.MarkStyle);Assert.Equal([45,Profile.MarkLimit,0],[kept.MarkStrength(0),kept.MarkStrength(1),kept.MarkStrength(2)]);
+        kept.RestoreMarks();Assert.Equal([45,100,100],[kept.MarkStrength(0),kept.MarkStrength(1),kept.MarkStrength(2)]);
+        kept.MarkStyle=0;Assert.Equal(60,kept.MarkStrength(0));
+        // Restoring one profile must not reach the values another one starts with.
+        Assert.Equal(100,Profile.Start(78).MarkStrength(0));
+
+        var older=System.Text.Json.Nodes.JsonNode.Parse(Profiles.Encode(Profile.Start(77)))!.AsObject();
+        Assert.True(older.Remove("MarkStyle")&&older.Remove("MarkPower"));
+        var loaded=Profiles.Decode(older.ToJsonString());
+        Assert.Equal(0,loaded.MarkStyle);Assert.Equal(100,loaded.MarkStrength(0));
+        older["MarkStyle"]=9;older["MarkPower"]=new System.Text.Json.Nodes.JsonArray(5);
+        var mended=Profiles.Decode(older.ToJsonString());
+        Assert.Equal(0,mended.MarkStyle);Assert.Equal(9,mended.MarkPower.Length);
+        older["MarkPower"]=null;Assert.Equal(9,Profiles.Decode(older.ToJsonString()).MarkPower.Length);
+        older["MarkPower"]=new System.Text.Json.Nodes.JsonArray(-1,999,20,20,20,20,20,20,20);
+        Assert.Equal([0,Profile.MarkLimit,20],Profiles.Decode(older.ToJsonString()).MarkPower[..3]);
     }
     [Fact]
     public void AllDestinationsResolveOnVeteranRoster()

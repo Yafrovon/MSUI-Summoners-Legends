@@ -546,30 +546,38 @@ public partial class Valley
     // ── Dragon Guardian · Scale Volley · shed scales ─────────────────────────
     // A curved plate of overlapping scales stands behind the guardian. Its top
     // row lifts off and flies edge-on into the foes, then the second row follows.
-    float F16ScaleVolley(Casting c)
+    float F16ScaleVolley(Casting c,bool wingLaunch=false)
     {
         Color main=c.Main,light=c.Light;
         Color bronze=Rgb(.64f,.43f,.17f),teal=Rgb(.1f,.55f,.52f),ember=Rgb(.9f,.2f,.1f);
         float hit=c.Contact,born=Math.Max(.05f,hit-1),land=hit-born;
         c.Beats(Math.Min(born+.45f,hit-.36f),hit-.3f,hit+.3f,hit+.95f);
         var dir=K9Dir(c);
-        var seat=F15Upstage(c,c.Source-dir*.3f,2.2f);
+        var seat=wingLaunch?c.Source+dir*2.94f:F15Upstage(c,c.Source-dir*.3f,2.2f);
         var s=c.Stage(born,seat,Heading(dir));
         var fly=c.Stage(born,Vector3.Zero);
-        s.Floor("Hoard light",new(0,0,.06f),3.4f,main*.6f,Surface.Stud,.4f).FadeIn=.2f;
-        s.Limb("Spine",new(-.2f,-1.3f,.2f),new(-.2f,1.3f,.2f),.3f,teal,Surface.Runestone).FadeIn=.1f;
-        for(int side=-1;side<=1;side+=2)
-            s.Limb($"Rib {side}",new(-.2f,side*1.25f,.2f),new(-.45f,side*1.4f,2.2f),.2f,teal,Surface.Runestone,kind:Shape.Cone).FadeIn=.1f;
+        if(!wingLaunch){
+            s.Floor("Hoard light",new(0,0,.06f),3.4f,main*.6f,Surface.Stud,.4f).FadeIn=.2f;
+            s.Limb("Spine",new(-.2f,-1.3f,.2f),new(-.2f,1.3f,.2f),.3f,teal,Surface.Runestone).FadeIn=.1f;
+            for(int side=-1;side<=1;side+=2)
+                s.Limb($"Rib {side}",new(-.2f,side*1.25f,.2f),new(-.45f,side*1.4f,2.2f),.2f,teal,Surface.Runestone,kind:Shape.Cone).FadeIn=.1f;
+        }
         int n=c.Marks.Length;
         var edge=new Vector3(dir.Z,dir.X,0);
-        for(int row=0;row<3;row++)
+        for(int row=wingLaunch?1:0;row<3;row++)
         for(int j=0;j<5;j++){
             var at=new Vector3(-.1f*(j-2)*(j-2),(j-2)*.52f+(row%2)*.26f-.13f,.55f+.5f*row);
+            if(wingLaunch){
+                at+=SY*((j-2)*.32f)+SZ*(.56f+.33f*row);
+                var origin=new Vector3(-2.84f,j<2?-1.1f:1.1f,1.32f);
+                HcWake(s,"Wing spark",HcBend(origin,at,SZ*.46f),.016f*j,.24f,10,.67f,light,main);
+            }
             var face=new Vector3(1,.18f*(j-2),.15f).Normalized();
             var tint=row==1?teal:bronze;
             float leave=row==2?land-.3f:row==1?land-.08f:-1;
             var scale=F15Lens(s,$"Scale {row}/{j}",at,face,.62f,.16f,tint);
             scale.StartAt=.05f+.025f*(row*5+j);scale.FadeIn=.08f;scale.Sizes.AddRange([(0,.3f),(.12f,1)]);
+            if(wingLaunch)scale.StartAt=.23f+.016f*j+.046f*(row-1);
             Piece? keel=null;
             if(j%2==0){
                 keel=s.Limb($"Keel {row}/{j}",at+face*.06f+SZ*.2f,at+face*.1f-SZ*.26f,.1f,ember,Surface.Plasma,kind:Shape.Cone);
@@ -584,6 +592,7 @@ public partial class Valley
             var foe=W(Places[m])+new Vector3(.2f*(j/n),0,Math.Clamp(bodies.GetValueOrDefault(m,2f)*.55f,.8f,1.6f)+.15f*(j/n));
             var dart=F15Lens(fly,$"Flier {row}/{j}",from,edge,.62f,.16f,tint);
             Arc(dart,from,foe,.9f,10);
+            if(wingLaunch)HcWake(fly,"Shear",HcLob(from,foe,.9f),leave,.3f,9,.65f,light,tint);
             Brief(dart,leave,.3f);dart.FadeOut=0;dart.SwingDegrees=360;dart.Lavish=j>=n&&j%2==1;
             var streak=fly.Light($"Flier light {row}/{j}",from,.8f,ember,Surface.Spark,.8f);
             streak.Path.AddRange(dart.Path);Brief(streak,leave,.3f);streak.Lavish=true;
@@ -614,7 +623,7 @@ public partial class Valley
     // A gold gong hangs between two horn pillars beside the guardian. A clawed
     // mallet swings on its pivot and strikes it, and the ring that rolls out
     // burns in under each foe.
-    float F16DrakeCall(Casting c)
+    float F16DrakeCall(Casting c,bool lane=false)
     {
         c.Tone=null;
         Color main=c.Main,light=c.Light;
@@ -623,10 +632,11 @@ public partial class Valley
         float formed=Math.Min(born+.4f,hit-.6f);
         c.Beats(formed,Math.Max(formed+.02f,hit-.55f),hit+.1f,hit+1);
         var dir=K9Dir(c);
-        var seat=F15Upstage(c,c.Source-dir*.2f,2.3f);
+        var seat=lane?c.Source.Lerp(c.Centre,.45f):F15Upstage(c,c.Source-dir*.2f,2.3f);
         var s=c.Stage(born,seat,Heading(dir),1.1f);
         Ground(s,Vector3.Zero,3.6f,main,light,false,land+1);
-        var rise=K9Rise(s,"Rise",Vector3.Zero,3.4f,.03f,.3f,land+.62f,.32f);
+        if(lane)HcWake(s,"Bronze breath",HcBend(F15In(seat,dir,c.Source)/1.1f+SZ*1.24f,SZ*.14f,SZ*.39f),0,.19f,12,.97f,sky,gold);
+        var rise=K9Rise(s,"Rise",Vector3.Zero,3.4f,lane?.14f:.03f,.3f,land+.62f,.32f);
         Piece R(Piece p)=>On(p,rise);
         for(int side=-1;side<=1;side+=2){
             Vector3[] horn=[new(0,side*1.3f,-.2f),new(0,side*1.32f,1.1f),new(0,side*1.22f,2.1f),new(0,side*1,2.85f)];

@@ -3,7 +3,7 @@ namespace War;
 // The family supplies the kit and animations. Each elemental member has its
 // own build. Encounter enemies keep encounter stats even with inflated boss HP.
 public enum Build { Striker, Skirmisher, Bruiser, Vanguard, Protector, Controller, Medic, Warden, Priest }
-public enum SkillBasis { ATK, HP, DEF, Speed, Guard, Vital, Buff, Recipient, Caster, Faith }
+public enum SkillBasis { ATK, HP, DEF, Speed, Guard, Vital, Buff, Recipient, Caster, Faith, Shared }
 /// <summary>The stat a member is built on. Every member has one, whatever its role.</summary>
 public enum Base { ATK, HP, DEF }
 public sealed partial class Fighter
@@ -24,6 +24,8 @@ public sealed partial class Fighter
     /// The three bases give about the same amount at equal level.</summary>
     public int Stock(int percent)=>Encounter?Max*percent/(Boss?400:100):Base switch{
         Base.HP=>Max*percent/100,Base.DEF=>Def*percent*11/100,_=>Atk*percent*5/100};
+    public Book.Tuning Tuning=>Book.Balance[Kind][(int)School];
+    public bool ImprovedSecond=>Awakened&&Alternate(1)&&Gift.Slot==1;
     public SkillBasis Scaling(int slot){
         if(slot is <0 or >3)throw new ArgumentOutOfRangeException(nameof(slot));
         if((Boss||MidBoss)&&Model is 2353 or 3222 or 11121 or 12110)return SkillBasis.ATK;
@@ -32,7 +34,7 @@ public sealed partial class Fighter
         if(slot==3)slot=2;
         if(slot==1&&Second.Buff())return SkillBasis.Buff;
         if(slot>0&&Family.Role=="Healer")return Encounter?SkillBasis.Recipient:Build switch{
-            Build.Priest=>SkillBasis.Faith,Build.Warden=>SkillBasis.Caster,_=>SkillBasis.Recipient};
+            Build.Priest=>SkillBasis.Faith,Build.Warden=>SkillBasis.Caster,_=>SkillBasis.Shared};
         if(Encounter)return SkillBasis.ATK;
         return Build switch{
             Build.Bruiser=>slot==0?SkillBasis.Vital:SkillBasis.HP,
@@ -44,23 +46,40 @@ public sealed partial class Fighter
     public string StatLabel(int slot)=>Scaling(slot) switch{
         SkillBasis.Guard=>"ATK + DEF",SkillBasis.Vital=>"ATK + HP",SkillBasis.Speed=>"ATK + SPD",
         SkillBasis.HP=>"Max HP",SkillBasis.Recipient=>"Ally HP",SkillBasis.Caster=>"Caster HP",
-        SkillBasis.Faith=>"Caster ATK",SkillBasis.Buff=>"Party buff",_=>Scaling(slot).ToString()};
+        SkillBasis.Faith=>"Caster ATK",SkillBasis.Shared=>"Both HP",SkillBasis.Buff=>UtilityLabel(slot),_=>Scaling(slot).ToString()};
+    // Fixed effects have no power multiplier. Name the stat only on actual heals or wards.
+    string UtilityLabel(int slot){
+        if(slot==1&&Second is Technique.Shield or Technique.Aegis or Technique.Prolong||
+           slot==2&&Signature.Supportive()){
+            if(Family.Role=="Healer"&&(slot==1&&Second==Technique.Prolong||
+               slot==2&&Signature is Technique.Sanctum or Technique.SoulWard))
+                return Build switch{Build.Priest=>"Caster ATK",Build.Medic=>"Both HP",_=>"Caster HP"};
+            return Base+" support";
+        }
+        return "Party buff";
+    }
+    public string SupportFormula=>Base switch{Base.HP=>"max HP",Base.DEF=>"11 × DEF",_=>"5 × ATK"};
+    public string HealingFormula=>Build switch{
+        Build.Medic=>"60% caster HP + 40% ally HP",Build.Warden=>"caster max HP",
+        Build.Priest=>"5 × effective ATK",_=>SupportFormula};
     public string Formula(int slot)=>Scaling(slot) switch{
-        SkillBasis.Vital=>"50% ATK + 8% max HP",SkillBasis.HP=>"16% max HP",
-        SkillBasis.DEF=>"200% DEF",SkillBasis.Guard=>"50% ATK + 100% DEF",
+        SkillBasis.Vital=>"35% ATK + 12% max HP + 5 per rank",SkillBasis.HP=>"18% max HP + 8 per rank",
+        SkillBasis.DEF=>"230% DEF + 8 per rank",SkillBasis.Guard=>"35% ATK + 150% DEF + 5 per rank",
         SkillBasis.Speed=>"ATK × (0.55 + 0.0035 × current SPD)",
-        SkillBasis.Buff=>"Fixed buff",SkillBasis.Recipient=>"Recipient max HP",
+        SkillBasis.Shared=>HealingFormula,
+        SkillBasis.Buff=>UtilityLabel(slot)=="Party buff"?"Fixed buff":
+            Family.Role=="Healer"&&!(slot==1&&Second is Technique.Shield or Technique.Aegis)?HealingFormula:SupportFormula,SkillBasis.Recipient=>"Recipient max HP",
         SkillBasis.Caster=>"Caster max HP",SkillBasis.Faith=>"5 × caster ATK",_=>"ATK"};
     double Attack=>Atk*(Has(Aura.Power)?1.5:1)*(Has(Aura.Weak)?.55:1);
     double Armor=>Def*(Has(Aura.Guard)?1.6:1)*(Has(Aura.Break)?.35:1);
     public double Strength(int slot)=>Scaling(slot) switch{
-        SkillBasis.Vital=>Attack*.5+Max*.08+Training*4,
-        SkillBasis.HP=>Max*.16+Training*8,
-        SkillBasis.DEF=>Armor*2+Training*8,
-        SkillBasis.Guard=>Attack*.5+Armor+Training*4,
+        SkillBasis.Vital=>Attack*.35+Max*.12+Training*5,
+        SkillBasis.HP=>Max*.18+Training*8,
+        SkillBasis.DEF=>Armor*2.3+Training*8,
+        SkillBasis.Guard=>Attack*.35+Armor*1.5+Training*5,
         SkillBasis.Speed=>Attack*(.55+.0035*Pace),
         SkillBasis.ATK=>Attack,_=>0};
     // By build and not by the signature's scaling, so a healer whose signature is a ward still heals as its build does.
     public int RecoveryPool(Fighter recipient)=>Family.Role!="Healer"||Encounter||IndependentBoss?recipient.Max:Build switch{
-        Build.Priest=>(int)(5*Attack),Build.Warden=>Max,_=>recipient.Max};
+        Build.Priest=>(int)(5*Attack),Build.Warden=>Max,Build.Medic=>(int)((3L*Max+2L*recipient.Max)/5),_=>recipient.Max};
 }

@@ -1,0 +1,151 @@
+family|element|member|style|motion|candidate
+Moon Owl|Fire|Ketta|h|A dawn silhouette rises from a broken perch|
+Moon Owl|Water|Ondine|o|A quilt of soft down covers the party|
+Moon Owl|Wind|Tulla|s|Silver airfoils lift one ally|
+Moon Owl|Light|Selene|h|A moonlit pupil narrows at a threat|
+Moon Owl|Dark|Noctua|s|A night song draws luminous ribbons into roost|
+Frostsaber|Fire|Kaori|p|A crouch explodes into a two-foot rake|
+Frostsaber|Water|Kiska|=|Pack ice breaks into the formation|kind:86
+Frostsaber|Wind|Sirael|p|A powder wake runs from flank to flank|
+Frostsaber|Light|Aluna|s|A white incision goes deep into a guard|
+Frostsaber|Dark|Vasha|s|A freezing scar grows after the blow|
+Laughing Hyena|Fire|Cackle|p|Alternating bites twist the quarry apart|
+Laughing Hyena|Water|Zizi|h|A haunch divides along its glowing marrow|
+Laughing Hyena|Wind|Yip|s|A layered howl gathers the pack|
+Laughing Hyena|Light|Jinx|s|A mocking echo rolls back at the aggressor|
+Laughing Hyena|Dark|Snicker|s|Jagged laughter fractures into smaller ripples|
+Jungle Tiger|Fire|Rajesh|p|Stripes stretch behind a full-body rush|
+Jungle Tiger|Water|Devi|p|A tearing paw clears the underbrush|
+Jungle Tiger|Wind|Shani|p|A springing body drives a landing skid|
+Jungle Tiger|Light|Ravi|h|Shadow claws emerge only on approach|
+Jungle Tiger|Dark|Balin|s|The final stripe slides off as a cutting edge|
+Sea Serpent|Fire|Thalos|s|Salt frost curls over a breaking crest|
+Sea Serpent|Water|Nymor|p|A bite drags the quarry against the undertow|
+Sea Serpent|Wind|Rassik|h|A coiling tide cinches the enemy formation|
+Sea Serpent|Light|Illyra|s|Beads of light surge out of oyster foam|
+Sea Serpent|Dark|Ulmar|s|Cold from below overtakes a warm footprint|
+Reef Myrmidon|Fire|Narzesh|p|A forked thrust splits through two lanes|
+Reef Myrmidon|Water|Vashrek|h|A wall of tide catches one ally|
+Reef Myrmidon|Wind|Ssarun|o|Three buttresses spring inward on contact|
+Reef Myrmidon|Light|Thassar|h|Coral ramparts reinforce the allied line|
+Reef Myrmidon|Dark|Krazeth|p|A diving stab draws a jet of brine|
+Flamewalker|Fire|Kharzul|s|A glowing lava track follows one heel|
+Flamewalker|Water|Morvax|h|A boiled pocket ruptures into scalding steam|
+Flamewalker|Wind|Zarek|s|Ash carried sideways ignites in passing|
+Flamewalker|Light|Ormaz|s|A fuse chases its own shadow to a flash|
+Flamewalker|Dark|Valthok|s|A backfire consumes the front of a flame|
+Alpine Wendigo|Fire|Knut|o|A packed snow drift grows across allies|
+Alpine Wendigo|Water|Ulf|p|A frozen grip hauls one victim across ice|
+Alpine Wendigo|Wind|Ygvar|s|Snow obscures the enemy from the feet up|
+Alpine Wendigo|Light|Hrundi|p|A rising punch breaks an icy crown|
+Alpine Wendigo|Dark|Grendel|h|A crevasse opens along a forbidden boundary|
+Cave Trogg|Fire|Grubnak|p|A chipped knuckle throws a flake of flint|
+Cave Trogg|Water|Drog|p|A low belly charge drives a muddy skid|
+Cave Trogg|Wind|Bork|p|A prying arm levers an enemy upright|
+Cave Trogg|Light|Tugg|s|A jeering note bends into a sharp jab|
+Cave Trogg|Dark|Murg|o|A loose keystone tumbles out at the intruder|
+Berserker|Fire|Zul'rok|p|Red handprints overlap in a furious rush|
+Berserker|Water|Tazjin|s|A return pulse follows a blood trail|
+Berserker|Wind|Jamba|p|The stance buckles and drives through the recoil|
+Berserker|Light|Akil|h|A roaring feast fire swallows scattered trophies|
+Berserker|Dark|Jinzak|p|A held backhand lands with the full turn|
+Corsair|Fire|Barlow|=|Ship guns deliver the three shots|kind:95
+Corsair|Water|Tobias|p|A boarding hook wrenches a trophy loose|
+Corsair|Wind|Quinn|s|A shrill boatswain call throws a wake forward|
+Corsair|Light|Ambrose|h|Grapnels pull a captured prize aboard|
+Corsair|Dark|Crowe|o|A torn black ensign climbs a yardarm|
+Sun Priest|Fire|Serelis|=|Golden light consecrates the allied floor|kind:96:2:Sanctum
+Sun Priest|Water|Amelith|s|A luminous well boils impurities away|
+Sun Priest|Wind|Elaria|h|A sun lens tracks the threatened ally|
+Sun Priest|Light|Solenne|s|Daybreak gathers a body out of long shadows|
+Sun Priest|Dark|Veloria|=|An eclipse opens to wash the line|kind:96:2:Haven
+Farstrider|Fire|Dathen|s|A silent pressure channel snaps into one piercing flight|
+Farstrider|Water|Caelis|o|A hunting pennant snaps above a gathering point|
+Farstrider|Wind|Talior|s|Bright track marks run out ahead|
+Farstrider|Light|Arannis|p|A high draw sends one silver tracer home|
+Farstrider|Dark|Voren|p|A sidelong shot leaves a streak behind the attacker|
+Spellbinder|Fire|Lyssara|h|A rotating hour dial jams mid-turn|
+Spellbinder|Water|Miriel|o|Faceted cells grow inward around each foe|
+Spellbinder|Wind|Elysse|s|An unwinding second freezes in suspension|
+Spellbinder|Light|Aveline|s|Ordered glyphs erase enchantments in sequence|
+Spellbinder|Dark|Yvaine|h|A carved fracture detonates inside a frozen mark|
+Spellbreaker|Fire|Daeron|s|Linear runes knit a bright perimeter|
+Spellbreaker|Water|Ithalas|p|A short cut splits the outermost spell|
+Spellbreaker|Wind|Vaelor|s|Returning magic singes its origin|
+Spellbreaker|Light|Calion|h|A hinged reflector tilts in front of a ward|
+Spellbreaker|Dark|Serath|p|Two parallel cuts loosen armor straps|
+Faerie Dragon|Fire|Fira|s|A displaced afterimage folds back into flight|
+Faerie Dragon|Water|Lumei|h|A rippling mirror inverts the next curse|
+Faerie Dragon|Wind|Sylphi|s|A veil rematerializes over a stolen blessing|
+Faerie Dragon|Light|Pimsy|s|Suspended glitter condenses to a shell|
+Faerie Dragon|Dark|Vexi|p|A translucent finger plucks a loose enchantment|
+Chimaera|Fire|Syrak|p|Two horned jaws split from the shoulders on trails of cinders. The heavier bite scorches a wider patch of ground.|
+Chimaera|Water|Rivra|s|Two twisting jets freeze in flight. One coils around the ankles while the other raises a cage of ice.|
+Chimaera|Wind|Zephra|s|Two feeding streams draw venom inward|
+Chimaera|Light|Auril|h|A split sky opens above the quicker foe|
+Chimaera|Dark|Nyxar|p|Twin bites converge on the last body|
+Goblin Shredder|Fire|Sprock|p|A racing saw tears a red seam through plating|
+Goblin Shredder|Water|Tink|s|A backfire spills around one obstacle|
+Goblin Shredder|Wind|Rivet|o|A stored flywheel spins off its latch|
+Goblin Shredder|Light|Brass|h|Loose rivets fly into a second skin|
+Goblin Shredder|Dark|Crank|p|A ram leaves a dripping oil streak|
+Tauren Shaman|Fire|Hokan|o|A hide drum bleeds a healing rhythm|
+Tauren Shaman|Water|Naya|h|A river stone takes cracks meant for others|
+Tauren Shaman|Wind|Tahu|s|A marching rhythm runs through an interrupted curse|
+Tauren Shaman|Light|Oru|o|A rain stick tips out cleansing droplets|
+Tauren Shaman|Dark|Sela|h|A root shrine spends its sap at expiry|
+Felhunter|Fire|Raksh|p|A jaw snaps shut on a live enchantment|
+Felhunter|Water|Ulro|s|A scented trail drains time from the original caster|
+Felhunter|Wind|Threk|h|A hollow kennel trap seals over unused magic|
+Felhunter|Light|Esha|o|A collar swells with stolen ward energy|
+Felhunter|Dark|Vrak|p|A tracking lunge veers toward the original caster|
+Anubisath Sentinel|Fire|Khepra|h|An inscription leaves a fallen chest for a living one|
+Anubisath Sentinel|Water|Sobek|o|A sand chamber opens at the head|
+Anubisath Sentinel|Wind|Karun|s|A wrinkle of age rushes into the fist|
+Anubisath Sentinel|Light|Rahel|p|A dormant carved hand answers the killing blow|
+Anubisath Sentinel|Dark|Setek|s|Ink runs across the mouth of an ancestral glyph|
+Night Elf Druid|Fire|Anara|h|A split seed grows into protective fur|
+Night Elf Druid|Water|Ilyen|s|A moonlit spring wells under cleansed feet|
+Night Elf Druid|Wind|Rynel|s|A green bud races down a stem|
+Night Elf Druid|Light|Eluneir|p|Stag antlers dip into the incoming blow|
+Night Elf Druid|Dark|Myren|s|A second bloom travels from root to crown|
+Devilsaur|Fire|Gorak|p|A stalking stride turns into a neck lunge|
+Devilsaur|Water|Noxis|p|Jaws grind through a layered slab|
+Devilsaur|Wind|Razan|p|Claw tracks overtake the fastest runner|
+Devilsaur|Light|Grond|s|A roar marks out a broad territory|
+Devilsaur|Dark|Skarr|o|A crown of broken bones scatters underfoot|
+Obsidian Destroyer|Fire|Atrax|s|A null front draws streaks into a vanishing point|
+Obsidian Destroyer|Water|Nefri|h|Smoked glass grows darker with stored curses|
+Obsidian Destroyer|Wind|Kalar|s|Basalt flakes fire in a tightening salvo|
+Obsidian Destroyer|Light|Osira|o|A volcanic heart vents red through its seams|
+Obsidian Destroyer|Dark|Mekhet|s|A vacuum current draws stolen time inward|
+Water Elemental|Fire|Etris|s|Steam scours poison from a boiling surface|
+Water Elemental|Water|Rill|h|A reservoir spills over into a second basin|
+Water Elemental|Wind|Soro|s|A fast current lifts uninjured feet|
+Water Elemental|Light|Liria|h|Overflow crystallizes in a clear arch|
+Water Elemental|Dark|Neru|s|A deep spring erupts under the drowning|
+Human Paladin|Fire|Alden|p|A hammer hand reaches across the protected line|
+Human Paladin|Water|Mera|h|A gold thread reforges its broken ends|
+Human Paladin|Wind|Garth|s|A vow runs down the arm in fast letters|
+Human Paladin|Light|Corvin|o|A prayer strip knots over the wounded|
+Human Paladin|Dark|Rowan|h|A black inscription brands the attacking hand|
+Orc Warlock|Fire|Graz|s|A fel tether snaps into hot shrapnel|
+Orc Warlock|Water|Kroth|h|A torn imp shadow returns to the same host|
+Orc Warlock|Wind|Brokan|p|A soul grip squeezes out stolen vitality|
+Orc Warlock|Light|Thura|s|A small green courier dives into an ally|
+Orc Warlock|Dark|Nazek|o|A sacrificial brazier boils over in poisonous drops|
+Troll Headhunter|Fire|Zek|p|Lodged shafts whip back through their hosts|
+Troll Headhunter|Water|Kejin|s|Running tracks recoil into stolen speed|
+Troll Headhunter|Wind|Joro|p|Snapped hafts lever armor open|
+Troll Headhunter|Light|Maza|h|Returned splinters weave a basket guard|
+Troll Headhunter|Dark|Ruljin|p|A gathered barbed thrust drives through one mark|
+Night Elf Sentinel|Fire|Shara|p|A crescent cut loops to the first victim|
+Night Elf Sentinel|Water|Merith|s|Two silver arcs bring time home|
+Night Elf Sentinel|Wind|Tyrali|h|A metallic trail folds over both victims|
+Night Elf Sentinel|Light|Orae|p|A deflected blade rebounds toward the interceptor|
+Night Elf Sentinel|Dark|Selis|s|A waning line shears buffs from the edge|
+Forsaken Apothecary|Fire|Corbitt|o|A glass retort condenses poison into droplets|
+Forsaken Apothecary|Water|Doss|h|A clot seals the lowest wound|
+Forsaken Apothecary|Wind|Fennick|o|A stoppered vial sprays a waking mist|
+Forsaken Apothecary|Light|Mirel|s|A cleansing emulsion boils over into white foam|
+Forsaken Apothecary|Dark|Grigg|h|An amber ampoule releases a second measure|

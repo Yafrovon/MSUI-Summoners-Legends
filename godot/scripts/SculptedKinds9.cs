@@ -458,12 +458,23 @@ public partial class Valley
     // ── Winter pounce · pack ice ─────────────────────────────────────────────
     // Rime runs out under the enemy as the saber closes. On the hit the floor
     // flashes into a sheet of ice and slabs of pack ice heave up around every foe.
-    float SculptFrostsaber(Casting c)
+    float SculptFrostsaber(Casting c,bool study=false)
     {
         Color main=c.Main,light=c.Light;
         Color ice=Rgb(.66f,.84f,.95f),deep=Rgb(.36f,.6f,.8f),snow=Rgb(.92f,.96f,1);
         float hit=c.Contact,born=Math.Max(.05f,hit-.6f),land=hit-born;
         c.Beats(formed:hit-.22f,act:hit-.1f,settle:hit+.12f,end:hit+1.2f);
+        if(study){
+            var lane=c.Stage(0,c.Centre);
+            foreach(int id in c.Marks){
+                var foot=W(Places[id]-c.Centre)+SZ*.09f;
+                var start=W(c.Source-c.Centre)+SZ*.09f;
+                var mid=foot.Lerp(start,.31f);
+                Scored(lane,"Run fracture",[start,start.Lerp(foot,.45f),mid+SY*.43f,foot],.17f,ice,.33f,.81f,.63f,Surface.Plasma);
+                if(SnowStudy is {Success:true} state&&id==state.Prey)
+                    HcWake(lane,"Tailwind",HcLob(foot,start,1.22f),hit+.24f,.6f,14,.77f,snow,deep);
+            }
+        }
         var dir=K9Dir(c);
         float wide=c.Spread*2.3f,ring=c.Spread*.82f;
         var s=c.Stage(born,c.Centre,Heading(dir));
@@ -502,11 +513,23 @@ public partial class Valley
             float far=ring*1.32f,turn=Mathf.RadToDeg(a)+35*(i%2*2-1);
             var raft=s.Add($"Raft {i}",Shape.BevelBlock,new(far*MathF.Cos(a+.22f),far*MathF.Sin(a+.22f),.14f),1+.25f*(i%3),.26f,i%2==0?deep:ice,Surface.Runestone,new(6,5*(i%3),turn));
             raft.StartAt=land+.02f*i;raft.Sizes.AddRange([(0,.1f),(.1f,1),(.7f,1),(.95f,.05f)]);raft.Lavish=i%2==0;
+            if(study){
+                raft.Sizes.Clear();raft.StartAt=land;
+                raft.Path.AddRange([raft.Origin-SZ*.5f,raft.Origin,raft.Origin,raft.Origin-SZ*.6f]);
+                raft.PathAt.AddRange([0,.13f,.68f,.97f]);
+                Brief(s.Floor("Rift",raft.Origin with {Z=.057f},2.52f,deep,Surface.Fracture,.91f),land-.19f,1.34f,.3f);
+            }
         }
         s.Lasts(land+1.15f);
         foreach(int m in c.Marks){
             float girth=Math.Clamp(bodies[m]/2,.9f,1.6f);
             var pack=c.Stage(hit,Places[m],Heading(dir),girth);
+            if(study&&!(SnowStudy is {Success:true} state&&m==state.Prey)){
+                Brief(pack.Floor("Slow",SZ*.1f,2.89f,ice,Surface.Fracture,.91f),0,1.06f);
+                Brief(pack.Light("Low cloud",SZ*.28f,2.42f,ice,Surface.Smoke,.82f),0,.77f);
+                continue;
+            }
+            if(study)pack.Scale=Vector3.One*1.46f;
             for(int i=0;i<4;i++){
                 float a=i*MathF.Tau/4+.6f,h=1.1f+.3f*(i%2)+.15f*i;
                 var radial=new Vector3(MathF.Cos(a),MathF.Sin(a),0);

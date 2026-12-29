@@ -758,11 +758,11 @@ public partial class Valley
     // A wall of dark spinning cloud bands rises ring upon ring around the party
     // and leans over it. Inside the air is still, a calm disc glows on the floor
     // and sparks glance off the outside of the wall.
-    float F13QuietEye(Casting c)
+    float F13QuietEye(Casting c,float opacity=1)
     {
         c.Tone=null;
         Color main=c.Main,light=c.Light;
-        Color storm=Rgb(.1f,.09f,.14f),pitch=Rgb(.06f,.05f,.09f),wine=Rgb(.56f,.08f,.2f),calm=Rgb(.42f,.95f,.34f);
+        Color storm=Rgb(.10f,.11f,.38f),pitch=Rgb(.06f,.05f,.09f),wine=Rgb(.68f,.16f,.66f),calm=Rgb(.42f,.95f,.34f);
         float hit=c.Contact,born=Math.Max(.05f,hit-1.3f),t0=hit-born;
         c.Beats(formed:born+.72f,act:hit-.2f,settle:hit+.15f,end:hit+1.15f);
         // The ring is only as wide as the party needs and stands upstage of it, so its near side passes just
@@ -771,6 +771,15 @@ public partial class Valley
         float nearest=c.Marks.Max(ally=>Places[ally].Z);
         var seat=c.Centre+new Vector3(0,0,c.Who.Enemy?0:-Math.Max(0,c.Centre.Z+2.65f*size-nearest-.45f));
         var s=c.Stage(born,seat,0,size);
+        if(opacity<1){
+            // Align the long axis to the front rank, so even the low wall
+            // passes beyond the outside allies instead of through them.
+            var span=Places[c.Marks[^1]]-Places[c.Marks[0]];
+            var line=span.LengthSquared()>.01f?span.Normalized():Vector3.Right;
+            s.Position=c.Centre;
+            s.Basis=new Basis(line,Vector3.Up,line.Cross(Vector3.Up))
+                *Basis.FromScale(new(Math.Max(1,(span.Length()*.5f+1.571f)/2.37f),1,.876f));
+        }
         s.Floor("Hush",new(0,0,.04f),6f,Rgb(.02f,.01f,.04f),Surface.Veil,.65f).Blend=Blend.Alpha;
         var eye=s.Floor("Calm",new(0,0,.07f),4.4f,calm*.55f,Surface.Stud,.45f);
         eye.FadeIn=.3f;eye.Sizes.AddRange([(0,.4f),(.5f,1),(t0-.1f,1),(t0,1.18f),(t0+.3f,1)]);
@@ -791,7 +800,7 @@ public partial class Valley
             };
             Piece B(Piece p){On(p,band);p.FadeIn=.16f;return p;}
             // The bands blend see-through so the party shows inside the wall.
-            Piece Sheer(Piece p,float alpha){p.Blend=Blend.Alpha;p.Alpha=alpha;p.FadeOut=.3f;return p;}
+            Piece Sheer(Piece p,float alpha){p.Blend=Blend.Alpha;p.Alpha=alpha*opacity;p.FadeOut=.3f;return p;}
             var hoop=Sheer(B(s.Add($"Hoop {k}",Shape.Torus,new(0,0,z),2*r,2*r,storm,Surface.Plasma)),.3f);
             hoop.Thickness=.06f;hoop.Segments=32;
             var seam=Sheer(B(s.Add($"Seam {k}",Shape.Torus,new(0,0,z+.22f),2*r-.1f,2*r-.1f,wine,Surface.Plasma)),.4f);
@@ -803,7 +812,7 @@ public partial class Valley
                 var puff=Sheer(B(s.Ovoid($"Cloud {k}/{i}",at,tangent,.5f,1.25f,i%2==0?storm:pitch,Surface.Plasma)),.36f);
                 puff.Lavish=i%2==1&&k%2==1;
                 if(i%2!=0)continue;
-                var streak=B(s.Streak($"Wine {k}/{i}",at-tangent*.8f+SZ*.2f,at+tangent*.8f+SZ*.2f,.3f,wine,.6f));
+                var streak=B(s.Streak($"Wine {k}/{i}",at-tangent*.8f+SZ*.2f,at+tangent*.8f+SZ*.2f,.3f,wine,.6f*opacity));
                 streak.Lavish=k%2==0;
             }
         }

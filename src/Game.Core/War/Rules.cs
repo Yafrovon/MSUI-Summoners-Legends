@@ -26,11 +26,67 @@ public static class Book
         while(reader.ReadLine() is {} line)
             if(line.Length>0 && !line.StartsWith('#')) yield return line.Split('|');
     }
+    // Slots govern difficulty. Source IDs are permanent keys for the art,
+    // the atlas and already-earned region rewards.
+    // The December 21 itinerary is also the source of native recruit elements.
+    internal static readonly int[] OpenHand=[0,6,13,11,2,8,15,19,16,18,1,3,4,5,7,9,10,12,14,17,..Enumerable.Range(20,20)];
+    static readonly int[] Route=[..OpenHand[..10],1,10,4,12,20,25,17,26,31,38,22,7,3,14,29,32,36,37,21,35,24,30,33,28,23,27,9,5,34,39];
+    public static School NativeSchool(int slot)=>(School)(Array.IndexOf(OpenHand,SourceArea(slot))%3);
+    public static int SourceArea(int slot)=>(uint)slot<Route.Length?Route[slot]:slot;
+    public static int RouteSlot(int source)=>(uint)source<Route.Length?Array.IndexOf(Route,source):source;
+    static IEnumerable<string[]> ByRoute(string table){
+        var rows=Rows(table).ToArray();
+        return Enumerable.Range(0,rows.Length).Select(i=>rows[SourceArea(i)]);
+    }
+    public record Journey(string Title,string Visitor,int Model,string[] Reading,string[] Lines,(string Local,string Mara)[] Notes);
+    static Journey ReadJourney(string[] row,int index){
+        if(row.Length!=21||int.Parse(row[0])!=SourceArea(10+index)||row.Any(string.IsNullOrWhiteSpace))
+            throw new InvalidDataException($"Invalid chapter {index+11}");
+        var notes=row[14..].Select(pair=>{
+            var parts=pair.Split('~');
+            if(parts.Length!=2||parts.Any(string.IsNullOrWhiteSpace))throw new InvalidDataException(pair);
+            return (parts[0],parts[1]);
+        }).ToArray();
+        return new(row[2],row[3],int.Parse(row[4]),row[5].Split(' '),[row[1],..row[6..14]],notes);
+    }
+    public static readonly Journey[] Journeys=Rows("journeys").Select(ReadJourney).ToArray();
+    public static readonly string[][] Chapters=[..Rows("chapters"),..Journeys.Select(j=>j.Lines[..8])];
+    public static int StoryCount=>Chapters.Length;
+    public static readonly string[] Locations=ByRoute("locations").Select(row=>row[4]).ToArray();
     public static readonly Family[] Families=Rows("families").Select(r=>new Family(r[0],
         r[1].Split(' ').Select(int.Parse).ToArray(),int.Parse(r[2]),r[3],r[4..])).ToArray();
+    static readonly string[][] MemberNames=ReadMemberNames();
+    static string[][] ReadMemberNames(){
+        var rows=Rows("awakened-names").ToDictionary(r=>r[0],r=>r[1..]);
+        var used=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        if(rows.Count!=Families.Length)throw new InvalidDataException("Wrong awakened name row count");
+        foreach(var family in Families){
+            if(!rows.TryGetValue(family.Name,out var names)||names.Length!=Enum.GetValues<School>().Length)
+                throw new InvalidDataException("Missing awakened names for "+family.Name);
+            foreach(var name in names)
+                if(string.IsNullOrWhiteSpace(name)||name!=name.Trim()||!used.Add(name))
+                    throw new InvalidDataException($"Invalid or duplicate awakened name for {family.Name}: {name}");
+        }
+        return Families.Select(f=>rows[f.Name]).ToArray();
+    }
+    public static string AwakenedName(int kind,School school)=>MemberNames[kind][(int)school];
     static readonly Dictionary<string,Build[]> Assignments=Rows("builds").ToDictionary(r=>r[0],
         r=>r.Skip(1).Select(Enum.Parse<Build>).ToArray());
     public static readonly Build[][] Archetypes=Families.Select(f=>Assignments[f.Name]).ToArray();
+    public readonly record struct Tuning(int Primary,int Speed);
+    public static readonly Tuning[][] Balance=ReadBalance();
+    static Tuning[][] ReadBalance(){
+        var rows=Rows("balance").ToDictionary(r=>r[0],r=>r.Skip(1).Select(x=>{
+            var v=x.Split('/');
+            if(v.Length!=2||!int.TryParse(v[0],out int stat)||stat is <85 or >115||
+               !int.TryParse(v[1],out int speed)||Math.Abs(speed)>8)
+                throw new InvalidDataException("Invalid member balance for "+r[0]);
+            return new Tuning(stat,speed);
+        }).ToArray());
+        if(rows.Count!=Families.Length||Families.Any(f=>!rows.TryGetValue(f.Name,out var row)||row.Length!=5))
+            throw new InvalidDataException("Missing balance row or element");
+        return Families.Select(f=>rows[f.Name]).ToArray();
+    }
     public sealed record Order(string Stem,int Style,string Opening,string Finish,string Effect,int Raid,string Rig);
     static readonly Dictionary<string,Order> Orders=Rows("orders").ToDictionary(r=>r[0],
         r=>new Order(r[1],int.Parse(r[2]),r[3],r[4],r[5],int.Parse(r[6]),r[7]));
@@ -151,16 +207,16 @@ public static class Book
         // Slot 3 is the leader tile and slot 4 the passive tile. A family without a passive tile shows its leader tile.
         return "skill-"+set[Math.Min(slot,set.Length-1)];
     }
-    public static readonly Region[] Regions=Rows("routes").Select(r=>new Region(r[0],r[1],
+    public static readonly Region[] Regions=ByRoute("routes").Select(r=>new Region(r[0],r[1],
         int.Parse(r[2]),Enum.Parse<Set>(r[3]),r[4].Split(';'))).ToArray();
     public static readonly Instance[] Instances=Rows("instances").Select(r=>new Instance(r[0],int.Parse(r[1]),
         r[2],Enum.Parse<Set>(r[3]),Enum.Parse<Mode>(r[4]))).ToArray();
     public static readonly int[][] BossModels=Rows("bosses").Select(r=>r[0].Split(' ').Select(int.Parse).ToArray()).ToArray();
-    public static readonly int[][] Lineups=Rows("encounters").Select(r=>r[0].Split(' ').Select(int.Parse).ToArray()).ToArray();
+    public static readonly int[][] Lineups=ByRoute("encounters").Select(r=>r[0].Split(' ').Select(int.Parse).ToArray()).ToArray();
     public static readonly string[] Camps=["Northshire","Valley of Trials","Shadowglen","Deathknell","Coldridge Valley",
         "Bloodhoof Village","Lakeshire","Sen'jin Village","Booty Bay","Moonglade","Gadgetzan","Winterspring"];
     public static readonly int[] CampClears=[0,7,21,42,56,70,91,112,140,175,210,245];
-    public static readonly string[][] Landscape=Rows("landscape").Select(row=>row.Select(s=>"land-"+s).ToArray()).ToArray();
+    public static readonly string[][] Landscape=ByRoute("landscape").Select(row=>row.Select(s=>"land-"+s).ToArray()).ToArray();
     public static readonly Dictionary<int,(string Ambient,string Torch)> Lighting=Rows("expeditions")
         .ToDictionary(r=>int.Parse(r[0]),r=>(r[6],r[7]));
     // The authored appearance lives with the family, so each entitlement
@@ -171,7 +227,8 @@ public static class Book
     public static readonly int[][] RaidLooks=OriginalLooks.Select((members,raid)=>
         members.Concat(Enumerable.Range(0,Variants.Length).Where(i=>Variants[i]?.Raid==raid)).ToArray()).ToArray();
     public static int SkinSource(int family)=>20+Array.FindIndex(RaidLooks,r=>r.Contains(family));
-    public static readonly int[] SanctuaryFamilies=Enumerable.Range(0,Families.Length).Where(i=>Families[i].Stars==1).ToArray();
+    static readonly int[][] SanctuaryFamilies=[..new[]{1,2}.Select(cap=>Enumerable.Range(0,Families.Length).Where(i=>Families[i].Stars<=cap).ToArray())];
+    public static int[] SanctuaryPool(School school)=>SanctuaryFamilies[school is School.Light or School.Dark?1:0];
     public static readonly string[] SetBenefits=["HP +15%","Crit +12%","DEF +15%","Accuracy +20%","Resist +20%","Speed +25%","ATK +35%","Crit DMG +40%","Heal 25% of damage","15% counter","20% extra turn","Opening immunity","Team shield","20% stun"];
     public static int Pieces(this Set s)=>s is Set.Haste or Set.Wrath or Set.Ruin or Set.Bloodthirst or Set.Frenzy or Set.Dominion ? 4:2;
     public static string Label(this Stat s)=>s switch {Stat.Attack=>"ATK%",Stat.Defense=>"DEF%",Stat.Health=>"HP%",Stat.Damage=>"Crit DMG",_=>s.ToString()};
@@ -199,8 +256,9 @@ public record Trip(Mode Mode=Mode.Campaign,int Area=0,int Stage=1,int Tier=0)
     public string Title=>Scenario?Book.Regions[Area].Stages[Stage-1]:Mode==Mode.Dungeon?$"{Book.Instances[Area].Name}  B{Floor}":Instance?Book.Instances[Area].Name:
         Mode switch { Mode.Sanctuary=>$"{(School)Area} Sanctuary",Mode.Tower=>$"Tower • Floor {Area+1}", Mode.World=>"World boss • Azuregos",_=>$"Arena • Rival {Area+1}" };
     public string BossName=>Instance?Book.Instances[Area].Boss:Title;
-    public int BossModel=>Scenario?Book.BossModels[0][Area]:Instance?Book.BossModels[1][Area]:
+    public int BossModel=>Scenario?Book.BossModels[0][Book.SourceArea(Area)]:Instance?Book.BossModels[1][Area]:
         Mode==Mode.World?11460:Book.Families[Native].Models[1];
+    [JsonIgnore] public int SourceIndex=>Book.SourceArea(Area)*7+Stage-1;
     public int Index=>Area*7+Stage-1;
     [JsonIgnore] public int Par=>Stage==7?12+Level/4:18+Level/2;
     public Set Set=>Scenario?Book.Regions[Area].Set:Instance?Book.Instances[Area].Set:Set.Fortitude;
@@ -213,7 +271,7 @@ public record Trip(Mode Mode=Mode.Campaign,int Area=0,int Stage=1,int Tier=0)
     {
         if(Area<0||Tier<0||Tier>=(Mode==Mode.Dungeon?Depths.Floors.Length:3)||!Scenario&&Stage!=1)return false;
         return Mode switch {
-            Mode.Campaign=>Area<Book.Regions.Length && Stage is >=1 and <=7 && Index<=p.Progress[Tier] && (Tier==0||p.Progress[Tier-1]>Index),
+            Mode.Campaign=>Area<Book.Regions.Length && Stage is >=1 and <=7 && p.CampaignOpen(this),
             Mode.Dungeon=>Area<Depths.Challenges.Length&&p.Progress[0]>=Depths.Gate(Area)&&
                 (Tier==0||p.Wins.Contains((this with{Tier=Tier-1}).Key)),
             Mode.Raid=>Area<Book.Instances.Length && Book.Instances[Area].Mode==Mode &&
@@ -222,7 +280,7 @@ public record Trip(Mode Mode=Mode.Campaign,int Area=0,int Stage=1,int Tier=0)
             Mode.World=>p.Progress[0]>=28,Mode.Arena=>Area<20 && p.Progress[0]>=7,
             Mode.Sanctuary=>Area<5 && p.Progress[0]>=7,_=>false};
     }
-    public string Key=>Mode==Mode.Dungeon?$"Dungeon-{Area}-B{Floor}":$"{Mode}-{Area}-{Stage}-{Tier}";
+    public string Key=>Mode==Mode.Dungeon?$"Dungeon-{Area}-B{Floor}":$"{Mode}-{(Scenario?Book.SourceArea(Area):Area)}-{Stage}-{Tier}";
 }
 
 public record Roll(Stat Stat,int Value)
@@ -263,7 +321,9 @@ public sealed class Glyph
         [Stat.Attack,Stat.Health,Stat.Defense,Stat.Accuracy,Stat.Resist]];
     public static string RaidOdds(int tier)=>$"{Rules.InstanceSixStar[tier]}% six-star   /   {Rules.InstanceLegendary[tier]}% Legendary";
     static readonly GlyphTable Rules=GlyphTable.Read();
-    public int Value=>Math.Max(1,Rules.MaxMain[Main]*Stars*(Level+5)/120);
+    public int Value=>ValueAt(Level);
+    [JsonIgnore] public int SalePrice=>Stars*110;
+    public int ValueAt(int level)=>Math.Max(1,Rules.MaxMain[Main]*Stars*(level+5)/120);
     public int Cost(int goal)=>goal>Level && goal<=15 ? Rules.EnhanceGold*Stars*(goal-Level)*(Level+goal+1):0;
     public static Glyph Drop(Trip t,int id,ulong seed)
     {

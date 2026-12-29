@@ -1,0 +1,46 @@
+# id|cast_key|seconds|start|prompt
+chickcall|kind:74:0|.75|.041|High pitched chirp from a tiny cheeky lizard, short trilling birdlike squeak, rising in pitch then a little yip. Isolated creature call, no wing motion, no music.
+flintspit|book:Piri|.8|.017|One tiny hot sputter of a firework wick, dry spark snap and a short little fizz. Isolated fire starting foley close and detailed. No music.
+mistfall|catalog:Tauren Shaman:2:Spirit Rain|1.49|.22|Sustained soft shower of numerous tiny raindrops pattering softly on a shallow pool in a forest, close steady rain ambience. Gentle and delicate. No large splash, no thunder or wind, no music.
+# Retired, four whistle takes. Replaced by tine.
+# ivory|book:Aluna|2.28|.18|A white glass scimitar sings a brief luminous harmonic, whistles down through the air and punches into a target with a dry heavy snap. Glass splinters rain down. Brilliant clean detail, fantasy game effect, no music.
+vow|book:Neth|1.55|0.02|A small blue ball of magic draws air in tightly with a warm electric fizz, swelling with a smooth deep resonance, then whooshes away. Swift and luminous. Close, dynamic fantasy game sound effect, no melody.
+quench|book:Neth|0.93|2.04|Single bright hollow magic pop with a sudden airy burst of cold vapor, scattering tiny ice crystals with a delicate sparkling tail. Quick clean release, no bell, no music.
+porcelain|book:Beatrice|1.48|0.27|Several small glazed ceramic tiles clicking against each other in a fast ripple. Crisp porcelain tinks pitched like a row of dominoes falling. Dry, close, isolated. No wind, water or music.
+bellow|book:Balmar|1.7|0.68|Massive ancient leviathan vocalisation. A very deep throaty animal bellow rises from a chesty rumbling growl to a huge raspy roar and cuts off sharply. Grounded and organic, isolated monster voice, no water or music.
+pipes|book:Sarissa|1.7|0.56|Warm breathy bottle flute resonance. Three quick distinct airy pitches rising in a consonant major arpeggio with rounded attacks, then fading together. Magical organic wind instrument sound, soft, close, no beat or backing.
+hullwake|book:Vidar|1.65|0.15|Close boat bow cutting fast across deep water, sustained crisp foaming hiss and splashes with a single wooden hull creak. Organic outdoor location foley. No impact or music.
+prism|book:Rivra|1.13|1.6|Large clear ice crystal cracks sharply into a cascade of bright ringing glass splinters scattering over a hard frozen surface. High and sparkling, clean close attack, no music.
+slam|book:Drel|1.24|1.6|An immediate single huge iron vault door slams shut with a massive tight sub bass thud under a short metallic clang and an abrupt latch clunk. Crisp dry and extremely weighty, no music.
+cackleback|book:Jinx|1.41|.91|Single vicious spotted hyena snapping its powerful jaws shut while giving a short rasping high whoop. Snarling canine bite with sharp bone crushing crack, close wildlife documentary sound, no human voice.
+mob|book:Snicker|1.97|.12|Wild spotted hyenas in a feeding frenzy, multiple overlapping raspy staccato yipping and rapid guttural animal cackling and snarling. One sudden noisy tight cluster of aggressive growling and giggles. Close isolated animal recording, no human voice.
+# Retired, liquid tails on all four cobble impacts. Replaced by granite.
+# cobble|kind:93:0|1.05|.18|A river cobble smashes against a larger stone splitting in two, dense stony click and two bouncing chunks skipping away. Dry close field foley, one blow, no music.
+# Retired, vocal burps in place of gas.
+# sulfide|kind:91:1:Plague|1.84|.09|Underground volcanic fumarole, three quick chugging gas puffs build into one violent throaty belch of pressurized sulphur vapor, gritty rolling steam tail. No voices or music.
+smelter|kind:91:1:Strip|1.97|.111|Thick molten bronze pours from a ceramic crucible onto steel, running metallic sputter and rising hiss, globs slap on a forge floor and the clay vessel cracks. Close, dry, isolated fantasy combat.
+# Retired, elastic bounce masked the second chop.
+# axecord|kind:94:1:Rip|1.31|.09|A spinning tethered hand axe cuts the air then bites deep into solid wood with a single heavy edged chop. A short rope twang on the pull back. Clean close combat foley, no ambience.
+# Retired, animal bark on three rope takes. Fourth take lacks a single tightening snap.
+# slipknot|book:Nettles|2.31|.1|Enormous taut hemp rope loop tightens suddenly around heavy bark with one loud woody slap, then the fibers unravel with a fast flapping recoil. Close isolated natural rope strain, no voices or music.
+# Retired, thin sustained whistle without liquid.
+# nectarbell|book:Blossom|2.67|.1|Enchanted glass flower opens with a small shimmering high harmonic then a honey drop lands in a full crystal cup with a soft round plink. Warm delicate magical glass and liquid, no music.
+glasswhine|book:Razhel|1.58|.032|A resonating crystal lens focusing sunlight, a single smooth continuous upward pitch slide from a throbbing low hum to a high clear pure tone, then stopping abruptly. Tense magic energy charging, no music or speech.|veil-1,.1,-15,1.12,.04
+swiftheels|book:Syrion|1.12|1.596|Three short fluttering swishes one after another, like a swift bird's strong wing beats close to the ear. Quick light airy whoosh flurry, no chirping or voices.|gust-4,1.623,-14,.94,.12
+whitepunch|book:Auron|.94|1.553|One enormous weighted punch into plate metal. Instant deep bass thump and short resonant metal dent, abrupt and solid, dry fantasy game attack.|hit,1.6,-13,.91,.21
+knucklebend|kind:68:0|1.05|0.1|Very close dry sequence of taut leather glove fingers flexing, several little bone creaks and a sudden firm fist clench. Quietly sinister. Only hand foley, no voice, no reverb.|hide-1,.19,-12,.9,.05
+spoolwind|book:Perrin|2.18|0.2|Continuous silky high speed line rushing through a spinning brass reel guide. A soft friction whistle grows close, surges and falls away in the distance with a warm sparkle of magic. Smooth and fluid with direction, no instrument or music.|silk-2,.16,-16,.81,-.1
+ghoststep|book:Veil|2.36|0.1|Two deliberate slow footfalls from a heavy wraith on soft ashy ground, separated by a beat, each muffled thud trails a deep inhaling windy whoosh as if the earth is swallowing the sound. Wordless supernatural cinematic effects, no score.|veil-1,.19,-16,.84,.15
+# Retired lacquerwand. All four takes produced a whistle.
+# lacquerwand|kind:66:1:Strip|1.81|0.13|A slender conductor baton whistling sharply, single scarlet ribbon lashed out, tension creak, loud satin whipcrack then a curling backwards whizz. Snappy precise close up foley, no melody, no voice.|ember-1,.081,-14,1.119,-.184 silk-2,.467,-13,1.241,-.151 hit-1,1.05,-9,.956,.137 steel-1,1.162,-13,1.298,.147 break-1,1.354,-11,1.152,.226 gust-1,1.449,-13,1.168,-.211
+fallchina|kind:66:1:Strip|1.09|1.352|A fine bone china face mask falling against a stone floor. Immediate brilliant ceramic shatter then a pair of pieces clinking and skittering to rest. Fast close dry recording, not glass, no music.|break-1,1.351,-10,1.094,.163
+sandgulp|book:Corkscrew|1.03|1.127|Cartoon monster gulping one enormous gulp of liquid. Close, wet, weighty throat swallowing with a descending glug and a hollow finish, no breath or voice.|
+ventgrowl|kind:60|1.51|.704|Very large reptile, a single throaty breath building from a coarse low growl into a raspy hiss and snarl with a sudden stop. Isolated animal, no impact or music.|
+sandspill|kind:60:1:Mark|1.41|.057|Fine dry desert sand poured across stiff parchment, gentle textured cascade scattering, little grains trickling to a stop. Detailed quiet dry foley. No music.|
+timbercreak|book:Jib|1.49|.211|Long wooden beam under tension creaking and groaning as it is slowly bent. Low resonant strained wood fibers crackling and rough with increasing stress. Dry foley, no metal or voices.|
+bilesluice|kind:70:1:Dig|1.23|.695|Spray of nasty hot acidic slime venting from a small rusty pressure vessel. A short wet belch of liquid then a long angry fizz. Not a person, no voice, no music.|
+waxrelief|book:Tallow|.93|2.081|A small warm magical healing sound, a velvety whoosh blooming into a delicate glimmer, two ascending sparkling overtones with a soft airy decay, gentle and close. No percussion, bells or vocals.|
+fleshknit|book:Thread|1.21|1.698|A supernatural wound sealing shut with four quick little pulling stitches, a low magical rush swelling up into a rounded warm heartbeat and soft shimmering resolution. No vocals or music.|
+slagdrop|book:Fizzle|2.3|.48|Crisp close cascade of glowing charcoal lumps and crackling sparks bouncing over a cast iron stove grate. Lots of little rocks skittering and a fizz of heat, thin high metallic contacts over deep gritty crunch. No vocals, no animals, no music.|
+summonhorn|kind:55:1:Quicken|1.61|.37|One powerful ancient Nordic war horn being blown. A single sustained low brassy resonant blast, wind buzzing and blooming to a bold heroic rough note, brief natural decay over open plains. No percussion, no speech.|
+roofhowl|kind:12:1:Howl|1.92|.334|One real wild canine giving a single strong rising wolf howl, sharp attack from a snarling throat, rounding out into a mournful short call that falls away. Natural and clear. No wind, humans or music.

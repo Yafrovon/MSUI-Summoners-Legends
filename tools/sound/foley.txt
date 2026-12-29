@@ -1,0 +1,61 @@
+# Layer|seconds|ElevenLabs prompt
+steel|1.1|Heavy steel sword being drawn from a worn leather scabbard, scraping bright resonant blade, close dry recording.
+bow|1.2|Taut longbow drawn back slowly, deep dry wooden creak and bowstring straining under tension.
+fire|1.3|Flame catching with a low hungry breath, rising rush of hot fire and close crackling embers.
+mail|1.1|A shoulder in heavy plate armour turning, overlapping plates with small iron buckles clinking against leather.
+edge|0.7|A sword cutting cleanly through air in one swift horizontal slash, close passing hiss with a sharp end.
+drum|1.3|A single enormous rawhide war drum struck hard, deep chesty boom decaying in a stone courtyard.
+ember|1.3|A compact fireball roaring very fast past the ear with sparks spitting in its wake.
+frost|1.3|Thick fresh ice rapidly growing over a pond, sharp brittle crystals ticking and straining up to a high tension.
+storm|1.2|A gathering electrical charge, racing dry static snaps and a low threatening thunder swell outdoors.
+gust|1.4|Cold wind funnels rapidly down a narrow mountain pass, soft whistling overtone growing into a broad gust.
+tide|1.4|A mass of water drawing rapidly back over pebbles, a deep hollow suction growing into a swirling wave.
+venom|1.1|A viscous sour liquid foaming violently, sticky popping and a soft acidic sizzle, very close.
+vine|1.3|Wooden roots forcing themselves through damp earth, twisting fibrous creaks and grinding soil.
+leaf|1|A dense cluster of leaves shaking and spinning rapidly through the air, dry detailed fluttering.
+silk|1|A thick silken cord being jerked taut, fine fibres rapidly stretching and creaking, intimate and dry.
+cloth|1|A heavy canvas banner unfurling with a sharp snap and a rolling fabric ripple.
+hide|1|Stiff worn leather under strain, straps pulling tight in two quick pulses, dry close detail.
+bone|1.2|A rattling clatter of hollow dry bones lifting from gravel, rising in intensity.
+grit|1.3|Heavy slabs of stone grinding against each other as they are hauled upright, low friction and dislodged gravel.
+rock|1.0|A massive boulder lands with an immediate deep thump followed by pieces of shale skipping away.
+wings|1.25|Two powerful wing beats of a very large eagle taking flight, thick low air pulses and audible feather detail.
+chitin|1.1|Hard beetle wing cases unfolding, clustered dry shell clicks accelerating into a brief insect buzz.
+gear|1.1|Hand cranked small brass gears accelerating, teeth sliding and locking together with a crisp latch.
+chain|1.2|Heavy lengths of iron chain rapidly pulled through a metal ring, low clattering links.
+brass|1.3|A low hollow bronze bell bowed to resonance, luminous warm harmonic swell without a strike.
+gem|1.2|Several small cut crystals rubbing and vibrating, thin icy harmonic ringing growing stronger.
+veil|1.45|Ghostly breath drawn in backwards through a crypt, deep airy resonance and faint distant nonverbal whispers.
+light|1.6|Wordless soft low choir on one warm open vowel, slow rising breath in an old stone chapel, no instruments.
+curse|1.4|Many close indistinct whispers briefly rising together, dry hiss over a deep breath, no intelligible words.
+pulse|1.25|A deep muffled heartbeat pulsing twice faster and louder, visceral organic low end.
+warp|1.3|A heavy vacuum sucking in air, bass pressure surging quickly then cutting off abruptly.
+sniff|1|Large predator breathing in with a short close guttural growl under its breath.
+claw|0.8|One animal paw raking through rough hide with three hard hooked claws, coarse tearing scrape.
+flutter|1.2|A flock of small birds suddenly taking flight, multiple staggered wing flutters rushing past.
+hoof|1.2|Heavy horse hooves cantering closer across hard beaten earth, tight rhythmic clops.
+rumble|1.6|A rising subterranean tremor, very deep shifting earth with tiny surface stones rattling.
+swoop|0.85|Fast incoming projectile whistling past at close range with a falling pitch and sudden cutoff.
+bloom|1.5|A tender shimmering resonance of a glass bowl rubbed on its rim, warm pure air swelling outwards.
+splash|0.95|A heavy object plunging into a shallow pool, bold wet slap and scattered individual droplets.
+break|0.95|A hardwood beam snapping under load with a single hard crack and fibrous splinters falling.
+hit|0.75|A mace striking a thick leather training dummy once, short sharp attack, dense low thud.
+ward|1.1|An iron buckler parrying a blade once, heavy low hollow clang with a tight ringing tail.
+heal|1.4|A softly plucked thick harp string with a clear warm bell overtone floating away into a cathedral.
+fall|1.1|Heavy armoured body crumpling onto grass, two muted thumps with leather rustle and faint metal clatter.
+step|1.6|A small group running through grass on a dirt path, uneven close footfalls and soft leather gear.
+poison|0.8|A burst of corrosive liquid eating through metal, tiny wet pops and sizzling hiss.
+held|0.75|Iron restraints pulled sharply tight with a dull rattle and sudden stop.
+boss|1.8|A giant beast exhaling a deep menacing resonant bellow, subterranean growl with a long natural tail.
+select|0.5|A small solid wooden button clicking once into a brass latch, soft satisfying muted tick.
+page|0.7|One thick parchment page turning quickly, papery rustle and soft landing.
+coin|0.85|A little handful of gold coins settling into a leather pouch, quiet warm metallic tinkling.
+equip|0.75|Armour buckle fastened with one precise metallic snap and short leather tug.
+forge|1.1|A blacksmith hammer landing on a forged sword, bright ringing steel and a short gritty spark shower.
+summon|2.1|An ancient basalt gateway sliding open on stone rails, deep accelerating grind and distant vaulted resonance.
+victory|2.25|A short victorious rising call of two live medieval brass horns in harmony with a resonant tail.
+defeat|1.9|A single low mournful funeral bell struck hard in a stone hall with a lingering dark decay.
+open|0.85|A solid oak chest opening quickly, brass lock clicks and worn hinges moving.
+rank|1.3|A tight ascending ripple of clear struck bronze chimes, bright attack and a short luminous tail.
+foot|0.8|Two quick boot steps landing on compact dirt, soft leather rustles and light grit.
+crest|1.45|A short blast on a deep natural hunting horn outdoors, bold rough breath and distant echo.

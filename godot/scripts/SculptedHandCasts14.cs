@@ -23,9 +23,9 @@ public partial class Valley
     // A small whirlwind shaped like a spinning top, a blue funnel with three
     // belts round it standing on a point of lightning, is set spinning and
     // sent skittering to the target. It drills into the foe and flies apart.
-    float F78HcStormTop(Casting c)
+    float F78HcStormTop(Casting c,bool study=false)
     {
-        Color wind=Rgb(.3f,.65f,1),pale=Rgb(.8f,.92f,1),bolt=Rgb(.95f,1,1),deep=Rgb(.08f,.2f,.45f);
+        Color wind=Rgb(.3f,.65f,1),pale=Rgb(.3f,.7f,1),bolt=Rgb(.95f,1,1),deep=Rgb(.08f,.2f,.45f);
         float hit=c.Contact,born=Math.Max(.05f,hit-.66f),last=hit-born,fly=.28f,go=last-fly;
         c.Beats(formed:born+.3f,act:hit-fly,settle:hit+.1f,end:hit+.9f);
         var f=c.Stage(born,c.Centre);
@@ -63,7 +63,14 @@ public partial class Valley
             var arc2=f.Limb($"Climbing spark {i}/b",mid,chest+SZ*(.9f+.1f*i),.05f,pale,Surface.Plasma,.95f,Shape.Cone);Brief(arc2,last+.03f*i,.28f);arc2.FlashEvery=.07f;arc2.FlashOn=.05f;arc2.Lavish=true;
         }
         var column=f.Streak("Updraught",foot+SZ*.1f,foot+SZ*(SpEyes(m)+1.2f),.9f,pale,.5f,Surface.Slipstream);Brief(column,last,.45f,.5f);
-        Brief(f.Floor("Storm scar",foot+SZ*.1f,2.4f,wind,Surface.Accretion,.8f),last,.85f,.3f).SpinDegreesPerSecond=420;
+        if(!study||WeatherStudy?.Success==true){
+            var eddy=Brief(f.Floor("Storm scar",foot+SZ*.1f,study?3.13f:2.4f,wind,Surface.Accretion,.8f),last,.85f,.3f);
+            eddy.SpinDegreesPerSecond=420;
+            if(study){
+                eddy.Animate=(part,t)=>part.Node.Basis=new Basis(SZ,7.33f*t-4*t*t).Scaled(part.Node.Scale);
+                WeatherSlow(c,f,m,last+.081f);
+            }
+        }
         f.Lasts(last+.95f);
         return born+go;
     }
@@ -73,7 +80,7 @@ public partial class Valley
     // over the target's head and turns. What the foe held is drawn up
     // through the eye as a bright bead, and the wheel sails back to the
     // tempest with the bead riding in its middle.
-    float F78HcEyeOfWind(Casting c)
+    float F78HcEyeOfWind(Casting c,bool study=false)
     {
         Color cloud=Rgb(.64f,.66f,.7f),shade=Rgb(.35f,.42f,.55f),wind=Rgb(.5f,.75f,1),bead=Rgb(1,.9f,.5f),deep=Rgb(.1f,.2f,.4f);
         float hit=c.Contact,born=Math.Max(.05f,hit-.98f),last=hit-born,form=last-.45f,lift=last+.2f,home=last+.6f,gone=home+.2f;
@@ -83,6 +90,10 @@ public partial class Valley
         int m=c.Marks[0];var chest=HcChest(c,m);var foot=HcFoot(c,m);
         var over=foot+SZ*(SpEyes(m)+1.1f);var back=hand+SZ*1.2f;
         HcCharge(f,c,hand,wind,cloud,form);
+        if(study){
+            HcWake(f,"Upward draw",HcBend(hand,over,SZ*1.231f),.035f,form-.036f,17,1.04f,bead,shade);
+            Brief(f.Light("Disturbance",over,3.118f,cloud,Surface.Corona,.963f),form-.197f,.72f,.13f);
+        }
         Vector3 Where(float t)=>t<lift-form?over:over.Lerp(back,Math.Min(1,(t-(lift-form))/(home-lift)))+SZ*(.5f*MathF.Sin(Math.Min(1,(t-(lift-form))/(home-lift))*MathF.PI));
         var wheel=HcTour(f,"Cyclone",Where,form,gone);HcSpin(wheel,SZ,-7);
         wheel.Sizes.AddRange([(0,.1f),(.3f,1),(lift-form,1.1f),(home-form,.7f),(gone-form,.2f)]);
@@ -103,10 +114,15 @@ public partial class Valley
         Brief(f.Light("Drawn out",chest,3,Colors.White.Lerp(wind,.35f),Surface.Starburst,.95f),last-.02f,.26f,.3f);
         Vector3 Bead(float t)=>t<lift-last?chest.Lerp(over,t/(lift-last)):Where(t+last-form)+SZ*.12f;
         var prize=HcTour(f,"Bead",Bead,last,gone);prize.Sizes.AddRange([(0,.3f),(.1f,1),(home-last,.8f),(gone-last,.1f)]);
+        if(study){
+            var gold=HcSpan(On(f.Ovoid("Bar",chest+HcCam(c)*.472f+SZ*.303f,SZ,.733f,.756f,new Color("ff9521"),Surface.Mint),prize),last,gone,.17f);
+            gold.Natural=true;
+        }
         HcSpan(On(f.Ovoid("Bead body",chest,SZ,.36f,.4f,bead,Surface.Plasma,.95f),prize),last,gone,.08f).Sparks=(bead,36,1.3f,1.1f);
         HcSpan(On(f.Light("Bead light",chest,1.5f,bead,Surface.Corona,.6f),prize),last,gone,.08f);
         HcWake(f,"Sailing home",u=>Where(lift-form+u*(home-lift)),lift,home-lift,6,1,cloud,deep);
-        Brief(f.Floor("Robbed",foot+SZ*.1f,2.4f,wind,Surface.Accretion,.75f),last,.9f,.3f).SpinDegreesPerSecond=-300;
+        if(!study)Brief(f.Floor("Robbed",foot+SZ*.1f,2.4f,wind,Surface.Accretion,.75f),last,.9f,.3f).SpinDegreesPerSecond=-300;
+        else Brief(f.Light("Absorb",back,3.93f,wind,Surface.Corona,.92f),home-.097f,.476f).GrowTo=.19f;
         Brief(f.Light("Home",back,2.6f,Colors.White.Lerp(wind,.4f),Surface.Starburst,.85f),home-.02f,.28f,.3f);
         f.Lasts(last+1.05f);
         return born+form;
@@ -117,7 +133,7 @@ public partial class Valley
     // the tempest. One breath strips it: every seed, a dark grain under a
     // tuft of down, lifts off and streams across the enemy line, and the
     // bare stalk bends after them.
-    float F78HcGust(Casting c)
+    float F78HcGust(Casting c,bool study=false)
     {
         Color down=Rgb(.66f,.67f,.68f),grain=Rgb(.36f,.26f,.16f),stalk=Rgb(.4f,.7f,.3f),wind=Rgb(.9f,.96f,1),dust=Rgb(.42f,.4f,.34f);
         float hit=c.Contact,born=Math.Max(.05f,hit-.98f),last=hit-born,blow=last-.34f,done=last+.3f;
@@ -126,9 +142,18 @@ public partial class Valley
         var (hand,ahead,left)=HcFrame(c);
         var self=W(c.Source-c.Centre);var rootAt=self+ahead*1.3f;var headAt=rootAt+SZ*1.9f;
         HcCharge(f,c,hand,wind,down,blow);
+        if(study){
+            Ground(f,rootAt,2.53f,grain,stalk,false,1.947f);
+            HcWake(f,"Bent grass",HcBend(hand,rootAt,SZ*.23f),.011f,.192f,5,.61f,stalk,down);
+        }
         // The stalk bends with the breath.
         var stem=f.Hub("Stalk",rootAt);stem.Hinge=left;stem.Turn.AddRange([(0,0),(blow-.04f,-6),(blow+.1f,24),(done,10)]);
         stem.Sizes.AddRange([(0,.1f),(.3f,1),(done,1),(done+.2f,.3f)]);
+        if(study){
+            stem.Path.AddRange([rootAt-SZ*2.39f,rootAt-SZ*2.39f,rootAt,rootAt,rootAt-SZ*2.39f]);
+            stem.PathAt.AddRange([0,.077f,.294f,done-.126f,done+.137f]);
+            stem.Turn.Clear();stem.Turn.AddRange([(0,0),(blow-.04f,-4),(blow+.21f,11),(done,54)]);
+        }
         HcLamp(f.Hub("Head lamp",headAt),c,wind,6,2.8f,.15f,blow+.15f);
         Piece St(Piece p,float from,float to)=>HcSpan(On(p,stem),from,to,.15f);
         St(f.Limb("Stalk lower",rootAt,rootAt+SZ*1+ahead*.06f,.1f,stalk,Surface.Bark),.04f,done+.2f);
@@ -143,8 +168,13 @@ public partial class Valley
             var to=ahead*(far*(.6f+.4f*((i*7)%10)/10f))+left*(c.Spread*(-1+2*((i*3)%10)/9f))+SZ*(.5f+2*((i*5)%10)/10f);
             Vector3 Where(float t)=>t<when-.14f?seat:seat.Lerp(to,MathF.Pow(Math.Min(1,(t-(when-.14f))/(done-when+.1f)),.8f))+SZ*(.25f*MathF.Sin((t-when)*9+lane));
             var seed=HcTour(f,$"Seed {i}",Where,.14f,done+.1f);
+            if(study){
+                var cloud=Brief(f.Light("Fluff",to,.91f,down,Surface.Smoke,.714f),done-.073f,.427f,.126f);
+                cloud.Travel=ahead*(.41f+.06f*(i%5))+SZ*.458f;
+                seed.Sizes.AddRange([(0,.001f),(.162f,.001f),(.27f,1.76f),(done-.304f,1.76f),(done-.07f,.06f)]);
+            }
             seed.Animate=(p,t)=>{float since=t-(when-.14f);var size=p.Node.Scale;p.Node.Basis=since<0?Basis.Identity:new Basis(left,.4f*MathF.Sin(since*7+lane))*HcTurnTo(dir,(dir+SZ*Math.Min(1,since*3)).Normalized());p.Node.Scale=size;};
-            seed.Sizes.AddRange([(0,.1f),(.16f,1),(done-.1f,1),(done-.04f,.3f)]);
+            if(!study)seed.Sizes.AddRange([(0,.1f),(.16f,1),(done-.1f,1),(done-.04f,.3f)]);
             HcSpan(On(f.Limb($"Seed stem {i}",seat-dir*.42f,seat,.025f,down,Surface.Ivory),seed),.16f+.004f*i,done+.1f,.15f).Lavish=i%3==2;
             HcSpan(On(f.Ovoid($"Seed grain {i}",seat-dir*.42f,dir,.07f,.12f,grain,Surface.Bark),seed),.16f+.004f*i,done+.1f,.15f).Lavish=i%3==2;
             HcSpan(On(f.Ovoid($"Tuft {i}",seat,dir,.3f,.07f,down,Surface.Ivory),seed),.16f+.004f*i,done+.1f,.15f).Lavish=i%3==2;
@@ -157,6 +187,9 @@ public partial class Valley
             var chest=HcChest(c,m);var foot=HcFoot(c,m);
             HcBurst(c,HcWorld(m),born+last,4,12);
             Brief(f.Light($"Buffeted {m}",chest,2.4f,Colors.White.Lerp(wind,.3f),Surface.Starburst,.9f),last-.02f,.24f,.3f);
+            if(study){
+                if(WeatherStudy is {Success:true} state&&state.High==m)WeatherSlow(c,f,m,last+.121f);
+            }
             for(int i=0;i<3;i++){var blown=f.Streak($"Blown {m}/{i}",chest-ahead*.4f+SZ*(.4f*(i-1)),chest+ahead*2+SZ*(.4f*(i-1)),.4f,wind,.6f,Surface.Slipstream);Brief(blown,last+.03f*i,.35f,.4f);blown.Lavish=i!=1;}
             var kick=f.Light($"Kicked up {m}",foot+SZ*.3f,1.3f,dust,Surface.Smoke,.5f);Brief(kick,last,.6f,.5f);kick.Travel=ahead*1.2f+SZ*.4f;kick.GrowTo=1.9f;kick.Blend=Blend.Alpha;
             var press=f.Floor($"Windswept {m}",foot+SZ*.1f,2.3f,wind,Surface.Wave,.7f);Brief(press,last,.6f,.4f);press.GrowTo=1.6f;

@@ -1,0 +1,51 @@
+family|element|name|intent|job|target|rest|signature|effect|play|awakening
+Moon Owl|Fire|Ketta|A feather lands near a fallen ally. Choose an emergency return or a slower recovery.|Revival|Fallen ally|5|Perch of Dawn|Return one ally at 30% HP with haste for 1 turn.||
+Moon Owl|Water|Ondine|A feather lands near a fallen ally. Choose an emergency return or a slower recovery.|Guard|Party|3|Down Blanket|Shield party for 13% S for 2 turns and heal for 15% S.||
+Moon Owl|Wind|Tulla|A feather lands near a fallen ally. Choose an emergency return or a slower recovery.|Tempo|One ally|3|Silver Wings|Cleanse one ally, heal for 25% S and grant 30 bar.||
+Moon Owl|Light|Selene|A feather lands near a fallen ally. Choose an emergency return or a slower recovery.|Rescue|Passive|5|Moon Sentinel|When a hit leaves another ally below 25% HP, shield it for 22% S for 2 turns and advance it 15 bar.||
+Moon Owl|Dark|Noctua|A feather lands near a fallen ally. Choose an emergency return or a slower recovery.|Sustain|Party|4|Nocturne|Restore 22% S and grant regeneration for 2 turns. Double immediate healing if any ally is dead.||
+Frostsaber|Fire|Kaori|The cat accelerates on contact. Slow it first to keep control of turn order.|Breaker|One foe|3|Rending Pounce|Strip one buff then 2 hits of 144% P. Gain haste for 2 turns if stripped.||
+Frostsaber|Water|Kiska|The cat accelerates on contact. Slow it first to keep control of turn order.|Control|All foes|4|Winter Pounce|150% P. Freeze the selected enemy for 1 turn at 85%. Other foes are only slowed for 2 turns. If the freeze lands, gain haste for 2 turns.||
+Frostsaber|Wind|Sirael|The cat accelerates on contact. Slow it first to keep control of turn order.|Tempo|All foes|3|Snow Sprint|145% P. Raise party speed for 2 turns. Remove 25 bar from the selected enemy.||
+Frostsaber|Light|Aluna|The cat accelerates on contact. Slow it first to keep control of turn order.|Setup|One foe|3|White Fang|275% P. Apply Brand for 2 turns before damage if faster than target, after otherwise.||
+Frostsaber|Dark|Vasha|The cat accelerates on contact. Slow it first to keep control of turn order.|Finisher|One foe|3|Long Winter|315% P or 455% P below half HP.||
+Laughing Hyena|Fire|Cackle|A sharp laugh signals the pack. Separate an assist from a free turn.|Burst|One foe|3|Pack Frenzy|2 hits of 115% P. If the foe has ATK down call the highest ATK ally to assist.||
+Laughing Hyena|Water|Zizi|A sharp laugh signals the pack. Separate an assist from a free turn.|Bruiser|One foe|3|Split the Spoils|285% P. Heal self and lowest other ally for 23% of damage dealt each.||
+Laughing Hyena|Wind|Yip|A sharp laugh signals the pack. Separate an assist from a free turn.|Tempo|Party|3|Hunt Call|Grant ATK up for 2 turns and advance allies with crit up by 25 bar.||
+Laughing Hyena|Light|Jinx|A sharp laugh signals the pack. Separate an assist from a free turn.|Pursuit|Passive|3|Last Laugh|When another ally critically hits a weakened foe, bite it once for 145% P.||
+Laughing Hyena|Dark|Snicker|A sharp laugh signals the pack. Separate an assist from a free turn.|Setup|All foes|3|Cackling Chorus|130% P. Apply ATK down for 2 turns and brand the selected foe for 1 turn.||
+Jungle Tiger|Fire|Rajesh|Claws travel along a single line. A guard can interrupt the hunt.|Burst|One foe|3|Stripe Rush|3 hits of 116% P. If all hit without glancing, gain 25 bar.||
+Jungle Tiger|Water|Devi|Claws travel along a single line. A guard can interrupt the hunt.|Breaker|One foe|3|Rip Cover|Strip two buffs before two hits of 135% P. Stun at 65% if stripped.||
+Jungle Tiger|Wind|Shani|Claws travel along a single line. A guard can interrupt the hunt.|Pursuit|One foe|3|Running Leap|295% P. Gain 60 bar on kill or 15 on survival.||
+Jungle Tiger|Light|Ravi|Claws travel along a single line. A guard can interrupt the hunt.|Counter|Passive|3|Hidden Claws|Counter the first direct hit after gaining a buff for 190% P and steal one buff.||
+Jungle Tiger|Dark|Balin|Claws travel along a single line. A guard can interrupt the hunt.|Finisher|One foe|3|Last Stripe|310% P or 410% P if the enemy has no other living ally.||
+Sea Serpent|Fire|Thalos|The crest folds over enemies in sequence. A cleanse can save the second rank.|Control|All foes|4|Frost Crest|150% P. Freeze at 80% if debuffed, otherwise slow for 2 turns.||
+Sea Serpent|Water|Nymor|The crest folds over enemies in sequence. A cleanse can save the second rank.|Bruiser|One foe|3|Undertow Bite|305% P. Remove 40 bar. Recover 15% S on a successful removal.||
+Sea Serpent|Wind|Rassik|The crest folds over enemies in sequence. A cleanse can save the second rank.|Tempo|All foes|3|Tidal Coil|145% P. Steal 20 bar from each foe, capped at 45 gained.||
+Sea Serpent|Light|Illyra|The crest folds over enemies in sequence. A cleanse can save the second rank.|Disrupt|All foes|4|Pearl Current|Strip haste and immunity then slow for 2 turns. No damage.||
+Sea Serpent|Dark|Ulmar|The crest folds over enemies in sequence. A cleanse can save the second rank.|Counter|Passive|4|Deep Cold|After a foe takes an extra turn, freeze it for 1 turn and hit other foes for 100% P.||
+Reef Myrmidon|Fire|Narzesh|The trident blocks a lane. Bypass the guard with an area hit.|Setup|All foes|3|Forked Spear|Two hits of 85% P. Break DEF for 2 turns on chosen foe before hit two.||
+Reef Myrmidon|Water|Vashrek|The trident blocks a lane. Bypass the guard with an area hit.|Guard|One ally|3|Tidewall|Guard for 2 turns and grant DEF up to both for 2 turns.||
+Reef Myrmidon|Wind|Ssarun|The trident blocks a lane. Bypass the guard with an area hit.|Counter|Passive|3|Three Point Guard|Reduce one incoming direct attack by 40% and strike back for 170% P.||
+Reef Myrmidon|Light|Thassar|The trident blocks a lane. Bypass the guard with an area hit.|Rescue|Party|4|Hold the Reef|Cleanse one debuff. Shield for 15% S for 2 turns and give Endure to lowest ally for 1 turn.||
+Reef Myrmidon|Dark|Krazeth|The trident blocks a lane. Bypass the guard with an area hit.|Finisher|One foe|3|Spear of the Deep|305% P or 425% P while guarding or under DEF up.||
+Flamewalker|Fire|Kharzul|A burning trail follows a single victim. Cleanse the first wound to stop its spread.|Poison|One foe|3|Lava Track|250% P. Poison for 3 turns. At next caster turn if still poisoned, spread one 2-turn poison to each other foe.||
+Flamewalker|Water|Morvax|A burning trail follows a single victim. Cleanse the first wound to stop its spread.|Burst|All foes|4|Steam Bomb|Plant a 2-turn bomb on each foe for 180% P at 85%.||
+Flamewalker|Wind|Zarek|A burning trail follows a single victim. Cleanse the first wound to stop its spread.|Setup|All foes|3|Searing Wind|175% P. Apply ATK down and slow for 2 turns at 80% each.||
+Flamewalker|Light|Ormaz|A burning trail follows a single victim. Cleanse the first wound to stop its spread.|Disrupt|One foe|3|Burning Fuse|250% P. Plant a 1-turn bomb for 120% P. Delay S3 by 1 turn.||
+Flamewalker|Dark|Valthok|A burning trail follows a single victim. Cleanse the first wound to stop its spread.|Pursuit|Passive|3|Backburn|When a poison expires naturally hit its host for 180% P and attempt Heal Block for 2 turns.||
+Alpine Wendigo|Fire|Knut|Snow piles around the leading foe. Reward staying ahead of the avalanche.|Guard|Party|3|Drift Wall|Shield for 14% S for 2 turns. Grant DEF up for 2 turns.||
+Alpine Wendigo|Water|Ulf|Snow piles around the leading foe. Reward staying ahead of the avalanche.|Control|One foe|3|Frozen Haul|260% P. Freeze for 1 turn and remove 20 bar.||
+Alpine Wendigo|Wind|Ygvar|Snow piles around the leading foe. Reward staying ahead of the avalanche.|Tempo|All foes|3|Whiteout|135% P. Remove 25 bar and slow for 2 turns at 70%.||
+Alpine Wendigo|Light|Hrundi|Snow piles around the leading foe. Reward staying ahead of the avalanche.|Burst|One foe|3|Summit Blow|335% P. Gain crit up for 2 turns before hitting if the target has more bar.||
+Alpine Wendigo|Dark|Grendel|Snow piles around the leading foe. Reward staying ahead of the avalanche.|Peel|Passive|3|Boundary|When another ally is stunned, provoke the source and hit it for 170% P.||
+Cave Trogg|Fire|Grubnak|A stone flake lodges in armor. Make the cheap opening hit matter.|Setup|One foe|3|Stone Chip|210% P. DEF break for 2 turns.||
+Cave Trogg|Water|Drog|A stone flake lodges in armor. Make the cheap opening hit matter.|Bruiser|One foe|3|Belly Slam|255% P plus 55% P if below half HP.||
+Cave Trogg|Wind|Bork|A stone flake lodges in armor. Make the cheap opening hit matter.|Breaker|One foe|3|Pry Bar|Remove one shield then hit for 215% P.||
+Cave Trogg|Light|Tugg|A stone flake lodges in armor. Make the cheap opening hit matter.|Peel|One foe|3|Heckle|180% P. Provoke and apply ATK down for 1 turn.||
+Cave Trogg|Dark|Murg|A stone flake lodges in armor. Make the cheap opening hit matter.|Counter|Passive|3|Loose Rock|When a foe hits self with a critical hit return 165% P.||
+Berserker|Fire|Zul'rok|A lowered shoulder signals a risky attack. Wound the fighter only if you can finish him.|Burst|One foe|3|Red Fury|3 hits of 118% P. Spend 10% current HP to gain crit up for 2 turns first.||
+Berserker|Water|Tazjin|A lowered shoulder signals a risky attack. Wound the fighter only if you can finish him.|Counter|Passive|3|Blood Debt|After losing 20% max HP in an action strike twice for 98% P and gain 15 bar.||
+Berserker|Wind|Jamba|A lowered shoulder signals a risky attack. Wound the fighter only if you can finish him.|Bruiser|One foe|3|Unbroken|300% P plus 110% P below half caster HP.||
+Berserker|Light|Akil|A lowered shoulder signals a risky attack. Wound the fighter only if you can finish him.|Sustain|All foes|3|Battle Feast|175% P. Heal self for 30% total damage capped at 35% S.||
+Berserker|Dark|Jinzak|A lowered shoulder signals a risky attack. Wound the fighter only if you can finish him.|Finisher|One foe|3|Reckoning|315% P or 460% P against a foe below half HP.||

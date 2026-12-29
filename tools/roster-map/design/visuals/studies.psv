@@ -1,0 +1,17 @@
+key|subject|file|method|intent
+shelf:wrist:book:Neth|wrist draft|godot/scripts/SculptedSentence.cs|WristDraft|The loose cuff disengaged from the actor and disappeared without a magical exit.
+shelf:book:Agatha|cathedral pipe organ|godot/scripts/SculptedCathedral.cs|Cathedral|Pipes suppress speech, too close to Thorn Satyr.
+book:Agatha|rose window|godot/scripts/SculptedCathedral.cs|RoseWindow|Pull both voices through twelve hinged panes. Leave a hollow frame. Land Sleep only on confirmed recipients.
+book:Isolde|cautery helix|godot/scripts/SculptedCathedral.cs|Cautery|Wind twin tongues around a hot core. Pinch into one contact in front of the chest and leave scorched soil.
+book:Lucienne|sun suture|godot/scripts/SculptedCathedral.cs|AriseLight|Braid a figure from absent limbs toward the crown and restore its weight only on release.
+book:Beatrice|absolving tesserae|godot/scripts/SculptedCathedral.cs|SanctuaryMosaic|Cleanse each place but lift the tarnish and light the recovered ground only on a valid removal.
+book:Severine|knotted whisper|godot/scripts/SculptedCathedral.cs|Confession|Two voices become one whisper and stitch a single shadow in place.
+book:Astra|fissured heartcoal|godot/scripts/SculptedPhoenix.cs|Heartcoal|On death, the husk falls into a cracked coal. Keep the small pulsing centre vulnerable and show no revival.
+book:Calida|solar membrane|godot/scripts/SculptedPhoenix.cs|SunWard|Pearls converge above the ally and lay a thin shell from the crown down. Show the ward without spending it.
+book:Elya|reverse cinderfall|godot/scripts/SculptedPhoenix.cs|SootRain|Carry zero, one or two poison beads out on a reverse rain of wet cinders. Keep the healing layer even on an unaffected ally.
+book:Oriol|wingtip updraft|godot/scripts/SculptedPhoenix.cs|ReturnWing|A single wing banks behind the returning ally and leaves two quills across their chest for the barrier.
+book:Veyra|collapsing bier|godot/scripts/SculptedPhoenix.cs|Pyre|Ignite under the stack and buckle the rails. Cast the collapse at the enemy line. No healing pulse on a nonlethal cast.
+book:Gorum|stepping discharge|godot/scripts/SculptedTempest.cs|SteppingBolt|Travel to the first chest and jump across to the next. Add a separate vertical return only on an eligible target.
+book:Banto|charging grass|godot/scripts/SculptedTempest.cs|GrassCurrent|Ground the charge and stand the grass on end in a spreading fan. Drag a streak back from each foot.
+book:Vaeros|serrated ridge|godot/scripts/SculptedTempest.cs|JaggedRidge|Drive a front row of teeth across the lane. Reverse the second hit beyond the enemy line.
+book:Rime|undercutting floe|godot/scripts/SculptedTempest.cs|ShelfIce|Blow frost underfoot and compress sheets inward to buckle only once.

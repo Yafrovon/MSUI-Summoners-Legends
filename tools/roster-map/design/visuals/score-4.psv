@@ -1,0 +1,189 @@
+family|title|path|primary|secondary|material
+Arcane Devourer|Arcane Backlash|hook|bolt4|slit3|arc
+Arcane Devourer|Time Feast|drag|jaw3|gust4|wind
+Arcane Devourer|Stored Time|split|bulb3|spark5|gold
+Arcane Devourer|Second Chance|pulse|vein3|rim4|light
+Sporeling|Velvet Cap|drape|shell3|fur7|moss
+Sporeling|Pick or Grow|sprout|bulb2|spore6|moss
+Sporeling|Spores Afloat|lift|spore7|trail5|wind
+Sporeling|New Cap|weld|shell3|veil4|gold
+Sporeling|Rich Soil|sprout|grit7|twig5|stone
+Tauren Spiritwalker|Twin Souls|snake|flame2|thread5|arc
+Tauren Spiritwalker|Spirit River|tide|veil6|stream3|brine
+Tauren Spiritwalker|Passing Spirit|arc|hoof4|echo5|wind
+Tauren Spiritwalker|Ancestral Hide|drape|fur7|chain2|gold
+Tauren Spiritwalker|Parting Gift|split|bead2|trail4|night
+Dwarf Shieldbreaker|Reforge|slam|knuckle3|plate5|iron
+Dwarf Shieldbreaker|Riveted Rim|wheel|rim4|bolt5|iron
+Dwarf Shieldbreaker|Stolen March|sweep|notch5|echo3|wind
+Dwarf Shieldbreaker|Hearth Guard|drag|spark6|plate2|gold
+Dwarf Shieldbreaker|Last Rivet|lunge|nail3|stud4|night
+Mammoth|Beneath the Tusks|bite|horn2|fur4|bone
+Mammoth|Ice Wall|raise|slab5|frost6|cold
+Mammoth|Warm Blood|lift|smoke3|vein6|blood
+Mammoth|Snow Plough|charge|shoulder2|dust7|sand
+Mammoth|Long March|snake|line7|hoof4|wind
+Silithid Drone|Colony Call|bite|fang5|echo3|blood
+Silithid Drone|Workers' Rush|charge|toe6|spark4|wind
+Silithid Drone|Painted Prey|drape|bead6|film2|venom
+Silithid Drone|Royal Jelly|drag|drop7|coil4|gold
+Silithid Drone|Swarm Cloud|tide|spore8|void3|night
+Anubisath Sentinel|Obsidian Fist|slam|knuckle4|chip3|stone
+Anubisath Sentinel|Gate Watch|raise|beam3|arch2|gold
+Anubisath Sentinel|Stone Command|pulse|jaw3|chip5|stone
+Arcane Devourer|Arc Bite|bite|crescent3|seam2|arc
+Arcane Devourer|Fray|drag|thread7|shard2|arc
+Arcane Devourer|Siphon|sink|coil5|slit3|night
+Bone Golem|Rib Club|cleave|bone3|bolt2|bone
+Bone Golem|Rib Cage|clamp|rib6|bar4|bone
+Bone Golem|Bone Wall|raise|brick6|bone4|cold
+Centaur Windcaller|Wind Dart|dart|trail4|spike2|wind
+Centaur Windcaller|Running Song|tide|echo3|line4|wind
+Centaur Windcaller|Long Step|arc|hoof3|toe4|light
+Chimaera|Forked Tongue|flurry|vein2|fang2|venom
+Chimaera|Scalding Venom|spit|acid4|drop6|coal
+Chimaera|Hissing Frost|split|frost6|film3|cold
+Core Hound|Twin Maw|bite|jaw2|chip4|bone
+Core Hound|Twin Howl|fan|echo2|vein4|blood
+Core Hound|Cinder Collar|orbit|chain4|ash5|coal
+Devilsaur|Rake|hook|claw3|cut2|stone
+Devilsaur|Quarry Cry|dart|echo4|bead3|blood
+Devilsaur|Slam|slam|neck|crack4|gold
+Doomguard|Glaive Rend|cleave|cut3|thorn4|iron
+Doomguard|Execution Mark|weld|seal4|vein3|night
+Doomguard|Judgment|lunge|knuckle3|spark4|gold
+Dragonhawk|Featherbolt|dart|quill2|flame2|coal
+Dragonhawk|Thermal|lift|gust3|flame2|wind
+Dragonhawk|Burning Wake|tide|ash7|stream4|coal
+Dwarf Rifleman|Flintlock|dart|slug|dust4|iron
+Dwarf Rifleman|Sight In|orbit|slit|rim2|gold
+Dwarf Rifleman|Powder Shot|spit|dust5|coin2|coal
+Dwarf Shieldbreaker|Hammer Tap|slam|cuff2|seam4|iron
+Dwarf Shieldbreaker|Iron Hook|drag|hook3|bolt4|iron
+Dwarf Shieldbreaker|Unbolt|drill|bolt3|grit5|light
+Ethereal|Phase Edge|cleave|slit2|veil3|arc
+Ethereal|Fold Time|roll|silk3|ring2|wind
+Ethereal|Phase Shift|arc|film4|spark5|cold
+Faerie Dragon|Glimmer Dart|dart|spark4|thread3|light
+Faerie Dragon|Dust Veil|drape|dust6|film4|arc
+Faerie Dragon|Scatterwing|fan|quill5|wing2|wind
+Felhunter|Spell Fang|bite|fang4|spark2|night
+Felhunter|Tear Ward|hook|claw3|film4|arc
+Felhunter|Drain Thread|drag|wire2|curl4|venom
+Forsaken Apothecary|Scalpel|cleave|line2|bead3|iron
+Forsaken Apothecary|Quick Dose|lob|bulb4|spike2|brine
+Forsaken Apothecary|Antidote|tide|vein4|drop7|venom
+Frost Wyrm|Frost Needle|dart|spike3|frost2|cold
+Frost Wyrm|Pale Breath|tide|fang3|film5|cold
+Frost Wyrm|Sleet|fall|shard8|dust4|brine
+Gnome Tinker|Spanner|hook|bar2|bolt4|iron
+Gnome Tinker|Field Repair|clamp|socket4|joint2|gold
+Gnome Tinker|Wind Up|wheel|coil4|bar3|arc
+Goblin Sapper|Fuse Tap|lunge|wick|spark3|coal
+Goblin Sapper|Fuse Cutter|bite|cut2|wire3|iron
+Goblin Sapper|Black Powder|split|dust8|flame5|coal
+Goblin Shredder|Sawtooth|cleave|tooth5|scar3|iron
+Goblin Shredder|Rotor Rush|wheel|cut4|tooth6|stone
+Goblin Shredder|Strip Rivets|drag|nail5|chip2|iron
+Great Stag|Antler Tap|hook|horn2|dust5|moss
+Great Stag|Forest Call|arc|leaf7|echo3|wind
+Great Stag|Dewfall|fall|drop5|vein4|brine
+Gryphon|Beak Strike|bite|beak|scale3|gold
+Gryphon|Updraft|lift|gust4|feather5|wind
+Gryphon|Watchful Wing|drape|wing2|fur6|light
+Human Paladin|Hammerfall|slam|boss|rim3|iron
+Human Paladin|Shelter|drape|arch2|brick5|light
+Human Paladin|Vow of Iron|weld|plate3|seal4|gold
+Human Wizard|Static Lock|clamp|spark4|wire3|arc
+Infernal|Falling Stone|fall|slab3|ash4|coal
+Infernal|Cinder Armor|weld|ash5|scale4|iron
+Infernal|Ruin|split|crack4|flame7|coal
+Magnataur|Tusk Drive|lunge|horn2|grit4|bone
+Magnataur|Iron March|tide|boot4|stud3|iron
+Magnataur|Lance Draw|sweep|pole3|scar5|stone
+Mammoth|Tusk Sweep|cleave|horn3|chip5|bone
+Mammoth|Snowbank|raise|dust5|slab4|cold
+Mammoth|Bellow|fan|echo4|frost5|wind
+Mountain Ram|Horn Hook|hook|horn2|trail3|stone
+Mountain Ram|Brace|clamp|hoof4|grit4|sand
+Mountain Ram|Cliff Rush|charge|horn3|dust8|iron
+Necromancer|Grave Pin|dart|nail|line4|bone
+Necromancer|Mourning Bell|lift|echo3|wire4|night
+Necromancer|Cold Hand|drag|knuckle4|frost3|cold
+Nether Ray|Ray Lash|flurry|curl3|seam2|arc
+Nether Ray|Static Field|tide|bolt5|spark3|arc
+Nether Ray|Void Draw|drill|void4|trail2|night
+Night Elf Druid|Briar Thorn|dart|thorn|leaf3|moss
+Night Elf Druid|Windseed|lift|leaf6|coil2|wind
+Night Elf Druid|Rainseed|fall|bulb4|thread5|brine
+Night Elf Sentinel|Moon Glaive|cleave|crescent2|stud3|light
+Night Elf Sentinel|Pinion|lunge|quill3|slit2|iron
+Night Elf Sentinel|Silver Path|sweep|line5|curl3|wind
+Obsidian Destroyer|Glass Shard|arc|shard3|vein2|night
+Obsidian Destroyer|Void Siphon|sink|bead4|smoke3|arc
+Obsidian Destroyer|Ebon Shell|weld|shell4|scale3|night
+Ogre Magus|Two Words|dart|echo2|bar3|arc
+Ogre Magus|Stagger|hook|knuckle|echo3|stone
+Ogre Magus|Bad Temper|pulse|crack3|smoke4|coal
+Orc Warlock|Ash Bolt|dart|ash4|drop3|coal
+Orc Warlock|Dark Bargain|weld|seal3|thread5|blood
+Orc Warlock|Wither|sink|leaf6|vein2|venom
+Phoenix|Sun Spark|arc|flame2|bead4|light
+Phoenix|New Dawn|lift|disc3|line4|gold
+Phoenix|Ash Rain|fall|ash6|spark3|coal
+Pterrordax|Hooked Beak|hook|beak3|bead2|bone
+Pterrordax|Crosscut|flurry|cut2|nail3|iron
+Pterrordax|Wingbeat|clamp|wing2|gust4|wind
+Scarlet Champion|Axe Hook|hook|notch2|wire3|iron
+Scarlet Champion|Split Mail|cleave|chain4|chip4|iron
+Scarlet Champion|Shoulder Check|slam|shoulder2|crack3|stone
+Scarlet Commander|Mace Drill|drill|boss3|stud4|iron
+Scarlet Commander|March|lift|boot2|line4|gold
+Scarlet Commander|Brace|weld|cuff3|rim4|light
+Scarlet Inquisitor|Censure|dart|scar3|thread2|coal
+Scarlet Inquisitor|Accuse|weld|seal2|wick3|blood
+Scarlet Inquisitor|Absolution|sweep|stream3|dust4|light
+Sea Giant|Anchor Blow|slam|hook2|chain3|iron
+Sea Giant|Keelhaul|drag|wire5|drop6|brine
+Sea Giant|Deep Guard|raise|plank6|spike4|gold
+Silithid Drone|Mandible|bite|fang3|dust2|bone
+Silithid Drone|Double Cut|flurry|cut2|hook3|iron
+Silithid Drone|Acid Trail|snake|acid5|line3|venom
+Skeletal Mage|Marrow Dart|dart|bone2|bead2|bone
+Skeletal Mage|Bone Dust|spit|dust7|spark4|night
+Skeletal Mage|Rattle|fall|rib6|joint5|bone
+Sporeling|Pollen|spit|spore5|trail2|moss
+Sporeling|Spore Mist|tide|spore7|film3|venom
+Sporeling|Fresh Air|lift|gust5|leaf3|wind
+Tauren Shaman|Stone Tip|lunge|spike2|chip4|stone
+Tauren Shaman|Spirit Rain|fall|drop6|eye4|light
+Tauren Shaman|Bison Call|pulse|horn2|hoof4|blood
+Tauren Spiritwalker|Spirit Touch|dart|knuckle2|smoke3|arc
+Tauren Spiritwalker|Echo Step|arc|toe5|echo3|wind
+Tauren Spiritwalker|Ancestral Rain|fall|veil5|drop6|light
+Troll Headhunter|Barbed Spear|lunge|thorn2|socket2|iron
+Troll Headhunter|Cross Throw|fan|quill4|line5|blood
+Troll Headhunter|Skewer|drill|spike3|trail3|stone
+Troll Magi|Venom Pact|pulse|vein5|acid3|venom
+Troll Witch Doctor|Fetish Pin|dart|nail2|eye3|night
+Troll Witch Doctor|Quick Brew|lob|bulb3|boil4|moss
+Troll Witch Doctor|Spirit Water|snake|drop6|eye3|brine
+Tuskarr|Bone Hook|hook|bone2|curl4|bone
+Tuskarr|Seal Hide|drape|fur7|scale2|cold
+Tuskarr|Net Cast|fan|web7|bead6|brine
+Void Terror|Gaze|dart|eye2|slit3|arc
+Void Terror|Many Eyes|fan|eye6|crack4|night
+Void Terror|Night Veil|drape|film4|band2|night
+Voidwalker|Hollow Fist|slam|void3|knuckle4|night
+Voidwalker|Void Veil|drape|smoke6|rim4|arc
+Voidwalker|Draw Fire|lift|void5|flame3|coal
+Water Elemental|Droplet|lob|bead2|stream4|brine
+Water Elemental|Tidal Wash|tide|curl4|vein3|brine
+Water Elemental|Rainfall|fall|drop7|film5|brine
+Wisp|Mote|arc|spark3|coil2|arc
+Wisp|Glow|pulse|film3|dust4|light
+Wisp|Spark Trail|snake|spark7|toe4|wind
+Reef Crab|Shell Wall|weld|socket5|shell4|brine
+Plains Kodo|Close Ranks|clamp|plate4|band3|iron
+Ancient Protector|Barkskin|sprout|plank5|leaf7|moss
+Briar Champion|Briar Banner|fall|flag|thorn5|blood

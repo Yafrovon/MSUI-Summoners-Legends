@@ -58,7 +58,7 @@ header{font-size:13px;font-weight:600;letter-spacing:2px;color:#86d7c7}aside spa
 #info{min-height:48px;border-left:3px solid #efb655;padding:6px 12px;color:#ffdfab;background:#192c3a;position:sticky;top:0;z-index:1}summary{cursor:pointer}
 </style><header>MSUI: Summoner's Legends &nbsp; / &nbsp; COMBAT TESTS</header>
 <h1>From first victory to repeat clears</h1><aside id="overview"></aside>
-<p>Every account starts with the same three allies and six standard summons. The player earns each level, awakening, recruit and glyph. The route permits farming, changing leaders and training reserves after losses.</p>
+<p>Every account starts with the same three allies and six Arcane summons. The player earns each level, awakening, recruit and glyph. The route permits farming, changing leaders and training reserves after losses.</p>
 <section><h2>Dungeon clear rates</h2><p>Choose a point in the campaign. Select a cell for its win count, average actions and losses by wave. Each test uses a copy of the earned party, even on locked floors. These fights give no rewards.</p>
 <nav id="steps"></nav><div id="info" aria-live="polite"></div><article id="heat"></article></section>
 <section><h2>Twenty consecutive wins</h2><p>Each eligible account starts with the same save after its dungeon climb. Each batch awards drops, reloads after ten victories and stops on the first loss. Only accounts that cleared the floor may repeat it.</p><nav id="metric"></nav><article id="repeat"></article></section>

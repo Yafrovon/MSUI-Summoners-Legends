@@ -38,8 +38,8 @@ internal static class Balance
         }
         var p=Profile.Start(124);
         int rare=0;
-        p.Scrolls=100000;
-        for(int i=0;i<100000;i++)if(p.Summon(false).Stars==5)rare++;
+        p.ArcaneScrolls=100000;
+        for(int i=0;i<100000;i++)if(p.Summon(ScrollKind.Arcane).Stars==5)rare++;
         Console.WriteLine($"Natural five-star {rare}/100000");
         return 0;
     }

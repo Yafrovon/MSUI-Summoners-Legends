@@ -35,7 +35,7 @@ public partial class Valley
         var colour=c.Tone?.Invoke(tint,false)??tint;
         carrier.Animate=(p,t)=>{
             before?.Invoke(p,t);
-            if(lamp==null){lamp=new OmniLight3D{OmniRange=range,LightColor=colour,LightEnergy=0};p.Node.AddChild(lamp);}
+            if(lamp==null){lamp=new OmniLight3D{OmniRange=range,LightColor=colour.Lamp(c.Tone!=null),LightEnergy=0};p.Node.AddChild(lamp);}
             lamp.LightEnergy=t<from||t>until?0:energy*Math.Min(1,Math.Min((t-from)/.1f,(until-t)/.08f+.2f));
         };
     }

@@ -1,0 +1,244 @@
+film,cast_key,family,first_look,rebuilt
+22,catalog:Dwarf Rifleman:1:Flintlock,Dwarf Rifleman,Plain prop,Yes
+23,catalog:Dwarf Rifleman:2:Sight In,Dwarf Rifleman,Plain prop,Yes
+24,catalog:Dwarf Rifleman:2:Powder Shot,Dwarf Rifleman,Unclear,No
+25,book:Bram,Dwarf Rifleman,Unclear,No
+26,book:Keldan,Dwarf Rifleman,Plain prop,Yes
+27,book:Flint,Dwarf Rifleman,Looks enchanted,No
+28,book:Torvald,Dwarf Rifleman,Plain prop,Yes
+29,book:Dolm,Dwarf Rifleman,Plain prop,Yes
+66,catalog:Scarlet Champion:1:Axe Hook,Scarlet Champion,Looks enchanted,No
+67,catalog:Scarlet Champion:2:Shoulder Check,Scarlet Champion,Plain prop,Yes
+68,catalog:Scarlet Champion:2:Split Mail,Scarlet Champion,Plain prop,Yes
+69,book:Halden,Scarlet Champion,Looks enchanted,No
+70,book:Ulric,Scarlet Champion,Looks enchanted,No
+71,book:Bastian,Scarlet Champion,Plain prop,Yes
+72,book:Conradin,Scarlet Champion,Plain prop,Yes
+73,book:Gervais,Scarlet Champion,Plain prop,Yes
+74,catalog:Scarlet Commander:1:Mace Drill,Scarlet Commander,Unclear,No
+75,catalog:Scarlet Commander:2:March,Scarlet Commander,Looks enchanted,No
+76,catalog:Scarlet Commander:2:Brace,Scarlet Commander,Plain prop,Yes
+77,book:Roderic,Scarlet Commander,Plain prop,Yes
+78,book:Edmund,Scarlet Commander,Plain prop,Yes
+79,book:Baldwin,Scarlet Commander,Plain prop,Yes
+80,book:Leofric,Scarlet Commander,Plain prop,Yes
+81,book:Mortimer,Scarlet Commander,Plain prop,Yes
+82,catalog:Scarlet Inquisitor:1:Censure,Scarlet Inquisitor,Looks enchanted,No
+83,catalog:Scarlet Inquisitor:2:Accuse,Scarlet Inquisitor,Looks enchanted,No
+84,catalog:Scarlet Inquisitor:2:Absolution,Scarlet Inquisitor,Looks enchanted,No
+130,kind:72:0,Plague Walker,Looks enchanted,No
+131,kind:72:1:Hush,Plague Walker,Looks enchanted,No
+132,kind:72:1:Drain,Plague Walker,Looks enchanted,No
+133,kind:72:1:Blight,Plague Walker,Looks enchanted,No
+134,book:Clive,Plague Walker,Unclear,No
+135,book:Otis,Plague Walker,Looks enchanted,No
+136,book:Wilf,Plague Walker,Looks enchanted,No
+137,book:Merry,Plague Walker,Plain prop,Yes
+138,book:Barnaby,Plague Walker,Plain prop,Yes
+139,kind:84:0,Plainstrider,Plain prop,Yes
+140,kind:84:1:Rip,Plainstrider,Plain prop,Yes
+141,kind:84:1:Gust,Plainstrider,Unclear,No
+142,book:Pogo,Plainstrider,Looks enchanted,No
+143,book:Wally,Plainstrider,Unclear,No
+144,book:Dash,Plainstrider,Looks enchanted,No
+145,book:Peep,Plainstrider,Plain prop,Yes
+146,book:Scruff,Plainstrider,Unclear,No
+155,kind:73:0,Risen Watchman,Looks enchanted,No
+156,kind:73:1:Guard,Risen Watchman,Plain prop,Yes
+157,kind:73:1:Bash,Risen Watchman,Unclear,No
+158,kind:73:1:Shield,Risen Watchman,Plain prop,Yes
+159,book:Vance,Risen Watchman,Looks enchanted,No
+160,book:Bertram,Risen Watchman,Looks enchanted,No
+161,book:Emmett,Risen Watchman,Unclear,No
+162,book:Aldric,Risen Watchman,Looks enchanted,No
+163,book:Wulfric,Risen Watchman,Plain prop,Yes
+164,kind:3:0,Riverpaw Gnoll,Plain prop,Yes
+165,kind:3:1:Pounce,Riverpaw Gnoll,Looks enchanted,No
+166,kind:3:1:Rip,Riverpaw Gnoll,Unclear,No
+167,kind:3:1:Roar,Riverpaw Gnoll,Plain prop,Yes
+168,book:Gnasher,Riverpaw Gnoll,Unclear,No
+169,book:Brugg,Riverpaw Gnoll,Unclear,No
+170,book:Riff,Riverpaw Gnoll,Plain prop,Yes
+171,book:Lops,Riverpaw Gnoll,Unclear,No
+172,book:Grizzik,Riverpaw Gnoll,Looks enchanted,No
+173,kind:11:0,Bone Guard,Plain prop,Yes
+174,kind:11:1:Mark,Bone Guard,Plain prop,Yes
+175,kind:11:1:Guard,Bone Guard,Looks enchanted,No
+176,kind:11:1:Bash,Bone Guard,Plain prop,Yes
+177,book:Torren,Bone Guard,Plain prop,Yes
+178,book:Osric,Bone Guard,Looks enchanted,No
+179,book:Halvard,Bone Guard,Unclear,No
+180,book:Edrin,Bone Guard,Plain prop,Yes
+181,book:Morcant,Bone Guard,Looks enchanted,No
+207,kind:18:0,Jungle Stalker,Plain prop,Yes
+208,rule:Pounce,Jungle Stalker,Unclear,No
+209,kind:18:1:Mark,Jungle Stalker,Looks enchanted,No
+210,kind:18:1:Rip,Jungle Stalker,Plain prop,Yes
+211,book:Kadjo,Jungle Stalker,Plain prop,Yes
+212,book:Mosi,Jungle Stalker,Unclear,No
+213,book:Ruma,Jungle Stalker,Plain prop,Yes
+214,book:Taji,Jungle Stalker,Unclear,No
+215,book:Baku,Jungle Stalker,Plain prop,Yes
+235,kind:9:0,Orc Raider,Unclear,No
+236,kind:9:1:Rally,Orc Raider,Looks enchanted,No
+237,kind:9:1:Rip,Orc Raider,Plain prop,Yes
+238,kind:9:1:Roar,Orc Raider,Looks enchanted,No
+239,kind:9:1:Embolden,Orc Raider,Plain prop,Yes
+240,kind:9:2:WarSong,Orc Raider,Looks enchanted,No
+241,book:Drekul,Orc Raider,Looks enchanted,No
+242,book:Hargan,Orc Raider,Plain prop,Yes
+243,book:Moktar,Orc Raider,Unclear,No
+244,book:Zurgash,Orc Raider,Unclear,No
+245,kind:37:0,Quillboar Scout,Unclear,No
+246,kind:37:1:Pounce,Quillboar Scout,Plain prop,Yes
+247,kind:37:1:Volley,Quillboar Scout,Plain prop,Yes
+248,kind:37:1:Strip,Quillboar Scout,Unclear,No
+249,book:Ruzka,Quillboar Scout,Plain prop,Yes
+250,book:Tukka,Quillboar Scout,Looks enchanted,No
+251,book:Krik,Quillboar Scout,Looks enchanted,No
+252,book:Pokka,Quillboar Scout,Plain prop,Yes
+253,book:Zurg,Quillboar Scout,Looks enchanted,No
+274,kind:15:0,Dreadlord,Plain prop,Yes
+275,kind:15:1:Web,Dreadlord,Plain prop,Yes
+276,kind:15:1:Drain,Dreadlord,Looks enchanted,No
+277,kind:15:1:Plague,Dreadlord,Looks enchanted,No
+278,book:Sathrion,Dreadlord,Looks enchanted,No
+279,book:Malveth,Dreadlord,Looks enchanted,No
+280,book:Orbazul,Dreadlord,Looks enchanted,No
+281,book:Valtheris,Dreadlord,Plain prop,Yes
+282,book:Nerazoth,Dreadlord,Plain prop,Yes
+283,kind:14:0,Felhound Keeper,Plain prop,Yes
+284,kind:14:1:Blight,Felhound Keeper,Looks enchanted,No
+285,kind:14:1:Mark,Felhound Keeper,Looks enchanted,No
+286,kind:14:1:Strip,Felhound Keeper,Plain prop,Yes
+287,book:Korgul,Felhound Keeper,Plain prop,Yes
+288,book:Vezran,Felhound Keeper,Plain prop,Yes
+289,book:Durmak,Felhound Keeper,Plain prop,Yes
+290,book:Agreth,Felhound Keeper,Looks enchanted,No
+291,book:Xorath,Felhound Keeper,Plain prop,Yes
+292,kind:1:0,Human Wizard,Looks enchanted,No
+293,kind:1:1:Nova,Human Wizard,Looks enchanted,No
+294,kind:1:1:Hush,Human Wizard,Plain prop,Yes
+295,kind:1:1:Volley,Human Wizard,Plain prop,Yes
+296,kind:1:1:Drain,Human Wizard,Looks enchanted,No
+297,kind:1,Human Wizard,Unclear,No
+298,book:Maud,Human Wizard,Looks enchanted,No
+299,book:Elowen,Human Wizard,Looks enchanted,No
+300,book:Sabine,Human Wizard,Looks enchanted,No
+301,book:Heloise,Human Wizard,Unclear,No
+302,catalog:Human Wizard:4:Static Lock,Human Wizard,Plain prop,Yes
+313,kind:19:0,Ogre Brute,Unclear,No
+314,kind:19:1:Dig,Ogre Brute,Plain prop,Yes
+315,kind:19:1:Roar,Ogre Brute,Plain prop,Yes
+316,kind:19:1:Bash,Ogre Brute,Unclear,No
+317,book:Grok,Ogre Brute,Looks enchanted,No
+318,book:Umbo,Ogre Brute,Unclear,No
+319,book:Kragg,Ogre Brute,Looks enchanted,No
+320,book:Lug,Ogre Brute,Unclear,No
+321,book:Ogg,Ogre Brute,Plain prop,Yes
+363,kind:34:0,Brine Hydra,Looks enchanted,No
+364,kind:34:1:Brand,Brine Hydra,Unclear,No
+365,kind:34:1:Nova,Brine Hydra,Looks enchanted,No
+366,kind:34:1:Volley,Brine Hydra,Unclear,No
+367,kind:34:1:Strip,Brine Hydra,Looks enchanted,No
+368,book:Krathos,Brine Hydra,Looks enchanted,No
+369,book:Pelagos,Brine Hydra,Looks enchanted,No
+370,book:Vissara,Brine Hydra,Looks enchanted,No
+371,book:Echara,Brine Hydra,Looks enchanted,No
+372,book:Kuul,Brine Hydra,Looks enchanted,No
+382,basic:Rend,Grave Ghoul,Unclear,No
+383,kind:36:1:Rip,Grave Ghoul,Looks enchanted,No
+384,kind:36:1:Howl,Grave Ghoul,Looks enchanted,No
+385,book:Gnaw,Grave Ghoul,Looks enchanted,No
+386,book:Fletcher,Grave Ghoul,Looks enchanted,No
+387,book:Giblet,Grave Ghoul,Plain prop,Yes
+388,book:Grin,Grave Ghoul,Plain prop,Yes
+389,book:Morsel,Grave Ghoul,Unclear,No
+390,kind:30:0,Grove Dryad,Unclear,No
+391,rule:Mend,Grove Dryad,Unclear,No
+392,kind:30:1:Prolong,Grove Dryad,Plain prop,Yes
+393,kind:30:1:Purify,Grove Dryad,Plain prop,Yes
+394,book:Calanthe,Grove Dryad,Looks enchanted,No
+395,book:Nymira,Grove Dryad,Plain prop,Yes
+396,book:Thessa,Grove Dryad,Plain prop,Yes
+397,book:Liora,Grove Dryad,Plain prop,Yes
+398,book:Bryony,Grove Dryad,Plain prop,Yes
+399,kind:38:0,Highland Wyvern,Unclear,No
+400,kind:38:1:Gust,Highland Wyvern,Looks enchanted,No
+401,kind:38:1:Plague,Highland Wyvern,Looks enchanted,No
+402,kind:38:2:Execute,Highland Wyvern,Plain prop,Yes
+403,book:Toruk,Highland Wyvern,Plain prop,Yes
+404,book:Keela,Highland Wyvern,Plain prop,Yes
+405,book:Azra,Highland Wyvern,Plain prop,Yes
+406,book:Drask,Highland Wyvern,Unclear,No
+407,kind:33:0,Jungle Silverback,Unclear,No
+408,kind:33:1:Dig,Jungle Silverback,Unclear,No
+409,kind:33:1:Roar,Jungle Silverback,Plain prop,Yes
+410,kind:33:1:Embolden,Jungle Silverback,Looks enchanted,No
+411,book:Bondo,Jungle Silverback,Looks enchanted,No
+412,book:Uba,Jungle Silverback,Plain prop,Yes
+413,book:Kemba,Jungle Silverback,Unclear,No
+414,book:Nuru,Jungle Silverback,Plain prop,Yes
+415,book:Goro,Jungle Silverback,Unclear,No
+416,kind:32:0,Lost Banshee,Plain prop,Yes
+417,kind:32:1:Drain,Lost Banshee,Plain prop,Yes
+418,kind:32:1:Nova,Lost Banshee,Looks enchanted,No
+419,book:Leonora,Lost Banshee,Plain prop,Yes
+420,book:Edith,Lost Banshee,Plain prop,Yes
+421,book:Odette,Lost Banshee,Looks enchanted,No
+422,book:Rosamund,Lost Banshee,Plain prop,Yes
+423,book:Sybil,Lost Banshee,Plain prop,Yes
+434,kind:31:0,Timbermaw,Plain prop,Yes
+435,kind:31:1:Bash,Timbermaw,Plain prop,Yes
+436,kind:31:1:Guard,Timbermaw,Plain prop,Yes
+437,kind:31:1:Embolden,Timbermaw,Plain prop,Yes
+438,kind:31:1:Mark,Timbermaw,Plain prop,Yes
+439,book:Orok,Timbermaw,Plain prop,Yes
+440,book:Nenuk,Timbermaw,Plain prop,Yes
+441,book:Hamu,Timbermaw,Plain prop,Yes
+442,book:Pala,Timbermaw,Plain prop,Yes
+443,book:Grumm,Timbermaw,Looks enchanted,No
+444,kind:35:0,Treant,Plain prop,Yes
+445,kind:35:1:Mark,Treant,Plain prop,Yes
+446,kind:35:1:Guard,Treant,Plain prop,Yes
+447,book:Oakley,Treant,Plain prop,Yes
+448,book:Osier,Treant,Unclear,No
+449,book:Wendel,Treant,Plain prop,Yes
+450,book:Hawthorn,Treant,Plain prop,Yes
+451,book:Grumble,Treant,Plain prop,Yes
+452,kind:42:0,Cliff Giant,Plain prop,Yes
+453,kind:42:1:Guard,Cliff Giant,Plain prop,Yes
+454,kind:42:1:Bash,Cliff Giant,Plain prop,Yes
+455,kind:42:1:Roar,Cliff Giant,Plain prop,Yes
+456,book:Rorik,Cliff Giant,Plain prop,Yes
+457,book:Haldur,Cliff Giant,Unclear,No
+458,book:Sten,Cliff Giant,Plain prop,Yes
+459,book:Einar,Cliff Giant,Looks enchanted,No
+460,book:Vigdar,Cliff Giant,Plain prop,Yes
+461,kind:40:0,Clockwork Walker,Plain prop,Yes
+462,kind:40:1:Dig,Clockwork Walker,Plain prop,Yes
+463,kind:40:1:Bash,Clockwork Walker,Plain prop,Yes
+464,kind:40:1:Volley,Clockwork Walker,Plain prop,Yes
+465,book:Hotshot,Clockwork Walker,Plain prop,Yes
+466,book:Bilge,Clockwork Walker,Unclear,No
+467,book:Cogsworth,Clockwork Walker,Plain prop,Yes
+468,book:Sparky,Clockwork Walker,Plain prop,Yes
+469,book:Rivnut,Clockwork Walker,Plain prop,Yes
+470,kind:43:0,Cloud Serpent,Unclear,No
+471,kind:43:1:Volley,Cloud Serpent,Plain prop,Yes
+472,kind:43:1:Gust,Cloud Serpent,Plain prop,Yes
+473,kind:43:1:Dazzle,Cloud Serpent,Plain prop,Yes
+474,book:Arashi,Cloud Serpent,Unclear,No
+475,book:Isumi,Cloud Serpent,Plain prop,Yes
+476,book:Hayate,Cloud Serpent,Plain prop,Yes
+477,book:Kohaku,Cloud Serpent,Plain prop,Yes
+478,book:Renmei,Cloud Serpent,Plain prop,Yes
+479,kind:45:0,Forest Grell,Plain prop,Yes
+480,kind:45:1:Plague,Forest Grell,Plain prop,Yes
+481,kind:45:1:Dazzle,Forest Grell,Plain prop,Yes
+482,kind:45:1:Web,Forest Grell,Plain prop,Yes
+483,book:Fizbit,Forest Grell,Plain prop,Yes
+484,book:Glib,Forest Grell,Plain prop,Yes
+485,book:Noggle,Forest Grell,Plain prop,Yes
+486,book:Puck,Forest Grell,Plain prop,Yes
+487,book:Skritch,Forest Grell,Plain prop,Yes

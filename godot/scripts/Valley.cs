@@ -54,11 +54,16 @@ public sealed partial class Media
     }
     // Adapted from Azeroth Quest PackGltfCache. One unparented prototype per
     // prepared rig, with FIFO eviction independent of living scene copies.
-    public Node3D Model(string key)=>(Node3D)Prototype(key).Duplicate();
+    public Node3D Model(string key){
+        var copy=(Node3D)Prototype(key).Duplicate();
+        SelectEarthWardenBody(key,copy);
+        return copy;
+    }
     // A unit or a piece of its gear, dressed in its element's colours. Named bosses keep their own.
     public Node3D Model(string key,School? element,bool natural=false){
         var copy=Model(key);
         ElementSkins.Apply(copy,FileName(key+".glb"),key,element,natural);
+        DressRestlessSpirit(key,copy);
         return copy;
     }
     public void Warm(IEnumerable<int> models)
@@ -83,14 +88,17 @@ public sealed partial class Media
                 if(surface is StandardMaterial3D mat){
                     mat.Metallic=0;mat.Roughness=.88f;
                     if(mat.ResourceName.Contains("_b6_")||mat.ResourceName.Contains("_blend6_")){
-                        mat.BlendMode=BaseMaterial3D.BlendModeEnum.Mul;
-                        mat.AlbedoColor=new Color(1,1,1,.22f);
+                        // These studies lack the client's environment coordinates.
+                        // Multiply on the second skin pass turns the whole limb black.
+                        bool study=key.StartsWith("../packs/book-fauna/",StringComparison.Ordinal);
+                        mat.BlendMode=study?BaseMaterial3D.BlendModeEnum.Add:BaseMaterial3D.BlendModeEnum.Mul;
+                        mat.AlbedoColor=new Color(1,1,1,study?.12f:.22f);
                     }
                     // M2 additive environment passes use black as zero, unlike glTF BLEND.
                     if(mat.ResourceName.Contains("_blend4_")||mat.ResourceName.Contains("_blend3_")){
                         mat.BlendMode=BaseMaterial3D.BlendModeEnum.Add;
                         mat.ShadingMode=BaseMaterial3D.ShadingModeEnum.Unshaded;
-                        mat.AlbedoColor=new Color(1,1,1,.36f);
+                        mat.AlbedoColor=new Color(1,1,1,key=="../packs/book-fauna/10045"?1:.36f);
                     }
                     if(mat.Transparency==BaseMaterial3D.TransparencyEnum.AlphaScissor)mat.CullMode=BaseMaterial3D.CullModeEnum.Disabled;
                 }
@@ -122,7 +130,7 @@ public partial class Valley:Node3D
     // own thread in the middle of a fight. The shared sky is drawn long before the game lets it go.
     static Sky? sharedSky;
     static ProceduralSkyMaterial? sharedSkyPaint;
-    public static void ReleaseSky(){sharedSky?.Dispose();sharedSkyPaint?.Dispose();sharedSky=null;sharedSkyPaint=null;}
+    public static void ReleaseSky(){Carved.Release();sharedSky?.Dispose();sharedSkyPaint?.Dispose();sharedSky=null;sharedSkyPaint=null;}
     // A scene's environment is let go here, on the main thread, instead of waiting for the collector.
     readonly List<Resource> sceneResources=[];
     public override void _ExitTree(){
@@ -162,9 +170,10 @@ public partial class Valley:Node3D
         2 or 18 or 37=>4,4 or 10 or 17 or 20 or 6=>5,
         21 or 22 or 25 or 27 or 29 or 31=>6,24 or 32=>7,_=>0};
     static readonly string[] palette=["Fire","Frost","Nature","Holy","Arcane"];
-    public void Setup(Media resources,int theme=0,bool home=false,bool portrait=false,bool cave=false,Battle? battle=null,bool workshop=false)
+    public void Setup(Media resources,int theme=0,bool home=false,bool portrait=false,bool cave=false,Battle? battle=null,bool workshop=false,Trip? route=null)
     {
-        int stage=battle?.Trip.Stage??0;
+        int stage=battle?.Trip.Stage??route?.Stage??0;
+        if(route!=null||battle?.Trip.Scenario==true)theme=Book.SourceArea(theme);
         media=resources;camp=home;sized=home||battle!=null;
         if(battle!=null)ClearStage=new(new(-8.25f,-4,-5.25f-StageExtension),new(16.5f,40,24+StageExtension));
         AddChild(Camera);
@@ -192,6 +201,12 @@ public partial class Valley:Node3D
         eye=portrait?new(0,2.4f,6.6f):home?new(0,9.2f,14):new(0,9.3f,14.7f);
         look=portrait?new(-.85f,1.25f,0):home?new(0,1.2f,-1):new(-.2f,.57f,0);
         Camera.Position=eye;Camera.LookAt(look);
+        if(route?.Area==0)AbbeySet=true;
+        if(route!=null&&!AbbeySet&&File.Exists(media.FileName($"story-{Book.SourceArea(route.Area)}.json"))){
+            SetLocation(Book.SourceArea(route.Area),env);
+            LaneGrowth(Book.SourceArea(route.Area),false);
+            return;
+        }
         int biome=home||portrait?CampBiome[theme]:Biome(theme);
         if(home){Settlement(theme,env);return;}
         var floor=new MeshInstance3D{Mesh=new PlaneMesh{Size=new(80,80)}};
@@ -200,11 +215,13 @@ public partial class Valley:Node3D
             BindTexture(material,"grass",grass);
             BindTexture(material,"road",media.Texture(cave?"ElwynnRockBaseTest2":Trails[biome])??grass);
             BindTexture(material,"stone",media.Texture("ElwynnCobbleStoneBase")??grass);
+            material.SetShaderParameter("abbey",AbbeySet);
             material.SetShaderParameter("courtyard",home||portrait?1f:0f);
             material.SetShaderParameter("tint",new Color(cave?"a2a2be":biome switch{1=>"ffbc82",2=>"d5f3ff",3=>"adb6dc",_=>"fffef2"}));
             floor.MaterialOverride=material;
         }else floor.MaterialOverride=new StandardMaterial3D{AlbedoColor=new("588461")};
         AddChild(floor);
+        if(AbbeySet){DressNorthshire(env);return;}
         if(workshop){
             env.FogLightColor=new("0f1834");env.FogDensity=.031f;
             env.BackgroundMode=Godot.Environment.BGMode.Color;env.BackgroundColor=new("121932");
@@ -225,6 +242,8 @@ public partial class Valley:Node3D
                 AddChild(new OmniLight3D{Position=new(sign*2.52f,2.9f,1.27f),LightColor=new("fff2da"),LightEnergy=1.31f,OmniRange=4.37f});
             return;
         }
+        if(route!=null){Backdrop(route,1,env,floor);return;}
+        if(Vineyard){BuildVineyard(env,floor);return;}
         if(battle!=null&&HasRoute(battle.Trip)){
             Backdrop(battle.Trip,battle.Wave,env,floor);
             return;
@@ -256,7 +275,7 @@ public partial class Valley:Node3D
         }
         if(!home)Prop(cave?"westfallcrate":biome==1?"orctent02":biome==2?"furbolgtent":"humantentlarge",new(-3.5f,0,-8),.58f,1.2f);
     }
-    static Aabb Bounds(Node3D n)
+    public static Aabb Bounds(Node3D n)
     {
         var meshes=n.FindChildren("*","MeshInstance3D",true,false).OfType<MeshInstance3D>();
         if(n is MeshInstance3D single)meshes=meshes.Prepend(single);
@@ -313,17 +332,23 @@ public partial class Valley:Node3D
     {
         Discharge();
         foreach(int id in Figures.Keys.Where(id=>!keepParty||id<0).ToArray()){
-            Figures[id].QueueFree();
+            if(Vineyard&&keepParty&&id<0){
+                Figures[id].Visible=true;
+                Figures[id].Reparent(road);
+            }else Figures[id].QueueFree();
             Figures.Remove(id);Places.Remove(id);players.Remove(id);weapons.Remove(id);bodies.Remove(id);HeadHeight.Remove(id);held.Remove(id);
         }
         foreach(var effect in GetChildren().OfType<VfxNode>())effect.QueueFree();
         foreach(var stage in GetChildren().OfType<Sculpt>())stage.QueueFree();
         focus=0;Camera.Position=eye;Camera.LookAt(look);
     }
-    public void AddUnit(int id,int model,School element,Vector3 pos,float face,float height,bool natural=false)
+    public sealed record StudyBody(int Actor,string Key,float Grow);
+    public void AddUnit(int id,int model,School element,Vector3 pos,float face,float height,bool natural=false,bool performance=false,StudyBody? study=null)
     {
         var actor=new Node3D{Position=pos};AddChild(actor);
-        var body=media.Model(model.ToString(),element,natural);
+        string key=performance&&File.Exists(media.FileName($"speaker-{model}.glb"))?$"speaker-{model}":model.ToString();
+        if(study?.Actor!=id)study=null;
+        var body=media.Model(study?.Key??key,element,natural||study is {Key:not "10553"});
         actor.AddChild(body);
         var bounds=Bounds(body);
         float width=Math.Max(bounds.Size.X,bounds.Size.Z);
@@ -332,6 +357,7 @@ public partial class Valley:Node3D
         // drake stands larger than a wolf and a murloc smaller, in a fight and in camp. Named bosses keep their own
         // sizes, and the single-unit views (journal, roster, workshop) keep the plain fit so nothing leaves its frame.
         float grow=sized&&!natural&&kind>=0?Book.Sizes[kind]:1;
+        if(study!=null)grow=study.Grow;
         float size=Math.Min(height*grow/Math.Max(.3f,bounds.End.Y-pos.Y),(camp?1.53f:height>=5?8.2f:height>3?4.55f:height>2.3f?3.5f:2.32f)*grow/Math.Max(.1f,width));
         // The enemy stands near the top of the view with about three units of room over its feet. An enlarged
         // enemy is held to that, so a giant does not lose its head off the screen.
@@ -349,8 +375,8 @@ public partial class Valley:Node3D
             anchor.AddChild(piece);equipped.Add(socket);
             if(socket==1)weapons[id]=piece;
         }
-        foreach(int socket in new[]{11,5,6,1,0,2})Equip("npc-"+model,socket);
-        if(kind is 0 or 1 or 2 or 9 or 22 or 23){
+        if(!performance&&study==null)foreach(int socket in new[]{11,5,6,1,0,2})Equip("npc-"+model,socket);
+        if(!performance&&study==null&&kind is 0 or 1 or 2 or 9 or 22 or 23){
             bool caster=kind is 1 or 2;
             bool veteran=Book.Families[kind].Models[0]!=model;
             bool unarmed=!equipped.Contains(1);
@@ -363,14 +389,32 @@ public partial class Valley:Node3D
             players[id]=anim;Play(id,"Stand");
         }
         var pal=VfxPalette.For(palette[(int)element]);
-        var circle=new MeshInstance3D{Mesh=new TorusMesh{InnerRadius=.65f,OuterRadius=.705f,Rings=48,RingSegments=8},
-            Position=new(0,.035f,0),MaterialOverride=new StandardMaterial3D{AlbedoColor=pal.Light,EmissionEnabled=true,Emission=pal.Mid}};
-        actor.AddChild(circle);
+        if(study?.Key=="../packs/book-fauna/10045"){
+            // The native wisp is almost entirely additive. Its emitter is absent
+            // from the extracted skeleton. Give the study a floating heart.
+            var glow=new ShaderMaterial{Shader=GD.Load<Shader>("res://shaders/wisp_study.gdshader")};
+            glow.SetShaderParameter("tint",pal.Mid);
+            actor.AddChild(new MeshInstance3D{Mesh=new QuadMesh{Size=new(2.24f,2.24f)},
+                Position=new(0,1.07f,0),MaterialOverride=glow,CastShadow=GeometryInstance3D.ShadowCastingSetting.Off});
+        }
+        if(study!=null)actor.SetMeta("study_rig",Path.GetFileName(study.Key));
+        // The light on the ground under a unit is always its second child, also when the body has an extra part. A camp has none.
+        var circle=new FootMark(element,width*size);
+        actor.AddChild(circle);actor.MoveChild(circle,1);
         if(camp)circle.Visible=false;
+    }
+    public void LowerWeapon(int id)=>WeaponVisible(id,false);
+    public void WeaponVisible(int id,bool visible){
+        if(weapons.TryGetValue(id,out var heldWeapon))heldWeapon.Visible=visible;
     }
     public void Play(int id,string clip,float speed=1,float blend=.08f)
     {
         if(!players.TryGetValue(id,out var player))return;
+        // A great weapon rests in its own two-handed stance.
+        if(clip is "Stand" or "Ready1H" or "Attack1H"&&Figures[id].HasMeta("order"))return;
+        if(clip=="Stand"&&weapons.TryGetValue(id,out var held)&&held.Name=="GreatArm")clip="Ready2H";
+        // A long gun has its own stance and shot. Its cast decides when each one plays.
+        if(clip is "Stand" or "Ready1H" or "Attack1H"&&Figures[id].HasMeta("rifle"))return;
         var key=player.GetAnimationList().FirstOrDefault(x=>x.EndsWith(clip,StringComparison.OrdinalIgnoreCase));
         if(key==null)return;
         if(clip is "Stand" or "Walk" or "Run"||clip.StartsWith("Ready"))player.GetAnimation(key).LoopMode=Animation.LoopModeEnum.Linear;
@@ -414,29 +458,31 @@ public partial class Valley:Node3D
     }
     static float Heading(Vector3 direction)=>Mathf.Atan2(-direction.Z,direction.X);
     float castLead;
-    public void Strike(Fighter who,ActionLog action,float duration,bool cinematic)
+    public void Strike(Fighter who,ActionLog action,float duration,bool cinematic,string? preview=null)
     {
         if(action.Name is "Poison" or "Controlled")return;
         int slot=action.Skill;
-        bool support=Support(who,slot);
+        bool support=preview==null?Support(who,slot):BookStudies[preview].Allied;
         // Passive procs, thorns and regeneration can also be in the combat log.
         var marks=action.Hits.Where(h=>(h.Target<0)==(support?who.Enemy:!who.Enemy)
             &&(support?h.Message==action.Name||h.Message is "Cleanse" or "Shield"||Enum.TryParse<Aura>(h.Message,out var given)&&given<Aura.Weak||h.Amount<0:h.Amount>=0))
             .Select(h=>h.Target).Distinct().Where(Places.ContainsKey).ToArray();
         if(marks.Length==0)return;
-        var beat=Timing(who,action,cinematic);
+        var beat=preview==null?Timing(who,action,cinematic):BookTiming(preview);
         // k stretches every authored second: 1 at 1x, a third at 3x, two in slow review.
         float k=duration/beat.Length,contact=beat.Contact*k;
-        var sculptor=Sculpted(who,slot);
+        var sculptor=preview==null?Sculpted(who,slot):BookEffects[preview];
         if(sculptor is {Mode:CastMode.Stand}){SculptedStrike(sculptor,who,marks,beat,k,cinematic,support);return;}
         var source=Places[who.Id];
         var target=Places[marks[0]];
+        if(preview is "book:Kalthos" or "retained:kind:70" or "book:Oggra" or "book:Bastian")target=marks.Aggregate(Vector3.Zero,(v,m)=>v+Places[m])/marks.Length;
         var pal=VfxPalette.For(palette[(int)who.School]);
         var origin=Figures[who.Id];
         var body=origin.GetChild<Node3D>(0);
         int id=who.Id;
         if(!support)Infuse(who,contact);
-        string swing=weapons.ContainsKey(id)?"Attack1H":"AttackUnarmed";
+        string swing=weapons.ContainsKey(id)||preview is "book:Bork" or "retained:kind:93:1:Bash"
+            or "retained:kind:65:0" or "retained:kind:65:1:Rip" or "book:Oggra"?"Attack1H":"AttackUnarmed";
         string ready=weapons.ContainsKey(id)?"Ready1H":"ReadyUnarmed";
         float clip=ClipLength(id,swing);
         // The authored effects keep their own shorter clock and end on the shared contact.
@@ -450,22 +496,230 @@ public partial class Valley:Node3D
         }
         if(beat.Runs){
             // Run in, plant, swing so the blow lands on contact, then turn and run home.
-            const float rate=1.2f;
+            float rate=preview=="catalog:Sea Giant:1:Anchor Blow"?1.73f:1.2f;
             float swingAt=Math.Max(0,contact-.45f*clip/rate*k);
             float arrive=Math.Min(contact-.1f*k,swingAt+.07f*k);
             float depart=Math.Max(0,arrive-.42f*k);
+            if(preview=="book:Bork"){
+                arrive=(k<.8f?.47f:.71f)*k;
+                depart=Math.Max(0,arrive-.46f*k);
+            }
+            if(preview=="book:Shani"){
+                arrive=contact+.036f*k;
+                depart=.36f*k;
+                swingAt=Math.Max(depart,contact-.39f*k);
+            }
             float leave=contact+.34f*k,back=.4f*k;
+            // Pack Frenzy preserves .27 real seconds between the two bites.
+            // The return has to wait for the second hook at every speed.
+            if(preview is "book:Cackle" or "retained:kind:94:1:Rip")leave=contact+.34f;
+            if(preview is "book:Kalthos" or "retained:kind:70")leave=contact+.391f;
+            if(preview=="retained:kind:70:0")leave=contact+.25f;
+            if(preview=="retained:kind:79")leave=contact+.383f;
+            if(preview=="retained:kind:36:1:Rip")leave=contact+.42f; // the lash is still in the ghoul's hand for the second blow
             float gap=marks[0]==-1&&largeBoss?2.3f:1.45f;
+            if(preview!=null&&origin.HasMeta("study_rig"))
+                gap=origin.GetMeta("study_rig").AsString() switch{
+                    "12168"=>2.76f, "10810"=>2.37f, "5238"=>2.68f, "4426"=>2.54f,
+                    "1149"=>2.08f, "10957"=>1.96f, "8412"=>2.07f, "15362"=>1.89f,
+                    "14272"=>1.85f, _=>gap};
+            if(preview=="catalog:Sea Giant:1:Anchor Blow")gap=3.24f;
+            if(preview=="retained:kind:39:1:Bash")gap=2.99f;
+            if(preview=="retained:kind:39:1:Rip")gap=2.32f;
+            if(preview=="retained:kind:86:0")gap=2.42f;
+            if(preview=="retained:kind:88:0")gap=2.14f;
+            if(preview is "retained:kind:93:1:Bash" or "book:Bork")gap=2.13f;
+            if(preview=="retained:kind:94:0")gap=2.58f;
+            if(preview=="retained:kind:92:0")gap=2.71f;
+            if(preview=="retained:kind:76:0")gap=3.14f;
+            if(preview is "retained:kind:65:0" or "retained:kind:65:1:Rip" or "retained:kind:65:1:Bash" or "book:Oggra"){
+                gap=preview=="retained:kind:65:1:Bash"?2.16f:preview=="book:Oggra"?4.922f:2.847f;
+                leave=contact+.272f;
+            }
+            if(preview is "retained:kind:53:0" or "retained:kind:53:1:Bash"){gap=preview=="retained:kind:53:0"?4.091f:3.172f;leave=contact+.254f;}
+            if(preview=="catalog:Core Hound:1:Twin Maw"){
+                gap=4.422f;depart=.012f*k;arrive=contact-.192f*k;leave=contact+.273f;
+            }
+            if(preview is "retained:kind:28:0" or "book:Borchu" or "book:Khasar"){
+                gap=preview=="retained:kind:28:0"?3.043f:2.355f;
+                depart=.009f*k;
+                arrive=(preview=="book:Khasar"?.976f:.427f)*k;
+                leave=contact+.272f;
+            }
+            if(preview is "retained:kind:27:0" or "retained:kind:27:1:Drain" or "book:Rufus"){
+                gap=preview=="book:Rufus"?2.314f:2.12f;
+                depart=.016f*k;
+                arrive=preview=="book:Rufus"?.718f*k:.437f*k;
+                leave=contact+.182f;
+                if(preview=="book:Rufus"){
+                    var pluck=new SculptClock(k,beat.Contact,beat.Length,.832f,1.064f,1.442f,2.521f);
+                    leave=pluck.Real(1.571f);
+                }
+            }
+            if(preview is "retained:kind:25:0" or "retained:kind:25:1:Bash" or "book:Skipper" or "book:Midge"){
+                gap=preview switch{"retained:kind:25:0"=>2.723f,"book:Midge"=>2.617f,_=>3.093f};
+                depart=.016f*k;
+                arrive=preview=="book:Skipper"?.712f*k:.448f*k;
+                leave=contact+.326f;
+            }
+            if(preview is "retained:kind:24:0" or "retained:kind:24:1:Pounce" or "retained:kind:24:1:Rip" or "book:Grunter" or "book:Bolo"){
+                gap=preview switch{"retained:kind:24:0"=>1.842f,"retained:kind:24:1:Pounce"=>2.532f,"book:Grunter"=>2.239f,_=>2.073f};
+                depart=.036f*k;
+                arrive=preview=="book:Grunter"?.514f*k:contact-.065f*k;
+                leave=contact+(preview=="book:Grunter"?.592f:.289f);
+            }
+            if(preview is "retained:kind:21:0" or "retained:kind:21:1:Rip" or "book:Kiri" or "book:Tavo" or "book:Zeka"){
+                gap=preview switch{"retained:kind:21:0"=>2.342f,"retained:kind:21:1:Rip"=>3.041f,"book:Zeka"=>1.986f,_=>2.779f};
+                depart=.009f*k;arrive=preview=="book:Zeka"?contact:.452f*k;
+                leave=contact+(preview=="book:Kiri"?.501f:.315f);
+                if(preview=="book:Tavo"){
+                    // Preserve the sweep, downward pin and first lift at fast speeds.
+                    var pin=new SculptClock(k,beat.Contact,beat.Length,.739f,.983f,1.635f,2.547f);
+                    leave=pin.Real(1.956f);
+                }
+            }
+            if(preview=="retained:kind:20:1:Strip"){
+                gap=3.706f;depart=.018f*k;arrive=contact-.354f*k;leave=contact+.187f*k;
+            }
+            if(preview=="book:Skein"){
+                gap=3.218f;depart=.013f*k;arrive=contact-.411f*k;leave=contact+.211f*k;
+            }
+            if(preview is "retained:kind:7" or "retained:kind:7:0" or "retained:kind:7:1:Bash" or "book:Barley"){
+                gap=preview switch{"retained:kind:7"=>4.616f,"book:Barley"=>3.622f,"retained:kind:7:0"=>2.59f,_=>3.163f};
+                arrive=contact-.337f*k;depart=.012f*k;leave=contact+.213f*k;
+            }
+            if(preview is "retained:kind:5:0" or "retained:kind:5:1:Bash"){
+                gap=preview=="retained:kind:5:0"?2.612f:2.971f;
+                arrive=contact-.336f*k;depart=.021f*k;leave=contact+.319f;
+            }
+            if(preview is "retained:kind:22:0" or "retained:kind:22:1:Pounce" or "retained:kind:22:1:Rip" or "book:Sly"){
+                gap=2.313f;depart=.012f*k;arrive=contact-(preview=="retained:kind:22:1:Rip"?.471f:.31f)*k;leave=contact+.332f*Math.Max(1,k);
+            }
+            if(preview=="book:Niblet"){
+                gap=2.691f;depart=.029f*k;arrive=contact-.319f*k;leave=contact+.344f*Math.Max(1,k);
+            }
+            if(preview is "retained:kind:63:0" or "retained:kind:63:1:Drain" or "book:Squeak"){
+                gap=preview=="book:Squeak"?1.488f:2.179f;
+                depart=.01f*k;arrive=contact-(preview=="book:Squeak"?.044f:.117f)*k;
+                leave=contact+.147f*k;back=.478f*k;
+            }
+            if(preview is "retained:basic:Fang" or "retained:kind:4:1:Rip" or "retained:kind:4:2:Ambush" or "book:Fenric"){
+                gap=preview switch{"retained:basic:Fang"=>2.491f,"retained:kind:4:1:Rip"=>4.068f,_=>3.573f};
+                depart=.013f*k;arrive=contact-(preview=="retained:basic:Fang"?.17f:preview=="book:Fenric"?.307f:.479f)*k;
+                leave=contact+.274f;
+            }
+            if(preview is "retained:kind:12:0" or "retained:kind:12:1:Rip" or "retained:kind:12:2:Ambush" or "retained:kind:12" or "book:Silas" or "book:Merrick"){
+                gap=preview switch{"retained:kind:12:0"=>2.662f,"book:Merrick"=>4.689f,"book:Silas"=>4.173f,_=>3.526f};
+                depart=.011f*k;arrive=contact-(preview=="retained:kind:12:0"?.263f:preview=="retained:kind:12:1:Rip"?.419f:.652f)*k;
+                leave=contact+.294f;
+            }
+            if(preview is "retained:kind:0:0" or "retained:kind:0:1:Bash" or "retained:kind:0:2:Execute"){
+                gap=preview=="retained:kind:0:0"?2.124f:preview=="retained:kind:0:1:Bash"?2.574f:3.216f;
+                depart=.009f*k;arrive=contact-.296f*k;leave=contact+.352f;
+            }
+            if(preview is "retained:kind:49:0" or "book:Vurz"){
+                gap=preview=="book:Vurz"?4.834f:3.727f;
+                depart=.011f*k;arrive=contact-.291f*k;leave=contact+.298f;
+            }
+            if(preview is "retained:kind:55:0" or "book:Tamka"){
+                gap=preview=="book:Tamka"?4.533f:3.285f;
+                depart=.009f*k;arrive=contact-.279f*k;leave=contact+.289f;
+            }
+            if(preview is "retained:kind:50:0" or "retained:kind:50:1:Bash"){
+                gap=preview=="retained:kind:50:0"?2.884f:3.654f;
+                depart=.013f*k;arrive=contact-.273f*k;leave=contact+.294f;
+            }
+            if(preview is "retained:kind:57:0" or "retained:kind:57" or "book:Rekk" or "book:Chako"){
+                gap=preview switch{"retained:kind:57"=>5.53f,"retained:kind:57:0"=>4.03f,"book:Rekk"=>3.41f,_=>4.624f};
+                depart=.011f*k;arrive=.407f*k;swingAt=.418f*k;leave=contact+.34f;
+            }
+            if(preview is "retained:kind:51:0" or "retained:kind:51:1:Rip" or "book:Qar'zul" or "book:Vekris" or "book:Tal'qir"){
+                gap=preview=="book:Qar'zul"?2.591f:preview=="retained:kind:51:1:Rip"?4.574f:3.376f;
+                leave=contact+.271f;
+                if(preview is "book:Vekris" or "book:Tal'qir" or "retained:kind:51:1:Rip"){
+                    depart=.011f*k;arrive=.417f*k;
+                }
+            }
+            if(preview=="retained:kind:56:1:Bash"){
+                gap=4.352f;arrive=.439f*k;depart=.013f*k;
+                swingAt=.468f*k;leave=contact+.318f;
+            }
+            if(preview=="book:Kalthos")gap=3.943f;
+            if(preview=="retained:kind:70:0")gap=3.109f;
+            if(preview is "retained:kind:61:0" or "retained:kind:61:1:Rip" or "book:Orlok"){
+                gap=3.166f;
+                leave=contact+.26f;
+            }
+            if(preview is "retained:kind:67:0" or "retained:kind:67:1:Rip" or "book:Brutus" or "book:Mottle"){
+                gap=2.641f;
+                leave=contact+.287f;
+            }
+            if(preview=="retained:kind:70")gap=3.651f;
+            if(preview=="book:Belrak")gap=4.632f;
+            if(preview=="retained:basic:Sunder")gap=2.619f;
+            if(preview=="retained:kind:79:1:Bash")gap=4.124f;
+            if(preview=="retained:kind:79")gap=3.628f;
+            if(preview=="retained:kind:81:0")gap=3.317f;
+            if(preview=="retained:kind:81:1:Bash")gap=4.187f;
+            if(preview=="retained:kind:83:0")gap=2.652f;
+            if(preview=="retained:kind:83:1:Bash")gap=2.814f;
+            if(preview=="book:Peat")gap=2.753f;
+            if(preview=="retained:kind:94:1:Rip")gap=3.19f;
+            if(preview=="retained:kind:86:1:Rip")gap=2.04f;
+            if(preview is "catalog:Bone Golem:1:Rib Club" or "catalog:Anubisath Sentinel:1:Obsidian Fist"
+                or "catalog:Goblin Shredder:1:Sawtooth" or "book:Moggu")gap=2.47f;
+            var heft=HeftRoad(preview)??MarshalRoad(preview);
+            if(heft is {} road){gap=road.Gap;depart=road.Depart*k;arrive=road.Arrive*k;leave=contact+road.Stay;}
+            var twoRun=preview!=null&&TwoRuns.TryGetValue(preview.Replace("retained:",""),out var twoRow)?twoRow:(TwoRun?)null;
+            if(twoRun is {} two){depart=two.Go*k;arrive=two.There*k;swingAt=two.Swing*k;gap=two.Gap;leave=contact+two.Stay*k;back=two.Back*k;rate=Math.Max(rate,.45f*clip*k/Math.Max(.05f*k,contact-swingAt));}
             var destination=target+(source-target).Normalized()*gap;
             float rest=body.Rotation.Y;
             var steps=origin.CreateTween();
             if(depart>.001f)steps.TweenInterval(depart);
-            steps.TweenProperty(origin,"position",destination,arrive-depart).SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.InOut);
-            steps.TweenInterval(leave-arrive);
+            if(preview=="book:Zeka"){
+                var side=(target-source).Cross(Up).Normalized();
+                steps.TweenMethod(Callable.From<float>(u=>{
+                    float s=u*u;
+                    origin.Position=source.Lerp(target,s)+side*gap*s;
+                }),0f,1f,arrive-depart);
+                destination=target+side*gap+(target-source).Normalized()*2.201f;
+                steps.TweenProperty(origin,"position",destination,leave-arrive).SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.Out);
+            }else if(heft is {Rush:true}){
+                // A charge gathers speed all the way in.
+                steps.TweenMethod(Callable.From<float>(u=>origin.Position=source.Lerp(destination,u*u)),0f,1f,arrive-depart);
+            }else if(preview=="book:Squeak"){
+                steps.TweenMethod(Callable.From<float>(u=>{
+                    float s=u*u;
+                    origin.Position=source.Lerp(destination,s)+Up*(2.843f*MathF.Sin(u*MathF.PI));
+                }),0f,1f,arrive-depart);
+            }else if(preview is "book:Shani" or "book:Umbo" or "catalog:Dwarf Shieldbreaker:1:Hammer Tap" or "retained:kind:39:1:Rip"){
+                bool leap=preview=="book:Shani",flop=preview=="book:Umbo";
+                float lift=leap?1.94f:flop?1.37f:0;
+                var cross=Up.Cross(destination-source).Normalized();
+                steps.TweenMethod(Callable.From<float>(u=>{
+                    // Plant the forefeet early enough to finish the slide. Keep
+                    // horizontal speed through lift-off and the ballistic arc.
+                    float air=Math.Clamp((u-.085f)/.845f,0,1);
+                    float s=u<.085f?u*u/.17f:u-.0425f;
+                    s=Math.Min(1,s/.9575f);
+                    float height=lift*(4*air*(1-air)-.061f*MathF.Sin(Math.Min(u/.085f,1)*MathF.PI));
+                    float sideStep=(leap?-1.47f:flop?-.46f:1.75f)*MathF.Sin(MathF.PI*s);
+                    origin.Position=source.Lerp(destination,s)+Up*height+cross*sideStep;
+                }),0f,1f,arrive-depart);
+            }else if(twoRun is {Lift:>0} fly){
+                steps.TweenMethod(Callable.From<float>(u=>{float s=u*u*(3-2*u);origin.Position=source.Lerp(destination,s)+Up*(fly.Lift*MathF.Sin(u*MathF.PI));}),0f,1f,arrive-depart);
+            }else steps.TweenProperty(origin,"position",destination,arrive-depart).SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.InOut);
+            if(preview!="book:Zeka")steps.TweenInterval(leave-arrive);
             steps.TweenProperty(origin,"position",source,back).SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.InOut);
             if(depart>.05f*k)Play(id,ready,1/k,.15f*k);
-            Cue(depart,()=>{Face(body,Heading(destination-source),.1f*k);Play(id,"Run",1.7f/k,.1f*k);});
-            Cue(swingAt-depart,()=>Play(id,swing,rate/k,.1f*k));
+            Cue(depart,()=>{Face(body,Heading(destination-source),.1f*k);if(heft is not {Own:true})Play(id,"Run",1.7f/k,.1f*k);});
+            Cue(swingAt-depart,()=>{
+                if(preview=="retained:kind:56:1:Bash")
+                    Face(body,Heading(source-destination)-.197f,.224f*k);
+                if(preview=="retained:kind:57:0")Face(body,Heading(source-destination)+.362f,.282f*k);
+                if(preview=="book:Rekk")Face(body,Heading(destination-source)+1.873f,.538f*k);
+                Play(id,swing,rate/k,.1f*k);
+            });
             Cue(leave-swingAt,()=>{Face(body,Heading(source-destination),.12f*k);Play(id,"Run",1.7f/k,.12f*k);});
             Cue(back,()=>{Face(body,rest,.1f*k);if(who.Alive)Play(id,"Stand",1,.15f*k);});
             Cue(.1f*k,()=>body.Rotation=new(0,rest,0));
@@ -574,7 +828,8 @@ public partial class Valley:Node3D
         UpdateSweep((float)delta);
         if(held.Count>0)TurnMarks((float)delta);
         if(camp)Roam((float)delta);
-        if(focus>0){
+        if(tracking>0)FrameSignature((float)delta);
+        else if(focus>0){
             focus=Math.Max(0,focus-(float)delta);
             float k=Mathf.Pow(Mathf.Sin(focus/focusLength*Mathf.Pi),2);
             Camera.Position=CameraPosition(impact,k);

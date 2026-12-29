@@ -1,0 +1,56 @@
+member|name|effect
+Zephra|Venom Glands|Once per turn after damaging a poisoned foe, extend one poison on it by one turn.
+Auril|High Watch|When a foe loses bar to your signature, shield the lowest HP ally for 12% S once per cast.
+Ulro|Scent of Power|When you eat a buff another living enemy gave the victim, silence that source for one turn.
+Threk|Starve the Pack|When an enemy's buff attempt fails to your buff block, gain 12 bar once per enemy turn.
+Gorak|Blood Trail|At the end of a foe's third consecutive turn heal 12% S, once between your turns.
+Noxis|Crushing Bite|Once per turn after damaging a foe with DEF down, inflict Heal Block for one turn.
+Mekhet|Empty Vessel|When you gain a third charge, cleanse one harmful effect from yourself.
+Corvin|Keep the Vigil|After your ward survives lethal damage through Endure, restore 14% S to it once per oath.
+Rowan|Broken Seal|On the first interception of an oath, remove one attacker buff before silence.
+Kroth|Spiteful Return|When the imp returns to a cleansed host, recover 18 bar instead of attempting silence.
+Brokan|Scavenger's Cut|The first time the returning imp steals a buff each wave, reduce S3 rest by one.
+Zek|Hunt in Red|The first time a second distinct foe carries your spear each turn, gain 12 bar.
+Shara|True Flight|After a successful return hit, reduce S2 rest by one.
+Glintwing|Feather Down|When a lift expires unused, heal its bearer for 15% S.
+Cowl|Talon Catch|When a lifted ally avoids a hit from a foe with no removable buff, give that ally 18 bar.
+Thol|Fracture|On a damage break remove 12 bar from the attacker once per shield.
+Kesh|Twin Stitch|When one twin shield breaks from damage, heal the other bearer for 14% S once per pair.
+Groll|Third Opinion|When no echo target exists, gain ATK up for one turn after the strike.
+Moggu|Full Belly|The first time each turn that an echo overheals you, convert the excess to a shield capped at 14% S.
+Velta|Firebrand|When a provoked foe directly hits you, apply one poison to it once per action.
+Mord|Furnace Door|After countering without a kill, gain DEF up for one turn.
+Drel|Seabed|The first time an anchor cancels a bonus turn each wave, strip two buffs from that enemy.
+Zahir|Collateral|When you release a stored buff, heal its recipient for 12% S.
+Qamar|Margin Call|When you discard a seized buff, cut its original owner's bar by 15.
+Aldis|Hold Fast|The first stopped follow-up per standard cleanses the protected ally once.
+Rogn|Splintered Shaft|On stopping a follow-up, grant self 12 bar once per standard.
+Dravok|No Pardon|When a sentence resolves early, apply Heal Block before the delayed hit.
+Gleam|Guiding Spark|When an orbit expires unused, give its bearer 16 bar.
+Wick|Smoking Wick|When an orbit is consumed, strip one controller buff before checking silence.
+Fuze|Flash Powder|After a charge explodes, blind its surviving host for one turn.
+Blix|Wire Tap|On disarm delay the host's S2 by one turn.
+Omai|Laughing Echo|When a mask is consumed grant haste to its bearer for one turn.
+Zali|Carved Cedar|Once per mask, when the matching shield breaks from damage heal its bearer for 12% S.
+Arukh|Rider’s Courtesy|After unequal bars trade places, grant the donor 12 bar.
+Nuli|Thick Hide|After hauling two effects, cleanse the oldest of the pair immediately.
+Paku|Return Trip|After purging a hauled effect with your basic, grant its former owner 12 bar.
+Ember|Ember Scars|The first crossing of each corridor inflicts one poison on the crosser.
+Vaela|Draft Rider|Once per corridor, give the slowest other ally 15 bar when an enemy crosses.
+Arin|Windbreak|When your signature shields another ally, grant self a matching shield at half value.
+Yarro|Blind Spot|After striking prey, gain 15 bar if the victim is still above half HP.
+Nox|Loose Marrow|When an allied shield breaks from damage gain 10 bar once between your turns.
+Arel|Grave Cement|When an empowered shield breaks from damage, cleanse its bearer once per cast across the party.
+Vorr|Second Glance|At the end of a watch, gain 18 bar if both foes attacked but never focused the same ally.
+Azel|Bottomless Maw|On draining an attacker, convert excess healing to a shield capped at 16% S.
+Puff|Soft Landing|The first time a harvest shield breaks under damage heal its bearer for 13% R.
+Tovan|Spirit Runner|Once per link, when a partner gains bar from a shared heal, grant the other partner haste for one turn.
+Eska|Hide Binding|When a linked shield breaks from damage, shield the other partner for 10% S once per link.
+Marda|Cold Rivets|On successfully salvaging a shield, cleanse one effect from the weakest ally.
+Orik|Forced March|When you steal at least 20 bar on a shield break, advance the slowest other ally by 12 bar.
+Elga|Clear Trail|After removing two effects from the same ward with S3, grant that ward immunity for one turn.
+Morru|Steady Pace|On the first interception each cast, grant self DEF up for one turn.
+Soro|Whitewater|When at least two allies gain bar from your overflow, grant the lowest HP ally regeneration once per cast.
+Liria|Frost Line|On the first damage break among your overflow shields, slow the attacker once per cast.
+Doss|Field Dressing|When your Endure prevents lethal damage, heal the survivor for 12% R once per cast.
+Fennick|Sharp Vapors|When you cleanse hard control, give the patient immunity for one turn.

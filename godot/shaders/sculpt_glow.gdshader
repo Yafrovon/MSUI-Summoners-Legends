@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode unshaded,blend_add,cull_disabled,depth_draw_never,shadows_disabled;
+#include "worn.gdshaderinc"
 // Additive light for a spell piece: a tinted mask, or the shading of an opaque
 // material used as a hot layer over the solid underneath.
 uniform sampler2D art : repeat_enable, filter_linear_mipmap;
@@ -22,4 +23,5 @@ void fragment(){
     vec4 paint=texture(art,vec2(mirror?1.0-UV.x:UV.x,UV.y)+scroll*clock);
     ALBEDO=tint;
     ALPHA=clamp((opaque_art?paint.r:paint.a)*alpha*fade,0.0,1.0);
+    ALBEDO=elem_wear(ALBEDO,1.);
 }

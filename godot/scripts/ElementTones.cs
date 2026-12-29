@@ -52,21 +52,35 @@ public static class ElementTones
             244,302,258,268,.45f,.14f,.8f,.92f)];
     public static bool Enabled=true;
 
+    static Color Tint(Tone t,float hue,float v,bool solid)
+    {
+        float turn=hue*12;
+        int from=(int)turn%12;
+        var ramp=solid?t.Body:t.Glow;
+        var tint=ramp[from].Lerp(ramp[(from+1)%12],turn-MathF.Floor(turn));
+        return solid?Lean(t,tint,v):tint;
+    }
+    // Dark parts lean one way round the element and bright parts the other.
+    static Color Lean(Tone t,Color tint,float v)
+    {
+        float lift=Mathf.SmoothStep(.25f,.85f,v)*2-1;
+        return tint.Lerp(H(lift<0?t.Shade:t.Shine,tint.S,tint.V),.45f*Math.Abs(lift));
+    }
+    internal static Color Lean(School school,Color tint,float v)=>Lean(Tones[(int)school],tint,v);
+    /// <summary>What a hue from 0 to 1 becomes at a brightness, the power on its saturation and the hue of stone there.</summary>
+    internal static (Color Tint,float Rich,Color Stone) Ramp(School school,float hue,float v,bool solid)
+    {
+        var t=Tones[(int)school];
+        return (Tint(t,hue,v,solid),t.Rich,H(Mathf.Lerp(t.Deep,t.Pale,Mathf.SmoothStep(.15f,.8f,v)),1,1));
+    }
+
     /// <param name="solid">A lit part, as opposed to a light, a streak or a floor mark.</param>
     public static Color Apply(School school,Color c,bool solid)
     {
         float s=c.S,v=c.V;
         if(!Enabled||v<.004f)return c;
         var t=Tones[(int)school];
-        float turn=c.H*12;
-        int from=(int)turn%12;
-        var ramp=solid?t.Body:t.Glow;
-        var tint=ramp[from].Lerp(ramp[(from+1)%12],turn-MathF.Floor(turn));
-        if(solid){
-            // Dark parts lean one way round the element and bright parts the other.
-            float lift=Mathf.SmoothStep(.25f,.85f,v)*2-1;
-            tint=tint.Lerp(H(lift<0?t.Shade:t.Shine,tint.S,tint.V),.45f*Math.Abs(lift));
-        }
+        var tint=Tint(t,c.H,v,solid);
         var vivid=Colors.White.Lerp(tint,MathF.Pow(s,t.Rich))*v;
         // Darks and lights take different ends of the element. Whites stay nearly white.
         float lightness=Mathf.SmoothStep(.15f,.8f,v);

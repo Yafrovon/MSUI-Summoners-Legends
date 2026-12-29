@@ -1,0 +1,41 @@
+# map|north|west|water|location|direction for the return
+0|-8934|-147||Northshire Abbey|At the mouth of the vineyard road Tom gives the wolf a scent. Return to the same road when the last pickers get home.
+1|-615|-4222||Valley of Trials|Korun vouches for the visitors outside the huts. Let his brother take the first step.
+0|-5587|-492||Kharanos|Have the courier run in from the snow. A ring of hammer blows gives way to a rescue.
+1|9810|958||Dolanaar|Ilen brings an empty chest. Save the seedlings and leave half with her sister.
+1|-2348|-364|-12|Bloodhoof Village|Follow the herd to the spring. Sawdust in the water leads to a stolen mill race.
+0|2260|271||Brill|Silas gives the party ten minutes. One escapee shows the others how to get free.
+0|-10135|1036||Saldean’s Farm|Let the horse cross the farm road. Edwin refuses the bounty. Trace the sacks to the shore.
+1|6414|539|0|Auberdine|Land with the burn patients. Let a healer discover the useless seeds.
+0|-5385|-2950||Thelsamar|Aldis lays out the sluices on a survey. An ogre raid forces a choice.
+0|507|1635||The Sepulcher|Meet Silas outside the pickets. Open the collar before releasing the second lock.
+1|-458|-2620||The Crossroads|Keep the fork open outside the towers. The drovers are waiting for a cow and her calf.
+0|-9230|-2180|57|Lakeshire|Hale and the boat crew have room for one crossing under Blackrock fire. Point to the far bank.
+1|892|389||Windshear Crag|Pell runs in from the saw. Let the workers cross to safety before he asks about a job.
+0|-10534|-1162||Darkshire|Elric stops the burial. Put a man inside a flickering circle.
+1|2777|-407||Astranaar|Keep the patrols apart. A logger is saving the man under the nest.
+0|-3815|-845|0|Menethil Harbor|Hale has a new berth. Two survivors, a Dragonmaw patrol and one rope. Keep the scout outside town.
+0|-865|-546|0|Southshore|Finn recalls a mundane debt. He heard a sound from the locked loft. Let the sea in.
+1|-6223|-3887||Mirage Raceway|Give Pell ten seconds at the lift. Let the mechanics go home together.
+0|-66|-570||The Uplands|A written bargain, a prisoner and a deliberately exposed road. Stay outside enemy lines.
+0|-1262|-2526||Refuge Pointe|Bren reaches Refuge Pointe. Guards stay between the camp and the road.
+1|135|-1284||Nijel’s approach|Receive the escort outside the post. Walk the guide back from the dry track.
+0|-14253|313|0|Booty Bay road|Watch the pilot come up from the bay and send the crew inland.
+1|-3704|-4378|0|Theramore approach|Move the patients along the causeway to embark.
+0|-6763|-3128||Dustbelch road|Meet the convoy clear of Kargath and weigh the metal.
+0|-10148|-2841||The Harborage|Hide patients by the trees. Bring them back on foot.
+1|-4488|3290|0|Feathermoon landing|Wait above the tide for the last passenger.
+1|-7177|-3776||Gadgetzan|Trade beside the water road and send a relief party.
+0|283|-2002||Aerie Peak|Watch a handler return to the birds.
+0|-6550|-1168||Thorium Point|Leave the miners room to return to work.
+1|2719|-3880||Talrendis Point|Look out along the flight path.
+0|-10987|-3422||Nethergarde road|Meet the convoy outside the keep.
+1|-6170|-1101||Marshal’s Refuge|A runner reaches the expedition.
+1|3983|-1291||Emerald Sanctuary|Clear a way for the bird above the forest trail.
+0|-8365|-2748||Morgan’s Vigil|Hear the smiths before they meet us.
+0|929|-1430||Chillwind Camp|Watch the next prisoner come down the road from Andorhal.
+0|-11088|-1905||Karazhan approach|Face the tower road from the far side of the ravine.
+1|8015|-2482|474|Lake Elune’ara|Give the patient and the listener space at the water.
+1|6723|-4658||Everlook road|Meet a survivor in the snow.
+1|-6811|836||Cenarion Hold|Keep watch on the captive approaching the post.
+0|2278|-5303||Light’s Hope road|Bring prisoners and guards together outside the chapel.

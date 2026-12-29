@@ -1,0 +1,100 @@
+name|change
+Fenric|When the bite consumes poison, also deny healing for 1 turn.
+Bracken|The intercepted ally also gains DEF up for 1 turn.
+Oswin|Remove the stun from the shielded ally after the bash, even if the attacker dies.
+Rourke|When at least one buff is removed gain 20 bar once.
+Merrick|A successful removal also denies haste for 1 turn.
+Caelum|Revived ally also gains DEF up for 1 turn.
+Cobalt|The returning bite also removes one debuff from the protected ally.
+Flint|If the marked healer uses a basic instead, gain 20 bar when the mark expires.
+Astra|The ember begins at 16% S instead of 12%. The revival threshold stays at 26%.
+Spindle|A kill grants 25 bar.
+Muck|A successful silence also reduces the target's bar by 10.
+Emmett|If bar removal succeeds, cleanse slow from self.
+Brugg|Gain 25 bar on a kill.
+Larkin|If Brand lands, gain haste for 1 turn.
+Otto|When Freeze is resisted give self a shield of 9% S for 1 turn.
+Murlo|The lowest ally also loses one poison before healing.
+Ursa|Wake with DEF up for 2 turns when this sleep ends.
+Hargan|If no buff is available, attempt ATK down for 1 turn.
+Morcant|If the killer has a shield, remove it before striking.
+Ruma|If the leap fails to kill, gain haste for 1 turn.
+Szik|Also remove one shield before the strike.
+Croak|Grant the stolen buff to the lowest other ally instead of self if possible.
+Latch|Successful freeze also removes regeneration.
+Zurg|A successful silence advances self 15 bar.
+Ysabel|After at least two DEF breaks land, give the highest ATK ally 15 bar once.
+Sekuba|When no buff is removed anywhere, reduce this skill's rest by 1.
+Korgul|On stealing a buff share the first stolen buff with the weakest other ally for 1 turn.
+Malveth|If Oblivion lands, also reduce that enemy's bar by 20.
+Theralis|Recover the HP before retaliating instead of afterwards.
+Vashira|A shield expiring intact grants its bearer 15 bar.
+Scirocco|Cleanse one debuff from the living ally with the lowest HP fraction before revival.
+Ivara|After stealing bar, extend your active ATK up by 1 turn.
+Grok|Cleanse slow from self after the second hit.
+Zathris|If no poison was available apply one poison for 2 turns.
+Ithis|If the enemy has haste, remove it before checking slow.
+Khasar|On a kill give the slowest ally 25 bar.
+Thessa|Also clear a second effect from the lowest ally.
+Hamu|The advanced ally also gains immunity for 1 turn.
+Odette|If the selected target resists stun remove 15 bar from it.
+Uba|On a successful provoke grant the lowest other ally a 10% S shield for 1 turn once.
+Kuul|When all three hits land without glancing gain 20 bar.
+Grumble|If already at full health redirect the healing to the lowest other ally.
+Fletcher|If nothing is stolen apply ATK down for 2 turns.
+Aska|A killing blow grants haste for 2 turns.
+Scythe|The counter removes haste before striking.
+Cogsworth|When the transfer succeeds also remove slow from the recipient.
+Kelrun|Also cleanse DEF break before retaliating.
+Sten|If bar removal succeeds also apply slow for 1 turn.
+Hayate|After reacting, the highest bar ally other than self gains 10 bar.
+Tolu|On freezing two or more foes gain DEF up for 1 turn.
+Fizbit|After a successful slow, block buffs for 1 turn.
+Galespire|If two buffs came off, grant self immunity for 1 turn.
+Sylvar|The seed cannot be stripped until the revived ally's first action. Apply this protection only to its regeneration.
+Viri|On a kill cleanse one debuff from self.
+Vurz|If Endure was active, extend it through the next enemy action once per wave.
+Sefu|If Scatter Sand blinds at least one foe, gain DEF up for 1 turn.
+Krixan|After three non-glancing hits gain a 10% S shield for 1 turn.
+Ishara|If neither buff is stolen, apply slow for 2 turns.
+Nekara|The rescued ally gains a 12% S shield for 2 turns on invincibility expiry.
+Koro|If Heal Block lands also apply one poison for 2 turns.
+Torob|If a debuff was removed, grant self DEF up for 2 turns.
+Gorum|Gain haste for 1 turn if the extra strike lands.
+Ozu|Remove one poison from self before recovering HP.
+Pesto|If the target already had poison, give self 20 bar.
+Auger|When stun fails, attempt DEF break for 1 turn.
+Orlok|If the blow kills cleanse ATK down from self.
+Fizzle|When poison lands extend it by 1 turn.
+Rhokkar|If Brand lands also grant the fastest ally haste for 1 turn.
+Estelle|If Sleep succeeds give the lowest other ally 20 bar.
+Scab|When poison is resisted, shield self for 6% S once per action.
+Lorne|If the selected target lost bar, delay its S2 by 1 turn.
+Ansel|An ally already regenerating also loses one debuff before healing.
+Thread|Also remove Heal Block from self before recovering HP.
+Thrix|If a bomb detonated gain haste for 2 turns.
+Oxi|If the target survives while disabled, remove 20 bar.
+Kyranna|If the bonus shield forms, remove ATK down from self.
+Oranth|Remove DEF break on each ally before granting DEF up.
+Ithrys|If two foes suffer DEF break gain 20 bar once.
+Sunshower|If the bonus strike kills, advance the lowest ally 20 bar.
+Dawnrock|Remove one debuff from the ward before granting Endure.
+Birch|Give the revived ally a 10% S shield for 1 turn.
+Orroth|If guard expires intact cleanse one effect from the ward.
+Blossom|Cleanse one poison from the recipient before healing.
+Peat|A second slowed foe grants haste for 1 turn.
+Ketta|Also give the revived ally a 10% S shield for 1 turn.
+Kaori|Successful strip also removes slow from self.
+Zizi|On a kill cleanse one debuff from the other recipient.
+Rajesh|A successful three-hit sequence also grants crit up for 1 turn.
+Nymor|On bar removal grant self DEF up for 1 turn.
+Ssarun|When the parry fires grant the lowest ally DEF up for 1 turn.
+Kharzul|If spread fails because the original poison is gone, gain 20 bar.
+Ulf|A successful freeze removes another 10 bar.
+Bork|On a shield break gain haste for 1 turn.
+Jinzak|A kill grants immunity for 1 turn.
+Quinn|If bar was advanced also cleanse slow from its recipient.
+Solenne|The revived ally gains DEF up for 2 turns.
+Dathen|If aim is interrupted refund 1 turn of rest.
+Miriel|A successful freeze also removes haste from that target.
+Calion|When a debuff is reflected shield the ward for 12% S for 1 turn.

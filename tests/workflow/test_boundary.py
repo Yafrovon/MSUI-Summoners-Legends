@@ -27,6 +27,21 @@ class BoundaryTests(unittest.TestCase):
             self.assertTrue(violations(name,image+b'changed'))
             self.assertTrue(violations('docs/screenshots/private.png',image))
 
+    def test_design_tables_and_study_scripts(self):
+        for folder in ('tools/roster-map/design', 'tools/roster-map/design/books',
+                       'tools/roster-map/design/visuals', 'tools/sound'):
+            path = folder + '/sample.psv'
+            self.assertEqual([], violations(path, b'name|element\nWolf|Wind\n'))
+            self.assertTrue(violations(path, b'plain text'))
+            self.assertTrue(violations(path, b'RIFF|audio'))
+            self.assertTrue(violations(path, b'name|element\nWolf|\x00'))
+        for script in ('ink.cjs', 'studio.cjs'):
+            path = 'tools/colour-studies/' + script
+            self.assertEqual([], violations(path, b'module.exports = {};'))
+            self.assertTrue(violations(path, b'PK\x03\x04archive'))
+        self.assertTrue(violations('tools/other.psv', b'name|element'))
+        self.assertTrue(violations('tools/colour-studies/other.cjs', b'const a = 0;'))
+
     def test_renamed_media(self):
         for magic in (b'MPQ\x1a', b'BLP2', b'WDBC', b'glTF', b'RIFF', b'\x89PNG', b'SQLite format 3'):
             self.assertTrue(violations('content/war/table.txt',magic+b'payload'))

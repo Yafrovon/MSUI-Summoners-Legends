@@ -17,6 +17,22 @@ SIZE=1600/3
 R=48
 STEP=.5
 
+def story_locations():
+    places=[]
+    for line in (Path(__file__).resolve().parents[1]/'content/war/locations.txt').read_text(encoding='utf8').splitlines():
+        if not line or line.startswith('#'): continue
+        m,x,y,water,_,_=line.split('|')
+        places.append((int(m),int(x),int(y),float(water) if water else None))
+    return places
+
+
+def story_tiles():
+    for m,north,west,_ in story_locations():
+        for col in range(int(32-(west+139)/SIZE),int(32-(west-139)/SIZE)+1):
+            for row in range(int(32-(north+139)/SIZE),int(32-(north-139)/SIZE)+1):
+                yield ('azeroth-full','kalimdor')[m], f'{col},{row}'
+
+
 def document(data):
     n=struct.unpack_from('<I',data,12)[0]
     return json.loads(data[20:20+n]),data[28+n:]
@@ -92,13 +108,13 @@ def plots(level,blocked,home):
         points.append((float(x[row,col]),float(z[row,col])))
     return points
 
-def camp_maps(work,out,prepared,read,export,only=range(12)):
+def camp_maps(work,out,prepared,read,export,only=range(12),locations=None):
     def write(key,data):
         f=out/key;f.write_bytes(data);prepared.add(f)
     for home in only:
-        m,north,west,water=HOMES[home]
+        m,north,west,water=(HOMES if locations is None else locations)[home]
         folder='world/'+['azeroth-full','kalimdor'][m]
-        prefix=f'home-{home}'
+        prefix=f'home-{home}' if locations is None else f'story-{home}'
         ground=[];land=[];props=[];obstacles=[];seen=set();cache={}
         def asset(item):
             key='local-'+item['sha256'][:20]
@@ -200,5 +216,5 @@ def camp_maps(work,out,prepared,read,export,only=range(12)):
         if water is not None:np.maximum(guide,water,out=guide)
         write(key,guide.tobytes()+blocked.tobytes()+np.maximum(guide,roof).tobytes())
         write(prefix+'.json',json.dumps(dict(land=land,props=props,water=water,origin=[north,west],
-            sites=plots(level,blocked,home)),separators=(',',':')).encode())
+            sites=plots(level,blocked,home) if locations is None else []),separators=(',',':')).encode())
         print(prefix,len(land),'tiles',len(props),'placements',len(cache),'models',level[96,96],'elevation',round((blocked[48:-48,48:-48]==0).mean(),3),'open')

@@ -1,0 +1,151 @@
+family|Fire|Water|Wind|Light|Dark
+Human Warrior|Ashward|Tideward|Galeward|Dawnward|Duskward
+Human Wizard|Ashweaver|Tideweaver|Galeweaver|Dawnweaver|Duskweaver
+Troll Magi|Ashcaller|Tidecaller|Galecaller|Dawncaller|Duskcaller
+Riverpaw Gnoll|Ashfang|Tidefang|Galefang|Dawnfang|Duskfang
+Dire Wolf|Ashstride|Tidestride|Galestride|Dawnstride|Duskstride
+Kobold Miner|Ashhelm|Tidehelm|Galehelm|Dawnhelm|Duskhelm
+Murloc Tidecaller|Ashsong|Tidesong|Galesong|Dawnsong|Dusksong
+Forest Bear|Ashpaw|Tidepaw|Galepaw|Dawnpaw|Duskpaw
+Mine Spider|Ashsilk|Tidesilk|Galesilk|Dawnsilk|Dusksilk
+Orc Raider|Ashblade|Tideblade|Galeblade|Dawnblade|Duskblade
+Storm Harpy|Ashwing|Tidewing|Galewing|Dawnwing|Duskwing
+Bone Guard|Ashbone|Tidebone|Galebone|Dawnbone|Duskbone
+Feral Worgen|Ashmane|Tidemane|Galemane|Dawnmane|Duskmane
+Wind Spirit|Ashveil|Tideveil|Galeveil|Dawnveil|Duskveil
+Felhound Keeper|Ashbane|Tidebane|Galebane|Dawnbane|Duskbane
+Dreadlord|Ashreign|Tidereign|Galereign|Dawnreign|Duskreign
+Dragon Guardian|Ashscale|Tidescale|Galescale|Dawnscale|Duskscale
+Naga Siren|Ashwake|Tidewake|Galewake|Dawnwake|Duskwake
+Jungle Stalker|Ashclaw|Tideclaw|Galeclaw|Dawnclaw|Duskclaw
+Ogre Brute|Ashfist|Tidefist|Galefist|Dawnfist|Duskfist
+Thorn Satyr|Ashthorn|Tidethorn|Galethorn|Dawnthorn|Duskthorn
+Sunscale Raptor|Ashtalon|Tidetalon|Galetalon|Dawntalon|Dusktalon
+Defias Bandit|Ashknife|Tideknife|Galeknife|Dawnknife|Duskknife
+Scarlet Inquisitor|Ashwatch|Tidewatch|Galewatch|Dawnwatch|Duskwatch
+Bristleback|Ashtusk|Tidetusk|Galetusk|Dawntusk|Dusktusk
+Reef Crab|Ashpincer|Tidepincer|Galepincer|Dawnpincer|Duskpincer
+Stone Basilisk|Ashgaze|Tidegaze|Galegaze|Dawngaze|Duskgaze
+Carrion Kite|Ashbeak|Tidebeak|Galebeak|Dawnbeak|Duskbeak
+Centaur Skirmisher|Asharrow|Tidearrow|Galearrow|Dawnarrow|Duskarrow
+Marsh Crocolisk|Ashjaw|Tidejaw|Galejaw|Dawnjaw|Duskjaw
+Grove Dryad|Ashbloom|Tidebloom|Galebloom|Dawnbloom|Duskbloom
+Timbermaw|Ashhide|Tidehide|Galehide|Dawnhide|Duskhide
+Lost Banshee|Ashwail|Tidewail|Galewail|Dawnwail|Duskwail
+Jungle Silverback|Ashknuckle|Tideknuckle|Galeknuckle|Dawnknuckle|Duskknuckle
+Brine Hydra|Ashcrest|Tidecrest|Galecrest|Dawncrest|Duskcrest
+Treant|Ashbark|Tidebark|Galebark|Dawnbark|Duskbark
+Grave Ghoul|Ashmaw|Tidemaw|Galemaw|Dawnmaw|Duskmaw
+Quillboar Scout|Ashquill|Tidequill|Galequill|Dawnquill|Duskquill
+Highland Wyvern|Ashsting|Tidesting|Galesting|Dawnsting|Dusksting
+Harvest Reaper|Ashsickle|Tidesickle|Galesickle|Dawnsickle|Dusksickle
+Clockwork Walker|Ashcog|Tidecog|Galecog|Dawncog|Duskcog
+Granite Watcher|Ashcrag|Tidecrag|Galecrag|Dawncrag|Duskcrag
+Cliff Giant|Ashpeak|Tidepeak|Galepeak|Dawnpeak|Duskpeak
+Cloud Serpent|Ashcoil|Tidecoil|Galecoil|Dawncoil|Duskcoil
+Reef Turtle|Ashshell|Tideshell|Galeshell|Dawnshell|Duskshell
+Forest Grell|Ashtrick|Tidetrick|Galetrick|Dawntrick|Dusktrick
+Stone Gargoyle|Ashspire|Tidespire|Galespire|Dawnspire|Duskspire
+Glade Keeper|Ashgrove|Tidegrove|Galegrove|Dawngrove|Duskgrove
+Hive Wasp|Ashbuzz|Tidebuzz|Galebuzz|Dawnbuzz|Duskbuzz
+Hive Sentinel|Ashcarapace|Tidecarapace|Galecarapace|Dawncarapace|Duskcarapace
+Sand Scarab|Ashhusk|Tidehusk|Galehusk|Dawnhusk|Duskhusk
+Swarm Gladiator|Ashedge|Tideedge|Galeedge|Dawnedge|Duskedge
+Hive Oracle|Ashomen|Tideomen|Galeomen|Dawnomen|Duskomen
+Winged Battleguard|Ashguard|Tideguard|Galeguard|Dawnguard|Duskguard
+Dune Scorpid|Ashbarb|Tidebarb|Galebarb|Dawnbarb|Duskbarb
+Plains Kodo|Ashhorn|Tidehorn|Galehorn|Dawnhorn|Duskhorn
+Thunder Lizard|Ashbolt|Tidebolt|Galebolt|Dawnbolt|Duskbolt
+Spineback|Ashspine|Tidespine|Galespine|Dawnspine|Duskspine
+Alchemist Slime|Ashooze|Tideooze|Galeooze|Dawnooze|Duskooze
+Hive Grub|Ashmolt|Tidemolt|Galemolt|Dawnmolt|Duskmolt
+Tunnel Worm|Ashburrow|Tideburrow|Galeburrow|Dawnburrow|Duskburrow
+Deep Snapper|Ashclamp|Tideclamp|Galeclamp|Dawnclamp|Duskclamp
+Grove Hippogryph|Ashpinion|Tidepinion|Galepinion|Dawnpinion|Duskpinion
+Cave Bat|Ashecho|Tideecho|Galeecho|Dawnecho|Duskecho
+Cinder Imp|Ashcoal|Tidecoal|Galecoal|Dawncoal|Duskcoal
+Briar Champion|Ashcleaver|Tidecleaver|Galecleaver|Dawncleaver|Duskcleaver
+Veil Dancer|Ashkiss|Tidekiss|Galekiss|Dawnkiss|Duskkiss
+Plague Hound|Ashsnarl|Tidesnarl|Galesnarl|Dawnsnarl|Dusksnarl
+Wandering Shade|Ashmist|Tidemist|Galemist|Dawnmist|Duskmist
+Restless Spirit|Ashhymn|Tidehymn|Galehymn|Dawnhymn|Duskhymn
+Stitched Horror|Ashstitch|Tidestitch|Galestitch|Dawnstitch|Duskstitch
+Crypt Weaver|Ashweb|Tideweb|Galeweb|Dawnweb|Duskweb
+Plague Walker|Ashrot|Tiderot|Galerot|Dawnrot|Duskrot
+Risen Watchman|Ashrattle|Tiderattle|Galerattle|Dawnrattle|Duskrattle
+Hatchling|Ashspark|Tidespark|Galespark|Dawnspark|Duskspark
+Peak Drake|Ashsoar|Tidesoar|Galesoar|Dawnsoar|Dusksoar
+Scale Warden|Ashplate|Tideplate|Galeplate|Dawnplate|Duskplate
+Flame Channeler|Ashflare|Tideflare|Galeflare|Dawnflare|Duskflare
+Tempest|Ashgale|Tidegale|Galegale|Dawngale|Duskgale
+Earth Warden|Ashrock|Tiderock|Galerock|Dawnrock|Duskrock
+Sapling|Ashbud|Tidebud|Galebud|Dawnbud|Duskbud
+Ancient Protector|Ashoak|Tideoak|Galeoak|Dawnoak|Duskoak
+Thorn Lasher|Ashvine|Tidevine|Galevine|Dawnvine|Duskvine
+Bog Giant|Ashreed|Tidereed|Galereed|Dawnreed|Duskreed
+Plainstrider|Ashstep|Tidestep|Galestep|Dawnstep|Duskstep
+Moon Owl|Ashfeather|Tidefeather|Galefeather|Dawnfeather|Duskfeather
+Frostsaber|Ashfrost|Tidefrost|Galefrost|Dawnfrost|Duskfrost
+Laughing Hyena|Ashgrin|Tidegrin|Galegrin|Dawngrin|Duskgrin
+Jungle Tiger|Ashstripe|Tidestripe|Galestripe|Dawnstripe|Duskstripe
+Sea Serpent|Ashsurf|Tidesurf|Galesurf|Dawnsurf|Dusksurf
+Reef Myrmidon|Ashtrident|Tidetrident|Galetrident|Dawntrident|Dusktrident
+Flamewalker|Ashember|Tideember|Galeember|Dawnember|Duskember
+Alpine Wendigo|Ashsnow|Tidesnow|Galesnow|Dawnsnow|Dusksnow
+Cave Trogg|Ashstone|Tidestone|Galestone|Dawnstone|Duskstone
+Berserker|Ashrage|Tiderage|Galerage|Dawnrage|Duskrage
+Corsair|Ashsail|Tidesail|Galesail|Dawnsail|Dusksail
+Sun Priest|Ashlight|Tidelight|Galelight|Dawnlight|Dusklight
+Farstrider|Ashaim|Tideaim|Galeaim|Dawnaim|Duskaim
+Spellbinder|Ashrune|Tiderune|Galerune|Dawnrune|Duskrune
+Spellbreaker|Ashaegis|Tideaegis|Galeaegis|Dawnaegis|Duskaegis
+Faerie Dragon|Fira|Lumei|Sylphi|Nelle|Vexi
+Core Hound|Furnace|Cobalt|Sinter|Aurex|Slag
+Dwarf Rifleman|Bram|Kelda|Flint|Torra|Dolm
+Chimaera|Syrak|Rivra|Zephra|Auril|Nyxar
+Goblin Shredder|Sprock|Tink|Rivet|Brass|Crank
+Tauren Shaman|Hokan|Naya|Tahu|Oru|Sela
+Felhunter|Raksh|Ulro|Threk|Esha|Vrak
+Anubisath Sentinel|Khepra|Sobek|Karun|Rahel|Setek
+Night Elf Druid|Anara|Ilyen|Rynna|Eluneir|Myren
+Devilsaur|Gorak|Noxis|Razan|Torga|Skarr
+Obsidian Destroyer|Atrax|Nefri|Kalar|Osira|Mekhet
+Water Elemental|Etris|Rill|Soro|Liria|Neru
+Human Paladin|Alden|Mera|Garth|Corvin|Rowan
+Orc Warlock|Graz|Usha|Brokan|Thura|Nazek
+Troll Headhunter|Zek|Talka|Joro|Maza|Ruljin
+Night Elf Sentinel|Shara|Enris|Valen|Orae|Selis
+Forsaken Apothecary|Vialen|Doss|Fenna|Mirel|Grigg
+Gryphon|Crest|Breaker|Taran|Glintwing|Cowl
+Voidwalker|Vhul|Naruk|Thol|Kesh|Zamun
+Ogre Magus|Groll|Moggu|Ulga|Thrum|Bogg
+Infernal|Pyre|Brakk|Cindor|Velta|Mord
+Sea Giant|Bront|Delmar|Galeon|Aros|Drel
+Gnome Tinker|Fizz|Brix|Wizzle|Pip|Hexley
+Warp Stalker|Vask|Lurix|Quill|Rhae|Umbren
+Arakkoa|Rakka|Vesh|Kirrik|Talaa|Shyrr
+Phoenix|Astra|Elya|Sorin|Solara|Veyra
+Ethereal|Zahir|Qamar|Miraj|Isra|Rafiq
+Magnataur|Hroth|Ulfra|Branok|Aldis|Rogn
+Frost Wyrm|Tharn|Rime|Skeld|Lysra|Vorga
+Doomguard|Dravok|Neth|Kraz|Urel|Vorash
+Great Stag|Russet|Brook|Alder|Halo|Fen
+Wisp|Flit|Dew|Flick|Gleam|Wick
+Goblin Sapper|Fuze|Blix|Snip|Glint|Charr
+Troll Witch Doctor|Senji|Talu|Omai|Zali|Zulra
+Centaur Windcaller|Rokan|Mereh|Kharu|Asha|Dorn
+Tuskarr|Otok|Nuli|Paku|Anuk|Torvik
+Nether Ray|Ixi|Nelra|Zephi|Aven|Vusk
+Dragonhawk|Ember|Vaela|Zephyr|Lyren|Sable
+Pterrordax|Krax|Sira|Talon|Arin|Drax
+Mountain Ram|Bryn|Rusk|Cairn|Orin|Slate
+Skeletal Mage|Venn|Hesh|Nox|Arel|Rasp
+Bone Golem|Knell|Rook|Grist|Cair|Varn
+Necromancer|Morten|Velis|Arvik|Ossa|Nyrell
+Void Terror|Vorr|Azel|Duskir|Iona|Khar
+Arcane Devourer|Luxis|Rune|Vint|Solis|Noct
+Sporeling|Puff|Cap|Pipkin|Sprig|Loam
+Tauren Spiritwalker|Ahro|Kena|Tovan|Eska|Huran
+Dwarf Shieldbreaker|Bronn|Marda|Orik|Hilda|Doran
+Mammoth|Karok|Tunda|Boro|Elga|Morru
+Silithid Drone|Tik|Ziri|Rix|Luma|Skit

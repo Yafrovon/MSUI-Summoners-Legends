@@ -4,6 +4,16 @@ Run [the build script](../build-game.ps1) from the repository root. See [INSTALL
 
 `Arpg.Formats` reads MPQ archives, tables, maps, textures and models. `Arpg.PackBuilder` compiles selected assets to private packs. The code is derived from the GPL v2 Azeroth Quest toolchain identified in [third-party notices](../../THIRD_PARTY_NOTICES.md). The `war-maps` command stitches continent and region maps from the user's client.
 
+The `war-mara` command builds the guide’s body atlas from the player’s human wizard appearance and the character face layers. Media preparation writes it to `_work/war-media/muster-mara.png`. Mara uses this appearance at Northshire and on the road. Keep the local atlas and client textures outside version control.
+
+## Regional scenes
+
+[Locations](../../content/war/locations.txt) lists the map, north/west coordinates in yards, optional water level, landmark and staging reason in campaign order. The extractor adds only the ADT tiles intersecting each choice to the existing world recipes. The normal build uses the player's client and works independently of a separate Azeroth Quest checkout. [Camp maps](../camp_maps.py) bakes small terrain windows, textures, placement transforms and ground heights for the Godot renderer. Set the local actor marks and view bearings in [StoryLocation](../../godot/scripts/StoryLocation.cs) after scouting.
+
+For a local refresh with a prepared media manifest, the current Release pack builder and matching extracted world tiles, run `python tools/prepare-media.py --client-data <Data-directory> --locations-only <extracted-root>`. The root contains `world/azeroth-full` and `world/kalimdor`. Use the full build after changing tile coverage. The [cast list](recipes/story-cast.json) selects the separate speaker models with dialogue and reaction clips. Both builds generate these from client data. Keep the tiles, models, paintings and recordings local.
+
+Run `--tour chapters --scout yes --evidence <directory>` to compare eight bearings and one overhead per set. Repeat with `--tour chapters --evidence <directory>` for the actual framed shots and replay checks. Follow the [directing checklist](../../docs/STORYBOARD-SPEC.md#directing-a-region).
+
 ## Selector maintenance
 
 | File | Purpose |

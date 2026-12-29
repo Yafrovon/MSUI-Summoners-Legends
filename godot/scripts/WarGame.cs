@@ -9,7 +9,6 @@ public partial class WarGame:Control
     static readonly Color Gold=new("ffda87"),Cream=new("fff1d0"),Dim=new("bfced4"),Green=new("aef6ab");
     static readonly string[] Elements=["ff9060","83d7ff","9bea94","ffe996","dca3ff"];
     static readonly string[] Rarity=["efe4ce","83ea89","72c6ff","df98ff","ffb24c"];
-    static readonly int[] Icons=[11366,116,1064,1022,172];
     static readonly string[] Tiers=["Normal","Hard","Hell"];
     Profile p=null!;
     Media media=null!;
@@ -21,7 +20,7 @@ public partial class WarGame:Control
     float noticeLife;
     Label? message;
     Font? font;
-    bool qa,leaving;
+    bool qa,leaving,menuPreview;
     int frames;
     Trip trip=new();
     string Arg(string name,string fallback="")
@@ -47,32 +46,83 @@ public partial class WarGame:Control
             return;
         }
         if(File.Exists(path)){var f=new FontFile();f.LoadDynamicFont(path);font=f;}
-        if(File.Exists(media.FileName("852-0.wav"))&&AudioServer.GetDriverName()!="Dummy"){
+        if(File.Exists(media.FileName("852-0.wav"))&&(AudioServer.GetDriverName()!="Dummy"||!string.IsNullOrEmpty(Engine.GetWriteMoviePath()))){
             click.Stream=AudioStreamWav.LoadFromFile(media.FileName("852-0.wav"));click.VolumeDb=-13;
             music.Stream=AudioStreamMP3.LoadFromFile(media.FileName("2523-0.mp3"));music.VolumeDb=-17;
             music.Finished+=()=>{if(!leaving&&p.Music)music.Play();};
         }
         capture=Arg("capture-game");
         tour=Arg("tour");
-        qa=capture!="" || tour!="";
+        previewMode=Arg("vineyard",tour=="vineyard"?"play":"");
+        if(tour==""&&previewMode==""&&Path.GetFileNameWithoutExtension(OS.GetExecutablePath())=="MSUI-Vineyard")
+            previewMode="menu";
+        if(Pilot)GetTree().AutoAcceptQuit=false;
+        bool firstPreview=Arg("first-call")=="preview";
+        bool rewardPreview=Arg("reward-preview")=="northshire";
+        menuPreview=Arg("menu-preview") is "camp" or "adventure";
+        circlePreview=Arg("summon-preview")=="circle";
+        qa=circlePreview||firstPreview||capture!="" || tour!="" || previewMode!="" || rewardPreview || menuPreview;
         file=ProjectSettings.GlobalizePath("user://chronicle-v2.json");
         try {
             string legacy=Arg("import-profile");
             bool recovered=false;
+            bool fresh=firstPreview||tour=="opening"||(!qa&&!File.Exists(file)&&legacy=="");
             p=qa?Profile.Start(173):File.Exists(file)?Profiles.Load(file,out recovered):
                 legacy!=""?Profiles.Decode(File.ReadAllText(legacy)):Profile.Start((ulong)DateTime.UtcNow.Ticks);
+            if(fresh)p.OpeningBeat=tour=="opening"?Arg("film") switch{"trio"=>2,"lane"=>1,_=>0}:0;
             if(recovered)Toast("Recovered the previous save. The damaged copy was preserved.");
-            if(!qa&&music.Stream!=null&&p.Music)music.Play();
+            if((!qa||firstPreview||tour=="opening"&&Arg("film")=="trio")&&music.Stream!=null&&p.Music){
+                if(p.OpeningBeat is >=0 and <3)startMusicAfterFilm=true;
+                else music.Play();
+            }
+            OpenBank();
+            if(bank!=null)GetTree().AutoAcceptQuit=false;
             PrepareSound();
+            if(tour=="sound"){Reset("sound");return;}
             if(p.CampMinute==0){p.Accrue(Minute);Save();}
             else if(!qa&&!File.Exists(file))Save();
             unit=p.Units[0].Id;
-            area=Math.Min(p.Progress[0]/7,Book.Regions.Length-1);
+            if(tour is "chapters" or "storybook"){
+                p.Progress[0]=Book.StoryCount*7;
+                p.Cinema=Arg("cuts")!="off";p.Sound=Arg("sound")!="off";p.Music=Arg("music")!="off";
+                if(p.Music&&music.Stream!=null)music.Play();
+                if(tour=="storybook")tour="";
+                int start=Math.Clamp(int.Parse(Arg("region","1"))-1,0,Book.StoryCount-1);
+                if(tour==""&&Arg("play")=="through")WatchRoad(start);
+                else RoadBook(start);
+                return;
+            }
+            area=Math.Min(p.Frontier(0)/7,Book.Regions.Length-1);
+            if(p.OpeningBeat>=0){
+                if(tour=="opening"){
+                    p.Cinema=Arg("cuts")!="off";p.Sound=Arg("sound")!="off";p.Music=Arg("music")!="off";
+                }
+                Opening(p.OpeningBeat,false);return;
+            }
+            if(previewMode!=""){
+                p.Speed=Math.Clamp(int.Parse(Arg("speed","1")),1,3);
+                p.Cinema=Arg("cuts")!="off";p.Sound=Arg("sound")!="off";
+                if(previewMode=="menu")ReviewMenu();else StartPreview();
+                GD.Print($"READY {page} {Time.GetTicksMsec()}ms  preview={previewMode}");
+                return;
+            }
+            if(tour=="growth"){StartGrowthTour();return;}
+            if(circlePreview||tour=="circle"){p.NormalScrolls=p.ArcaneScrolls=p.Moon=30;Summon();return;}
+            if(menuPreview||tour=="menus"){
+                MenuFixture();
+                if(Arg("menu-preview")=="adventure"){AdventurePreview();return;}
+                Home();return;
+            }
+            if(rewardPreview){
+                p.Auto=true;p.Speed=2;Choose(new Trip());
+                Toast("Northshire preview   •   Progress lasts until you exit");
+                return;
+            }
             if(tour=="depths"){
                 p=Profiles.Decode(File.ReadAllText(Path.Combine(Arg("evidence"),"earned.json")));
                 p.Auto=true;p.Speed=3;p.Cinema=false;
                 unit=p.Units.First().Id;area=0;
-            }else if(qa && tour!="full"){
+            }else if(qa && tour is not ("full" or "rewards")){
                 for(int n=0;n<9;n++)p.Bag.Add(Glyph.Drop(new Trip(Mode.Dungeon,1,1,2),p.NextId++,(ulong)n+8));
                 p.Progress[0]=16;p.Summons=1;
             }
@@ -90,6 +140,8 @@ public partial class WarGame:Control
                 case "chronicle":Chronicle();break;
                 case "modes":Modes();break;
                 case "summon":Summon();break;
+                case "settings":Settings();break;
+                case "markers":Marks();break;
                 default:Home();break;
             }
             GD.Print($"READY {page} {Time.GetTicksMsec()}ms  media={media.Root}");
@@ -106,16 +158,22 @@ public partial class WarGame:Control
     void CloseGame(){
         if(closing!=0)return;
         closing=1;
+        music.Stop();
+        click.Stop();
+        CloseBank();
+        ReleaseScore();
         // Free the visible scene before dropping the GLTF prototypes. Managed
         // resource releases are posted back to Godot on the following frames.
         Reset("closing");tour="";
-        media.Clear();VfxBuild.ReleaseCaches();Sculpt.ReleaseCaches();Valley.ReleaseSky();
+        media.Clear();VfxBuild.ReleaseCaches();Sculpt.ReleaseCaches();Valley.ReleaseSky();GD.ReleaseShaders();
     }
     public override void _ExitTree()
     {
         leaving=true;
+        CloseBank();
+        ReleaseScore();
         if(IsInstanceValid(music)){music.Stop();music.Stream=null;click.Stop();click.Stream=null;}
-        media?.Clear();VfxBuild.ReleaseCaches();Sculpt.ReleaseCaches();Valley.ReleaseSky();
+        media?.Clear();VfxBuild.ReleaseCaches();Sculpt.ReleaseCaches();Valley.ReleaseSky();GD.ReleaseShaders();
         // Retire managed wrappers for evicted GLTF resources while the
         // rendering server is still alive. Never force a collection in play.
         GC.Collect();
@@ -123,9 +181,10 @@ public partial class WarGame:Control
     }
     public override void _Notification(int what)
     {
+        if(what==NotificationWMCloseRequest&&(Pilot||bank!=null||closing!=0)){CloseGame();return;}
         if(what==NotificationWMGoBackRequest)Back();
-        if(what==NotificationApplicationPaused && p!=null && page!="error"){suspended=true;Save();}
-        if(what==NotificationApplicationResumed)suspended=false;
+        if(what==NotificationApplicationPaused && p!=null && page!="error"){suspended=true;PauseFilm(true);cardScroll?.Stop();QuietEffects();Save();}
+        if(what==NotificationApplicationResumed){suspended=false;PauseFilm(false);if(Pilot&&page is "battle" or "preview-menu")OutdoorSound(true);}
     }
     public override void _UnhandledInput(InputEvent input)
     {
@@ -133,13 +192,33 @@ public partial class WarGame:Control
     }
     void Back()
     {
+        if(page=="chapter"){watchingRoad=false;finishScene?.Invoke();return;}
+        if(page=="story-book"){Map();return;}
+        if(page=="call-skills"){Opening(beat,replay);return;}
+        if(page=="opening"){if(beat<6)Opening(6,replay);else EndOpening(false);return;}
+        if(Pilot&&page=="preview-menu"){CloseGame();return;}
+        if(Pilot&&page is "results" or "audition"){ReviewMenu();return;}
+        if(page=="battle"){
+            if(selectedSlot>=0){selectedSlot=-1;BattleUI();return;}
+            if(crossing>0||intro>0)return;
+            if(pending!=null&&p.Repeat==null){
+                if(!Pilot){leaveAfterCast=true;Toast("Leaving after this action…");}
+                return;
+            }
+        }
+        if(Pilot&&page=="battle"){
+            if(paused){paused=false;BattleUI();return;}
+            paused=true;
+            Confirm("Return to encounters?","This will end the current preview battle.",ReviewMenu,()=>{paused=false;BattleUI();});
+            return;
+        }
         if(page=="error")return;
+        if(MenuBack())return;
         if(page=="workshop"){LeaveWorkshop();return;}
+        if(RewardBack())return;
         if(page=="breakdown"){Results();return;}
         if(page=="journal"&&comparing){comparing=false;Journal();return;}
         if(page=="gallery"){Prepare();return;}
-        if(page=="floors"){Modes();return;}
-        if(page=="party"&&trip.Mode==Mode.Dungeon){ReturnToFloors();return;}
         if(page=="battle"&&paused){paused=false;BattleUI();return;}
         if(page=="home"){if(move>=0){move=-1;Home();}else Settings();return;}
         if(page=="battle" && p.Repeat==null){
@@ -150,8 +229,18 @@ public partial class WarGame:Control
     }
     void Reset(string screen,bool keep=false)
     {
+        if(page=="chapter"){StopFilm(screen);finishScene=null;bank?.Stop();}
+        if(page=="opening"){StopFilm(screen);if(beat>=3||screen!="opening")bank?.Stop();}
+        if(page=="ritual"){bank?.Stop();music.VolumeDb=-17;}
+        storyMotion=null;cardScroll=null;
+        if(page=="workshop"||screen=="low")bank?.Stop();
         LeaveCamp();homeLabels.Clear();panning=false;works=null;
-        page=screen;message=null;
+        if(screen=="home"){fromCollection=false;glyphBack=null;}
+        if(page=="ascend"){StopFilm(screen);bank?.Stop();music.VolumeDb=-17;}
+        if(page=="glyphs"&&screen is not ("glyphs" or "glyph-types" or "enhancement"))glyphBack=null;
+        if(page!=screen)noticeLife=0;
+        page=screen;message=null;cancelDialog=null;
+        if(p!=null)FootMark.Use(p);
         if(ui!=null){RemoveChild(ui);ui.QueueFree();}
         if(!keep&&valley!=null){RemoveChild(valley);valley.QueueFree();valley=null!;}
         ui=new Control{MouseFilter=MouseFilterEnum.Ignore,Size=new(1280,720)};
@@ -159,7 +248,9 @@ public partial class WarGame:Control
     }
     void Scene(int theme=0,bool home=false,bool portrait=false,bool cave=false)
     {
-        valley=new Valley();AddChild(valley);valley.Setup(media,theme,home,portrait,cave,page=="battle"?fight:null,page is "workshop" or "journal" or "portraits");
+        valley=new Valley{Vineyard=page=="battle"&&trip.Scenario&&trip.Area==0&&trip.Stage==1,
+            AbbeySet=page=="opening"&&beat>=1};
+        AddChild(valley);valley.Setup(media,theme,home,portrait,cave,page=="battle"?fight:null,page is "workshop" or "journal" or "portraits" or "summon" or "ritual" or "ascend" or "growth" or "roster");
     }
     static StyleBoxFlat Style(Color bg,Color line,int width=1,int radius=8)
     {
@@ -168,14 +259,20 @@ public partial class WarGame:Control
     }
     T Put<T>(T node,float x,float y,float w,float h) where T:Control
     {
-        node.Position=new(x,y);node.Size=new(w,h);ui.AddChild(node);
+        node.Position=new(x,y);node.Size=new(w,h);(cardRow??ui).AddChild(node);
         if(font!=null)node.AddThemeFontOverride("font",font);
         return node;
     }
     void Box(float x,float y,float w,float h,string bg="101d2bf5",string edge="826a44",int radius=9)
     {
         var panel=Put(new Panel{MouseFilter=MouseFilterEnum.Ignore},x,y,w,h);
+        bool large=StyledMenu&&w>=300&&h>=156;
+        if(large&&bg=="101d2bf5"){bg="081928fa";edge="a88350";}
         panel.AddThemeStyleboxOverride("panel",Style(new(bg),new(edge),1,radius));
+        if(large&&page is not ("collection" or "shop" or "offer" or "glyph-types" or "drop" or "glyph-slot")){
+            Wash((int)x+3,(int)y+3,(int)w-6,Math.Min((int)h-6,152),"1c456355","0d223300");
+            Trim(x+5,y+5,w-10,h-10,24);
+        }
     }
     void Fill(float x,float y,float w,float h,Color c)=>Put(new ColorRect{Color=c,MouseFilter=MouseFilterEnum.Ignore},x,y,w,h);
     Label Text(string str,float x,float y,float w,float h,int size=21,Color? color=null,bool center=false)
@@ -195,8 +292,21 @@ public partial class WarGame:Control
         button.AddThemeStyleboxOverride("disabled",Style(new("19232add"),new("48525a")));
         button.AddThemeColorOverride("font_color",hot?Gold:Cream);
         button.AddThemeColorOverride("font_disabled_color",new("8b9da4"));button.AddThemeFontSizeOverride("font_size",size);
+        if(StyledMenu){
+            var normal=Style(new(hot?"803817":"112839f5"),new(hot?"ffd683":"857350"),hot?2:1,6);
+            normal.BorderWidthBottom=hot?3:2;
+            button.AddThemeStyleboxOverride("normal",normal);
+            button.AddThemeStyleboxOverride("hover",Style(new(hot?"ac5221":"28465a"),Gold,2,6));
+            button.AddThemeColorOverride("font_hover_color",new("fff7da"));
+            if(hot&&enabled&&w>=140&&h>=51&&title!="")Trim(x+4,y+4,w-8,h-8,13,true);
+        }
+        var scrollOwner=cardRow!=null?cardScroll:null;
         button.Pressed+=()=>{
-            if(click.Stream!=null&&p?.Sound==true)click.Play();
+            if(scrollOwner?.SuppressTap==true)return;
+            if(p?.Sound==true&&page!="audition"&&!EventSound("select",-12)){
+                if(Pilot)SoundAt("select");
+                else if(click.Stream!=null)click.Play();
+            }
             try{action();}catch(InvalidOperationException e){Toast(e.Message);}
         };
         return button;
@@ -205,31 +315,36 @@ public partial class WarGame:Control
     {
         if(media.Texture(name) is {} tex)Put(new TextureRect{Texture=tex,ExpandMode=TextureRect.ExpandModeEnum.IgnoreSize,
             MouseFilter=MouseFilterEnum.Ignore},x,y,w,h);
+        if(name is "mark-lunar" or "mark-scroll" &&page!="results")RareSeal(x,y,w,h);
     }
     void Header(string name,Action? back=null)
     {
-        Fill(0,0,1280,720,new("0a1421"));Box(0,0,1280,80,"132332","97733e",0);
+        if(StyledMenu)MenuPaper();
+        else {Fill(0,0,1280,720,new("0a1421"));Box(0,0,1280,80,"132332","97733e",0);}
         Button(back==null?"‹  Camp":"‹  Back",22,14,132,50,back??Home);
         Text(name,178,12,580,55,32,Gold);
         Resources();
     }
     void Resources()
     {
-        string[] values=[$"{p.Gold:N0} gold",$"{p.Scrolls} scrolls",$"{p.Moon} lunar"];
-        for(int i=0;i<3;i++){
-            int x=762+i*163;
-            Box(x,19,152,42,"0a1421ed","726043",19);
-            ImageAt("source-"+new[]{1022,1449,172}[i],x+9,26,28,28);
-            Text(values[i],x+42,20,108,40,17,i==0?Gold:Cream);
+        Box(757,19,149,42,"0a1421ed","726043",19);
+        ImageAt("mark-gold",766,26,28,28);
+        Text($"{p.Gold:N0}",803,20,100,40,17,Gold);
+        foreach(var kind in Enum.GetValues<ScrollKind>()){
+            int x=914+(int)kind*116;
+            Box(x,19,109,42,"0a1421ed","726043",19);
+            RewardArt(new(kind.Reward()),x+9,26,28);
+            Text($"{p.Held(kind):N0}",x+43,20,64,40,16,Cream);
         }
     }
     void Toast(string text){notice=text;noticeLife=3;message?.QueueFree();message=null;}
-    void Confirm(string title,string body,Action yes,Action no)
+    void Confirm(string title,string body,Action yes,Action no,bool saveAfter=true)
     {
+        cancelDialog=no;
         var overlay=Put(new ColorRect{Color=new("070d19ce")},0,0,1280,720);
         Box(260,194,760,330);Text(title,280,216,720,58,32,Gold,true);
-        Text(body,280,278,720,132,21,Cream,true);
-        Button("Cancel",350,434,255,56,no);Button("Confirm",665,434,255,56,()=>{yes();Save();},true);
+        Text(body,280,278,720,132,21,Cream,true).AutowrapMode=TextServer.AutowrapMode.WordSmart;
+        Button("Cancel",350,434,255,56,no);Button("Confirm",665,434,255,56,()=>{yes();if(saveAfter)Save();},true);
     }
     void Home()
     {
@@ -256,60 +371,72 @@ public partial class WarGame:Control
             Button("Undo",558,621,200,66,()=>{if(homeUndo is {} u){p.Layouts[p.Camp]=u.lots;p.Decorations[p.Camp]=u.decor;homeUndo=null;move=5;Save();Home();}},false,homeUndo!=null);
             Button("Done",1040,621,210,66,()=>{move=-1;Home();},true);return;
         }
-        if(p.Repeat!=null)Button($"Repeat   {p.Repeat.Done}/20",515,19,215,52,ReviewBatch,true);
+        IconButton("mark-gold","Shop",617,18,132,55,()=>OpenMarket(false),size:19);
+        if(p.Repeat!=null)Button($"Repeat   {p.Repeat.Done}/20",407,19,198,52,ReviewBatch,true);
         else if(p.LastTrip is {} recent && recent.Open(p))
-            Button("Return to "+recent.Title,410,19,340,55,()=>{
+            Button("Return to\n"+recent.Title,407,19,198,54,()=>{
                 if(recent.Mode==Mode.Dungeon){Floors(recent.Area,recent.Floor);return;}
                 tier=recent.Tier;if(recent.Scenario)area=recent.Area;Choose(recent);
-            },size:17);
+            },size:15);
         var goals=p.Journey();
         int next=Enumerable.Range(0,goals.Length).Where(i=>!p.Claimed.Contains(i)).OrderByDescending(i=>goals[i].Complete).FirstOrDefault(-1);
-        if(next>=0){
+        if(p.Progress[0]<7&&(next<0||!goals[next].Complete)){
+            Button("",24,523,395,66,RegionalJournal);
+            Text($"THE OPEN HAND   /   {p.Progress[0]} of 7",42,528,366,25,15,Gold);
+            Text(Book.Regions[0].Stages[p.Progress[0]]+"   ›",42,551,366,31,19,Cream);
+        }else if(next>=0){
             Button("",24,523,395,66,()=>{chapter=next/6*6;Chronicle();});
             Text("CHRONICLE   /   "+goals[next].Title.ToUpperInvariant(),42,528,366,25,15,Gold);
             Text(goals[next].Complete?"Reward available":goals[next].Task,42,551,366,31,19,goals[next].Complete?Green:Cream);
         }
         Box(0,606,1280,114,"0b1522ef","b68b4b",0);
-        void Nav(int x,int w,int icon,string name,Action clickAction,bool hot=false)
+        void Nav(int x,int w,string icon,string name,Action clickAction,bool hot=false)
         {
             Button("",x,618,w,78,clickAction,hot);
             Box(x+11,631,52,52,"0d1723","ba944f",4);
-            ImageAt("source-"+icon,x+14,634,46,46);
+            ImageAt("mark-"+icon,x+14,634,46,46);
             Text(name,x+66,623,w-77,67,hot?29:20,hot?Gold:Cream,true);
         }
-        Nav(20,144,17,"Camp",Settings);
-        Nav(174,165,596,"Journal",OpenJournal);
-        Nav(349,147,5118,"Allies",Roster);
-        Nav(506,165,5277,"Glyphs",Glyphs);
-        Nav(681,198,12294,"Dungeons",Modes);
-        Nav(892,363,20154,"Adventure   ›",Map,true);
+        Nav(20,144,"camp","Camp",Settings);
+        Nav(174,165,"journal","Journal",()=>OpenCollection(false));
+        Nav(349,147,"allies","Allies",()=>OpenCollection(true));
+        Nav(506,165,"glyphs","Glyphs",()=>OpenGear(null));
+        Nav(681,198,"expeditions","Dungeons",Modes);
+        Nav(892,363,"adventure","Adventure   ›",Map,true);
     }
     void Settings()
     {
         Reset("settings");Header("Camp & preferences");
+        Box(659,108,590,591);
+        JewelLine(954,122,237);
         for(int i=0;i<Book.Camps.Length;i++){
             int k=i;
-            Button(Book.Camps[i]+(i>=p.Camps()?"   /   "+Book.CampClears[i]+" clears":""),36+i%2*306,124+i/2*72,292,61,()=>{
+            IconButton("mark-camp-"+i,Book.Camps[i]+(i>=p.Camps()?"   /   "+Book.CampClears[i]+" clears":""),36+i%2*306,124+i/2*72,292,61,()=>{
                 p.Camp=k;Save();Home();
-            },i==p.Camp,i<p.Camps(),17);
+            },i==p.Camp,i<p.Camps(),15);
         }
         Button("Arrange landmarks",36,578,292,60,()=>{move=5;homeUndo=null;Home();});
         Button("Camp upgrades",342,578,292,60,Buildings,true);
-        Button("Crit camera    "+(!p.Cinema?"Off":p.SignatureCutsOnly?"Signatures":"Skills"),676,145,450,64,()=>{
+        Button("Crit camera    "+(!p.Cinema?"Off":p.SignatureCutsOnly?"Signatures":"Skills"),695,130,515,58,()=>{
             if(!p.Cinema){p.Cinema=true;p.SignatureCutsOnly=false;}
             else if(!p.SignatureCutsOnly)p.SignatureCutsOnly=true;
             else p.Cinema=false;
             Save();Settings();
         });
-        Button($"Battle speed    {p.Speed}x",676,225,450,64,()=>{p.Speed=p.Speed%3+1;Save();Settings();});
-        Button("Music    "+(p.Music?"On":"Off"),676,305,450,64,()=>{
+        Button($"Battle speed    {p.Speed}x",695,200,515,58,()=>{p.Speed=p.Speed%3+1;Save();Settings();});
+        Button("Music    "+(p.Music?"On":"Off"),695,270,515,58,()=>{
             p.Music=!p.Music;
             if(music.Stream!=null){if(p.Music)music.Play();else music.Stop();}
             Save();Settings();
         });
-        Button("Effects    "+(p.Sound?"On":"Off"),676,385,450,64,()=>{p.Sound=!p.Sound;Save();Settings();});
-        Button("Screen shake    "+(p.Shake?"On":"Off"),676,465,450,64,()=>{p.Shake=!p.Shake;Save();Settings();});
-        Button("Save and exit",676,560,450,60,()=>{Save();CloseGame();});
+        Button("Effects    "+(p.Sound?"On":"Off"),695,340,515,58,()=>{
+            p.Sound=!p.Sound;
+            if(!p.Sound)QuietEffects();else EventSound("select",-12);
+            Save();Settings();
+        });
+        Button("Screen shake    "+(p.Shake?"On":"Off"),695,410,515,58,()=>{p.Shake=!p.Shake;Save();Settings();});
+        Button("Ground markers    "+FootMark.Styles[p.MarkStyle]+"   ›",695,480,515,58,Marks);
+        Button(qa?"Exit preview":"Save and exit",695,568,515,60,()=>{Save();CloseGame();});
     }
     public override void _Process(double delta)
     {
@@ -323,17 +450,20 @@ public partial class WarGame:Control
             return;
         }
         frames++;
+        if(!suspended&&cancelDialog==null)cardScroll?.Tick((float)delta);
         if(noticeLife>0){
             message??=Text(notice,70,83,1140,38,23,Gold,true);
             if((noticeLife-=(float)delta)<=0){message.QueueFree();message=null;}
         }
         UpdateFight((float)delta);
         if(page=="home")UpdateHome();
+        if(page=="shop")UpdateShop();
+        if((page is "chapter" or "opening" or "ritual" or "ascend" or "enhancement")&&!suspended)storyMotion?.Invoke(storyTime+=(float)delta);
         if(page=="workshop"&&!suspended)UpdatePreview((float)delta);
         if(capture!=""&&frames==18){
             using var img=GetViewport().GetTexture().GetImage();
             var error=img.SavePng(capture);GD.Print("Capture ",page," ",error);
-            GetTree().Quit(error==Error.Ok?0:1);
+            if(Pilot&&error==Error.Ok)CloseGame();else GetTree().Quit(error==Error.Ok?0:1);
         }
         if(tour!=""){
             try{Tour();}

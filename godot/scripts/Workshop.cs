@@ -47,8 +47,9 @@ public partial class WarGame
         Fill(0,561,1280,44,new("081320d9"));
         if(!f.Boss&&!f.MidBoss){
             var line=$"{f.Category}   /   {f.Job}     •     {f.Formula(slot)}";
+            if(f.Awakened&&slot==f.Gift.Slot)line+="     •     "+f.Gift.Change;
             if(slot==2&&f.Build==Build.Protector)line+="     •     Team shield equal to DEF";
-            if(slot==2&&f.Signature==Technique.Haven)line+="     •     Shield equal to 20% caster HP";
+            if(slot==2&&f.Signature==Technique.Haven)line+="     •     Shield 14% of support power";
             Fill(0,478,1280,42,new("081320d9"));Text(line,16,478,1248,42,19,Cream,true);
         }
         if(!f.IndependentBoss){
@@ -81,11 +82,12 @@ public partial class WarGame
         if(!previewCast){
             previewCast=true;
             valley.Strike(f,PreviewAction(),previewDuration,false);
+            CastSound(f,PreviewAction(),previewDuration<1.2f?3:1,false,lead:previewContact);
         }
         if(!previewHit&&previewClock>=.21f+previewContact){
             previewHit=true;previewHitFrame=frames;
             if(!helps){valley.Play(recipient,"CombatWound");float jolt=Valley.Weight(f,previewSlot)??(previewSlot==2?.2f:previewSlot==1?.11f:.06f);valley.Shake(jolt,Tremor(jolt));}
-            Cue(helps?5:(int)f.School,previewSlot==2);
+            if(!CastSound(f,PreviewAction(),previewDuration<1.2f?3:1,true))Cue(helps?5:(int)f.School,previewSlot==2);
         }
         if(previewClock>=previewDuration+.21f&&previewClock<previewDuration+.21f+delta)
             valley.Play(recipient,"Stand");

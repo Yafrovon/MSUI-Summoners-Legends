@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legends • Family atlas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f6f0df;background:#111922;font:15px/1.48 "Segoe UI",sans-serif;--gold:#eac57d;--muted:#aec1cb;--line:#344352;--tile:#1b2836}
+main{max-width:1470px;margin:auto;padding:20px 3vw}header,.row,nav,.bar,summary{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{padding:4px 0 18px}h1,h2,h3{margin:0;font:normal 31px/1.2 Georgia,serif}h2{font-size:34px}h3{font-size:21px}
+small,.tag,summary{font:600 11px/1.5 "Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:1.2px;color:var(--gold)}
+input,select,button{font:inherit;background:#192432;color:#f6f0df;border:1px solid #405264;border-radius:5px;padding:9px;cursor:pointer}
+input{cursor:text;min-width:0;width:100%}input::placeholder{color:#a3b2bf}button:hover,select:hover{border-color:var(--gold)}button[aria-pressed=true]{background:#3f3830;border-color:var(--gold);color:#ffdc95}
+a{color:#91d8d0}nav{justify-content:flex-start;gap:7px}nav>*{flex:1 1 100px;min-width:0}nav input{flex:2 1 220px}nav button{flex:0 1 auto}
+.layout{display:grid;grid-template-columns:minmax(294px,29%) 1fr;gap:22px;margin-top:22px}
+aside{position:sticky;top:12px;height:calc(100vh - 36px);max-height:1040px;align-self:start;display:flex;flex-direction:column}
+#list{overflow:auto;scrollbar-color:#506278 transparent;padding-right:7px}#list button{width:100%;text-align:left;display:block;padding:10px 13px;margin-bottom:6px}
+#list b{font-weight:600}#list span{display:flex;gap:6px;align-items:center;justify-content:space-between}#list i{font-style:normal;font-size:13px;color:var(--muted)}
+.bar{margin-bottom:10px;color:var(--muted);font-size:13px}.bar select{font-size:13px;padding:6px}p{margin:6px 0;color:#cbdae3}
+#panel{min-width:0}.head{padding:19px 22px;background:linear-gradient(108deg,#213545,#192734);border-left:3px solid var(--accent);border-radius:4px}
+#elements,#forms{display:flex;gap:5px;flex-wrap:wrap}#elements{margin:13px 0}#elements button{flex:1;font-weight:600}
+#elements button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:#23303b}#forms button{padding:6px 12px}
+.metrics{display:grid;grid-template-columns:repeat(8,1fr);margin:14px 0 9px}
+.metrics b{display:block;font-size:18px}.metrics div{text-align:center;border-right:1px solid var(--line)}
+.metrics div:last-child{border:0}.metrics small{color:var(--muted);font-size:10px}
+.note{padding:10px 14px;background:#153332;color:#a0e1ce;border-radius:5px;margin:13px 0}
+article,details{background:var(--tile);border:1px solid var(--line);border-radius:6px;margin-top:9px;padding:13px 17px}
+article p{margin:4px 0}article .row{justify-content:flex-start}article .row span{margin-left:auto}
+.expr{color:#f8dca1;font:14px/1.5 Consolas,monospace}.flag{color:#ffb29b}.dim,.row span,footer{color:var(--muted);font-size:13px}
+footer{margin:18px 0 40px}summary{cursor:pointer}summary:after{content:'+'}details[open] summary:after{content:'−'}details b{color:#fbde9f}
+@media(max-width:880px){.layout{grid-template-columns:1fr;gap:12px}aside{position:static;height:226px}main{padding:15px}nav>*{flex:1 1 110px}.metrics{grid-template-columns:repeat(4,1fr);row-gap:8px}.metrics div:nth-child(4){border:0}.head{padding:15px}h2{font-size:28px}#elements button{font-size:13px;padding:10px 4px}.row span{margin:0}article .row span{margin-left:0}header{gap:6px}}
+</style></head><body><main>
+<header><div><small>Summoner’s Legends &nbsp; / &nbsp; Design library</small><h1>Family atlas</h1></div>
+<div class="dim">100 playable &nbsp;·&nbsp; 50 proposed &nbsp;·&nbsp; 750 elemental members</div></header>
+<nav><input type="search" aria-label="Search" placeholder="Family, spell, effect or peer…" id="search"><button id="clear">Reset</button></nav>
+<div class="layout"><aside><div class="bar"><span id="count" aria-live="polite"></span><select id="sort" aria-label="Order"><option>Stars ↑</option><option>Name</option><option>Score ↑</option><option>Score ↓</option></select></div><div id="list"></div></aside>
+<section id="panel"></section></div>
+</main><script>
+const [data,math]=/*CATALOG*/;
+const $=id=>document.getElementById(id), safe=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const link=(url,text)=>/^https:\/\/(swarfarm.com|raidshadowlegends.com)\//.test(url)?'<a rel="noopener" target="_blank" href="'+safe(url)+'">'+safe(text)+'</a>':safe(text);
+let current=null,form='Awakened',matches;
+const filters={status:'All units',element:'Elements',stars:'All stars',creature_type:'Creature',primary_stat:'Stat',build:'Build',band:'Arena'};
+for(const [k,label] of Object.entries(filters)){
+ let sel=document.createElement('select');sel.id=k;sel.setAttribute('aria-label',label);sel.add(new Option(label,''));
+ for(const v of [...new Set(data.map(r=>r[k]))].sort())sel.add(new Option(k=='stars'?v+'★':v,v));
+ $('clear').before(sel);sel.onchange=()=>{current=null;refresh()};
+}
+const index=data.map(x=>[x.family,x.awakened_name,x.creature_type,x.element,x.role,x.build,x.primary_stat,x.sw_family,x.sw_member,x.champion,x.improvement,x.intent,...x.traits.flatMap(t=>[t.name,t.effect]),...x.moves.Awakened.flatMap(m=>[m.name,m.rule,m.effect,m.extra])].join(' ').toLowerCase());
+function refresh(){
+ const terms=$('search').value.toLowerCase().trim().split(/\s+/);
+ matches=data.filter(x=>Object.keys(filters).every(k=>!$(k).value||String(x[k])==$(k).value)&&terms.every(t=>index[x.id].includes(t)));
+ const sort=$('sort').selectedIndex;
+ matches.sort((a,b)=>(sort==0?a.stars-b.stars:sort==2?(a.score_pct??101)-(b.score_pct??101):sort==3?(b.score_pct??-1)-(a.score_pct??-1):0)||a.family.localeCompare(b.family)||a.id-b.id);
+ if(!matches.some(x=>x.id==current))current=matches[0]?.id;
+ $('count').textContent=new Set(matches.map(x=>x.family)).size+' families · '+matches.length+' units';
+ const families=new Map();for(const m of matches){if(!families.has(m.family_id))families.set(m.family_id,[]);families.get(m.family_id).push(m)}
+ const label=ms=>ms.length==1?ms[0].element+' · '+ms[0].awakened_name:ms[0].creature_type+' · '+ms.length+' elements';
+ const score=ms=>{const a=ms.map(m=>m.score_pct);return a[0]==null?'Design':a.length==1?a[0].toFixed(1)+'%':Math.round(Math.min(...a))+'–'+Math.round(Math.max(...a))+'%'};
+ $('list').innerHTML=[...families.values()].map(ms=>{const x=ms[0];return '<button data-id="'+x.id+'"><span><b>'+safe(x.family)+'</b><small>'+x.stars+'★</small></span><span><i>'+safe(label(ms))+'</i><i>'+score(ms)+'</i></span></button>'}).join('');
+ render();$('list').scrollTop=0;const sel=$('list').querySelector('[aria-pressed=true]');if(sel)$('list').scrollTop=sel.offsetTop-44;
+}
+$('search').oninput=refresh;$('sort').onchange=()=>{current=null;refresh()};
+$('clear').onclick=()=>{for(const k of Object.keys(filters))$(k).value='';$('search').value='';$('sort').selectedIndex=0;current=null;refresh()};
+$('list').onclick=e=>{let b=e.target.closest('button');if(b){current=+b.dataset.id;render()}};
+const colors={Fire:'#ffa989',Water:'#83c9ff',Wind:'#95e5bd',Light:'#f8d88a',Dark:'#d8adff'};
+function render(){
+ const r=data[current],panel=$('panel');
+ for(const b of $('list').children)b.setAttribute('aria-pressed',data[+b.dataset.id].family_id===r?.family_id);
+ if(!r){panel.innerHTML='<p>No matching members. Try fewer filters.</p>';return}
+ const peers=matches.filter(x=>x.family_id==r.family_id).sort((a,b)=>a.id-b.id);
+ const st=r.stats[form],design=r.status=='Design',p=safe;
+ panel.style.setProperty('--accent',colors[r.element]);
+ panel.innerHTML=`
+ <div class="head"><div class="row"><small>${p(r.status)} &nbsp; / &nbsp; ${r.stars}★ &nbsp; / &nbsp; ${p(r.creature_type)}</small><span>#${r.id} · ${p(r.role)} · ${p(r.build)} · ${p(r.primary_stat)}</span></div>
+ <h2>${p(r.family)} <span style="color:var(--accent)">· ${p(r.awakened_name)}</span></h2>
+ ${design?'<p><b>Counterplay</b> &nbsp;'+p(r.counterplay)+'</p><div class="dim">Proposed kit · '+p(r.source)+' · '+p(r.availability)+' · no simulation</div>':'<p>'+p(r.intent)+'</p>'}
+ </div>
+ <div id="elements">${peers.map(x=>'<button data-id="'+x.id+'" aria-pressed="'+(x.id==r.id)+'">'+p(x.element)+'</button>').join('')}</div>
+ <div class="row"><div id="forms">${['Base','Awakened'].map(t=>'<button aria-pressed="'+(form==t)+'">'+t+'</button>').join('')}</div><span>L60 · 6★ · No glyphs, training or leader</span></div>
+ <div class="metrics">${Object.entries({HP:st.max_hp,ATK:st.attack,DEF:st.defense,SPD:st.speed,Crit:st.crit_pct+'%',CDMG:st.crit_damage_pct+'%',ACC:st.accuracy_pct+'%',RES:st.resist_pct+'%'}).map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('')}</div>
+ <div class="note"><b>${form=='Base'?'On awakening':'Awakening'} · ${p(r.category)}</b> &nbsp; ${p(r.improvement)}</div>
+ ${r.moves[form].map(a=>`<article><div class="row"><small>S${a.slot}</small><h3>${p(a.name)}</h3><span>${p(a.kind)} · ${p(a.target)} · ${a.cooldown?'Rest '+a.cooldown+'t':'No rest'}</span></div>
+ <p>${p(a.effect)}</p>${a.extra&&a.extra!=a.effect&&a.extra!=a.formula?'<p>'+p(a.extra)+'</p>':''}
+ ${a.formula!=a.effect&&a.formula!='Fixed effect'?'<div class="expr">'+p(a.formula)+'</div>':''}</article>`).join('')}
+ ${r.traits.filter(t=>(form=='Awakened'||t.unlock=='Base')&&!r.moves[form].some(a=>a.name==t.name)).map(t=>'<article><small>'+p(t.kind)+' · '+p(t.scope||t.unlock)+'</small><p><b>'+p(t.name)+'</b> &nbsp;'+p(t.effect)+'</p></article>').join('')}
+ ${design?'':`<article><small>3v3 Arena · Awakened teams</small><p>Before ${r.before_pct}% &nbsp; → &nbsp; After ${r.after_pct}% &nbsp; · &nbsp; <b class="${r.band=='Middle'?'':'flag'}">Fresh matchups ${r.score_pct}% · ${r.band}</b></p><div class="dim">256 games per comparison and 768 fresh games. A draw scores half. Middle covers 35% to below 65%. These are team scores in a single format.</div></article>`}
+ <article><small>Reference · Summoners War</small><p>${link(r.url,r.sw_member)} &nbsp;·&nbsp; ${p(r.sw_family)} · ${p(r.sw_class)} · ${p(r.sw_award)}</p>
+ <div class="dim">${[r.s1,r.s2,r.s3,r.s4].filter(Boolean).map(p).join(' &nbsp; / &nbsp; ')}</div>
+ ${r.champion?'<p>RAID · '+link(r.raid_url,r.champion)+' · '+p(r.comparison)+'</p><div class="dim">'+p(r.difference)+'</div>':''}</article>
+ <details><summary>Formula key &amp; tuning</summary><p>${r.primary_stat} × ${r.primary_pct}% · SPD ${r.speed_adjust>=0?'+':''}${r.speed_adjust}</p>${math.map(m=>'<p><b>'+p(m.code)+'</b> &nbsp; '+p(m.expression)+' <span class="dim">'+p(m.purpose)+'</span></p>').join('')}</details>
+ <footer>Offline snapshot · Proposals and review notes live in the SQLite catalog. Peer names identify comparisons only.</footer>`;
+ $('elements').onclick=e=>{if(e.target.dataset.id){current=+e.target.dataset.id;render()}};
+ $('forms').onclick=e=>{if(e.target.tagName=='BUTTON'){form=e.target.textContent;render()}};
+}
+$('status').value='Design';refresh();
+</script></body></html>

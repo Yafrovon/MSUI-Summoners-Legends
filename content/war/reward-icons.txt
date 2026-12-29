@@ -1,0 +1,52 @@
+# Key|Vanilla Interface/Icons basename|meaning and intended reuse
+gold|inv_misc_coin_02|Gold currency
+normal|inv_scroll_09|Normal summon
+scroll|inv_scroll_03|Arcane summon
+lunar|inv_scroll_05|Lunar summon
+stone|inv_misc_gem_crystal_02|Growth stone
+trainer|inv_misc_book_03|Universal trainer
+xp|inv_misc_book_07|Experience
+look|inv_misc_cape_18|Raid appearance
+recruit|inv_misc_horn_03|Recruitment
+shard-fire|inv_misc_gem_ruby_01|Fire shard
+shard-water|inv_misc_gem_sapphire_02|Water shard
+shard-wind|inv_misc_gem_emerald_03|Wind shard
+shard-light|inv_misc_gem_topaz_02|Light shard
+shard-dark|inv_misc_gem_amethyst_02|Dark shard
+camp|inv_misc_lantern_01|Camp settings
+journal|inv_misc_book_09|Collection journal
+allies|inv_helmet_03|Roster and training grounds
+glyphs|inv_misc_rune_01|Glyph bag and storage
+expeditions|inv_misc_key_10|Expeditions and arena spoils
+adventure|inv_misc_map_01|Campaign map
+chronicle|inv_misc_book_11|Chronicle and treasury
+circle|inv_misc_orb_01|Summoning circle
+fusion|inv_misc_gem_variety_02|Fusion materials
+lock|inv_misc_key_03|Item protection
+trophy|inv_crown_01|Regional prize
+set-fortitude|inv_misc_gem_bloodstone_02|Fortitude
+set-precision|inv_weapon_bow_07|Precision
+set-bulwark|inv_shield_04|Bulwark
+set-insight|inv_misc_spyglass_01|Insight
+set-resolve|inv_helmet_06|Resolve
+set-haste|inv_boots_05|Haste
+set-wrath|inv_axe_09|Wrath
+set-ruin|inv_hammer_03|Ruin
+set-bloodthirst|inv_misc_monsterfang_01|Bloodthirst
+set-retribution|inv_sword_04|Retribution
+set-frenzy|inv_misc_monsterclaw_02|Frenzy
+set-sanctuary|inv_misc_gem_pearl_04|Sanctuary
+set-aegis|inv_shield_05|Aegis
+set-dominion|inv_crown_02|Dominion
+camp-0|inv_misc_book_06|Northshire
+camp-1|inv_axe_01|Valley of Trials
+camp-2|inv_misc_herb_03|Shadowglen
+camp-3|inv_misc_bone_humanskull_01|Deathknell
+camp-4|inv_pick_02|Coldridge Valley
+camp-5|inv_misc_horn_01|Bloodhoof Village
+camp-6|inv_fishingpole_02|Lakeshire
+camp-7|inv_misc_bone_taurenskull_01|Sen'jin Village
+camp-8|inv_misc_spyglass_02|Booty Bay
+camp-9|inv_misc_herb_07|Moonglade
+camp-10|inv_gizmo_02|Gadgetzan
+camp-11|inv_misc_gem_crystal_01|Winterspring

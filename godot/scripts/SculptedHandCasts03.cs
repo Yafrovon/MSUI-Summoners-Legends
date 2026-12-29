@@ -122,7 +122,7 @@ public partial class Valley
     // Two twisters rise behind the party, each a screw of pale blades wound
     // round an upturned cone with leaves climbing inside it. They cross
     // through the party, changing sides, and lift each ally as they pass.
-    float F13HcFairWind(Casting c)
+    float F13HcFairWind(Casting c,bool across=false)
     {
         Color wind=Rgb(.7f,.95f,.9f),pale=Rgb(.92f,1,.98f),leaf=Rgb(.35f,.72f,.25f),autumn=Rgb(.9f,.55f,.15f),deep=Rgb(.1f,.35f,.32f);
         float hit=c.Contact,born=Math.Max(.05f,hit-.98f),last=hit-born,go=last-.42f,done=last+.2f,gone=done+.2f;
@@ -130,11 +130,13 @@ public partial class Valley
         var f=c.Stage(born,c.Centre);
         var (hand,ahead,left)=HcFrame(c);
         var dir=W(c.Facing.Normalized());var side=new Vector3(-dir.Y,dir.X,0);
-        float reach=c.Spread+1.6f;
+        float reach=across?3.26f:c.Spread+1.6f;
+        if(across){dir=-HcAcross(HcCam(c));side=HcCam(c);}
         HcCharge(f,c,hand,wind,pale,go);
         for(int k=-1;k<=1;k+=2){
             int lane=k;
-            Vector3 Way(float u)=>(-dir*reach).Lerp(dir*reach,u)+side*(lane*1.7f*MathF.Cos(u*MathF.PI));
+            Vector3 Way(float u)=>across?dir*(lane*reach*(1-2*u))+side*(lane*.72f*MathF.Sin(u*MathF.PI)-.28f):
+                (-dir*reach).Lerp(dir*reach,u)+side*(lane*1.7f*MathF.Cos(u*MathF.PI));
             var foot=Way(0);
             var twister=HcRide(f,$"Twister {k}",Way,.05f,go,done-go);HcSpin(twister,SZ,k*15);
             twister.Sizes.AddRange([(0,.1f),(.28f,.7f),(go-.05f,1),(done-.05f,.9f),(gone-.05f,.2f)]);
@@ -160,7 +162,7 @@ public partial class Valley
             }
         }
         foreach(int m in c.Marks){
-            var foot=HcFoot(c,m);float u=Math.Clamp((foot.Dot(dir)+reach)/(2*reach),0,1),at=go+(done-go)*u,tall=SpEyes(m)+.4f;
+            var foot=HcFoot(c,m);float u=across?.5f:Math.Clamp((foot.Dot(dir)+reach)/(2*reach),0,1),at=go+(done-go)*u,tall=SpEyes(m)+.4f;
             HcBurst(c,Places[m]+Vector3.Up*.6f,born+at,2,0);
             Brief(f.Streak($"Lift {m}",foot+SZ*.2f,foot+SZ*(tall+.9f),.8f,pale,.6f,Surface.Slipstream),at,.45f,.5f);
             for(int i=0;i<3;i++){
@@ -179,7 +181,7 @@ public partial class Valley
     // Two banks of white cloud close over the party. They draw apart and a
     // rayed sun stands between them. Its light falls on each ally and the
     // dark specks that clung to it rise off and burn away.
-    float F13HcClearSkies(Casting c)
+    float F13HcClearSkies(Casting c,bool original=true)
     {
         Color cloud=Rgb(.63f,.64f,.67f),under=Rgb(.42f,.45f,.54f),sun=Rgb(1,.8f,.3f),ray=Rgb(1,.92f,.6f),grime=Rgb(.2f,.12f,.25f),sky=Rgb(.5f,.75f,1);
         float hit=c.Contact,born=Math.Max(.05f,hit-.98f),last=hit-born,part=last-.36f,done=last+.65f;
@@ -215,7 +217,8 @@ public partial class Valley
             var beam=f.Streak($"Sunbeam {m}",high,foot+SZ*.2f,1,ray,.5f);Brief(beam,land-.08f,.75f,.6f);
             HcBurst(c,HcWorld(m),born+land,3,0);
             Brief(f.Floor($"Sunlit {m}",foot+SZ*.1f,2.4f,sun,Surface.Sundial,.7f),land,.8f,.3f).SpinDegreesPerSecond=40;
-            // What clung to it: four dark specks that lift off, shrink and go out in a small flash.
+            // The revised study lifts any dirt before the heal.
+            if(original)
             for(int i=0;i<4;i++){
                 var from=chest+SpScatter(i+n,.4f);var to=from+SZ*(1+.2f*i)+SpScatter(i,.3f);
                 var speck=f.Ovoid($"Speck {m}/{i}",from,SZ,.22f,.26f,grime,Surface.Runestone);

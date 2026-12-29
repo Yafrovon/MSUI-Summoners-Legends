@@ -1,4 +1,4 @@
-# Family|awakened stem|shared kit|opening|finish|effect|raid|source rig
+# Family|legacy stem (unused)|shared kit|opening|finish|effect|raid|source rig
 Bristleback|tusk|3|Fang|Quake|Knock|0|Boar
 Reef Crab|pincer|7|Fang|Tide|Stagger|4|Crab
 Stone Basilisk|gaze|15|Lance|Shard|Knock|2|Basilisk

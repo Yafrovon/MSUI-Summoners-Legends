@@ -1,0 +1,153 @@
+family|peer|source_element|source_skill|effect|legends_test
+Kobold Miner|Forest Keeper|Fire|4|Stun|Give the opening blow one chance to interrupt. Keep the taunt short.
+Mine Spider|Sandman|Fire|35|Sleep|Put a guard to sleep. A teammate hitting the webbed guard should end the setup.
+Hive Grub|Mushroom|Fire|32|Continuous DMG|One delayed wound teaches ticking damage without a detonation chain.
+Plague Walker|Mushroom|Fire|32|Continuous DMG|Make the first dose matter. A cleanse before the tick should be effective.
+Risen Watchman|Mimic|Water|28|Decrease DEF|Let an ally exploit a short armor opening. Avoid a permanent break.
+Plainstrider|Horned Frog|Dark|11|Decrease ATB|Clip the next runner's bar once. Do not combine haste and consecutive team drains.
+Riverpaw Gnoll|Imp|Light|147|Increase Attack Critical Chance|Grant a higher critical chance for a finishing bite against a wounded foe. No turn reset.
+Dire Wolf|Hellhound|Fire|115|Increase CRI Rate|Trade one attack for a pack critical window. Compare solo and full-party value.
+Murloc Tidecaller|Howl|Water|129|Cleanse|Remove a debuff before recovery. Test the starter beside a much larger ally.
+Defias Bandit|Imp|Light|147|Ignore DEF|Threaten one armored enemy after setup. Spend the opening on one knife strike.
+Reef Crab|Yeti|Fire|252|Shield|Use the shell to shield an ally. Test DEF investment against a double hit.
+Carrion Kite|Harpu|Fire|95|Unrecoverable|Mark wounded prey before the healer moves. Let another ally finish it.
+Quillboar Scout|Skull Soldier|Fire|191|Decrease ATK|Weaken a marked attacker before the allied charge.
+Sand Scarab|Maned Boar|Fire|149|Stun|Use the shell impact for a single interruption. Keep a recovery turn.
+Alchemist Slime|Battle Scorpion|Fire|42|Continuous DMG|Convert one stored dose into a small delayed burst. Cleanse must remove the threat.
+Cave Bat|Mischievous Bat|Fire|155|Decrease ATB|Use one sonar drain with a visible cap after all riders. Test fast openers.
+Sapling|Fairy|Wind|1472|Heal|Save a wounded ally with a small cleanse. Review sustain with three healers.
+Cave Trogg|Vagabond|Water|203|Decrease DEF|Open armor with the club. Test the payoff for the next ally.
+Great Stag|Howl|Water|129|Heal|Reward healing different allies before the herd-wide bloom. Cap at three allies.
+Silithid Drone|Imp|Fire|134|Increase ATK SPD|Build bite charges through basics. Do not award self-sustaining extra turns.
+Human Warrior|Living Armor|Dark|520|Decrease DEF|Break armor so the party can follow the DEF-scaling cleave. Keep Last Bastion.
+Forest Bear|Warbear|Water|237|Self-Heal|Let a durable bear trade a turn for recovery. Test versus Heal Block.
+Orc Raider|Inugami|Fire|506|Ally Attack|Choose between calling an ally and a personal axe finish.
+Bone Guard|Golem|Fire|393|Provoke|Force a strike into an armored defender. Clear the taunt if the guard falls.
+Jungle Stalker|Martial Cat|Light|566|Counter|The proposed lion should pounce back once when focused. Stop reaction chains.
+Sunscale Raptor|Lizardman|Water|537|Debuff Bonus Damage|Pay off an existing wound with a rapid bite. Leave a useful unmarked attack.
+Bristleback|Minotauros|Fire|575|Provoke|Draw the attack after a charge. Keep recovery dependent on surviving.
+Centaur Skirmisher|Harpy|Dark|444|Decrease DEF|Break the front line for the next rider instead of guaranteeing an execution.
+Marsh Crocolisk|Charger Shark|Water|344|Self-Heal|Reward a committed bite with recovery only when it deals damage.
+Grave Ghoul|Mummy|Dark|1317|Unrecoverable|Deny the next heal, then threaten a feeding strike. Test dispel timing.
+Harvest Reaper|Frankenstein|Light|1385|Additional Attack|Give the saw a capped second pass within the same turn.
+Cloud Serpent|Griffon|Fire|414|Decrease ATB|Sweep enemy bars but check stacked speed effects before granting haste.
+Reef Turtle|Battle Mammoth|Water|283|Increase DEF|Give the team a shell window against a burst. Leave it open to stripping.
+Forest Grell|Mystic Witch|Light|602|Beneficial Effects Blocked|Block the opponent's recovery buffs before their support acts.
+Hive Wasp|Martial Cat|Fire|1483|Increase ATB|Reward the first successful sting. Cap the bar gain per cast.
+Dune Scorpid|Lizardman|Water|537|Continuous DMG|Let a tail strike stack a dose without replacing the slow specialist.
+Plains Kodo|Battle Mammoth|Wind|275|Provoke|Turn the stampede into cover for a wounded teammate.
+Spineback|Lizardman|Dark|530|Decrease DEF|Crack armor first, then choose the durable sibling for a counterattack.
+Tunnel Worm|Golem|Fire|393|Stun|The breach interrupts a priority target. No guaranteed team lockdown.
+Deep Snapper|Serpent|Fire|630|Provoke|Drag one attacker off an ally, then punish a hit against the shell.
+Cinder Imp|Imp Champion|Fire|481|Continuous DMG|Build a delayed burn while leaving an immediate damage option.
+Plague Hound|Werewolf|Fire|650|Unrecoverable|Use the bite to shut down recovery for a short pack attack.
+Hatchling|Inferno|Fire|488|Stun|Let the small flame disrupt a cast without giving the whelp adult control.
+Flame Channeler|High Elemental|Fire|460|Ignore DEF|Prepare one piercing discharge. Leave a response before the next release.
+Thorn Lasher|Mystic Witch|Fire|590|Continuous DMG|Give an already slowed foe a thorn dose. Measure against cleansing teams.
+Moon Owl|Epikion Priest|Wind|389|Revive|Require a deliberate rescue target. Keep an ordinary heal available while allies live.
+Laughing Hyena|Inugami|Dark|504|Ally Attack|When focus is already active let one ally follow the bite. Test frail pack teams.
+Jungle Tiger|Martial Cat|Dark|574|Increase ATB|Use a short acceleration after the leap to set up a finish.
+Alpine Wendigo|Battle Mammoth|Dark|289|Decrease ATB|Shove one turn back and weather the next strike. Test against slow immunity.
+Corsair|Bounty Hunter|Water|329|Increase ATB|Time the boarding call for a single allied follow-up.
+Dwarf Rifleman|Cow Girl|Light|1554|Unrecoverable|Mark a healer, then fire a second shot before its heal. Reward holding the heal.
+Troll Headhunter|Amazon|Fire|260|Increase Attack Critical Chance|Raise the chance of a critical hit when recalling a lodged spear. Test one target and a full wave.
+Voidwalker|Living Armor|Water|526|Decrease ATK SPD|Slow the threat while trading current HP for a shield. Return HP only on a break.
+Wisp|Fairy|Light|70|Cleanse|Consume the orbit to intercept one control effect. Allow the enemy to strip it.
+Goblin Sapper|Grim Reaper|Fire|432|Continuous DMG|Force a choice between a delayed blast and disarming for team bar.
+Tuskarr|Penguin Knight|Wind|616|Cleanse|Transfer two old curses, then purge one with a basic. Check the self-risk.
+Mountain Ram|Martial Artist|Water|1289|Counter|Reduce one single hit before the headbutt. Never counter another reaction.
+Skeletal Mage|Inferno|Fire|487|Decrease DEF|Let a broken friendly shield prime an armor break on the next wave spell.
+Sporeling|Epikion Priest|Wind|385|Heal|Heal early after a basic or wait for a larger harvest. Do not stack seeds.
+Scarlet Champion|Barbaric King|Fire|671|Berserk|Telegraph one high-damage whirlwind. Give the opponent time to interrupt the wind-up.
+Scarlet Commander|Death Knight|Dark|708|Decrease Damage|Protect a channeling ally with a named guard and cap redirected damage.
+Storm Harpy|Sylph|Fire|946|Decrease ATB|Disrupt the next enemy cast. Test against an opposing speed leader.
+Felhound Keeper|Pirate Captain|Light|1561|Absorb ATB|Give the thief a fallback bar steal against unbuffed enemies. Test the Fire member first.
+Ogre Brute|Giant Warrior|Wind|2069|Decrease ATB|Use a crushing slam to delay a single answer after the area hit.
+Thorn Satyr|Poison Master|Fire|2857|Continuous DMG|Reward a second curse on a poisoned target. Let the opponent purge first.
+Stone Basilisk|Black Tea Bunny|Water|3485|Freeze|Use a petrifying stare with the same missed-turn budget. Respect immunity.
+Grove Dryad|Dryad|Light|1989|Heal|Cleanse a rooted ally before the delayed heal. Test premature dispel.
+Timbermaw|Death Knight|Wind|706|Redistribute HP|Share health before warding a weak ally. Do not create HP when redistributing.
+Jungle Silverback|Kung Fu Girl|Fire|749|Counter|Hold a stance through the first enemy strike, then answer once.
+Treant|Rune Blacksmith|Fire|3256|Increase DEF|Reinforce the bark of allies while the treant remains vulnerable to strip.
+Highland Wyvern|Rakshasa|Dark|893|Absorb ATB|Trade the dive for a limited tempo swing. Check consecutive enemy turns denied.
+Clockwork Walker|ROBO|Water|3167|Self-Harm|Spend hull HP to overload the volley. Test whether losing the machine is ever worthwhile.
+Granite Watcher|Gargoyle|Water|2302|Accumulate DEF|Reward holding position before the next stone slam. Cap armor stacks.
+Cliff Giant|Giant Warrior|Light|2075|Decrease ATB|Delay the lead opponent with falling rock. Do not lock an entire wave.
+Stone Gargoyle|Gargoyle|Water|2307|Provoke|Draw attacks while hardened and give up initiative while in stone form.
+Hive Sentinel|Tomb Warden|Fire|4583|Endure|Keep the swarm alive for a single hostile action. Check against buff stripping.
+Swarm Gladiator|Gladiatrix|Water|3718|Increase Damage|Convert a disrupted foe into a duel opportunity. Keep a clean-target option.
+Thunder Lizard|Cannon Girl|Water|2125|Decrease ATB|Thunder rolls over the enemy line once. Avoid multiple independent drains per hit.
+Briar Champion|Barbaric King|Water|672|Brand|Paint a target for the party and trade the first strike for setup.
+Veil Dancer|Succubus|Light|944|Sleep|Put one enemy aside while the others are pressured. Test accidental wake-ups.
+Wandering Shade|Dryad|Water|1986|Oblivion|Seal a dangerous passive for a short interval. Give it a visible expiry.
+Restless Spirit|Mermaid|Fire|789|Revive|Choose one fallen ally and return it with a vulnerable recovery window.
+Stitched Horror|Death Knight|Fire|699|Decrease ATK|Reduce an enemy's attack before absorbing damage. Keep recovery conditional.
+Crypt Weaver|Kobold Bomber|Water|732|Bomb|Attach a visible delayed cocoon with a cleanse window before detonation.
+Peak Drake|Magic Knight|Fire|769|Additional Attack|Use one wing sweep after a successful dive. Check wave clears and single targets.
+Scale Warden|Horus|Wind|1354|Increase DEF|Set an armor window before a shield-wall counter. Keep the pike attacker distinct.
+Bog Giant|Black Tea Bunny|Water|3485|Freeze|Root through one action with a removable control effect.
+Reef Myrmidon|Centaur Knight|Water|4904|Counter|Parry a single strike on the front line. Make area attacks the answer.
+Berserker|Onimusha|Water|3090|Self-Heal|Recover from actual axe damage. Check the interaction with shields and blocked recovery.
+Spellbinder|Sylph|Water|2132|Decrease ATB|Delay the next opposing spell without also locking every cooldown.
+Faerie Dragon|Sniper Mk.I|Fire|2103|Increase Glancing Hit Chance|Avoid the first hostile debuff cast while ready. Let the opponent bait it with a basic.
+Goblin Shredder|ROBO|Light|3170|Self-Harm|Pay hull HP for the shield-breaking sweep. Test against an unshielded party.
+Felhunter|ROBO|Dark|3176|Remove Buff|Bite away a buff and attempt silence on its owner. Leave a normal bite on a miss.
+Water Elemental|Sylphid|Wind|979|Shield|Bank unused healing as a capped ward. Prevent overheal loops.
+Night Elf Sentinel|Boomerang Warrior|Water|1968|Ally Attack|Replace the partner requirement with an outbound and return path. Reward a well-timed counter.
+Forsaken Apothecary|Dryad|Water|1981|Transfer Debuff|Turn cleansed poison into a return dose. Cap transferred stacks at three.
+Gryphon|Horus|Wind|1354|Increase ATB|Lift an ally out of one strike. Grant bar only when a strike was actually avoided.
+Ogre Magus|Dice Magician|Dark|1638|Additional Turn|Spend the extra action on a weaker echo to another foe. Never chain echoes.
+Gnome Tinker|Starship Operator|Water|5492|Support Drone - Attack|Arm an ally's next basic with a single turret shot using the tinker's stats.
+Troll Witch Doctor|Harp Magician|Fire|1650|Heal|Let the mask convert one incoming curse into healing. Remove the mask to counter it.
+Centaur Windcaller|Horus|Dark|1356|Increase ATB|Swap two allied bars instead of creating two turns. Test equal-speed ties.
+Nether Ray|Pierrette|Fire|859|Remove Buff|Steal haste once per action, then attempt to slow the other side.
+Dragonhawk|String Master|Light|2714|Decrease ATB|Punish an extra turn with fire while the corridor stands. Exclude ordinary bar gain.
+Pterrordax|Assassin|Light|1253|Brand|Dive on the last mover for bonus damage. No free opening bonus.
+Bone Golem|Gargoyle|Fire|2313|Decrease Damage|Absorb the first three hits of one action. Reward exact timing against multihits.
+Arcane Devourer|Sylphid|Water|977|Reduce Cooltime|Respond to an enemy cooldown cut with party recovery. Ignore ordinary ticks.
+Dwarf Shieldbreaker|Rune Blacksmith|Fire|3256|Shield|Reforge a broken enemy barrier for an ally. Test unshielded foes for a useful fallback.
+Mammoth|Death Knight|Dark|708|Decrease Damage|Intercept a share of damage for two allies. End the stance when provoked.
+Human Wizard|Mage|Water|3137|Decrease DEF|Prepare an armor break for the next ally. Compare burst before and after a cleanse.
+Troll Magi|Hacker|Fire|4170|Beneficial Effects Blocked|Hex a single buffer before a team ward. Save a useful attack when no buff is due.
+Feral Worgen|Dragon Knight|Light|1097|Counter|Punish a first hit with a hunt. Let control or an attack on a different foe deny pursuit.
+Wind Spirit|Archangel|Fire|1032|Cleanse|Lift the first disabling effect on an ally. Compare against sustained poison.
+Dreadlord|Ifrit|Fire|1122|Oblivion|Seal the passive of one marked enemy. Active defenses should still work.
+Dragon Guardian|Dragon|Fire|1075|Increase Cooltime|Delay an enemy opening spell. Test a team that relies on basics instead.
+Naga Siren|Pudding Princess|Fire|3455|Shield|Protect allies through one volley. A broken barrier ends the song early.
+Scarlet Inquisitor|Desert Queen|Wind|1370|Sleep|Compare Wind's one-turn mass Sleep plus selected bar loss with two turns and no bar loss. Leave Dark as the duelist.
+Lost Banshee|Specter Princess|Fire|4565|Remove Buff|Strip one ward before a wail. Test immunity under a second removable buff.
+Brine Hydra|Sea Emperor|Water|1225|Silence|Silence the back line for one cast. A basic attack should remain a real response.
+Glade Keeper|Druid|Water|2011|Heal|Grow recovery over consecutive turns. Force a choice between early harvest and waiting.
+Hive Oracle|Oracle|Dark|1170|Remove Buff|Turn a stripped ward into a mark for the swarm. Avoid a free extra turn.
+Winged Battleguard|Valkyrja|Dark|1238|Invincible|Spend a short invulnerability window covering an ally. Test delayed enemy burst.
+Grove Hippogryph|Pudding Princess|Wind|3456|Heal|Save allies with a heal and shelter. Test whether a second shield removes the opening for a follow-up strike.
+Tempest|Indra|Fire|3764|Decrease ATB|Push back the fastest foe. Cap repeated delays from storm hits.
+Earth Warden|Beetle Guardian|Water|4667|Increase DEF|Anchor a defensive line before impact. Armor break should reverse the advantage.
+Ancient Protector|Macaron Guard|Fire|3470|Defend|Bind roots to one ward. Test damage spillover when both are hit.
+Frostsaber|Beast Rider|Wind|2414|Increase ATK SPD|Accelerate after pouncing. Test whether a slow still breaks the chase.
+Sea Serpent|Sea Emperor|Water|1229|Decrease ATB|Pull enemies back in turn order after a crest. Resist each separately.
+Flamewalker|Ifrit|Fire|1114|Continuous DMG|Trade immediate burst for a spreading burn. Let the first cleanse stop propagation.
+Sun Priest|Archangel|Water|1028|Heal|Time one large rescue. Test heal denial against the secondary ward.
+Farstrider|Battle Angel|Fire|3370|Ignore DEF|Earn a penetrating shot after aiming. Let enemies interrupt the setup.
+Spellbreaker|Magic Order Guardian|Fire|4209|Stun|Interrupt a prepared caster. Check that basic attackers can punish a missed read.
+Core Hound|Beast Monk|Water|1046|Defend|Compare one protected ally with a linked pair. Attacking both wards should deny the retaliatory bite.
+Chimaera|Chimera|Wind|1066|Increase Damage|Commit both heads to one victim for escalating damage. Retargeting loses the bonus.
+Tauren Shaman|Totemist|Water|3219|Heal|Let a placed totem pulse recovery. Test a short fight where setup costs a turn.
+Anubisath Sentinel|Lightning Emperor|Light|2090|Knowledge|Gather a charge when a ward holds. Cap gains per action and show them to the enemy.
+Night Elf Druid|Druid|Wind|2028|Revive|Seed a fallen ally for delayed revival. Test the cost of choosing the wrong target.
+Devilsaur|Dragon Knight|Fire|1092|Ignore Damage Reduction|Bite through mitigation after a roar. A stun before the bite must buy time.
+Obsidian Destroyer|Lightning Emperor|Water|2092|Spend Knowledge|Discharge stored magic against defenses. A low-buff team should starve the engine.
+Human Paladin|Paladin|Wind|1935|Shield|Cover a vulnerable ally before a hit. Make a strip valuable without also denying all recovery.
+Orc Warlock|Demon|Water|2291|Self-Harm|Spend own health for a curse. Test the danger of retaliation at low HP.
+Infernal|Lightning Emperor|Fire|2088|Knowledge|Bank incoming spells for an eruption. Limit gains from a single multi-hit cast.
+Sea Giant|Slayer|Wind|2827|Provoke|Drag the main threat into a duel. Test a second damage dealer free to ignore the giant.
+Phoenix|Phoenix|Fire|1177|Revive|Return once from ashes. Check that a patient opponent can finish the second life.
+Ethereal|Onmyouji|Water|3080|Transfer Buff|Move a ward to a chosen ally. Test against opponents with no wards.
+Magnataur|Macaron Guard|Fire|3475|Decrease Damage|Blunt the first charge against the herd. A small hit should be able to bait it.
+Frost Wyrm|Dragon|Water|1077|Freeze|Freeze a group after committing to a frost breath. Compare the loss of tempo against immunity.
+Doomguard|Hell Lady|Fire|1110|Anti-Revive|Deny return only on a finishing blow. Test a shield that just prevents the kill.
+Necromancer|Demon|Dark|2300|Revive|Bring a fallen ally back at a cost to the caster. Test a second enemy attack before the ally acts.
+Void Terror|Shadowcaster|Wind|3333|Shadow Tie|Tether a threat to the void. Give allies a way to break the tether before the next action.
+Tauren Spiritwalker|Beast Monk|Fire|1043|Heal|Link recovery to the caster's health. Check whether focusing the caster stops the rescue.
+Arakkoa|Assassin|Light|1259|Silence|Silence the selected caster. Test an enemy who wants to use basics.
+Warp Stalker|Sniper Mk.I|Fire|2103|Increase Glancing Hit Chance|Distort an incoming shot. Leave reliable debuffs as a counter.

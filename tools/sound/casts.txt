@@ -1,0 +1,708 @@
+# Asset|seconds|ElevenLabs effect prompt|cast key|anticipation|accent|subject
+c001|0.85|Bedrock cleaved in two with a deep crunch and shale spray. Short dry attack, close detail.|basic:Sunder|grit|rock|cleft
+c002|0.85|Three hooked talons ripping through tough leather in rapid succession. Short dry attack, close detail.|basic:Rend|sniff|claw|talons
+c003|0.85|Powerful jaws snapping shut with a deep bone clack. Short dry attack, close detail.|basic:Fang|sniff|hit|jaws
+c004|0.85|Rattling wooden voodoo idol striking hollow skulls. Short dry attack, close detail.|basic:Hex|curse|bone|fetish
+c005|1.45|Falling guillotine blade chopping into its heavy wooden block. Full weight, clear first impact and a natural trailing resonance.|rule:Execute|chain|ward|guillotine
+c006|1.45|A wall of sharp thorns springing up with tangled twig snaps. Full weight, clear first impact and a natural trailing resonance.|rule:Ambush|vine|claw|thicket
+c007|1.45|Vampire bat screaming as it dives past and flaps away. Full weight, clear first impact and a natural trailing resonance.|rule:DrainLife|veil|flutter|bat
+c008|1.45|Heavy wooden stocks slamming shut with an iron latch. Full weight, clear first impact and a natural trailing resonance.|rule:Prison|hide|break|stocks
+c009|1.45|Burning meteor punching a crater into gravel with an explosive bass shock. Full weight, clear first impact and a natural trailing resonance.|rule:Meteor|ember|rock|meteor
+c010|1.45|Castle battlements slamming into place under a heavy portcullis. Full weight, clear first impact and a natural trailing resonance.|rule:Bastion|grit|ward|keep
+c011|1.45|Ancient oak spreading its branches with rustling leaves and a soft hollow creak. Full weight, clear first impact and a natural trailing resonance.|rule:Renew|vine|heal|tree
+c012|1.45|An animal tunnelling up through dirt bursting out in a shower of soil. Full weight, clear first impact and a natural trailing resonance.|rule:Dig|rumble|rock|burrow
+c013|1.45|A water lily breaking the surface with delicate pattering drops. Full weight, clear first impact and a natural trailing resonance.|rule:Mend|tide|bloom|lotus
+c014|1.45|Paving stones buckling and shattering under a body. Full weight, clear first impact and a natural trailing resonance.|rule:Pounce|grit|hit|flagstones
+c015|1.45|War standard planted with a low wooden thunk and rippling fabric. Full weight, clear first impact and a natural trailing resonance.|rule:Rally|cloth|crest|banner
+c016|1.45|Sticky spider threads snapping tight around a struggling body. Full weight, clear first impact and a natural trailing resonance.|rule:Web|silk|held|web
+c017|1.45|Boiling iron cauldron erupting in deep thick plops. Full weight, clear first impact and a natural trailing resonance.|rule:Plague|venom|poison|cauldron
+c018|1.45|Hard segmented shell plates clamping together in a protective dome. Full weight, clear first impact and a natural trailing resonance.|rule:Shield|chitin|ward|carapace
+c019|1.45|Avalanche of heavy gold coins striking a metal chest. Full weight, clear first impact and a natural trailing resonance.|kind:16:3|coin|drum|gold hoard
+c020|0.85|A resonating crystal sphere clamped sharply between three metal scales. Short dry attack, close detail.|kind:16:0|gem|ward|orb in three scales
+c021|1.05|Dense ice crystals erupting and splintering in a high brittle cascade. Single distinct attack with a short natural decay.|kind:16:1:Nova|frost|break|frost crystal cluster
+c022|1.05|Thick reptile scales peeling off and clattering down on stone. Single distinct attack with a short natural decay.|kind:16:1:Volley|hide|mail|shed scales
+c023|1.05|A colossal oriental bronze gong booming with deep beating harmonics. Single distinct attack with a short natural decay.|kind:16:1:Mark|brass|drum|dragon gong
+c024|1.45|Thick horn spearhead impaling a wooden shield with a meaty crunch. Full weight, clear first impact and a natural trailing resonance.|kind:16:2:Meteor|swoop|hit|horn lance
+c025|1.45|Heavy gold crown landing on stone and chiming in three bright pitches. Full weight, clear first impact and a natural trailing resonance.|kind:16:2:Prison|brass|rank|great crown
+c026|1.45|Piercing burst of radiant air with a fine sparkling chime train. Full weight, clear first impact and a natural trailing resonance.|kind:16|light|bloom|star
+c027|1.05|Twin curved claws swiping through chainmail with jagged metallic scraping. Single distinct attack with a short natural decay.|kind:16:1:Brand|edge|claw|claw crescents
+c028|1.45|Thick roots coiling tight and locking together with a low bark crack. Full weight, clear first impact and a natural trailing resonance.|kind:81:3|vine|hit|root ring
+c029|1.05|Startled squirrels chirruping and racing over dry branches. Single distinct attack with a short natural decay.|kind:81:1:Roar|leaf|flutter|squirrels
+c030|1.45|Handful of hard acorns bouncing down a hollow tree trunk. Full weight, clear first impact and a natural trailing resonance.|kind:81|leaf|hit|acorns
+c031|0.85|Hooked branches snagging cloth with a tearing snap. Short dry attack, close detail.|kind:81:0|vine|claw|hooked twigs
+c032|1.05|Spinning wooden disc striking a log edge first. Single distinct attack with a short natural decay.|kind:81:1:Guard|gust|break|tree-ring disc
+c033|1.05|Knotted tree limb thumping hard against wood. Single distinct attack with a short natural decay.|kind:81:1:Bash|vine|hit|knotted limb
+c034|1.45|Thick bark slabs shooting up and interlocking like a fence. Full weight, clear first impact and a natural trailing resonance.|kind:81:2:Bastion|rumble|ward|bark-slab stockade
+c035|1.05|Leafy bough settling with a sheltering woody sigh and foliage rustling. Single distinct attack with a short natural decay.|kind:81:1:Aegis|leaf|heal|sheltering branch
+c036|1.45|Large hollow tree trunk splitting lengthwise and collapsing. Full weight, clear first impact and a natural trailing resonance.|kind:81:2:SoulWard|grit|break|split trunk
+c037|1.45|Tower shield drops and plants with a booming steel ring. Full weight, clear first impact and a natural trailing resonance.|kind:0:3|mail|ward|tower shield
+c038|0.85|Riveted shoulder armour shears apart with two halves crashing down. Short dry attack, close detail.|kind:0:0|edge|mail|sundered pauldron
+c039|1.05|Spiked kite shield bashing a breastplate and rebounding. Single distinct attack with a short natural decay.|kind:0:1:Bash|hide|ward|spiked kite shield
+c040|1.05|Massive black iron fist striking packed earth then gauntlet fingers creaking. Single distinct attack with a short natural decay.|kind:0:1:Mark|mail|hit|black gauntlet
+c041|1.45|Long blade piercing a gold crown, sustained vibrating sword ring. Full weight, clear first impact and a natural trailing resonance.|kind:0:2:Execute|steel|ward|king's sword
+c042|1.45|Stone rampart vaulting up with three shields slamming into it. Full weight, clear first impact and a natural trailing resonance.|kind:0:2:Bastion|rumble|rock|crenellated rampart
+c043|1.45|Wet blood spray drumming a short trail on snowy ground. Full weight, clear first impact and a natural trailing resonance.|kind:86:3|sniff|pulse|blood trail
+c044|1.45|Ice floes heaving into each other with deep tumbling booms. Full weight, clear first impact and a natural trailing resonance.|kind:86|frost|rock|pack ice
+c045|0.85|Thin icicle snapping off in a savage cat bite. Short dry attack, close detail.|kind:86:0|frost|claw|icicle fang
+c046|1.05|Packed snow dropping with a muffled whump and a hiss of powder. Single distinct attack with a short natural decay.|kind:86:1:Pounce|gust|frost|snowdrift
+c047|1.05|Two ice sabres clashing sharply and shedding brittle chips. Single distinct attack with a short natural decay.|kind:86:1:Rip|edge|ward|crossing ice sabres
+c048|1.45|Snow shelf breaking free into a rolling avalanche. Full weight, clear first impact and a natural trailing resonance.|kind:86:2:Ambush|rumble|frost|snow ledge
+c049|1.45|Large cat sinking a glassy black fang into tough hide. Full weight, clear first impact and a natural trailing resonance.|kind:86:2:Execute|sniff|claw|obsidian great-fang
+c050|0.85|A whistling crystal comet exploding into tiny bright shards. Short dry attack, close detail.|kind:1:0|swoop|gem|crystal comet
+c051|1.05|Ice spikes thrusting through hard earth in quick successive cracks. Single distinct attack with a short natural decay.|kind:1:1:Nova|frost|rock|ice-spike star
+c052|1.05|Three fast whistling glass darts striking and splintering. Single distinct attack with a short natural decay.|kind:1:1:Volley|gem|swoop|finned crystal missiles
+c053|1.05|An airy spectral hand gripping and pulling a resonating cord taut. Single distinct attack with a short natural decay.|kind:1:1:Drain|veil|warp|spectral hand
+c054|1.45|A single fork of lightning ripping straight overhead with a thunderclap. Full weight, clear first impact and a natural trailing resonance.|kind:1|storm|drum|thundercloud
+c055|1.45|Giant clock hands slamming together with a deep brass chime. Full weight, clear first impact and a natural trailing resonance.|kind:1:2:Prison|gear|brass|astronomical clock
+c056|1.05|A short volley of snapping electrical bolts ricocheting off a shield. Single distinct attack with a short natural decay.|kind:1:1:Hush|storm|ward|counter bolts
+c057|1.05|One large suspended water drop bursting with a low resonant plink. Single distinct attack with a short natural decay.|kind:6:1:Mend|tide|heal|cupped dewdrop
+c058|1.05|Pointed wave striking a reef and breaking into foam. Single distinct attack with a short natural decay.|kind:6:1:Pulse|swoop|splash|arrowhead breaker
+c059|1.05|Dense wet sponge squeezed hard with a short water gush. Single distinct attack with a short natural decay.|kind:6:1:Purify|tide|splash|sea sponge
+c060|1.45|Anemone tendrils unfolding in a rippling cascade of underwater clicks. Full weight, clear first impact and a natural trailing resonance.|kind:6:2:Haven|tide|bloom|anemone bed
+c061|1.45|Deep conch horn sounding in three echoing pulses underwater. Full weight, clear first impact and a natural trailing resonance.|kind:6|tide|heal|conch
+c062|1.05|School of fish leaping and slapping the water in unison. Single distinct attack with a short natural decay.|kind:6:1:Quicken|splash|flutter|shoal
+c063|1.05|A dog's spiked collar buckling shut with sharp link clinks. Single distinct attack with a short natural decay.|kind:4:1:Rip|chain|held|spiked collar
+c064|1.05|Stone cairn crumbling down in heavy irregular knocks. Single distinct attack with a short natural decay.|kind:4:1:Mark|grit|rock|cairn
+c065|1.45|Snow caves breaking open with a low canine snarl. Full weight, clear first impact and a natural trailing resonance.|kind:4:2:Ambush|frost|sniff|snow dens
+c066|1.45|Heavy stone smashing down on frozen soil. Full weight, clear first impact and a natural trailing resonance.|kind:4:2:DrainLife|pulse|hit|kill stone
+c067|1.05|A large bear exhaling with deep soft paw steps. Single distinct attack with a short natural decay.|kind:7:1:Roar|sniff|heal|golden breath and pawprints
+c068|1.45|A full grown pine cracking at its base and crashing through branches. Full weight, clear first impact and a natural trailing resonance.|kind:7|vine|rock|felled pine
+c069|0.85|Great bear claws peeling bark off a tree in broad strips. Short dry attack, close detail.|kind:7:0|edge|claw|claw-torn bark
+c070|1.05|Layers of hardwood branches locking into a shield. Single distinct attack with a short natural decay.|kind:7:1:Guard|vine|ward|bough shield
+c071|1.05|A large flat slate slab snapping with a dry percussive slap. Single distinct attack with a short natural decay.|kind:7:1:Bash|grit|hit|slate slab
+c072|1.45|A strong salmon thrashing through the surface of a stream. Full weight, clear first impact and a natural trailing resonance.|kind:7:2:DrainLife|tide|splash|leaping salmon
+c073|1.45|Large cave stones settling onto a hollow rocky arch. Full weight, clear first impact and a natural trailing resonance.|kind:7:2:Bastion|rumble|rock|stone den
+c074|1.05|Eagle talons punching through a leather glove. Single distinct attack with a short natural decay.|kind:10:1:Drain|wings|claw|taloned foot
+c075|1.05|Hailstones hammering fast on a metal roof. Single distinct attack with a short natural decay.|kind:10:1:Gust|gust|frost|driven hail
+c076|1.45|Electrical arcs looping and cracking like whips. Full weight, clear first impact and a natural trailing resonance.|kind:10:2:Prison|storm|held|storm lassos
+c077|1.45|Broad fan of stiff feathers flicking open. Full weight, clear first impact and a natural trailing resonance.|kind:10|flutter|gust|feather fan
+c078|0.85|A forked thorn branch snapping under tension. Short dry attack, close detail.|kind:10:0|leaf|break|forked thorn twig
+c079|1.05|A row of stiff quills raking the ground. Single distinct attack with a short natural decay.|kind:10:1:Volley|edge|claw|quill harrow
+c080|1.45|Thorny branches twisting into a rattling nest. Full weight, clear first impact and a natural trailing resonance.|kind:10:2:Snare|vine|hit|thorn nest
+c081|1.05|Shrill harpy shriek ringing in spreading echoes. Single distinct attack with a short natural decay.|kind:10:1:Dazzle|wings|storm|screech rings
+c082|1.05|Low feral wolf snarl from darkness. Single distinct attack with a short natural decay.|kind:12:1:Drain|pulse|sniff|stalking eyes
+c083|1.05|Tailored coat ripping apart at its seams. Single distinct attack with a short natural decay.|kind:12:1:Howl|cloth|claw|bursting tailcoat
+c084|0.85|Thick iron shackles bursting apart violently. Short dry attack, close detail.|kind:12:0|chain|break|broken manacle
+c085|1.05|Serrated teeth scraping across a hard surface. Single distinct attack with a short natural decay.|kind:12:1:Rip|bone|claw|shark-tooth rake
+c086|1.45|Great wooden doors blasting open in flames. Full weight, clear first impact and a natural trailing resonance.|kind:12:2:Ambush|fire|break|burning barn doors
+c087|1.45|Heavy marble well cap striking water with deep echo. Full weight, clear first impact and a natural trailing resonance.|kind:12:2:DrainLife|warp|splash|marble wellhead
+c088|1.45|Huge wolf paw smashing down with a savage growl. Full weight, clear first impact and a natural trailing resonance.|kind:12|sniff|hit|paw
+c089|1.05|Two spirals of air climbing with hollow whistles. Single distinct attack with a short natural decay.|kind:13:1:Mend|gust|swoop|rising coils
+c090|1.05|Twin tornadoes colliding with roaring grit. Single distinct attack with a short natural decay.|kind:13:1:Pulse|warp|gust|twin twisters
+c091|1.05|Clouds tearing open with a sudden breath of air. Single distinct attack with a short natural decay.|kind:13:1:Purify|storm|light|parted clouds
+c092|0.85|Feathered shuttle struck with a crisp hollow pop. Short dry attack, close detail.|kind:13:0|swoop|hit|shuttlecock
+c093|1.45|Broad wings beating down through swirling air. Full weight, clear first impact and a natural trailing resonance.|kind:13|flutter|wings|wings
+c094|1.45|Several wire harp strings singing in the wind. Full weight, clear first impact and a natural trailing resonance.|kind:13:2:Renew|gust|heal|aeolian harp
+c095|1.45|Rolling thunder circling around a single lightning strike. Full weight, clear first impact and a natural trailing resonance.|kind:13:2:Haven|storm|drum|storm ring
+c096|1.05|Fast feather quill zipping past and piercing parchment. Single distinct attack with a short natural decay.|kind:13:1:Quicken|gust|edge|wind-borne quill
+c097|0.85|Horned wooden yoke crashing down on thick hide. Short dry attack, close detail.|kind:14:0|hide|hit|horned yoke
+c098|1.05|Curved claws slicing through a smoky hiss. Single distinct attack with a short natural decay.|kind:14:1:Blight|veil|claw|sickle claws in smoke
+c099|1.45|Wet tongues latching on and sucking rapidly. Full weight, clear first impact and a natural trailing resonance.|kind:14:2:DrainLife|venom|warp|leeching tongues
+c100|1.45|Monolithic basalt block slamming into the earth. Full weight, clear first impact and a natural trailing resonance.|kind:14|rumble|rock|monolith
+c101|1.05|Metal muzzle snapping shut over gnashing teeth. Single distinct attack with a short natural decay.|kind:14:1:Strip|chain|held|spiked muzzle
+c102|1.05|Thick rope tightening on a creaking post. Single distinct attack with a short natural decay.|kind:14:1:Mark|silk|hit|hitching post
+c103|1.45|Black volcanic rock enclosure cracking apart. Full weight, clear first impact and a natural trailing resonance.|kind:14:2:Prison|grit|break|obsidian kennel
+c104|1.45|Burning tentacles whipping and sizzling. Full weight, clear first impact and a natural trailing resonance.|kind:14:2:Thieve|curse|poison|fel tendrils
+c105|1.05|A sharp rip in thick air and a heavy hand closing. Single distinct attack with a short natural decay.|kind:15:1:Drain|warp|held|hand through a rift
+c106|1.05|Swarm of shrieking bats scattering rapidly. Single distinct attack with a short natural decay.|kind:15:1:Plague|veil|flutter|flight of bats
+c107|1.45|Tall brass candelabrum falling and ringing. Full weight, clear first impact and a natural trailing resonance.|kind:15|fire|brass|candelabra
+c108|0.85|Hot seal stamp pressing into hissing wax. Short dry attack, close detail.|kind:15:0|ember|hit|signet seal
+c109|1.05|Heavy wooden bed frame collapsing under velvet drapes. Single distinct attack with a short natural decay.|kind:15:1:Web|cloth|break|canopy bed
+c110|1.45|Bat roost beam torn loose by a flock of wings. Full weight, clear first impact and a natural trailing resonance.|kind:15:2:Snare|wings|break|roost beam
+c111|1.45|Horned helmet striking a heavy iron plate. Full weight, clear first impact and a natural trailing resonance.|kind:15:2:Bastion|steel|ward|horned helm
+c112|1.45|Enveloping cold fog with muffled ghost breath. Full weight, clear first impact and a natural trailing resonance.|kind:15:2:Forget|curse|veil|closing fog
+c113|0.85|Deep coral cracking with a pearly electrical ping. Short dry attack, close detail.|kind:17:0|tide|storm|storm pearl in coral
+c114|1.05|Rising watery musical droplets bouncing off waves. Single distinct attack with a short natural decay.|kind:17:1:Pulse|light|splash|notes on wavelets
+c115|1.05|Suspended pieces of sea glass clinking together. Single distinct attack with a short natural decay.|kind:17:1:Purify|gem|heal|sea-glass chimes
+c116|1.05|Thick wet kelp fronds lashing and folding. Single distinct attack with a short natural decay.|kind:17:1:Mend|tide|leaf|kelp fronds
+c117|1.45|Scales unfolding around a swirling orb of seawater. Full weight, clear first impact and a natural trailing resonance.|kind:17:2:Haven|chitin|splash|scaled orb
+c118|1.45|Lighthouse foghorn booming across a stormy bay. Full weight, clear first impact and a natural trailing resonance.|kind:17:2:Revive|brass|crest|lighthouse
+c119|1.45|Giant clam snapping shut with a hollow shell knock. Full weight, clear first impact and a natural trailing resonance.|kind:17|tide|hit|clam
+c120|1.05|A whistling high conch shell call over bubbling water. Single distinct attack with a short natural decay.|kind:17:1:Embolden|tide|bloom|singing whelk
+c121|1.45|Snarling panther pouncing heavily from cover. Full weight, clear first impact and a natural trailing resonance.|kind:18:2:DrainLife|veil|claw|shadow panther
+c122|1.45|Single bowstring release with arrow striking wood. Full weight, clear first impact and a natural trailing resonance.|kind:18|bow|swoop|bow
+c123|0.85|Tooth amulet rattling on a taut leather thong. Short dry attack, close detail.|kind:18:0|bone|held|fang charm
+c124|1.05|Enormous tropical leaves snapping in a gust. Single distinct attack with a short natural decay.|kind:18:1:Mark|leaf|gust|elephant-ear leaves
+c125|1.05|Three curved sickles hitting in rapid succession. Single distinct attack with a short natural decay.|kind:18:1:Rip|steel|claw|triple sickle
+c126|1.45|Great overhead branch splitting and crashing to earth. Full weight, clear first impact and a natural trailing resonance.|kind:18:2:Ambush|vine|break|canopy limb
+c127|1.05|Deep ogre belly laugh with pulsing echoes. Single distinct attack with a short natural decay.|kind:19:1:Roar|pulse|drum|bouncing hoops of laughter
+c128|0.85|Grinding stone wheel bouncing on a dirt road. Short dry attack, close detail.|kind:19:0|silk|rock|roped millstone
+c129|1.05|Uprooted stump dropping dirt with a heavy crash. Single distinct attack with a short natural decay.|kind:19:1:Dig|vine|hit|upturned stump
+c130|1.05|Cast iron pan clanging against a helmet. Single distinct attack with a short natural decay.|kind:19:1:Bash|mail|ward|brow griddle
+c131|1.45|Spiked tree trunk club crushing timber. Full weight, clear first impact and a natural trailing resonance.|kind:19:2:Meteor|bow|break|spiked trunk club
+c132|1.45|A huge iron breastplate denting with a low booming clang. Full weight, clear first impact and a natural trailing resonance.|kind:19:2:Bastion|mail|drum|giant breastplate
+c133|1.45|A cascade of huge boulders colliding and rolling away. Full weight, clear first impact and a natural trailing resonance.|kind:19|rumble|rock|boulders
+c134|0.85|Coarse blast through a curled ram horn. Short dry attack, close detail.|kind:20:0|sniff|crest|coiled ram horn
+c135|1.05|Gourd cork popping and liquid glugging out. Single distinct attack with a short natural decay.|kind:20:1:Drain|venom|splash|stoppered gourd
+c136|1.45|Straw scarecrow bursting free of a ragged shirt. Full weight, clear first impact and a natural trailing resonance.|kind:20|cloth|leaf|scarecrow
+c137|1.05|Thorny brush sprouting with a wet diseased crackle. Single distinct attack with a short natural decay.|kind:20:1:Blight|vine|poison|canker rosebush
+c138|1.05|Thin reed whip cracking sharply. Single distinct attack with a short natural decay.|kind:20:1:Strip|silk|claw|reed thorn whip
+c139|1.45|A maze of thorny hedges crunching shut. Full weight, clear first impact and a natural trailing resonance.|kind:20:2:Snare|vine|held|thorn labyrinth
+c140|1.45|Bursting thistle heads scattering soft drifting seeds. Full weight, clear first impact and a natural trailing resonance.|kind:20:2:DrainLife|leaf|light|sunthistle
+c141|1.05|A short breathy trill on wooden pan pipes. Single distinct attack with a short natural decay.|kind:20:1:Hush|gust|heal|pan pipes
+c142|1.05|Fanned reptile tail sweeping fast with two sharp air cuts. Single distinct attack with a short natural decay.|kind:21:1:Gust|gust|edge|tail fan and wind crescents
+c143|1.05|A glass lens cracking under intense heat. Single distinct attack with a short natural decay.|kind:21:1:Volley|ember|gem|burning glass
+c144|1.45|Thick tar bubbling and swallowing a heavy weight. Full weight, clear first impact and a natural trailing resonance.|kind:21|venom|pulse|tar pit
+c145|0.85|Bony crest colliding with a skull. Short dry attack, close detail.|kind:21:0|bone|hit|bone crest
+c146|1.05|Sharp curved raptor claw slashing down hard. Single distinct attack with a short natural decay.|kind:21:1:Rip|sniff|claw|sickle claw
+c147|1.45|Fossil jaws breaking open and snapping shut. Full weight, clear first impact and a natural trailing resonance.|kind:21:2:Execute|grit|bone|fossil maw
+c148|1.45|Pack of shrieking raptors charging across brittle black glass. Full weight, clear first impact and a natural trailing resonance.|kind:21:2:Ambush|rumble|claw|obsidian raptors
+c149|0.85|Raspy hollow breath emerging from a cloth hood. Short dry attack, close detail.|kind:23:0|veil|curse|empty hood
+c150|1.05|Spiked iron ball crushing armour on a swinging chain. Single distinct attack with a short natural decay.|kind:23:1:Nova|chain|hit|morning star
+c151|1.45|Swinging incense censer striking its lid. Full weight, clear first impact and a natural trailing resonance.|kind:23|chain|brass|censer
+c152|1.05|Red hot branding iron searing wet leather. Single distinct attack with a short natural decay.|kind:23:1:Mark|fire|poison|branding iron
+c153|1.05|Knotted whip lashing in quick sharp bursts. Single distinct attack with a short natural decay.|kind:23:1:Plague|hide|claw|knotted scourge
+c154|1.45|Great altar slab landing with a vaulted boom. Full weight, clear first impact and a natural trailing resonance.|kind:23:2:Meteor|light|rock|judgment altar
+c155|1.05|Heated iron brand clanging on a brazier with a hiss. Single distinct attack with a short natural decay.|kind:23:1:Brand|ember|ward|branding iron
+c156|0.85|Reptilian eyelid peeling open with a wet scrape. Short dry attack, close detail.|kind:26:0|warp|held|lidded eye
+c157|1.05|Mouthful of pebbles spat hard against a wall. Single distinct attack with a short natural decay.|kind:26:1:Strip|grit|hit|mouthful of gravel
+c158|1.45|Granite figure dropping onto a pedestal. Full weight, clear first impact and a natural trailing resonance.|kind:26|rumble|rock|statue
+c159|1.05|Iron chains turning brittle and snapping like sticks. Single distinct attack with a short natural decay.|kind:26:1:Web|chain|break|petrified chain canopy
+c160|1.05|Reptile scales interlocking in a low rolling clatter. Single distinct attack with a short natural decay.|kind:26:1:Plague|chitin|ward|scaled hide dome
+c161|1.45|Tiered limestone shelves erupting through flowing water. Full weight, clear first impact and a natural trailing resonance.|kind:26:2:Snare|grit|splash|travertine terraces
+c162|1.05|Concentrated piercing hiss ending in a stone petrifying crunch. Single distinct attack with a short natural decay.|kind:26:1:Dazzle|gem|storm|gaze beams
+c163|1.05|Large scavenger bird banking hard with whistling feathers. Single distinct attack with a short natural decay.|kind:27:1:Gust|gust|wings|turning wing
+c164|1.45|Gallows frame creaking as a rope jerks tight. Full weight, clear first impact and a natural trailing resonance.|kind:27|chain|break|gibbet
+c165|0.85|Hooked beak pecking hard into bone. Short dry attack, close detail.|kind:27:0|sniff|claw|hook beak
+c166|1.05|Brittle wishbone splitting with two sharp cracks. Single distinct attack with a short natural decay.|kind:27:1:Drain|bone|break|wishbone
+c167|1.45|Scaled bird legs landing with a pair of heavy talon clicks. Full weight, clear first impact and a natural trailing resonance.|kind:27:2:Ambush|hide|hit|scaled legs
+c168|1.45|Many vultures circling overhead with harsh croaks. Full weight, clear first impact and a natural trailing resonance.|kind:27:2:DrainLife|gust|flutter|vulture kettle
+c169|1.05|Volley of arrows raining down and sticking in wood. Single distinct attack with a short natural decay.|kind:28:1:Volley|bow|hit|falling barbed arrows
+c170|1.45|Horse rearing and hammering down both hooves. Full weight, clear first impact and a natural trailing resonance.|kind:28|hoof|drum|hooves
+c171|0.85|Broad spearhead piercing a steel cuirass. Short dry attack, close detail.|kind:28:0|edge|ward|broad spearhead
+c172|1.05|Horsehair standard swishing with a shaft clunk. Single distinct attack with a short natural decay.|kind:28:1:Rally|cloth|crest|horsetail standard
+c173|1.45|Squealing axle with spinning scythes chopping wood. Full weight, clear first impact and a natural trailing resonance.|kind:28:2:Ambush|gear|edge|scythed axle
+c174|1.45|Volcanic glass lance shattering on impact. Full weight, clear first impact and a natural trailing resonance.|kind:28:2:Execute|swoop|break|obsidian lance
+c175|1.05|Thunderous gallop in a tight turning circle. Single distinct attack with a short natural decay.|kind:28:1:Quicken|hoof|rock|hoof wheel
+c176|1.45|Guttural war horn with a rising spiral overtone. Full weight, clear first impact and a natural trailing resonance.|kind:28:2:WarSong|brass|crest|spiral war horn
+c177|0.85|Tiny insect wings flickering into a delicate bright ping. Short dry attack, close detail.|kind:30:0|flutter|bloom|firefly
+c178|1.45|Wooden lattice unfolding and clacking shut. Full weight, clear first impact and a natural trailing resonance.|kind:30|vine|ward|trellis
+c179|1.05|Dew droplets pattering across a broad leaf. Single distinct attack with a short natural decay.|kind:30:1:Purify|leaf|splash|dew leaf
+c180|1.45|Layers of dry bark splitting and peeling away. Full weight, clear first impact and a natural trailing resonance.|kind:30:2:Haven|vine|break|bark husks
+c181|1.45|Spinning winged seeds scattering against the ground. Full weight, clear first impact and a natural trailing resonance.|kind:30:2:Revive|gust|leaf|winged seed
+c182|1.05|Fresh pine sprig unfurling with tiny crisp needle snaps. Single distinct attack with a short natural decay.|kind:30:1:Prolong|leaf|heal|pine sprig
+c183|1.05|A plucked string pulled abruptly into a hollow echo. Single distinct attack with a short natural decay.|kind:32:1:Drain|curse|bloom|stolen notes
+c184|1.05|Many fleeing ghostly cries fading into a windy ring. Single distinct attack with a short natural decay.|kind:32:1:Nova|veil|gust|ring of fleeing ghosts
+c185|0.85|Little metal bell smothering a candle flame. Short dry attack, close detail.|kind:32:0|ember|brass|brass snuffer
+c186|1.45|Stained glass window bursting into a falling shower of fragments. Full weight, clear first impact and a natural trailing resonance.|kind:32|gem|break|stained glass
+c187|1.45|Clammy hands clasping over a muffled gasp. Full weight, clear first impact and a natural trailing resonance.|kind:32:2:Prison|warp|held|pale clasping hands
+c188|1.45|Strings of small beads rattling against a veil. Full weight, clear first impact and a natural trailing resonance.|kind:32:2:DrainLife|cloth|gem|beaded veil
+c189|1.45|A forlorn banshee wailing with a long distant echo. Full weight, clear first impact and a natural trailing resonance.|kind:32:2:Forget|curse|veil|wail
+c190|0.85|Narrow jet of water slamming into rock. Short dry attack, close detail.|kind:34:0|tide|splash|water lance
+c191|1.05|Huge suspended water bubble bursting outward. Single distinct attack with a short natural decay.|kind:34:1:Nova|warp|splash|brine globe
+c192|1.05|Three harsh jets of sizzling acid. Single distinct attack with a short natural decay.|kind:34:1:Strip|venom|poison|three streams of acid
+c193|1.05|A volley of fat water drops bursting against leather. Single distinct attack with a short natural decay.|kind:34:1:Volley|swoop|splash|lobbed drops
+c194|1.45|Three heads of a sea monster hissing and roaring together. Full weight, clear first impact and a natural trailing resonance.|kind:34|sniff|tide|hydra
+c195|1.45|Wooden ship mast squeezed and shattered by a giant snake. Full weight, clear first impact and a natural trailing resonance.|kind:34:2:Snare|tide|break|coil-wrapped mast
+c196|1.05|Thick glob of acid splattering and smoking. Single distinct attack with a short natural decay.|kind:34:1:Brand|venom|hit|acid glob
+c197|1.05|Mighty wing stroke with a ringing airborne trail. Single distinct attack with a short natural decay.|kind:38:1:Gust|light|wings|wing of pale light
+c198|1.45|Barbed stinger puncturing hide and releasing venom. Full weight, clear first impact and a natural trailing resonance.|kind:38|swoop|poison|stinger
+c199|0.85|Sabre teeth tearing through armour and leather. Short dry attack, close detail.|kind:38:0|sniff|claw|sabre fangs
+c200|1.05|A scatter of sharp venomous spikes striking earth. Single distinct attack with a short natural decay.|kind:38:1:Plague|bone|poison|venom caltrops
+c201|1.45|Supersonic dive ending in an abrupt pressure boom. Full weight, clear first impact and a natural trailing resonance.|kind:38:2:Execute|wings|drum|diving shock cone
+c202|1.45|Dense black crystal heart fracturing with a deep pulse. Full weight, clear first impact and a natural trailing resonance.|kind:38:2:DrainLife|pulse|gem|obsidian heart
+c203|0.85|A serpent hiss breaking into loud arcing lightning. Short dry attack, close detail.|kind:43:0|storm|sniff|lightning serpent
+c204|1.05|Rolling thunder moving rapidly overhead. Single distinct attack with a short natural decay.|kind:43:1:Gust|gust|drum|roll cloud
+c205|1.05|High pagoda bells rattling under a thunderclap. Single distinct attack with a short natural decay.|kind:43:1:Volley|rumble|storm|storm pagoda
+c206|1.45|Iron lightning rods crackling with repeated hard discharges. Full weight, clear first impact and a natural trailing resonance.|kind:43|brass|storm|lightning rods
+c207|1.45|Python coils squeezing a leather harness. Full weight, clear first impact and a natural trailing resonance.|kind:43:2:Prison|hide|held|serpent coil
+c208|1.45|Many kite strings humming then snapping tight. Full weight, clear first impact and a natural trailing resonance.|kind:43:2:Snare|gust|silk|kite net
+c209|1.05|A twisting spiral of fog hissing through air. Single distinct attack with a short natural decay.|kind:43:1:Dazzle|warp|veil|mist coil
+c210|1.05|Dry puffball bursting with a dusty hollow pop. Single distinct attack with a short natural decay.|kind:45:1:Plague|leaf|venom|puffball
+c211|0.85|Frog croak and a small wet landing. Short dry attack, close detail.|kind:45:0|tide|splash|leaping frog
+c212|1.45|High mosquito buzzing into a wet pop. Full weight, clear first impact and a natural trailing resonance.|kind:45:2:DrainLife|flutter|poison|swelling mosquito
+c213|1.45|Spring trap snapping down on a stick. Full weight, clear first impact and a natural trailing resonance.|kind:45|gear|held|trap
+c214|1.05|A woven leaf sling catching a falling body. Single distinct attack with a short natural decay.|kind:45:1:Web|leaf|silk|leaf hammock
+c215|1.45|Coiled thorn spring uncurling with a whipcrack. Full weight, clear first impact and a natural trailing resonance.|kind:45:2:Snare|vine|claw|thorn spring
+c216|1.05|Handful of glass glitter skittering away. Single distinct attack with a short natural decay.|kind:45:1:Dazzle|swoop|gem|thrown glitter
+c217|1.05|Tall leaded window flung open with a glassy ring. Single distinct attack with a short natural decay.|kind:46:1:Howl|veil|gem|moonlit window
+c218|1.45|Pointed spires of stone cracking up through flagstones. Full weight, clear first impact and a natural trailing resonance.|kind:46|grit|rock|pinnacles
+c219|0.85|Carved stone spout gushing pressurized water. Short dry attack, close detail.|kind:46:0|tide|rock|spout head
+c220|1.05|Submerged talons breaking the surface in a slash. Single distinct attack with a short natural decay.|kind:46:1:Rip|tide|claw|drowned claws
+c221|1.05|Immense iron bell clapper striking a cracked church bell. Single distinct attack with a short natural decay.|kind:46:1:Drain|chain|brass|bell clapper
+c222|1.45|Roofing slates sliding and smashing into pieces. Full weight, clear first impact and a natural trailing resonance.|kind:46:2:Ambush|grit|break|slate gable
+c223|0.85|Electric crackle skipping across hard antler tines. Short dry attack, close detail.|kind:47:0|storm|bone|antlered spark
+c224|1.05|A bud popping open in a soft rustle. Single distinct attack with a short natural decay.|kind:47:1:Mend|vine|bloom|leaf bud
+c225|1.05|A long stream of leaves whipping past. Single distinct attack with a short natural decay.|kind:47:1:Pulse|gust|leaf|stream of leaves
+c226|1.45|Great stag bellowing with antlers locking. Full weight, clear first impact and a natural trailing resonance.|kind:47|hoof|crest|stag
+c227|1.45|Moth wings fluttering rapidly in the dark. Full weight, clear first impact and a natural trailing resonance.|kind:47:2:Haven|flutter|veil|night moth
+c228|1.45|Standing stones vibrating together in a warm low chord. Full weight, clear first impact and a natural trailing resonance.|kind:47:2:Sanctum|grit|heal|stone circle
+c229|1.05|Two laurel wreaths unfurling with a fine gold jingle. Single distinct attack with a short natural decay.|kind:51:1:Rally|leaf|rank|laurel crowns
+c230|1.45|Hooked mantis arms snapping shut like shears. Full weight, clear first impact and a natural trailing resonance.|kind:51|chitin|claw|mantis arms
+c231|0.85|Folding blade flipping out and locking. Short dry attack, close detail.|kind:51:0|gear|edge|clasp blade
+c232|1.05|Pair of crystal sickles clashing with a high glass ring. Single distinct attack with a short natural decay.|kind:51:1:Rip|gem|claw|glass sickles
+c233|1.45|Glass sabre slicing through a pane and shattering. Full weight, clear first impact and a natural trailing resonance.|kind:51:2:Execute|steel|gem|glass saber
+c234|1.45|Thin mirage figures cutting air with overlapping swipes. Full weight, clear first impact and a natural trailing resonance.|kind:51:2:Ambush|warp|edge|mirage cut-outs
+c235|0.85|Swirling swarm of tiny glass fragments. Short dry attack, close detail.|kind:52:0|chitin|gem|swarm of facets
+c236|1.05|Sand pouring rapidly through a hollow crystal hourglass. Single distinct attack with a short natural decay.|kind:52:1:Drain|grit|bloom|amber hourglass
+c237|1.05|Two carved stone tablets clapping together. Single distinct attack with a short natural decay.|kind:52:1:Blight|curse|rock|omen tablets
+c238|1.45|A succession of soft blinking wet clicks. Full weight, clear first impact and a natural trailing resonance.|kind:52|veil|pulse|eyes
+c239|1.05|A golden glass sheet ringing under a blow. Single distinct attack with a short natural decay.|kind:52:1:Strip|light|gem|gold glass pane
+c240|1.45|Hypnotic spinning wheel slowing to a clicking stop. Full weight, clear first impact and a natural trailing resonance.|kind:52:2:Prison|gear|veil|trance wheel
+c241|1.45|Honeycomb box opening with sticky wax cracks. Full weight, clear first impact and a natural trailing resonance.|kind:52:2:Thieve|chitin|open|comb coffer
+c242|0.85|Barbed scorpion sting darting forward into hide. Short dry attack, close detail.|kind:54:0|edge|poison|flung sting
+c243|1.05|Water filled cactus bursting with a prickly crunch. Single distinct attack with a short natural decay.|kind:54:1:Blight|grit|hit|barrel cactus
+c244|1.45|Scorpion pincers clacking rapidly. Full weight, clear first impact and a natural trailing resonance.|kind:54|chitin|claw|scorpion
+c245|1.05|Twisted straw rope drawing tight and chafing. Single distinct attack with a short natural decay.|kind:54:1:Rip|silk|held|plaited straw rope
+c246|1.05|Wheat grains raining into a wicker basket. Single distinct attack with a short natural decay.|kind:54:1:Drain|leaf|gust|winnowing basket
+c247|1.45|Heavy wooden trapdoor banging shut. Full weight, clear first impact and a natural trailing resonance.|kind:54:2:Snare|gear|hit|trapdoor lid
+c248|1.05|Jointed scorpion tail stabbing into packed sand. Single distinct attack with a short natural decay.|kind:54:1:Brand|chitin|poison|stinger tail
+c249|1.05|Spectral stampede with hollow thundering hoofbeats. Single distinct attack with a short natural decay.|kind:55:1:Roar|veil|hoof|spirit herd
+c250|1.45|Angry bull snorting and ramming a wooden gate. Full weight, clear first impact and a natural trailing resonance.|kind:55|sniff|drum|bull
+c251|0.85|Huge wooden yoke breaking under load. Short dry attack, close detail.|kind:55:0|hide|break|yoke beam
+c252|1.05|Giant pillar foot stamping hard on dry dirt. Single distinct attack with a short natural decay.|kind:55:1:Dig|rumble|hit|pillar foot
+c253|1.45|Ranks of armoured beasts locking heavy plates. Full weight, clear first impact and a natural trailing resonance.|kind:55:2:Bastion|mail|ward|barding rank
+c254|1.45|Stone bull head ramming through a wall. Full weight, clear first impact and a natural trailing resonance.|kind:55:2:Meteor|grit|rock|stone kodo head
+c255|1.05|Deep bellow resonating inside a great animal horn. Single distinct attack with a short natural decay.|kind:55:1:Quicken|sniff|crest|kodo horn
+c256|1.45|Two enormous skin drums answering each other. Full weight, clear first impact and a natural trailing resonance.|kind:55:2:WarSong|hide|drum|twin hide drums
+c257|1.05|Reptile frill snapping open with static sparks. Single distinct attack with a short natural decay.|kind:56:1:Gust|hide|storm|opened frill
+c258|1.05|Spiny sail unfolding with a leathery crackle. Single distinct attack with a short natural decay.|kind:56:1:Volley|cloth|bone|spined sail
+c259|1.45|Spinning iron weathervane rattling against its post. Full weight, clear first impact and a natural trailing resonance.|kind:56|gust|gear|weathervane
+c260|0.85|High voltage jumping across a narrow horn gap. Short dry attack, close detail.|kind:56:0|storm|ward|horn spark gap
+c261|1.05|Iron banded tail smacking a tree trunk. Single distinct attack with a short natural decay.|kind:56:1:Bash|mail|hit|banded tail club
+c262|1.45|Trapped thunder bursting from a hollow sphere. Full weight, clear first impact and a natural trailing resonance.|kind:56:2:Prison|gust|storm|storm globe
+c263|1.05|Single compact static bolt with a sizzling arc. Single distinct attack with a short natural decay.|kind:56:1:Brand|storm|edge|static bolt
+c264|1.05|Thick elastic slime bouncing twice off stone. Single distinct attack with a short natural decay.|kind:58:1:Drain|venom|splash|bounding slimelet
+c265|1.05|Molten metal gate sagging and sizzling into sludge. Single distinct attack with a short natural decay.|kind:58:1:Strip|fire|poison|melting portcullis
+c266|1.45|Full alchemy flask smashing with a wet glassy crash. Full weight, clear first impact and a natural trailing resonance.|kind:58|gem|splash|flask
+c267|0.85|Tiny vial uncorking with an airy high pop. Short dry attack, close detail.|kind:58:0|venom|open|corked vial
+c268|1.05|Rubber atomizer puffing a short pressurized spray. Single distinct attack with a short natural decay.|kind:58:1:Blight|hide|poison|bulb atomizer
+c269|1.45|Gelatin wobbling out of a hollow copper mould. Full weight, clear first impact and a natural trailing resonance.|kind:58:2:DrainLife|warp|splash|jelly mould
+c270|1.45|Cluster of joined glass bottles exploding in sequence. Full weight, clear first impact and a natural trailing resonance.|kind:58:2:TimeBomb|gear|gem|fused flasks
+c271|0.85|Ring of tiny jaws chomping in quick succession. Short dry attack, close detail.|kind:59:0|chitin|claw|gnawing ring
+c272|1.45|Cluster of soft eggs hatching with wet splitting noises. Full weight, clear first impact and a natural trailing resonance.|kind:59|venom|break|brood eggs
+c273|1.05|Rotten fruit hitting the ground and squishing. Single distinct attack with a short natural decay.|kind:59:1:Blight|leaf|venom|wormy windfall
+c274|1.05|Insect biting through a crunchy green leaf. Single distinct attack with a short natural decay.|kind:59:1:Drain|sniff|leaf|bitten leaf
+c275|1.45|Strands of silk wrapping rapidly around a wooden pole. Full weight, clear first impact and a natural trailing resonance.|kind:59:2:Snare|silk|cloth|silk maypole
+c276|1.45|Dry chrysalis cracking open on a hanging thread. Full weight, clear first impact and a natural trailing resonance.|kind:59:2:Prison|silk|chitin|hanging chrysalis
+c277|1.45|Swollen larvae bursting with repeated wet pops. Full weight, clear first impact and a natural trailing resonance.|kind:59:2:TimeBomb|venom|hit|bloated grubs
+c278|0.85|Stiff golden quill stabbing a wood board with a metallic ping. Short dry attack, close detail.|kind:62:0|swoop|coin|gold-tipped quill
+c279|1.05|Huge feathered wings opening to glide. Single distinct attack with a short natural decay.|kind:62:1:Pulse|gust|wings|soaring wings
+c280|1.45|Strung wooden beads and feathers chiming together. Full weight, clear first impact and a natural trailing resonance.|kind:62|silk|bloom|dreamcatcher
+c281|1.05|Fluffy down feathers settling in a soft nest. Single distinct attack with a short natural decay.|kind:62:1:Mend|leaf|flutter|down nest
+c282|1.45|Enormous feathers locking around a hollow chamber. Full weight, clear first impact and a natural trailing resonance.|kind:62:2:Haven|wings|ward|pinion dome
+c283|1.45|Resonant golden ring settling above a perch. Full weight, clear first impact and a natural trailing resonance.|kind:62:2:Revive|light|brass|halo perch
+c284|1.05|Piercing eagle scream becoming a horse whinny. Single distinct attack with a short natural decay.|kind:62:1:Embolden|wings|sniff|hippogryph head
+c285|1.05|A pair of large leathery wings clapping sharply. Single distinct attack with a short natural decay.|kind:63:1:Gust|flutter|hit|wing clap
+c286|1.45|Pointed stalactites snapping off and shattering on cave stone. Full weight, clear first impact and a natural trailing resonance.|kind:63|grit|break|stalactites
+c287|0.85|Tiny needle teeth puncturing skin with a short bat squeak. Short dry attack, close detail.|kind:63:0|sniff|pulse|needle fangs
+c288|1.05|Tuning fork struck and ringing down in a cave. Single distinct attack with a short natural decay.|kind:63:1:Drain|steel|gem|tuning fork
+c289|1.05|Small candle flame sputtering over bubbling wax. Single distinct attack with a short natural decay.|kind:63:1:Plague|ember|venom|fever candle
+c290|0.85|Glowing lump of coal landing and crumbling. Short dry attack, close detail.|kind:64:0|fire|hit|burning coal
+c291|1.05|A short string of firecrackers exploding in succession. Single distinct attack with a short natural decay.|kind:64:1:Volley|ember|drum|string of firecrackers
+c292|1.45|Roaring flame sucked down a raspy throat. Full weight, clear first impact and a natural trailing resonance.|kind:64:2:DrainLife|warp|fire|swallowed fire-soul
+c293|1.05|Chestnuts popping over a hot fire. Single distinct attack with a short natural decay.|kind:64:1:Nova|fire|break|popping chestnuts
+c294|1.45|Bonfire suddenly flaring up in a loud roar. Full weight, clear first impact and a natural trailing resonance.|kind:64|gust|ember|bonfire
+c295|1.45|Bucket of hard coal spilling onto a hearth. Full weight, clear first impact and a natural trailing resonance.|kind:64:2:Meteor|chain|rock|coal scuttle
+c296|1.05|Burning palm slapped onto wood leaving a hiss. Single distinct attack with a short natural decay.|kind:64:1:Brand|fire|claw|fire handprint
+c297|0.85|Silk ribbons snapping around a narrow waist. Short dry attack, close detail.|kind:66:0|silk|cloth|winding silk
+c298|1.45|Ornate music box opening with a tiny plucked bell flourish. Full weight, clear first impact and a natural trailing resonance.|kind:66|gear|heal|music box
+c299|1.05|Silk parasol spinning rapidly open. Single distinct attack with a short natural decay.|kind:66:1:Web|cloth|swoop|spiral parasol
+c300|1.05|Ribbon wand whipping through two quick arcs. Single distinct attack with a short natural decay.|kind:66:1:Strip|gust|silk|ribbon wand
+c301|1.45|Satin covered hoops spinning together. Full weight, clear first impact and a natural trailing resonance.|kind:66:2:Snare|silk|bloom|silk hoops
+c302|1.45|Two hard dancing heels landing on a resonant ballroom floor. Full weight, clear first impact and a natural trailing resonance.|kind:66:2:Prison|foot|hit|ballroom floor
+c303|1.05|A silken veil being pulled swiftly over the head. Single distinct attack with a short natural decay.|kind:66:1:Hush|veil|cloth|silk veil
+c304|1.05|Pressurized toxic gas exploding into a heavy rolling cloud. Single distinct attack with a short natural decay.|kind:67:1:Howl|poison|drum|fume column and cloud cap
+c305|1.05|Rasping exhale rattling loose bones. Single distinct attack with a short natural decay.|kind:67:1:Plague|sniff|bone|breath full of bones
+c306|1.45|Scurrying rats squeaking and scratching across wood. Full weight, clear first impact and a natural trailing resonance.|kind:67|curse|claw|rats
+c307|0.85|Metal muzzle closing on a growling dog. Short dry attack, close detail.|kind:67:0|chain|sniff|iron muzzle
+c308|1.05|Thick fruit rind splitting and spilling metallic seeds. Single distinct attack with a short natural decay.|kind:67:1:Rip|venom|coin|gold-rind fruit
+c309|1.45|Snarling skeletal dogs running with clattering ribs. Full weight, clear first impact and a natural trailing resonance.|kind:67:2:Ambush|bone|hoof|bone hounds
+c310|0.85|Ghostly fingers snapping shut with an eerie breath. Short dry attack, close detail.|kind:68:0|veil|held|hand with an eye
+c311|1.45|Magpie cawing and grabbing a jingling trinket. Full weight, clear first impact and a natural trailing resonance.|kind:68:2:DrainLife|flutter|coin|thieving magpie
+c312|1.45|Iron cage dropping with a sudden metallic crash. Full weight, clear first impact and a natural trailing resonance.|kind:68|chain|ward|cage
+c313|1.05|Dozens of chains sweeping aside like a curtain. Single distinct attack with a short natural decay.|kind:68:1:Web|mail|chain|chain curtain
+c314|1.05|Old wooden wardrobe doors bursting open. Single distinct attack with a short natural decay.|kind:68:1:Drain|vine|open|wardrobe
+c315|1.45|Pendulum clock striking a single ominous hour. Full weight, clear first impact and a natural trailing resonance.|kind:68:2:Prison|gear|brass|longcase clock
+c316|1.45|Cold breath peeling away in a sharp tearing suction. Full weight, clear first impact and a natural trailing resonance.|kind:68:2:Forget|curse|warp|peeled shadow
+c317|0.85|Braided strands resonating in a hollow airy sphere. Short dry attack, close detail.|kind:69:0|silk|veil|plaited orb
+c318|1.05|Whispering wisps rushing round in a tight circle. Single distinct attack with a short natural decay.|kind:69:1:Mend|veil|gust|circling wisps
+c319|1.05|Footsteps echoing down an empty stone passage. Single distinct attack with a short natural decay.|kind:69:1:Pulse|curse|foot|walking footprints
+c320|1.45|Wooden ferry groaning against a river dock. Full weight, clear first impact and a natural trailing resonance.|kind:69|tide|break|ferry
+c321|1.05|Old iron key turning a large rusty lock. Single distinct attack with a short natural decay.|kind:69:1:Purify|chain|held|skeleton key
+c322|1.45|Timber signpost spinning into a dull stop. Full weight, clear first impact and a natural trailing resonance.|kind:69:2:Renew|grit|hit|fingerpost
+c323|1.45|Grave lantern igniting with a soft glass rattle. Full weight, clear first impact and a natural trailing resonance.|kind:69:2:SoulWard|ember|gem|grave lantern
+c324|1.05|Heavy skull rolling and bumping on paving stones. Single distinct attack with a short natural decay.|kind:72:1:Blight|bone|hit|rolling head
+c325|1.05|Skeletal elbow snapping straight and striking out. Single distinct attack with a short natural decay.|kind:72:1:Drain|bone|claw|unfolding bone arm
+c326|1.45|Dry skull cracking with a hollow clunk. Full weight, clear first impact and a natural trailing resonance.|kind:72|curse|bone|skull
+c327|0.85|Wooden warning clapper knocked three times. Short dry attack, close detail.|kind:72:0|hide|break|leper's clapper
+c328|1.45|Clay pots of smoking tar bursting. Full weight, clear first impact and a natural trailing resonance.|kind:72:2:Snare|fire|poison|smudge pots
+c329|1.45|Marble grave slabs toppling one after another. Full weight, clear first impact and a natural trailing resonance.|kind:72:2:DrainLife|grit|rock|marble headstones
+c330|1.05|Wave of rotting sludge washing over stones. Single distinct attack with a short natural decay.|kind:72:1:Hush|venom|tide|rot wave
+c331|0.85|Small dragon shriek with a breath of flame. Short dry attack, close detail.|kind:74:0|wings|ember|flame dragonet
+c332|1.05|Fiery balls bouncing and flaring on stone. Single distinct attack with a short natural decay.|kind:74:1:Volley|fire|hit|bouncing flames
+c333|1.05|A hot gas balloon popping in a fiery burst. Single distinct attack with a short natural decay.|kind:74:1:Nova|warp|ember|fire balloon
+c334|1.45|Tiny winged reptile chirping fiercely. Full weight, clear first impact and a natural trailing resonance.|kind:74|sniff|wings|whelp
+c335|1.45|Speckled eggshell hatching with tiny brittle snaps. Full weight, clear first impact and a natural trailing resonance.|kind:74:2:Meteor|pulse|break|speckled egg
+c336|1.45|Vaulted shell snapping shut in overlapping plates. Full weight, clear first impact and a natural trailing resonance.|kind:74:2:Prison|chitin|ward|black shell vault
+c337|1.05|Soft puff of burning soot bursting against stone. Single distinct attack with a short natural decay.|kind:74:1:Dazzle|gust|fire|soot ball
+c338|0.85|Thunderbolt tearing through cold thin air. Short dry attack, close detail.|kind:75:0|storm|drum|thrown thunderbolt
+c339|1.05|Vacuum sealed glass bell jar releasing with a pop. Single distinct attack with a short natural decay.|kind:75:1:Drain|warp|gem|bell jar
+c340|1.05|Hard snowball exploding into slush against stone. Single distinct attack with a short natural decay.|kind:75:1:Nova|frost|hit|burst snowball
+c341|1.05|Compressed air ram striking a heavy door. Single distinct attack with a short natural decay.|kind:75:1:Strip|gust|drum|ram of air
+c342|1.45|Mountain crag thrusting up with a shower of stones. Full weight, clear first impact and a natural trailing resonance.|kind:75|rumble|rock|peak
+c343|1.45|Dragon roaring and scattering loose scree. Full weight, clear first impact and a natural trailing resonance.|kind:75:2:Meteor|grit|wings|scree drake
+c344|1.05|Sharp descending gust from a great wing beat. Single distinct attack with a short natural decay.|kind:75:1:Hush|wings|gust|downdraft
+c345|0.85|Iron cage springing open releasing roaring fire. Short dry attack, close detail.|kind:77:0|chain|ember|caged flame
+c346|1.05|Fan of hot knives hitting wood with sizzling taps. Single distinct attack with a short natural decay.|kind:77:1:Volley|steel|fire|fan of burning knives
+c347|1.05|Match striking on rough stone and flaring. Single distinct attack with a short natural decay.|kind:77:1:Nova|edge|fire|struck match
+c348|1.45|Spinning firework whistling and spraying sparks. Full weight, clear first impact and a natural trailing resonance.|kind:77|gust|ember|pinwheel
+c349|1.05|Old parchment unrolling and catching alight. Single distinct attack with a short natural decay.|kind:77:1:Strip|cloth|fire|vellum scroll
+c350|1.45|Resonating brass disc heating over roaring flames. Full weight, clear first impact and a natural trailing resonance.|kind:77:2:Meteor|brass|ember|brass sun
+c351|1.05|Rapid trail of fire igniting in a sweeping rush. Single distinct attack with a short natural decay.|kind:77:1:Brand|ember|gust|fire trail
+c352|0.85|Spinning top rattling with static sparks. Short dry attack, close detail.|kind:78:0|storm|gear|storm top
+c353|1.05|A deep tightening cyclone sucking up grit. Single distinct attack with a short natural decay.|kind:78:1:Drain|gust|drum|cyclone seen from above
+c354|1.05|Tiny seeds scattering in a sudden airy puff. Single distinct attack with a short natural decay.|kind:78:1:Gust|leaf|gust|blown dandelion
+c355|1.45|Windmill sails beating on a creaking axle. Full weight, clear first impact and a natural trailing resonance.|kind:78|gear|cloth|windmill
+c356|1.45|A ring of wind slamming shut in a crack of thunder. Full weight, clear first impact and a natural trailing resonance.|kind:78:2:Prison|warp|storm|squall ring
+c357|1.45|Single immense drop of rain hitting a pond. Full weight, clear first impact and a natural trailing resonance.|kind:78:2:Meteor|tide|splash|great raindrop
+c358|1.05|Wind abruptly sucked into the hollow eye of a storm. Single distinct attack with a short natural decay.|kind:78:1:Hush|storm|warp|storm eye
+c359|1.05|A row of tiny shoots popping through earth. Single distinct attack with a short natural decay.|kind:80:1:Mend|vine|leaf|sproutlings
+c360|1.05|Metal watering can sprinkling water onto leaves. Single distinct attack with a short natural decay.|kind:80:1:Purify|tide|splash|watering can
+c361|0.85|Pea pod snapping open with little seed impacts. Short dry attack, close detail.|kind:80:0|leaf|hit|pea pod
+c362|1.45|Roots breaking through loose soil in quick pops. Full weight, clear first impact and a natural trailing resonance.|kind:80|grit|vine|seedlings
+c363|1.45|Canopy of fresh leaves folding into a quiet arch. Full weight, clear first impact and a natural trailing resonance.|kind:80:2:Haven|leaf|heal|leaf bower
+c364|1.45|Granite split apart by a growing tree root. Full weight, clear first impact and a natural trailing resonance.|kind:80:2:Revive|vine|rock|seed-split rock
+c365|1.05|Hollow tree stump growing with concentric woody knocks. Single distinct attack with a short natural decay.|kind:80:1:Prolong|vine|drum|growth-ring stump
+c366|1.05|Floating wet spore sacs rupturing in a soft cloud. Single distinct attack with a short natural decay.|kind:83:1:Plague|venom|veil|drifting spore jellies
+c367|1.45|Several dead trees falling with splintering cracks. Full weight, clear first impact and a natural trailing resonance.|kind:83|vine|break|dead trees
+c368|0.85|Waterlogged wooden claws gouging through mud. Short dry attack, close detail.|kind:83:0|tide|claw|bogwood claws
+c369|1.05|Heavy sodden turf collapsing off a bank. Single distinct attack with a short natural decay.|kind:83:1:Guard|grit|hit|turf bank
+c370|1.05|Huge fist of mud slapping wet ground. Single distinct attack with a short natural decay.|kind:83:1:Bash|venom|hit|mud fist
+c371|1.45|Logs falling into place with sodden knocks. Full weight, clear first impact and a natural trailing resonance.|kind:83:2:Prison|vine|splash|bog-log crib
+c372|1.05|Spinning feather wheel rushing past with a dry flutter. Single distinct attack with a short natural decay.|kind:84:1:Gust|wings|gust|rolling plume wheel
+c373|1.45|Dry brush rolling and bouncing over hard ground. Full weight, clear first impact and a natural trailing resonance.|kind:84|leaf|hit|tumbleweeds
+c374|0.85|Stiff neck quills bristling with a rasp. Short dry attack, close detail.|kind:84:0|flutter|claw|quill ruff
+c375|1.05|Large two toed bird stomping hard. Single distinct attack with a short natural decay.|kind:84:1:Rip|hoof|hit|two-toed foot
+c376|1.45|Stick nest coming apart in a clatter of twigs. Full weight, clear first impact and a natural trailing resonance.|kind:84:2:Ambush|leaf|break|stick nest
+c377|1.45|A long flight feather flexing in a powerful sweep. Full weight, clear first impact and a natural trailing resonance.|kind:84:2:Execute|gust|wings|giant flight feather
+c378|0.85|Crescent chime with a bright high answering star tone. Short dry attack, close detail.|kind:85:0|veil|gem|crescent and star
+c379|1.05|Delicate falling feathers whispering through the air. Single distinct attack with a short natural decay.|kind:85:1:Purify|flutter|heal|falling white feathers
+c380|1.45|Owl hooting once with a swooping wing beat. Full weight, clear first impact and a natural trailing resonance.|kind:85|veil|wings|owl
+c381|1.05|Hollow jade egg tapping and cracking. Single distinct attack with a short natural decay.|kind:85:1:Mend|gem|hit|jade egg
+c382|1.05|Floating feather mobile softly chiming. Single distinct attack with a short natural decay.|kind:85:1:Pulse|flutter|bloom|feather mobile
+c383|1.45|Feathered screens folding shut in quick succession. Full weight, clear first impact and a natural trailing resonance.|kind:85:2:Haven|wings|ward|pinion screens
+c384|1.05|Resonant owl call through a hollow mask. Single distinct attack with a short natural decay.|kind:85:1:Prolong|curse|crest|moonlit owl mask
+c385|1.05|Hyena cackle breaking into a short volley of air pops. Single distinct attack with a short natural decay.|kind:87:1:Howl|sniff|swoop|cackle and thrown spots
+c386|1.05|Jingling bells on a floppy cap. Single distinct attack with a short natural decay.|kind:87:1:Drain|cloth|coin|fool's cap
+c387|1.45|Dry animal bone thumping and cracking. Full weight, clear first impact and a natural trailing resonance.|kind:87|bone|hit|bone
+c388|0.85|Sharp acacia thorns scratching through fabric. Short dry attack, close detail.|kind:87:0|vine|claw|acacia thornbranch
+c389|1.05|Pair of hollow antelope horns knocking together. Single distinct attack with a short natural decay.|kind:87:1:Rip|hide|bone|bleached gazelle horns
+c390|1.45|Wooden drying frame splitting under hanging weights. Full weight, clear first impact and a natural trailing resonance.|kind:87:2:DrainLife|chain|break|meat-drying rack
+c391|1.05|Hyena muzzle snapping with teeth grinding. Single distinct attack with a short natural decay.|kind:87:1:Riposte|sniff|claw|snapping muzzle
+c392|1.45|Three agitated hyenas yowling in rough harmony. Full weight, clear first impact and a natural trailing resonance.|kind:87:2:WarSong|curse|sniff|three howling heads
+c393|1.05|Close tiger roar with short ripping air pulses. Single distinct attack with a short natural decay.|kind:88:1:Howl|sniff|gust|roared stripes
+c394|1.45|Thick bamboo canes cracking and splitting. Full weight, clear first impact and a natural trailing resonance.|kind:88|vine|break|bamboo
+c395|0.85|Big cat biting into hard amber with a crystalline crunch. Short dry attack, close detail.|kind:88:0|gem|claw|amber fangs
+c396|1.05|Several fast curving cat claw swipes. Single distinct attack with a short natural decay.|kind:88:1:Rip|edge|claw|stripe crescents
+c397|1.45|Fern fronds uncoiling in delicate airy rustles. Full weight, clear first impact and a natural trailing resonance.|kind:88:2:Ambush|leaf|heal|fiddlehead ferns
+c398|1.45|Deep stone altar impact with glassy upper resonance. Full weight, clear first impact and a natural trailing resonance.|kind:88:2:Execute|grit|drum|obsidian altar
+c399|1.05|Enormous fin slicing swiftly through the sea. Single distinct attack with a short natural decay.|kind:89:1:Gust|tide|swoop|fin in a bow wave
+c400|1.05|Pointed streams of water punching through a wall. Single distinct attack with a short natural decay.|kind:89:1:Volley|swoop|splash|wedge of water spears
+c401|0.85|Foaming wave crest with galloping horse whinny. Short dry attack, close detail.|kind:89:0|hoof|tide|foam horse
+c402|1.45|Ship hull splintering in a heavy wave. Full weight, clear first impact and a natural trailing resonance.|kind:89|grit|break|wreck
+c403|1.05|Wet kelp rope winding on a wooden winch. Single distinct attack with a short natural decay.|kind:89:1:Drain|gear|silk|kelp windlass
+c404|1.45|Giant sea snake scales rasping tight. Full weight, clear first impact and a natural trailing resonance.|kind:89:2:Snare|tide|held|scaled coils
+c405|1.05|Salt spray whipping sideways in a fan. Single distinct attack with a short natural decay.|kind:89:1:Dazzle|gust|splash|brine fan
+c406|0.85|Volcanic glass pendant cracking with a hot hiss. Short dry attack, close detail.|kind:91:0|ember|gem|lava eye amulet
+c407|1.05|Magma swelling into a dome and breaking its crust. Single distinct attack with a short natural decay.|kind:91:1:Nova|fire|rock|magma dome
+c408|1.05|Volcanic gas venting suddenly with gritty steam. Single distinct attack with a short natural decay.|kind:91:1:Plague|rumble|fire|fumarole
+c409|1.05|Iron tongs tipping a heavy pot of molten metal. Single distinct attack with a short natural decay.|kind:91:1:Strip|mail|ember|crucible in tongs
+c410|1.45|Several short plumes of pressurized steam. Full weight, clear first impact and a natural trailing resonance.|kind:91|fire|gust|vents
+c411|1.45|Ground dropping into a deep bubbling crater. Full weight, clear first impact and a natural trailing resonance.|kind:91:2:Meteor|grit|drum|sunken crater
+c412|1.45|Burning rocks landing with a fiery crunch. Full weight, clear first impact and a natural trailing resonance.|kind:91:2:TimeBomb|ember|rock|ember stones
+c413|1.05|Frost shaking from thick animal fur. Single distinct attack with a short natural decay.|kind:92:1:Roar|frost|cloth|snowflakes and fur ruffs
+c414|1.45|Snow blocks stacking with firm muffled impacts. Full weight, clear first impact and a natural trailing resonance.|kind:92|gust|frost|igloo
+c415|0.85|Hooked ice claws scraping down a cliff. Short dry attack, close detail.|kind:92:0|edge|frost|ice-hook claws
+c416|1.05|Curved horn knocking down a stack of rocks. Single distinct attack with a short natural decay.|kind:92:1:Guard|bone|rock|horned cairn
+c417|1.45|Waterfall freezing and shattering in a cascading crack. Full weight, clear first impact and a natural trailing resonance.|kind:92:2:Bastion|tide|frost|frozen cascade
+c418|1.45|Deep glacial crevasse opening into hollow wind. Full weight, clear first impact and a natural trailing resonance.|kind:92:2:Prison|grit|veil|black crevasse
+c419|1.05|Several flaming wooden brands striking a wall. Single distinct attack with a short natural decay.|kind:94:1:Rally|swoop|fire|thrown firebrands
+c420|1.45|Enormous hammer striking an anvil with a hard metallic ring. Full weight, clear first impact and a natural trailing resonance.|kind:94|steel|forge|anvil
+c421|0.85|Serrated chopping blade tearing through heavy leather. Short dry attack, close detail.|kind:94:0|edge|claw|saw-tooth chopper
+c422|1.05|Two tethered hatchets biting into a log. Single distinct attack with a short natural decay.|kind:94:1:Rip|silk|hit|corded hatchets
+c423|1.45|Cleaver splitting a thick hardwood chopping block. Full weight, clear first impact and a natural trailing resonance.|kind:94:2:Execute|steel|break|chopping block
+c424|1.45|Heavy bronze neck ring sliding onto a post. Full weight, clear first impact and a natural trailing resonance.|kind:94:2:DrainLife|brass|ward|torc post
+c425|0.85|Roaring beam of solar heat striking stone. Short dry attack, close detail.|kind:96:0|light|drum|sun and pillar
+c426|1.05|Two soft orbs of flame flaring in unison. Single distinct attack with a short natural decay.|kind:96:1:Mend|ember|heal|suns carried in two hands
+c427|1.05|Thick sunflower petals unfolding in a bright rustle. Single distinct attack with a short natural decay.|kind:96:1:Purify|leaf|bloom|sunflower
+c428|1.45|Temple doors rising under a sonorous bronze chime. Full weight, clear first impact and a natural trailing resonance.|kind:96|light|brass|temple
+c429|1.45|Great book falling open with pages fluttering. Full weight, clear first impact and a natural trailing resonance.|kind:96:2:Renew|cloth|heal|lectern book
+c430|1.45|Bright ringing tone swallowed suddenly by shadow. Full weight, clear first impact and a natural trailing resonance.|kind:96:2:Haven|warp|veil|eclipsed sun ring
+c431|1.45|Hot metal disc spinning to a resonant stop. Full weight, clear first impact and a natural trailing resonance.|kind:96:2:Sanctum|ember|brass|sun disc
+c432|0.85|Engraved stones clicking together in a quick incantation. Short dry attack, close detail.|kind:98:0|grit|gem|sentence of rune stones
+c433|1.05|Geode cracking open and spilling crystals. Single distinct attack with a short natural decay.|kind:98:1:Nova|rock|gem|split geode
+c434|1.45|Several old mirrors shattering at once. Full weight, clear first impact and a natural trailing resonance.|kind:98|veil|break|mirrors
+c435|1.05|Enchanted barrier breaking under a sharp ringing blow. Single distinct attack with a short natural decay.|kind:98:1:Strip|steel|gem|ward-breaker ring
+c436|1.45|Rotating stone maze grinding to a halt. Full weight, clear first impact and a natural trailing resonance.|kind:98:2:Prison|gear|rock|turning labyrinth
+c437|1.45|Deep hollow ring of a black glass dome. Full weight, clear first impact and a natural trailing resonance.|kind:98:2:Meteor|gem|ward|black-glass cupola
+c438|1.05|Three heavy padlocks snapping shut in sequence. Single distinct attack with a short natural decay.|kind:98:1:Hush|chain|held|padlocks
+c439|0.85|Juicy berry bursting against leather. Short dry attack, close detail.|kind:82:0|vine|splash|bursting blackberry
+c440|1.45|Giant flytrap jaws clamping with a sticky click. Full weight, clear first impact and a natural trailing resonance.|kind:82|leaf|held|flytrap
+c441|1.05|Heavy wet blossom folding shut. Single distinct attack with a short natural decay.|kind:82:1:Blight|venom|leaf|drooping bud
+c442|1.05|Thorn covered vine whipping through bark. Single distinct attack with a short natural decay.|kind:82:1:Strip|silk|claw|barbed vine whip
+c443|1.45|Rapid thorny shoots tearing across dirt. Full weight, clear first impact and a natural trailing resonance.|kind:82:2:Snare|vine|hit|thorn runners
+c444|1.45|Hollow pitcher plant swallowing water in a gulp. Full weight, clear first impact and a natural trailing resonance.|kind:82:2:DrainLife|warp|venom|ivory pitcher plant
+c445|1.05|Pollen sac bursting in a powdery puff. Single distinct attack with a short natural decay.|kind:82:1:Dazzle|leaf|gust|pollen bud
+c446|1.05|Magnetic iron pieces snapping tightly together. Single distinct attack with a short natural decay.|kind:99:1:Drain|warp|mail|horseshoe lodestone
+c447|1.45|Light glass prism splitting with a high ringing chord. Full weight, clear first impact and a natural trailing resonance.|kind:99|light|gem|prism
+c448|0.85|Spinning double bladed polearm hitting plate armour. Short dry attack, close detail.|kind:99:0|edge|ward|twin-blade glaive
+c449|1.05|Clear short herald trumpet fanfare. Single distinct attack with a short natural decay.|kind:99:1:Rally|brass|crest|herald's clarion
+c450|1.05|Winged metal shield slicing past swiftly. Single distinct attack with a short natural decay.|kind:99:1:Bash|wings|edge|bladed winged shield
+c451|1.45|Hexagonal armour plates clicking shut in waves. Full weight, clear first impact and a natural trailing resonance.|kind:99:2:Bastion|gear|ward|hex-plate barrier
+c452|1.05|Mirrored shield parrying with a high glassy ring. Single distinct attack with a short natural decay.|kind:99:1:Mirror|steel|gem|mirror buckler
+c453|1.45|Heavy glaive stabbing upright into hard soil. Full weight, clear first impact and a natural trailing resonance.|kind:99:2:StandFast|gust|hit|planted glaive
+c454|1.05|Hand bellows blowing dry sand into the air. Single distinct attack with a short natural decay.|kind:50:1:Strip|gust|grit|sand bellows
+c455|1.45|Sand falling into a deep collapsing pit. Full weight, clear first impact and a natural trailing resonance.|kind:50|warp|rock|sand pit
+c456|0.85|Hard spade digging into compact earth. Short dry attack, close detail.|kind:50:0|chitin|hit|shovel plate
+c457|1.05|Dense ball of sand bursting in a dry spray. Single distinct attack with a short natural decay.|kind:50:1:Dig|grit|gust|sand ball
+c458|1.05|Branching horns clashing with a hard clack. Single distinct attack with a short natural decay.|kind:50:1:Bash|sniff|bone|forked ram horn
+c459|1.45|Amber shell sealing with brittle resin crackles. Full weight, clear first impact and a natural trailing resonance.|kind:50:2:Prison|chitin|gem|amber casing
+c460|1.05|Raspy bagpipe drone wheezing out of a leather bag. Single distinct attack with a short natural decay.|kind:36:1:Howl|hide|crest|bagpipe of skin
+c461|1.45|Heavy coffin lid kicked open. Full weight, clear first impact and a natural trailing resonance.|kind:36|grit|break|coffin
+c462|1.05|Spade cutting into stony grave soil. Single distinct attack with a short natural decay.|kind:36:1:Rip|edge|hit|gravedigger's spade
+c463|1.45|Tomb slab scraping and falling in place. Full weight, clear first impact and a natural trailing resonance.|kind:36:2:Ambush|veil|rock|grave slab
+c464|1.45|Huge iron nail driven into oak in two blows. Full weight, clear first impact and a natural trailing resonance.|kind:36:2:Execute|steel|forge|great coffin nail
+c465|1.05|Flat stone bullroarer swinging on a cord with a low throbbing howl. Single distinct attack with a short natural decay.|kind:42:1:Roar|gust|rock|slate bullroarer
+c466|1.45|Vertical cliff face splitting with a long roaring rockfall. Full weight, clear first impact and a natural trailing resonance.|kind:42|rumble|rock|cliff
+c467|0.85|Stone mallet pounding a granite ledge. Short dry attack, close detail.|kind:42:0|grit|drum|boulder maul
+c468|1.05|Huge stone fingers cupping together and grinding shut. Single distinct attack with a short natural decay.|kind:42:1:Guard|warp|grit|cupped stone hand
+c469|1.05|Boulder fist slamming into a stone wall. Single distinct attack with a short natural decay.|kind:42:1:Bash|grit|hit|boulder fist
+c470|1.45|Balancing capstone tumbling from a tall rock spire. Full weight, clear first impact and a natural trailing resonance.|kind:42:2:Meteor|rumble|break|capstone hoodoo
+c471|1.05|Great antique cymbals clashing together with a brassy wash. Single distinct attack with a short natural decay.|kind:33:1:Roar|brass|drum|clashing cymbals
+c472|1.45|Broad palm striking hard with a hollow slap. Full weight, clear first impact and a natural trailing resonance.|kind:33|sniff|hit|palm
+c473|0.85|Ape knuckles hammering rocky ground. Short dry attack, close detail.|kind:33:0|grit|hit|stone knuckles
+c474|1.05|Crumbling mound of dry earth with many insect clicks. Single distinct attack with a short natural decay.|kind:33:1:Dig|chitin|grit|termite mound
+c475|1.45|Heavy stone blocks knocking together under taut vines. Full weight, clear first impact and a natural trailing resonance.|kind:33:2:Meteor|vine|rock|vine-bound temple block
+c476|1.45|Deep silverback roar amid grinding volcanic glass. Full weight, clear first impact and a natural trailing resonance.|kind:33:2:Bastion|rumble|sniff|obsidian guardian ape
+c477|1.05|Two heavy ape fists pounding a resonant chest. Single distinct attack with a short natural decay.|kind:33:1:Embolden|sniff|drum|pounding forearms
+c478|1.45|Heavy animal landing on a cracking jungle branch. Full weight, clear first impact and a natural trailing resonance.|kind:33:2:WarSong|wings|break|ape on a bough
+c479|1.05|Heavy animal haunch landing with a dull tumble. Single distinct attack with a short natural decay.|kind:3:1:Roar|gust|hit|flung haunches
+c480|1.45|Three stone weights whirling around and clacking together. Full weight, clear first impact and a natural trailing resonance.|kind:3|silk|held|bolas
+c481|0.85|Jagged flint blades scraping down hard hide. Short dry attack, close detail.|kind:3:0|hide|claw|flint claw glove
+c482|1.05|Wet leather stretched hard between creaking pegs. Single distinct attack with a short natural decay.|kind:3:1:Pounce|cloth|held|pegged hide
+c483|1.05|Rusty axe head chopping through tarnished armour. Single distinct attack with a short natural decay.|kind:3:1:Rip|edge|ward|rusty hand axe
+c484|1.45|Dry toothed jawbone slamming shut like a trap. Full weight, clear first impact and a natural trailing resonance.|kind:3:2:Execute|bone|claw|jawbone clamp
+c485|1.05|Fish puffing up and spitting a stream of venom bubbles. Single distinct attack with a short natural decay.|kind:2:1:Blight|tide|poison|venom puffer
+c486|1.45|Hollow wooden mask opening with a sucking growl. Full weight, clear first impact and a natural trailing resonance.|kind:2|curse|veil|mask
+c487|1.05|Tusk blade hatchet spinning and lodging in wood. Single distinct attack with a short natural decay.|kind:2:1:Strip|swoop|bone|tusk hatchet
+c488|1.45|Viscous liquid pouring into a carved bowl. Full weight, clear first impact and a natural trailing resonance.|kind:2:2:DrainLife|veil|splash|offering bowl
+c489|1.45|Row of pointed stakes driven in and lashed tight. Full weight, clear first impact and a natural trailing resonance.|kind:2:2:Snare|vine|held|stake ring
+c490|1.05|Needle piercing a straw doll with a low heartbeat. Single distinct attack with a short natural decay.|kind:2:1:Brand|curse|pulse|voodoo doll
+c491|1.05|Arrows streaming from a quiver in a rapid volley. Single distinct attack with a short natural decay.|kind:97:1:Volley|bow|edge|emptying quiver
+c492|1.45|Diving falcon screeching and striking prey. Full weight, clear first impact and a natural trailing resonance.|kind:97|wings|swoop|falcon
+c493|0.85|Silver arrow piercing a thin sheet of metal. Short dry attack, close detail.|kind:97:0|bow|ward|silver broadhead
+c494|1.05|A shrill whistling arrow hitting timber. Single distinct attack with a short natural decay.|kind:97:1:Rally|bow|swoop|whistling arrow
+c495|1.05|Small obsidian sight clicking into focus. Single distinct attack with a short natural decay.|kind:97:1:Mark|gem|held|obsidian ring-sight
+c496|1.45|Homing dart landing with a glassy ruby ping. Full weight, clear first impact and a natural trailing resonance.|kind:97:2:Execute|bow|gem|ruby seeker arrow
+c497|1.05|Small bird settling on a perch and chirring. Single distinct attack with a short natural decay.|kind:97:1:Embolden|veil|flutter|perched eye
+c498|1.45|Hunter horn calling over twanging bowstrings. Full weight, clear first impact and a natural trailing resonance.|kind:97:2:WarSong|cloth|crest|horn on crossed arrows
+c499|1.45|Deep mine tunnel collapsing into a rumbling shaft. Full weight, clear first impact and a natural trailing resonance.|kind:5|rumble|grit|mineshaft
+c500|0.85|Wedge hammering into a rock seam. Short dry attack, close detail.|kind:5:0|steel|break|splitting wedge
+c501|1.05|Wooden mine supports straining with falling dirt. Single distinct attack with a short natural decay.|kind:5:1:Dig|vine|grit|timber adit
+c502|1.05|Loaded iron cart tipping out heavy ore. Single distinct attack with a short natural decay.|kind:5:1:Bash|gear|rock|ore cart
+c503|1.05|Candle wick sputtering into life in a cavern. Single distinct attack with a short natural decay.|kind:5:1:Shield|ember|veil|tallow candle
+c504|1.45|Gunpowder barrel exploding with wooden debris. Full weight, clear first impact and a natural trailing resonance.|kind:5:2:Meteor|fire|drum|powder keg
+c505|1.45|Square quarry blocks falling on one another in sequence. Full weight, clear first impact and a natural trailing resonance.|kind:5:2:Prison|grit|rock|quarry blocks
+c506|1.45|Spider scuttling fast on hard stone. Full weight, clear first impact and a natural trailing resonance.|kind:8|silk|chitin|spider
+c507|0.85|Elastic sling firing a wet poison sac. Short dry attack, close detail.|kind:8:0|venom|splash|venom sling
+c508|1.05|Suspended mass of eggs tearing open. Single distinct attack with a short natural decay.|kind:8:1:Plague|silk|poison|hanging egg sac
+c509|1.05|Beaded thread tightening with fine rattles. Single distinct attack with a short natural decay.|kind:8:1:Drain|gem|silk|beaded dragline
+c510|1.45|Multiple sticky silk strands coiling tight into a knot. Full weight, clear first impact and a natural trailing resonance.|kind:8:2:Prison|silk|held|silk coils
+c511|1.45|Twin venom fangs puncturing with a wet hiss. Full weight, clear first impact and a natural trailing resonance.|kind:8:2:Execute|chitin|poison|widow fangs
+c512|1.05|Silk spray sticking to a wall in a splat. Single distinct attack with a short natural decay.|kind:8:1:Dazzle|swoop|silk|silk shot
+c513|1.45|Sharpened wooden barricade struck hard by a charge. Full weight, clear first impact and a natural trailing resonance.|kind:9|mail|break|barricade
+c514|0.85|Two curved fang knives stabbing in rapid alternation. Short dry attack, close detail.|kind:9:0|steel|claw|fang daggers
+c515|1.05|Ceramic paint pot splitting and splattering. Single distinct attack with a short natural decay.|kind:9:1:Rally|venom|hit|war-paint pot
+c516|1.05|Hooked cleaver sinking into heavy wood. Single distinct attack with a short natural decay.|kind:9:1:Rip|edge|hit|hooked cleaver
+c517|1.05|Harsh siege horn sounding one low warning. Single distinct attack with a short natural decay.|kind:9:1:Roar|brass|crest|siege horn
+c518|1.45|Iron ram smashing through a fortified gate. Full weight, clear first impact and a natural trailing resonance.|kind:9:2:Ambush|hoof|drum|wolf-head ram
+c519|1.05|Tusk studded glove punching hard into a chest. Single distinct attack with a short natural decay.|kind:9:1:Embolden|sniff|hit|tusked fist
+c520|1.45|Battle flag pole striking ground beside clattering shields. Full weight, clear first impact and a natural trailing resonance.|kind:9:2:WarSong|cloth|ward|warlord's standard
+c521|1.45|Standing stones settling under an immense lintel. Full weight, clear first impact and a natural trailing resonance.|kind:93|grit|rock|dolmen
+c522|0.85|Smooth river stone skipping and striking a boulder. Short dry attack, close detail.|kind:93:0|tide|hit|river cobble
+c523|1.05|Antler pick biting into chalk rock. Single distinct attack with a short natural decay.|kind:93:1:Dig|bone|break|antler pick
+c524|1.05|Flint spikes hitting plate with sharp little clicks. Single distinct attack with a short natural decay.|kind:93:1:Bash|hide|hit|flint-spiked club
+c525|1.05|Carved wall slab dropping into a resonant cave. Single distinct attack with a short natural decay.|kind:93:1:Mark|curse|grit|cave-painting slab
+c526|1.45|Wet cave rock collapsing into a pool. Full weight, clear first impact and a natural trailing resonance.|kind:93:2:Meteor|rumble|splash|dripstone mass
+c527|1.45|Timber warship firing a staggered broadside of booming black powder cannon, wooden hull creaking in recoil. Heavy initial crack, low rolling echoes.|kind:95|tide|break|ship
+c528|0.85|Tense ship rigging cut loose with a sharp snap. Short dry attack, close detail.|kind:95:0|silk|edge|cut rigging
+c529|1.05|Great timber boom swinging into a mast. Single distinct attack with a short natural decay.|kind:95:1:Pounce|cloth|hit|swinging boom
+c530|1.05|Brass blunderbuss discharging in a single smoky boom. Single distinct attack with a short natural decay.|kind:95:1:Volley|gear|drum|brass blunderbuss
+c531|1.05|Salt encrusted treasure chest bursting open. Single distinct attack with a short natural decay.|kind:95:1:Strip|coin|open|gilded sea chest
+c532|1.45|A heavy wooden boarding ramp dropping onto planks. Full weight, clear first impact and a natural trailing resonance.|kind:95:2:Ambush|chain|break|boarding ramp
+c533|1.05|Ship bell clanging over a rattling helm. Single distinct attack with a short natural decay.|kind:95:1:Quicken|tide|brass|ship's bell and helm
+c534|1.45|Short wheezing accord from a sailor squeeze box. Full weight, clear first impact and a natural trailing resonance.|kind:95:2:WarSong|cloth|crest|squeezebox
+c535|1.45|Wild boar tusks clashing with a fierce grunt. Full weight, clear first impact and a natural trailing resonance.|kind:24|sniff|bone|tusks
+c536|0.85|Studded shoulder plate crashing into iron. Short dry attack, close detail.|kind:24:0|mail|ward|studded pauldron
+c537|1.05|Boar headed ram battering a timber wall. Single distinct attack with a short natural decay.|kind:24:1:Pounce|hoof|break|boar-head ram
+c538|1.05|Hide stretched over a frame with pegs knocking. Single distinct attack with a short natural decay.|kind:24:1:Rip|hide|held|hide rack
+c539|1.45|Broad boar spear piercing thick hide. Full weight, clear first impact and a natural trailing resonance.|kind:24:2:Execute|bow|hit|lugged boar spear
+c540|1.45|Thorns scraping down both sides of a narrow tunnel. Full weight, clear first impact and a natural trailing resonance.|kind:24:2:Ambush|vine|claw|thorn tunnel
+c541|1.45|Surf breaking heavily against a cliff. Full weight, clear first impact and a natural trailing resonance.|kind:25|tide|drum|wave
+c542|0.85|Shell shears cutting with a loud brittle snip. Short dry attack, close detail.|kind:25:0|chitin|edge|scallop shears
+c543|1.05|Overlapping scallop shells fanning open. Single distinct attack with a short natural decay.|kind:25:1:Guard|tide|ward|scallop screens
+c544|1.05|Giant crab claw smashing a stone. Single distinct attack with a short natural decay.|kind:25:1:Bash|chitin|hit|crusher claw
+c545|1.45|Barnacle covered reef rising through surf. Full weight, clear first impact and a natural trailing resonance.|kind:25:2:Bastion|rock|break|barnacle ridge
+c546|1.45|Iron mooring posts clanking under sudden strain. Full weight, clear first impact and a natural trailing resonance.|kind:25:2:Execute|chain|held|mooring bollards
+c547|1.45|Crocodile tail slapping the water flat. Full weight, clear first impact and a natural trailing resonance.|kind:29|tide|hit|tail
+c548|0.85|Wake pushing through thick floating weeds. Short dry attack, close detail.|kind:29:0|leaf|tide|duckweed wake
+c549|1.05|Enormous lily pad spreading over rippling water. Single distinct attack with a short natural decay.|kind:29:1:Pounce|tide|bloom|giant lily pad
+c550|1.05|Jade teeth chomping shut in a rapid crunch. Single distinct attack with a short natural decay.|kind:29:1:Rip|gem|claw|jade tooth row
+c551|1.05|Spinning whirlpool swallowing a wooden float. Single distinct attack with a short natural decay.|kind:29:1:Drain|tide|warp|whirlpool float
+c552|1.45|Resonant reptile throat croak with an inflating rasp. Full weight, clear first impact and a natural trailing resonance.|kind:29:2:DrainLife|sniff|pulse|throat sac
+c553|1.45|Bear spirit growling through a hollow wooden idol. Full weight, clear first impact and a natural trailing resonance.|kind:31|veil|drum|idol
+c554|0.85|Knotted wooden club striking a broad chest. Short dry attack, close detail.|kind:31:0|vine|hit|knotwood club
+c555|1.05|Round hardwood shield blocking a heavy blow. Single distinct attack with a short natural decay.|kind:31:1:Guard|hide|ward|round paw shield
+c556|1.05|Deadfall log crashing through underbrush. Single distinct attack with a short natural decay.|kind:31:1:Bash|grit|break|deadfall log
+c557|1.05|Painted sign driven into earth with a rattle. Single distinct attack with a short natural decay.|kind:31:1:Mark|cloth|hit|clan signpost
+c558|1.45|Poles folding together and lashing tightly. Full weight, clear first impact and a natural trailing resonance.|kind:31:2:Bastion|vine|held|lodge-pole frame
+c559|1.05|Echoing heavy bear paw swiping through air. Single distinct attack with a short natural decay.|kind:31:1:Embolden|veil|sniff|spirit paw
+c560|1.45|Carved bear totem groaning with a deep animal call. Full weight, clear first impact and a natural trailing resonance.|kind:31:2:SoulWard|vine|crest|bear totem
+c561|1.45|Giant roots splitting cobblestones. Full weight, clear first impact and a natural trailing resonance.|kind:35|vine|rock|roots
+c562|0.85|Knobby branch slapping a tree trunk. Short dry attack, close detail.|kind:35:0|vine|hit|burl-knuckled bough
+c563|1.05|Thick wooden shield resonating around a hollow knot. Single distinct attack with a short natural decay.|kind:35:1:Guard|leaf|ward|knothole shield
+c564|1.05|Ivy tendrils rapidly wrapping around wood. Single distinct attack with a short natural decay.|kind:35:1:Mark|vine|silk|ivy runners
+c565|1.45|Iron hoops cracking around a growing tree trunk. Full weight, clear first impact and a natural trailing resonance.|kind:35:2:Bastion|chain|break|ironbound bole
+c566|1.45|Thick sap dribbling from a tapped stump into a pail. Full weight, clear first impact and a natural trailing resonance.|kind:35:2:DrainLife|leaf|splash|sap-tapping stump
+c567|1.45|Spiny ball rolling and striking hard. Full weight, clear first impact and a natural trailing resonance.|kind:37|gust|claw|quill ball
+c568|0.85|A long barbed quill whistling into wood. Short dry attack, close detail.|kind:37:0|bow|swoop|long back quill
+c569|1.05|Thorny hoop springing shut around a post. Single distinct attack with a short natural decay.|kind:37:1:Pounce|vine|held|thorn hoop
+c570|1.05|Bristling quills fanning into a rattling rack. Single distinct attack with a short natural decay.|kind:37:1:Volley|bone|ward|quill crest rack
+c571|1.05|Skull plate slamming against boar tusks. Single distinct attack with a short natural decay.|kind:37:1:Strip|sniff|bone|bone snout plate
+c572|1.45|Stiff hide screen unfurling between wooden poles. Full weight, clear first impact and a natural trailing resonance.|kind:37:2:Ambush|hide|cloth|hide hunting blind
+c573|1.45|Rotating thresher blades chewing through straw. Full weight, clear first impact and a natural trailing resonance.|kind:39|gear|break|thresher
+c574|0.85|Hinged scythe snapping straight in one swift cut. Short dry attack, close detail.|kind:39:0|steel|edge|folding scythe
+c575|1.05|Large toothed wheel grinding into a steel stop. Single distinct attack with a short natural decay.|kind:39:1:Pounce|gear|ward|toothed cog
+c576|1.05|Steam powered punch landing with a pressure hiss. Single distinct attack with a short natural decay.|kind:39:1:Bash|gear|drum|steam piston fist
+c577|1.05|Hooked spinning wheel catching a tight chain. Single distinct attack with a short natural decay.|kind:39:1:Rip|chain|held|hooked flywheel
+c578|1.45|Whirring circular saw cutting upwards through timber. Full weight, clear first impact and a natural trailing resonance.|kind:39:2:Execute|gear|edge|rising buzz saw
+c579|1.45|Single heavy iron cannon firing with a deep rolling report. Full weight, clear first impact and a natural trailing resonance.|kind:40|gear|drum|cannon
+c580|0.85|Pneumatic ram striking steel with a short hiss. Short dry attack, close detail.|kind:40:0|gear|hit|piston ram
+c581|1.05|Rotary drill chewing deep into stone. Single distinct attack with a short natural decay.|kind:40:1:Dig|gear|grit|auger drill
+c582|1.05|Screw press crushing a metal object. Single distinct attack with a short natural decay.|kind:40:1:Bash|steel|held|bench vice
+c583|1.05|Several small rockets firing in quick succession. Single distinct attack with a short natural decay.|kind:40:1:Volley|ember|swoop|rocket rack
+c584|1.45|Steam boiler roaring to life with hammering pistons. Full weight, clear first impact and a natural trailing resonance.|kind:40:2:Meteor|fire|gear|boiler engine
+c585|1.45|Massive ring of standing stones resonating together. Full weight, clear first impact and a natural trailing resonance.|kind:41|rumble|brass|henge
+c586|0.85|Smooth granite masonry block falling perfectly into place. Short dry attack, close detail.|kind:41:0|grit|hit|ashlar block
+c587|1.05|Heavy stone marker punching into bedrock. Single distinct attack with a short natural decay.|kind:41:1:Dig|rumble|rock|boundary pillar
+c588|1.05|Stone eyelid grinding open with dust falling. Single distinct attack with a short natural decay.|kind:41:1:Mark|veil|grit|lidded watch-stone
+c589|1.45|Chained stone coffin closing into a deep vault. Full weight, clear first impact and a natural trailing resonance.|kind:41:2:Prison|chain|rock|chained sarcophagus
+c590|1.45|Ship anchor plunging into deep water. Full weight, clear first impact and a natural trailing resonance.|kind:44|chain|splash|anchor
+c591|0.85|Hard curved horn beak biting and grinding. Short dry attack, close detail.|kind:44:0|sniff|claw|horn beak
+c592|1.05|Turtle shell plates sliding over each other. Single distinct attack with a short natural decay.|kind:44:1:Guard|chitin|ward|shell scutes
+c593|1.05|Waterlogged driftwood smashing against a pier. Single distinct attack with a short natural decay.|kind:44:1:Bash|tide|hit|drift log
+c594|1.45|Booming low lighthouse call through an enormous seashell. Full weight, clear first impact and a natural trailing resonance.|kind:44:2:Bastion|tide|crest|shell lighthouse
+c595|1.45|Wasp nest cracking open with a loud swarm buzz. Full weight, clear first impact and a natural trailing resonance.|kind:48|chitin|flutter|hive
+c596|0.85|Serrated insect jaws sawing into dry bark. Short dry attack, close detail.|kind:48:0|chitin|claw|saw mandibles
+c597|1.05|Banded spear striking with a dull ring. Single distinct attack with a short natural decay.|kind:48:1:Pounce|swoop|hit|banded javelin
+c598|1.05|Needle piercing a pressurized fluid sac. Single distinct attack with a short natural decay.|kind:48:1:Plague|venom|poison|needle sac
+c599|1.05|Three large buzzing drones streaking past. Single distinct attack with a short natural decay.|kind:48:1:Volley|flutter|swoop|drone trio
+c600|1.45|Queen wasp descending with deep vibrating wings. Full weight, clear first impact and a natural trailing resonance.|kind:48:2:Execute|sniff|chitin|queen wasp
+c601|1.45|Massive beetle landing on its rigid shell. Full weight, clear first impact and a natural trailing resonance.|kind:49|chitin|drum|beetle
+c602|0.85|Jointed hook leg scraping across metal. Short dry attack, close detail.|kind:49:0|hide|claw|hooked foreleg
+c603|1.05|Hard insect wing covers opening with a click. Single distinct attack with a short natural decay.|kind:49:1:Guard|flutter|ward|wing cases
+c604|1.05|Coarse ridged board scraped rapidly. Single distinct attack with a short natural decay.|kind:49:1:Mark|grit|bone|rasp board
+c605|1.45|Wax comb locking into a rigid wall. Full weight, clear first impact and a natural trailing resonance.|kind:49:2:Bastion|venom|ward|comb wall
+c606|1.45|Hollow dark orb collapsing with a low rushing throb. Full weight, clear first impact and a natural trailing resonance.|kind:49:2:Meteor|warp|veil|eclipse orb
+c607|1.05|Pointed shell stakes snapping into alignment. Single distinct attack with a short natural decay.|kind:49:1:Aegis|chitin|held|chitin palisade
+c608|1.45|Woven hive humming with a deep rumbling drone. Full weight, clear first impact and a natural trailing resonance.|kind:49:2:StandFast|curse|flutter|skep with an eye
+c609|1.45|Thick amber liquid landing with a bright tacky pop. Full weight, clear first impact and a natural trailing resonance.|kind:53|gem|splash|amber drop
+c610|0.85|Telescoping lance extending to a sharp stop. Short dry attack, close detail.|kind:53:0|gear|edge|segmented lance
+c611|1.05|Short paired herald trumpets sounding an alarm. Single distinct attack with a short natural decay.|kind:53:1:Rally|brass|crest|herald trumpets
+c612|1.05|Broad stiff wing slapping flat against hide. Single distinct attack with a short natural decay.|kind:53:1:Bash|wings|hit|forewing paddle
+c613|1.45|Thin linked armour plates cascading into a wall. Full weight, clear first impact and a natural trailing resonance.|kind:53:2:Bastion|mail|ward|lamellar curtain
+c614|1.45|Slender jewelled sword thrust ringing on contact. Full weight, clear first impact and a natural trailing resonance.|kind:53:2:Execute|steel|gem|jeweled estoc
+c615|1.05|Rigid translucent wing beating with warm harmonic shimmer. Single distinct attack with a short natural decay.|kind:53:1:Aegis|flutter|bloom|amber wing
+c616|1.45|Circle of crystalline spear points closing inward. Full weight, clear first impact and a natural trailing resonance.|kind:53:2:StandFast|gem|held|amber spear ring
+c617|1.45|Row of spikes erupting from a thick reptile hide. Full weight, clear first impact and a natural trailing resonance.|kind:57|bone|claw|spines
+c618|0.85|Massive spiked dinosaur tail hammering a wall. Short dry attack, close detail.|kind:57:0|gust|hit|thagomizer
+c619|1.05|Bony plough cutting deeply through earth. Single distinct attack with a short natural decay.|kind:57:1:Dig|grit|bone|bone ploughshare
+c620|1.05|Spiky neck fan unfurling with rapid rattles. Single distinct attack with a short natural decay.|kind:57:1:Volley|hide|cloth|quill crest
+c621|1.45|Thick shell plate dropping with a low thunk. Full weight, clear first impact and a natural trailing resonance.|kind:57:2:Meteor|chitin|ward|red scute
+c622|1.45|A movable spiked shield grinding to a stop. Full weight, clear first impact and a natural trailing resonance.|kind:57:2:Bastion|vine|hit|spiked mantlet
+c623|1.45|Enormous worm breaking through loose underground gravel. Full weight, clear first impact and a natural trailing resonance.|kind:60|rumble|grit|worm
+c624|0.85|Ring of sharp teeth grinding and chewing. Short dry attack, close detail.|kind:60:0|bone|claw|tooth ring
+c625|1.05|Thick horned head plate smashing into a wall. Single distinct attack with a short natural decay.|kind:60:1:Bash|chitin|hit|chitin ram cap
+c626|1.05|Thin needle flashing out on a flexible lure. Single distinct attack with a short natural decay.|kind:60:1:Mark|veil|swoop|angler lure spike
+c627|1.45|Dirt collapsing into a deep resonant sinkhole. Full weight, clear first impact and a natural trailing resonance.|kind:60:2:Meteor|warp|rock|sinkhole
+c628|1.45|Heavy crab pincers crushing a hard shell. Full weight, clear first impact and a natural trailing resonance.|kind:61|tide|claw|pincers
+c629|0.85|Shell encrusted boulder hitting a tide pool. Short dry attack, close detail.|kind:61:0|grit|splash|barnacle stone
+c630|1.05|Empty suit of shell armour breaking away. Single distinct attack with a short natural decay.|kind:61:1:Guard|chitin|break|moulted armour
+c631|1.05|Spiny sea urchin bursting with brittle snaps. Single distinct attack with a short natural decay.|kind:61:1:Rip|tide|poison|sea urchin
+c632|1.45|Waves smashing against packed shells. Full weight, clear first impact and a natural trailing resonance.|kind:61:2:Bastion|splash|ward|shell breakwater
+c633|1.45|Massive underwater vice closing under pressure. Full weight, clear first impact and a natural trailing resonance.|kind:61:2:Execute|warp|held|abyssal vise
+c634|1.45|Dense thorn hedge pushing up through dirt. Full weight, clear first impact and a natural trailing resonance.|kind:65|vine|claw|hedge
+c635|0.85|Hooked wooden axe splitting a branch. Short dry attack, close detail.|kind:65:0|edge|break|thornwood hatchet
+c636|1.05|Twisted briar wreath snapping closed. Single distinct attack with a short natural decay.|kind:65:1:Rally|leaf|held|briar wreath
+c637|1.05|Spiked wooden fist driving into armour. Single distinct attack with a short natural decay.|kind:65:1:Bash|vine|hit|thorn gauntlet
+c638|1.05|Sharp pruning hook slashing through brush. Single distinct attack with a short natural decay.|kind:65:1:Rip|steel|claw|billhook
+c639|1.45|Thorn studded bark plates dropping into place. Full weight, clear first impact and a natural trailing resonance.|kind:65:2:Bastion|grit|ward|spiked bark slabs
+c640|1.05|Tight thorny armour growing around leather. Single distinct attack with a short natural decay.|kind:65:1:Mirror|hide|vine|thorn cuirass
+c641|1.45|Thorny rose banner spreading with a bright floral rustle. Full weight, clear first impact and a natural trailing resonance.|kind:65:2:WarSong|cloth|heal|rose standard
+c642|1.45|Swinging meat hook catching with a heavy jerk. Full weight, clear first impact and a natural trailing resonance.|kind:70|chain|hit|hook and chain
+c643|0.85|Broad chipped cleaver striking a butcher block. Short dry attack, close detail.|kind:70:0|edge|break|notched cleaver
+c644|1.05|Iron pail tipping out its wet contents. Single distinct attack with a short natural decay.|kind:70:1:Dig|hide|splash|offal pail
+c645|1.05|Rusty iron hooks rattling on a sliding rail. Single distinct attack with a short natural decay.|kind:70:1:Mark|gear|chain|meat rail
+c646|1.45|Stretching leather pulled tight onto wooden racks. Full weight, clear first impact and a natural trailing resonance.|kind:70:2:Bastion|hide|held|tanning frames
+c647|1.45|Coarse stitches tearing apart with a guttural roar. Full weight, clear first impact and a natural trailing resonance.|kind:70:2:DrainLife|curse|sniff|stitched maw
+c648|1.45|Thick strands wrapping into a hushed cocoon. Full weight, clear first impact and a natural trailing resonance.|kind:71|silk|veil|cocoon
+c649|0.85|Wooden spindle winding fine silk faster. Short dry attack, close detail.|kind:71:0|gear|silk|silk spindle
+c650|1.05|Web sling pulling taut to catch a heavy object. Single distinct attack with a short natural decay.|kind:71:1:Web|cloth|held|silk hammocks
+c651|1.05|Ceramic burial urn breaking into dusty fragments. Single distinct attack with a short natural decay.|kind:71:1:Plague|veil|break|burial urn
+c652|1.05|Stone teeth of a comb raking through stretched thread. Single distinct attack with a short natural decay.|kind:71:1:Strip|gem|claw|obsidian carding comb
+c653|1.45|Crypt doors closing one after another in an echoing tomb. Full weight, clear first impact and a natural trailing resonance.|kind:71:2:Prison|grit|veil|crypt niches
+c654|1.45|Suspended eggs hatching with sticky tearing noises. Full weight, clear first impact and a natural trailing resonance.|kind:71:2:TimeBomb|silk|venom|hanging egg sacs
+c655|1.45|Watchtower rising with timber groaning under a warning call. Full weight, clear first impact and a natural trailing resonance.|kind:73|rumble|crest|watchtower
+c656|0.85|Corroded curved blade striking with a gritty rasp. Short dry attack, close detail.|kind:73:0|steel|edge|rusted falchion
+c657|1.05|Long halberds crossing with a resonant clash. Single distinct attack with a short natural decay.|kind:73:1:Guard|mail|ward|crossed halberds
+c658|1.05|Steel pot helmet denting with a hollow clang. Single distinct attack with a short natural decay.|kind:73:1:Bash|chain|hit|pot helm
+c659|1.05|Stone tomb lids sliding open in sequence. Single distinct attack with a short natural decay.|kind:73:1:Shield|grit|rock|tomb lids
+c660|1.45|Six pikes thrusting forward together. Full weight, clear first impact and a natural trailing resonance.|kind:73:2:Bastion|foot|edge|pike rank
+c661|1.45|Row of huge dragon scales slamming into place. Full weight, clear first impact and a natural trailing resonance.|kind:76|mail|chitin|scales
+c662|0.85|Dragon tooth pick biting deeply into iron. Short dry attack, close detail.|kind:76:0|bone|hit|wyrmtooth war pick
+c663|1.05|Bronze gong struck with a hard scale and booming outward. Single distinct attack with a short natural decay.|kind:76:1:Rally|brass|drum|scale gong
+c664|1.05|Great hollow bone horn sounding a rough war call. Single distinct attack with a short natural decay.|kind:76:1:Mark|bone|crest|dragonbone horn
+c665|1.45|Hard spines rising along an armoured back. Full weight, clear first impact and a natural trailing resonance.|kind:76:2:Bastion|chitin|grit|dorsal ridge
+c666|1.45|Feathered pike rushing forward on beating wings. Full weight, clear first impact and a natural trailing resonance.|kind:76:2:Execute|wings|swoop|winged pike
+c667|1.05|Layered metal scales locking into a screen. Single distinct attack with a short natural decay.|kind:76:1:Mirror|mail|ward|scale screen
+c668|1.45|Deep pulse inside a softly resonating dragon egg. Full weight, clear first impact and a natural trailing resonance.|kind:76:2:SoulWard|pulse|heal|cradled egg
+c669|1.45|Three huge columns punching up through rock. Full weight, clear first impact and a natural trailing resonance.|kind:79|rumble|rock|columns
+c670|1.05|Heavy stone blade scraping a deep furrow. Single distinct attack with a short natural decay.|kind:79:1:Dig|grit|hit|stone ploughshare
+c671|1.05|Metal chisel hammering runes into granite. Single distinct attack with a short natural decay.|kind:79:1:Mark|steel|forge|rune chisel
+c672|1.05|Volcanic stone hammer splintering under a thunderous strike. Single distinct attack with a short natural decay.|kind:79:1:Bash|gem|drum|obsidian maul
+c673|1.45|Fortress gate slamming into a heavy stone archway. Full weight, clear first impact and a natural trailing resonance.|kind:79:2:Bastion|chain|grit|granite gatehouse
+c674|1.45|Coral growing rapidly with brittle crackles. Full weight, clear first impact and a natural trailing resonance.|kind:90|tide|break|coral
+c675|0.85|Three barbed tines punching through wet hide. Short dry attack, close detail.|kind:90:0|steel|splash|barbed trident
+c676|1.05|Whalebone weapons rattling into a rack. Single distinct attack with a short natural decay.|kind:90:1:Rally|bone|ward|whalebone arms rack
+c677|1.05|Enormous shell clamping onto a rock with powerful suction. Single distinct attack with a short natural decay.|kind:90:1:Bash|warp|hit|giant limpet shell
+c678|1.45|Crashing waves breaking against a bulwark. Full weight, clear first impact and a natural trailing resonance.|kind:90:2:Bastion|rock|tide|breakwater
+c679|1.45|Harpoon striking hard and its line drawing taut. Full weight, clear first impact and a natural trailing resonance.|kind:90:2:Execute|bow|held|barbed harpoon
+c680|1.05|Three pronged spear trapping a blade. Single distinct attack with a short natural decay.|kind:90:1:Riposte|steel|ward|parrying trident
+c681|1.45|Scallop shields interlocking like armour. Full weight, clear first impact and a natural trailing resonance.|kind:90:2:StandFast|tide|chitin|scallop shield wall
+c682|0.85|Spinal flail striking with vertebrae clacking. Short dry attack, close detail.|kind:11:0|bone|chain|spine flail
+c683|1.05|Bony shoulder plates clipping together. Single distinct attack with a short natural decay.|kind:11:1:Guard|mail|bone|shoulder-blade plates
+c684|1.05|Headstone stabbing into hard soil. Single distinct attack with a short natural decay.|kind:11:1:Mark|grit|hit|grave marker
+c685|1.05|Ash swirling out of a resonant ceramic urn. Single distinct attack with a short natural decay.|kind:11:1:Bash|veil|bloom|funerary urn
+c686|1.45|Shovel slicing through gravelly soil. Full weight, clear first impact and a natural trailing resonance.|kind:11:2:Execute|edge|grit|grave spade
+c687|1.45|Monumental crypt rising with heavy hollow echoes. Full weight, clear first impact and a natural trailing resonance.|kind:11:2:Bastion|rumble|veil|mausoleum
+c688|1.45|Enormous ribs snapping into a cage. Full weight, clear first impact and a natural trailing resonance.|kind:11|bone|held|ribcage
+c689|0.85|Three throwing knives landing in quick succession. Short dry attack, close detail.|kind:22:0|edge|claw|fanned dagger
+c690|1.05|Weighted leather blackjack delivering a blunt knock. Single distinct attack with a short natural decay.|kind:22:1:Pounce|hide|hit|leather blackjack
+c691|1.05|Purse strings pulling tight around a handful of coins. Single distinct attack with a short natural decay.|kind:22:1:Strip|silk|coin|drawstring purse
+c692|1.05|Jagged broken bottle blades clashing. Single distinct attack with a short natural decay.|kind:22:1:Rip|gem|edge|bottle-glass shivs
+c693|1.45|Concealed floor hatch swinging open with a creak. Full weight, clear first impact and a natural trailing resonance.|kind:22:2:Ambush|gear|open|smuggler's hatch
+c694|1.45|Heavy cutlass dropping blade first with a steel clang. Full weight, clear first impact and a natural trailing resonance.|kind:22:2:Execute|chain|ward|hoisted cutlass
+c695|1.45|Two large bone dice rolling and stopping on oak. Full weight, clear first impact and a natural trailing resonance.|kind:22|warp|coin|dice
+c696|1.45|Hollow silver chalice ringing with spectral whispers and a liquid gulp. Full weight, clear first impact and a natural trailing resonance.|boss:3222|curse|brass|chalice
+c697|1.45|A pack of spectral wolves howling in dissonant layers under a low rumble. Full weight, clear first impact and a natural trailing resonance.|boss:2353|veil|sniff|moon
+c698|1.45|Blisteringly hot iron shackles slamming closed and steaming. Full weight, clear first impact and a natural trailing resonance.|boss:12110|chain|fire|shackles
+c699|1.45|Immense volcanic eruption blasting molten boulders through roaring flame. Full weight, clear first impact and a natural trailing resonance.|boss:11121|rumble|ember|volcano
+c700|0.85|Compressed shadow bolt detonating in a hollow breath. Short dry attack, close detail.|boss:2353:0|warp|veil|Void Bolt
+c701|1.05|Shadowy cords tightening with a whisper and crack. Single distinct attack with a short natural decay.|boss:2353:1|curse|held|Shadow Bind
+c702|0.85|Molten rock striking in a burst of sparks. Short dry attack, close detail.|boss:11121:0|ember|rock|Magma Blast
+c703|1.05|Thick lava wave rolling over stone and sizzling. Single distinct attack with a short natural decay.|boss:11121:1|fire|tide|Lava Surge
+c704|0.85|Spectral sword slashing with a cold metallic hiss. Short dry attack, close detail.|boss:3222:0|veil|edge|Spectral Cut
+c705|1.05|Canopy of whispers sweeping shut like heavy velvet. Single distinct attack with a short natural decay.|boss:3222:1|curse|cloth|Veil of Shadow
+c706|0.85|Granite fist crushing a slab with a hard crunch. Short dry attack, close detail.|boss:12110:0|grit|hit|Stone Fist
+c707|1.05|Sudden geyser of lava breaking through rock. Single distinct attack with a short natural decay.|boss:12110:1|rumble|fire|Eruption

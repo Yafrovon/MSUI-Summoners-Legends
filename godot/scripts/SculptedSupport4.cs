@@ -19,7 +19,7 @@ public partial class Valley
         new("kind:14:2:Thieve","fel tendrils",(v,c)=>v.F14ManaFeast(c),.12f),
         new("kind:52:2:Thieve","comb coffer",(v,c)=>v.F52HiveTithe(c),.12f)];
 
-    // Oblivion: what the unit knew drifts up out of its head and a dull halo stays over it.
+    // Oblivion: what the unit knew drifts up out of its head, and the head goes dull.
     void SpForgotten(Sculpt f,int m,Vector3 foot,float at,Color tint)
     {
         var head=foot+SZ*(SpEyes(m)+.2f);
@@ -27,8 +27,7 @@ public partial class Valley
             var thought=f.Light($"Thought {m}/{i}",head+new Vector3(.25f*MathF.Cos(i*1.3f),.25f*MathF.Sin(i*1.3f),0),.34f,tint,Surface.Spark,.9f);
             Brief(thought,at+.07f*i,.7f);thought.Travel=new(.3f*MathF.Cos(i*2f),.3f*MathF.Sin(i*2f),1.5f);thought.Lavish=i%2==1;
         }
-        var halo=f.Add($"Blank {m}",Shape.Torus,head+SZ*.45f,.42f,.42f,Rgb(.45f,.45f,.5f),Surface.Plain,default,.75f);
-        halo.Thickness=.12f;halo.Segments=20;Brief(Sprout(halo,at+.05f,.15f),at+.05f,.85f,.3f);
+
         Brief(f.Light($"Empty {m}",head,1.5f,Rgb(.03f,.03f,.05f),Surface.Veil,.65f),at,.9f,.5f).Blend=Blend.Alpha;
     }
     // The first small blast of a planted bomb, and the fuse light it keeps.

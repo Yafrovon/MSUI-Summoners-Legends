@@ -4,6 +4,8 @@ namespace ScrollsAndSlots;
 
 public partial class Valley
 {
+    public static bool Airborne(Ally a)=>a.Kind is 10 or 16||Book.Variants[a.Kind]?.Rig is "Hippogryph" or "CarrionBird" or "Owl" or "SilithidWasp" or "Drake" or "DragonWhelp" or "FelBat" or "Gargoyle" or "WindSerpent" or "Wyvern";
+
     static readonly int[] CampBiome=[0,1,2,3,4,5,0,1,6,2,5,4];
     public Vector3[] Lots {get;private set;}=[];
     public Vector3[] BuildingsAt {get;}=new Vector3[5];
@@ -192,7 +194,7 @@ public partial class Valley
             var a=list[i];
             occupied[cell]=a.Id;
             var r=new Resident{Id=a.Id,From=cell,To=cell,Wait=walkers.NextSingle()*3,
-                Flying=a.Kind is 10 or 16||Book.Variants[a.Kind]?.Rig is "Hippogryph" or "CarrionBird" or "Owl" or "SilithidWasp" or "Drake" or "DragonWhelp" or "FelBat" or "Gargoyle" or "WindSerpent" or "Wyvern",Speed=.49f+walkers.NextSingle()*.39f};
+                Flying=Airborne(a),Speed=.49f+walkers.NextSingle()*.39f};
             crowd.Add(r);
             AddUnit(a.Id,a.Model,a.School,cells[cell],walkers.NextSingle()*Mathf.Tau,1.85f);
             var actor=Figures[a.Id];

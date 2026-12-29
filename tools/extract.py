@@ -16,7 +16,7 @@ logs = work / 'logs'
 
 
 def displays():
-    ids = set()
+    ids = {'2405'}  # Northshire's riderless chestnut
     for name in ('families', 'patrols', 'bosses'):
         for row in (root / f'content/war/{name}.txt').read_text(encoding='utf8').splitlines():
             if not row or row.startswith('#'):
@@ -51,7 +51,7 @@ def extract(client, rebuild, jobs):
     ids.write_text(displays(), encoding='ascii')
     print('Checking local archives and recipes...', flush=True)
     version = fingerprint([*archives, builder, builder.with_name('Arpg.Formats.dll'),
-                           Path(__file__), ids, *sorted(recipes.glob('*.json'))])
+                           Path(__file__),root/'content/war/locations.txt',root/'tools/camp_maps.py',ids, *sorted(recipes.glob('*.json'))])
 
     def stage(name, args, required):
         log = logs / (name + '.log')
@@ -79,6 +79,10 @@ def extract(client, rebuild, jobs):
                        '--displays-file',ids,*shared],[creatures/'manifest.json'])
     stage('maps',['war-maps',client,work/'maps'],[work/'maps/azeroth.png',work/'maps/kalimdor.png'])
     worlds=json.loads((recipes/'worlds.json').read_bytes())
+    from camp_maps import story_tiles
+    for name, tile in story_tiles():
+        if tile not in worlds[name]['tiles']:
+            worlds[name]['tiles'].append(tile)
     def build_world(name):
         world=worlds[name]
         output=work/'world'/name

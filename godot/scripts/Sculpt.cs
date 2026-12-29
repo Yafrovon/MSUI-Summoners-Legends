@@ -9,6 +9,8 @@ public enum Blend{Additive,Alpha,Solid}
 // Spell Workshop's frame (x forward, y left, z up) so its pieces port as written.
 public sealed class Piece
 {
+    // Per-cast lofts have their own topology and lifetime, outside the primitive cache.
+    internal ArrayMesh? Loft;
     public string Name="";
     public Shape Kind;
     public float Width=1,Height=1,Thickness=.25f;
@@ -112,7 +114,7 @@ public partial class Sculpt:Node3D
     static readonly StringName Fade="fade",Tick="clock";
     static readonly Dictionary<string,ArrayMesh> meshes=[];
     static Shader? solid,glow,mask;
-    public static void ReleaseCaches(){lock(meshes)meshes.Clear();solid=glow=mask=null;Surfaces.Release();}
+    public static void ReleaseCaches(){lock(meshes)meshes.Clear();solid=glow=mask=null;Surfaces.Release();ElementWear.Release();}
 
     // Workshop axes to Godot axes: forward stays +X, left becomes -Z, up becomes +Y.
     public readonly Node3D Frame=new(){Basis=new Basis(new(1,0,0),new(0,0,-1),new(0,1,0))};
@@ -128,8 +130,20 @@ public partial class Sculpt:Node3D
     public float Length;
     /// <summary>Poses <see cref="Frame"/> from the authored clock, for a rig that follows a hand.</summary>
     public Action<Sculpt,float>? Rig;
+    // A hand-bound stage inherits the animated socket even when root motion
+    // or a skeleton update runs later than the stage's own process callback.
+    public Node3D? Socket;
+    // A two-ended grip must also aim at a point outside the skeleton.
+    // Resolve it once the animation and the root tween have both run.
+    public bool AimAfterMotion;
+    public override void _Notification(int what){
+        if(what==NotificationTransformChanged&&AimAfterMotion&&Visible&&IsNodeReady()&&!IsQueuedForDeletion())
+            Pose(Math.Max(0,Now));
+    }
     /// <summary>The caster's element palette. Every piece's colour passes through it as the stage is built.</summary>
     public Func<Color,bool,Color>? Tone;
+    /// <summary>The caster's element, worn by every colour of the stage at the last step. Null for a named boss.</summary>
+    public ElementWear.Look? Element;
     Color Toned(Piece p,Color c,bool solid)=>Tone==null||p.Natural?c:Tone(c,solid);
     float age;
     public void Delay(float seconds)=>age=-Math.Max(0,seconds);
@@ -251,7 +265,7 @@ public partial class Sculpt:Node3D
 
     public override void _Ready()
     {
-        AddChild(Frame);
+        AddChild(Frame);ElementWear.Caster=Element;
         foreach(var p in Pieces){
             Length=Math.Max(Length,p.StartAt+(p.EndAtDuration?p.Duration:Math.Min(p.Duration,.6f)));
             if(!(p.Lavish&&Clock?.Fast==true))Build(p);
@@ -259,6 +273,7 @@ public partial class Sculpt:Node3D
         if(Clock?.Fast==true)Pieces.RemoveAll(p=>p.Lavish);
         Visible=Now>=0;
         Pose(Math.Max(0,Now));
+        if(AimAfterMotion)SetNotifyTransform(true);
     }
     void Build(Piece p)
     {
@@ -273,7 +288,7 @@ public partial class Sculpt:Node3D
         solid??=GD.Load<Shader>("res://shaders/sculpt_solid.gdshader");
         glow??=GD.Load<Shader>("res://shaders/sculpt_glow.gdshader");
         mask??=GD.Load<Shader>("res://shaders/sculpt_mask.gdshader");
-        var material=new ShaderMaterial{Shader=p.Blend switch{Blend.Solid=>solid,Blend.Additive=>glow,_=>mask}};
+        var material=new ShaderMaterial{Shader=p.Blend switch{Blend.Solid=>solid,Blend.Additive=>glow,_=>mask}}.Worn(Element,Tone!=null&&!p.Natural);
         material.SetShaderParameter("art",Surfaces.Texture(p.Surface));
         material.SetShaderParameter("tint",Toned(p,p.Colour,p.Blend==Blend.Solid));
         material.SetShaderParameter("scroll",p.UvScroll);
@@ -284,7 +299,8 @@ public partial class Sculpt:Node3D
             material.SetShaderParameter("mirror",p.MirrorX);
         }
         p.Material=material;owned.Add(material);
-        var body=new MeshInstance3D{Mesh=MeshFor(p,billboard),MaterialOverride=material,Position=p.Offset,
+        if(p.Loft!=null)owned.Add(p.Loft);
+        var body=new MeshInstance3D{Mesh=p.Loft??MeshFor(p,billboard),MaterialOverride=material,Position=p.Offset,
             CastShadow=p.Blend==Blend.Solid?GeometryInstance3D.ShadowCastingSetting.On:GeometryInstance3D.ShadowCastingSetting.Off,
             GIMode=GeometryInstance3D.GIModeEnum.Disabled};
         // Later pieces draw over earlier ones, as in the Workshop.
@@ -293,7 +309,7 @@ public partial class Sculpt:Node3D
         if(p.Sparks is {} s){
             var spark=new StandardMaterial3D{
                 ShadingMode=BaseMaterial3D.ShadingModeEnum.Unshaded,BlendMode=BaseMaterial3D.BlendModeEnum.Add,
-                BillboardMode=BaseMaterial3D.BillboardModeEnum.Particles,AlbedoColor=Toned(p,s.Colour,false),
+                BillboardMode=BaseMaterial3D.BillboardModeEnum.Particles,AlbedoColor=Toned(p,s.Colour,false).Worn(false,Tone!=null&&!p.Natural),
                 Transparency=BaseMaterial3D.TransparencyEnum.Alpha,VertexColorUseAsAlbedo=true};
             var draw=new QuadMesh{Size=Vector2.One*.07f*s.Size,Material=spark};
             var ramp=new Gradient{Colors=[Colors.White,new Color(1,1,1,0)],Offsets=[0,1]};
@@ -328,6 +344,7 @@ public partial class Sculpt:Node3D
     }
     void Pose(float t)
     {
+        ElementWear.Caster=Element;
         Rig?.Invoke(this,t);
         foreach(var p in Pieces){
             float local=t-p.StartAt;
@@ -409,7 +426,7 @@ public partial class Sculpt:Node3D
             return mesh;
         }
     }
-    sealed class Builder
+    sealed partial class Builder
     {
         readonly List<Vector3> v=[],nrm=[];
         readonly List<Vector2> uv=[];

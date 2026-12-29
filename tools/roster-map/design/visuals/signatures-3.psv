@@ -1,0 +1,151 @@
+family|element|member|style|motion|candidate
+Hive Sentinel|Fire|Khezz|s|Fine stress lines flash through plated shells|
+Hive Sentinel|Water|Othik|p|A brood guard leaps into the path of a blow|
+Hive Sentinel|Wind|Rekkis|o|Overlapping carapaces lock at the edges|
+Hive Sentinel|Light|Anukhet|h|A thick egg case grows a second lining|
+Hive Sentinel|Dark|Vurz|p|A forelimb rams a chitin point under armor|
+Sand Scarab|Fire|Djet|s|A dune slips down a single flank|
+Sand Scarab|Water|Kheti|o|Sand packs into a tapered tomb|
+Sand Scarab|Wind|Sefu|p|Wing cases fling a grit curtain|
+Sand Scarab|Light|Aton|h|Gold traces an empty husk before filling it|
+Sand Scarab|Dark|Nebet|o|A buried noose jerks taut|
+Swarm Gladiator|Fire|Qar'zul|p|A kneeling blow lands in a chalk circle|
+Swarm Gladiator|Water|Vekris|p|Mandibles alternate across the centerline|
+Swarm Gladiator|Wind|Krixan|s|Blood whips into a spiral above the duel|
+Swarm Gladiator|Light|Tal'qir|p|A crossing strike wrenches a guard apart|
+Swarm Gladiator|Dark|Xoth|s|Ghostly applause rebounds off the victor|
+Hive Oracle|Fire|Zareth|s|A retinal flash burns out at the edges|
+Hive Oracle|Water|Ishara|h|A future silhouette shows the next footfall|
+Hive Oracle|Wind|Khuun|o|A royal tablet stamps its law on the floor|
+Hive Oracle|Light|Aseth|s|A choral waveform splits in mid note|
+Hive Oracle|Dark|Yl'qar|h|A jealous double reaches for a blessing|
+Winged Battleguard|Fire|Razix|o|Wings lock into a serrated windbreak|
+Winged Battleguard|Water|Nekara|h|Two lines of amber part to admit one traveler|
+Winged Battleguard|Wind|Tishet|s|Needle rain traces descending lines through dust|
+Winged Battleguard|Light|Qirasha|p|A guard swoops low to cover the queen|
+Winged Battleguard|Dark|Vel'keth|h|A vow tablet splits along a gilded seam|
+Dune Scorpid|Fire|Pinch|s|A red venom vein forks from the wound|
+Dune Scorpid|Water|Koro|s|A frost toxin crystallizes in beads|
+Dune Scorpid|Wind|Skex|p|A tail fan scatters quartz splinters|
+Dune Scorpid|Light|Azzi|p|A pale barb snaps backward at a trespass|
+Dune Scorpid|Dark|Viper|s|Black ichor wells up against gravity|
+Plains Kodo|Fire|Rumble|h|Joined barding slides between each ward and danger|
+Plains Kodo|Water|Noma|h|A dust herd breaks through the front|
+Plains Kodo|Wind|Tamka|p|Stamping feet rut the lane|
+Plains Kodo|Light|Torob|o|A hide litter catches a struggling ally|
+Plains Kodo|Dark|Dun|s|One hoofprint answers impact with a distant tremor|
+Thunder Lizard|Fire|Gorum|s|Forked electricity skips between living targets|
+Thunder Lizard|Water|Unka|s|Two charge poles flash across a narrow gap|
+Thunder Lizard|Wind|Banto|s|Crawling static lifts grass in a moving belt|
+Thunder Lizard|Light|Kovu|s|A luminous pressure canopy gathers over allies|
+Thunder Lizard|Dark|Drumm|h|Dorsal conductors empty into the ground|
+Spineback|Fire|Garra|=|A fan of spines crosses the enemy formation|kind:57
+Spineback|Water|Ozu|p|A curled body smashes end over end|
+Spineback|Wind|Rekk|p|A turning back ridge rakes a single foe|
+Spineback|Light|Chako|o|A spine staple drives a shadow into the earth|
+Spineback|Dark|Kraal|h|A coiled crest springs up on contact|
+Alchemist Slime|Fire|Tonic|=|Fused glass spills a reaction|kind:58:2:TimeBomb
+Alchemist Slime|Water|Brine|s|A pale solvent dilutes colored liquid into clear drops|
+Alchemist Slime|Wind|Pesto|p|Acid spatters out from a flattened body|
+Alchemist Slime|Light|Honey|o|A shaking cork leaves its collar in a sudden pop|
+Alchemist Slime|Dark|Tar|s|An oily slick separates into dark surf|
+Tunnel Worm|Fire|Auger|=|The worm erupts underfoot|kind:60
+Tunnel Worm|Water|Gullet|s|Brown floodwater surges out of fissures|
+Tunnel Worm|Wind|Jib|h|Buried timbers burst through the crust|
+Tunnel Worm|Light|Corkscrew|p|A swallowing motion pulls the footing inward|
+Tunnel Worm|Dark|Molar|s|A depression opens under the next attacker|
+Deep Snapper|Fire|Krazik|p|A catching beak pulls the victim off center|
+Deep Snapper|Water|Ullo|h|Frost forceps tighten and fracture|
+Deep Snapper|Wind|Drozz|o|Shell plates form a sloping seawall|
+Deep Snapper|Light|Basha|h|A nacre lure closes inside a hinge|
+Deep Snapper|Dark|Orlok|p|A snap splits the target’s hard skin|
+Cinder Imp|Fire|Zippik|s|A brush fire jumps in uneven tongues|
+Cinder Imp|Water|Fizzle|o|Live embers fall through a hot grate|
+Cinder Imp|Wind|Nix|h|A curling scroll flashes into a white afterimage|
+Cinder Imp|Light|Greeble|o|A red paper banger tears down its seam|
+Cinder Imp|Dark|Zob|s|Lamp oil runs along a previous scorch|
+Briar Champion|Fire|Rhokkar|h|A thorned rose pennant bursts at a single enemy|
+Briar Champion|Water|Burga|h|A growing guard drinks the first blow|
+Briar Champion|Wind|Tazok|s|Root tips trace an inward thorn spiral|
+Briar Champion|Light|Oggra|o|A forked branch whips two paths through a line|
+Briar Champion|Dark|Kazrun|s|Red dew climbs a thorn on contact|
+Veil Dancer|Fire|Sathia|s|Iridescent threads knot across the mouth|
+Veil Dancer|Water|Merise|p|A dragging sidestep leaves delayed reflections|
+Veil Dancer|Wind|Lilika|s|Soft harmonics fold into sleeping shadows|
+Veil Dancer|Light|Estelle|h|A heavy velvet drop cuts off one dancer|
+Veil Dancer|Dark|Vesper|p|A midnight touch leaves a crescent bruise|
+Plague Hound|Fire|Brutus|p|A septic bite pulls yellow strands free|
+Plague Hound|Water|Ripper|p|A sideways tear strips a skin of light|
+Plague Hound|Wind|Scab|s|A fever haze follows the pack in waves|
+Plague Hound|Light|Bones|o|Straw bedding closes around a fallen shape|
+Plague Hound|Dark|Mottle|p|Froth bursts out along a shaking jaw|
+Wandering Shade|Fire|Ellis|h|Intangible links tighten into one solid tether|
+Wandering Shade|Water|Lorne|s|Echo figures peel from the walls of a shadow|
+Wandering Shade|Wind|Hush|s|A muffling hush flattens rising voices|
+Wandering Shade|Light|Perrin|s|A soul filament slips into a hollow palm|
+Wandering Shade|Dark|Veil|h|The attacker’s shadow walks away|
+Restless Spirit|Fire|Edwyn|h|A last wick leads a silhouette back|
+Restless Spirit|Water|Elspeth|s|Cold mist parts into clear paths|
+Restless Spirit|Wind|Ansel|s|A funeral refrain pools under friendly feet|
+Restless Spirit|Light|Blythe|o|A reliquary locket closes over a heart|
+Restless Spirit|Dark|Marion|s|A candle flame bends toward a failing ally|
+Stitched Horror|Fire|Guts|=|Hook sweeps the front rank|kind:70
+Stitched Horror|Water|Tallow|o|A running knot cinches around a limb|
+Stitched Horror|Wind|Hitches|h|A hide patch grows stitches under tension|
+Stitched Horror|Light|Buttons|p|A broad chest opens to show a row of teeth|
+Stitched Horror|Dark|Thread|s|Loose sutures draw the edges back together|
+Crypt Weaver|Fire|Azjerek|=|Suspended sacs burst into the line|kind:71:2:TimeBomb
+Crypt Weaver|Water|Nerubi|o|A nursery lattice hatches across the floor|
+Crypt Weaver|Wind|Thrix|h|One premature hatchling pierces a membrane|
+Crypt Weaver|Light|Akhen|p|A binding spin sews a funeral shroud|
+Crypt Weaver|Dark|Zol'tek|h|A last cluster drops from a broken spinneret|
+Hatchling|Fire|Piri|s|A stuttering first breath catches into flame|
+Hatchling|Water|Mizu|h|A cracked shell sheds brittle flakes|
+Hatchling|Wind|Tavi|p|Small wingbeats fling drying dust|
+Hatchling|Light|Lumi|o|A nest lining ignites in a single spot|
+Hatchling|Dark|Oxi|s|A tiny roar pushes a sharp ripple ahead|
+Peak Drake|Fire|Tharax|p|A climbing shadow drops point first|
+Peak Drake|Water|Vaeros|s|Glacier teeth sweep along the ridge|
+Peak Drake|Wind|Kyranna|p|Banking wings carve a broad lane|
+Peak Drake|Light|Solonar|h|A folding crest fans up under a chin|
+Peak Drake|Dark|Drazel|p|A diving talon catches a retreating heel|
+Scale Warden|Fire|Skarven|h|Liquid scale mail sets around the ward|
+Scale Warden|Water|Kalthos|p|A thrust opens a long seam in the line|
+Scale Warden|Wind|Oranth|o|A rank of scutes closes into a roof|
+Scale Warden|Light|Dorvian|h|Sun caught in a scale refracts on contact|
+Scale Warden|Dark|Belrak|p|A long planted lunge bursts through plate|
+Flame Channeler|Fire|Razhel|s|A hot ray bores into one chest|
+Flame Channeler|Water|Ithrys|s|A bright filament slices along the front|
+Flame Channeler|Wind|Syrion|s|Air buckles ahead of a rolling heat belt|
+Flame Channeler|Light|Auron|s|A point contracts until it flares white|
+Flame Channeler|Dark|Vezara|h|A polished flame surface returns a curling spark|
+Tempest|Fire|Cinderwake|s|A rolling peal jumps across grounded feet|
+Tempest|Water|Cloudburst|h|A charged anvil cloud folds onto one head|
+Tempest|Wind|Galeheart|p|A wind step blurs past the opening|
+Tempest|Light|Sunshower|s|Solar gusts push a bright horizon forward|
+Tempest|Dark|Duskfall|s|A black pressure ceiling buckles under the storm|
+Earth Warden|Fire|Ashrock|=|Columns unseat the opposing line|kind:79
+Earth Warden|Water|Tiderock|h|Stone segments draw a protective circumference|
+Earth Warden|Wind|Galerock|p|A boulder shoulder wheels into the attacker|
+Earth Warden|Light|Dawnrock|o|A hollow earthwork rises over one ward|
+Earth Warden|Dark|Duskrock|s|Black granite veins sever a single footing|
+Sapling|Fire|Piproot|h|A split seed coat wraps a body|
+Sapling|Water|Willow|s|Spring droplets bead along an invisible branch|
+Sapling|Wind|Hazel|o|A bent shoot releases its stored spring|
+Sapling|Light|Birch|h|A green bud grows through fallen leaves|
+Sapling|Dark|Yew|o|A broad shade leaf tilts against a strike|
+Ancient Protector|Fire|Granthir|o|Bark staves close around friendly feet without a clap|
+Ancient Protector|Water|Orroth|h|A crown of leaves opens into layered shade|
+Ancient Protector|Wind|Melandor|s|A rolling root swell crosses the line|
+Ancient Protector|Light|Aurelon|s|Shafts of clearing light burn round footprints|
+Ancient Protector|Dark|Tharnok|o|A single acorn seats in a deep hollow|
+Thorn Lasher|Fire|Briar|s|Thorns streak down in a slanting shower|
+Thorn Lasher|Water|Nettles|p|A taut vine recoils with a cutting snap|
+Thorn Lasher|Wind|Thistle|h|Bindweed knots around intersecting shadows|
+Thorn Lasher|Light|Blossom|s|Nectar draws a sticky luminous strand|
+Thorn Lasher|Dark|Hemlock|p|A hooked tendril catches the first motion|
+Bog Giant|Fire|Boggart|o|A pitch blister caves around one foot|
+Bog Giant|Water|Sedge|s|Peat rises in a choking tide|
+Bog Giant|Wind|Wicker|s|Mud drains out under every stance|
+Bog Giant|Light|Burr|h|Marsh reeds reinforce an answering wall|
+Bog Giant|Dark|Peat|p|A cupped palm forces a victim below the mud|

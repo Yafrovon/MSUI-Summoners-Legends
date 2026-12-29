@@ -615,8 +615,9 @@ public partial class Valley
     // ── Icicle Bite · icicle fang ────────────────────────────────────────────
     // A length of upper jaw comes down beside the saber with one long icicle
     // fang. It stabs once and the fang snaps off in the target. The stump melts.
-    float F86IcicleBite(Casting c)
+    float F86IcicleBite(Casting c,bool study=false)
     {
+        if(study)c.Beats(.39f,.61f,.88f,1.49f);
         Color main=c.Main,light=c.Light;
         // The jaw is a dusk blue: dark pine was lost against the grass.
         Color ice=Rgb(.5f,.72f,.95f);
@@ -629,14 +630,21 @@ public partial class Valley
             // The fang points forward and a little down. Its point ends in the target and its root is in the jaw.
             // A basic is enlarged about the target's feet, so the jaw is kept low and on the saber's side: over
             // the target's head it stood behind the name plate and past the top edge, and the frame fit shrank it.
-            var thrust=new Vector3(.94f,0,-.342f);
-            const float length=1.5f;
-            var bite=new Vector3(-.15f,0,tall*.42f);
+            var thrust=study?new Vector3(.992f,0,-.12f):new Vector3(.94f,0,-.342f);
+            float length=study?1.23f:1.5f;
+            var bite=new Vector3(-.15f,0,study?.86f:tall*.42f);
             var seat=bite-thrust*length;
-            var raised=seat-thrust*.5f+SZ*.2f;
+            var raised=study?seat-thrust*.15f:seat-thrust*.5f+SZ*.2f;
             var jaw=s.Hub("Jaw",seat);
+            if(study){
+                s.Scale=Vector3.One/BasicScale;
+                s.Tone=null;
+                Brief(s.Light("Frost on muzzle",raised,1.79f,ice,Surface.Smoke,.86f),0,.39f,.4f);
+                jaw.StartAt=.057f;
+            }
+            float arrival=stab-jaw.StartAt;
             jaw.Path.AddRange([raised,raised,seat,seat-thrust*.2f+SZ*.15f,raised+SZ*.15f]);
-            jaw.PathAt.AddRange([0,stab-.08f,stab,stab+.14f,stab+.4f]);
+            jaw.PathAt.AddRange([0,arrival-.08f,arrival,arrival+.14f,arrival+.4f]);
             jaw.GrowFrom=.3f;jaw.Duration=.12f;
             Piece J(Piece p)=>On(p,jaw);
             // The jaw itself is not drawn: on film a loose gum read as a rock hanging beside the target. The saber
@@ -655,6 +663,13 @@ public partial class Valley
             stump.StartAt=stab+.03f;stump.Sizes.AddRange([(0,1),(.12f,1),(.36f,.2f)]);
             var broken=s.Add("Snapped fang",Shape.FacetedBlade,bite-thrust*.5f,.4f,1.1f,ice,Surface.Plasma,Aim(thrust+new Vector3(0,0,-.3f)));
             Brief(broken,stab+.03f,.45f);broken.FadeOut=.15f;broken.Sizes.AddRange([(0,1),(.2f,1),(.45f,.3f)]);
+            if(study){
+                broken.Sizes.Clear();
+                broken.EndAtDuration=true;broken.Duration=.127f;broken.FadeOut=0;
+                Slivers(s,bite-thrust*.44f,thrust,.97f,8,ice,stab+.14f,.127f);
+                for(int i=0;i<3;i++)
+                    Brief(s.Streak("Kick",seat+SY*(i-1)*.32f,seat-SX*2+SY*(i-1)*.48f,.35f,light,.89f),stab+.08f+i*.04f,.31f).Travel=-SX*.93f;
+            }
             Brief(s.Light("Snap",bite,2.1f,light,Surface.Starburst,.95f),stab-.02f,.22f,.3f);
             Brief(s.Floor("Ring",new(0,0,.09f),2.6f,main,Surface.Wave,.85f),stab,.4f,.2f);
             for(int i=0;i<3;i++){
@@ -674,14 +689,20 @@ public partial class Valley
     // A snowdrift heaps up in the saber's path. It bursts through in its leap,
     // the drift breaks into blocks and the heaviest lands on the target and
     // buries it to the knees.
-    float F86DriftPounce(Casting c)
+    float F86DriftPounce(Casting c,bool study=false)
     {
+        if(study){c.Beats(.46f,.72f,1.08f,1.86f);GiantLens(c,false);}
         Color main=c.Main,light=c.Light;
         Color snow=Rgb(.5f,.58f,.7f),shade=Rgb(.38f,.46f,.6f),pine=Rgb(.14f,.36f,.22f),rust=Rgb(.72f,.4f,.16f);
         float hit=c.Contact,born=Math.Max(.05f,hit-.85f),burst=hit-.26f-born,land=hit-born;
         var dir=K9Dir(c);
         foreach(int m in c.Marks){
             var s=c.Stage(born,Places[m]-dir*2.2f,Heading(dir));
+            if(study){
+                s.Tone=null;
+                snow=new Color("e7f9ff");shade=new Color("92bfdf");
+                Brief(s.Light("Drifting powder",SZ*.56f,3.1f,snow,Surface.Smoke,.89f),0,.67f,.4f);
+            }
             var prey=new Vector3(2.2f,0,0);
             s.Floor("Drift shade",new(0,0,.04f),3.4f,Rgb(.02f,.04f,.07f),Surface.Veil,.6f).Blend=Blend.Alpha;
             var frost=s.Floor("Hoarfrost",new(0,0,.06f),3.2f,snow*.7f,Surface.Stud,.4f);
@@ -693,6 +714,11 @@ public partial class Valley
                 var mound=s.Ovoid($"Mound {i}",heap[i].At,SZ,heap[i].Wide,heap[i].High,i%2==0?snow:shade,Surface.Ivory);
                 mound.StartAt=.05f*i;mound.Duration=burst-.05f*i;mound.EndAtDuration=true;mound.FadeOut=0;
                 mound.Sizes.AddRange([(0,.1f),(.25f,1)]);
+                if(study){
+                    mound.Sizes.Clear();
+                    mound.Path.AddRange([heap[i].At-SZ*1.1f,heap[i].At]);
+                    mound.PathAt.AddRange([0,.3f]);
+                }
             }
             // A pine sprig stands in the drift and dead grass shows round its foot.
             for(int j=0;j<2;j++){
@@ -722,10 +748,21 @@ public partial class Valley
             Arc(slab,new Vector3(.2f,0,.7f),prey+SZ*.45f,1.5f,10);
             slab.StartAt=burst;slab.Duration=land-burst;slab.SwingDegrees=200;
             slab.Sizes.AddRange([(0,1),(land-burst+.35f,1),(land-burst+.7f,.3f)]);
+            if(study){
+                slab.Sizes.Clear();slab.EndAtDuration=true;slab.FadeOut=0;
+                var blowing=Brief(s.Light("Breaking lip",SZ*.64f,2.74f,snow,Surface.Smoke,.9f),burst,.44f,.44f);
+                Arc(blowing,SZ*.64f,prey+SZ*.37f,1.49f,9);
+                Slivers(s,prey+SZ*.39f,SX,1.44f,10,snow,land-.015f,.195f);
+            }
             for(int i=0;i<3;i++){
                 float a=i*MathF.Tau/3+.6f;
                 var bank=s.Ovoid($"Bank {i}",prey+new Vector3(.4f*MathF.Cos(a),.4f*MathF.Sin(a),.25f),SZ,.9f,.6f,i==1?shade:snow,Surface.Ivory);
                 bank.StartAt=land;bank.Sizes.AddRange([(0,.3f),(.08f,1),(.4f,1),(.7f,.3f)]);bank.Lavish=i==2;
+                if(study){
+                    bank.Sizes.Clear();
+                    bank.Path.AddRange([bank.Origin-SZ*.6f,bank.Origin,bank.Origin,bank.Origin-SZ*.71f]);
+                    bank.PathAt.AddRange([0,.08f,.34f,.63f]);
+                }
             }
             Brief(s.Light("Thump",prey+SZ*.8f,2.6f,light,Surface.Starburst,.95f),land-.02f,.26f,.3f);
             Brief(s.Floor("Ring",prey+SZ*.09f,3.2f,main,Surface.Wave,.85f),land,.45f,.2f);
@@ -742,8 +779,9 @@ public partial class Valley
     // Two sabre teeth of blue ice, taller than the target, thrust up from the
     // snow either side of it and cross through it, the left and then the right.
     // Rime creeps from both wounds as the teeth sink back.
-    float F86IceFangs(Casting c)
+    float F86IceFangs(Casting c,bool study=false)
     {
+        if(study)c.Beats(.45f,.79f,1.31f,2.02f);
         Color main=c.Main,light=c.Light;
         Color glacier=Rgb(.4f,.62f,.9f),violet=Rgb(.36f,.28f,.6f),venom=Rgb(.4f,.9f,.3f),snow=Rgb(.5f,.58f,.7f);
         float hit=c.Contact,born=Math.Max(.05f,hit-.5f),first=hit-born,second=first+.22f,sink=second+.42f;
@@ -753,6 +791,12 @@ public partial class Valley
             var s=c.Stage(born,Places[m],Heading(dir));
             s.Floor("Snow shade",new(0,0,.04f),3.8f,Rgb(.02f,.04f,.07f),Surface.Veil,.6f).Blend=Blend.Alpha;
             s.Floor("Snowfield",new(0,0,.06f),3.6f,snow*.7f,Surface.Stud,.4f).FadeIn=.15f;
+            if(study){
+                s.Tone=null;
+                glacier=new Color("9fffff");
+                s.Rotation=new(0,Heading(Camera.Position-Places[m]),0);
+                s.Scale=Vector3.One*1.19f;
+            }
             for(int n=0;n<2;n++){
                 int side=n==0?1:-1;
                 float at=n==0?first:second;
@@ -760,8 +804,18 @@ public partial class Valley
                 // The tooth curves in over the target and ends past its far shoulder.
                 Vector3[] curve=[foot-SZ*.3f,new(-.08f*side,side*.8f,tall*.35f),new(0,side*.3f,tall*.72f),new(.05f,-side*.2f,tall*.98f),new(.05f,-side*.6f,tall+.45f)];
                 var tooth=s.Hub($"Tooth {n}",foot);
+                if(study){
+                    for(int j=0;j<curve.Length;j++)curve[j].Y*=1.41f;
+                    foot=curve[0] with {Z=0};
+                    tooth.Origin=foot;
+                    Brief(s.Floor("Opened snow",foot+SZ*.1f,2.25f,light,Surface.Fracture,.95f),at-.31f,1.25f,.15f);
+                    for(int j=0;j<4;j++){
+                        var ridge=T(s.Streak("Blue edge",curve[j]+SX*.27f,curve[j+1]+SX*.27f,.48f,glacier,.99f));
+                        ridge.Natural=true;
+                    }
+                }
                 tooth.Path.AddRange([foot-SZ*(tall+1.6f),foot-SZ*(tall+1.6f),foot,foot,foot-SZ*(tall+1.8f)]);
-                tooth.PathAt.AddRange([0,at-.09f,at,sink,sink+.25f]);
+                tooth.PathAt.AddRange([0,at-(study?.17f:.09f),at,sink,sink+.25f]);
                 Piece T(Piece p)=>On(p,tooth);
                 for(int j=1;j<curve.Length;j++){
                     var length=T(s.Limb($"Sabre {n}/{j}",curve[j-1],curve[j],.52f-.09f*j,glacier,Surface.Plasma,kind:j==curve.Length-1?Shape.Cone:Shape.Cylinder));
@@ -773,15 +827,20 @@ public partial class Valley
                 for(int k=0;k<2;k++){
                     var heap=s.Ovoid($"Snow heap {n}/{k}",foot+new Vector3(.3f*(k*2-1),.1f*side,.14f),SZ,.8f,.4f,snow,Surface.Ivory);
                     heap.StartAt=at-.06f;heap.Sizes.AddRange([(0,.2f),(.08f,1)]);heap.Lavish=k==1;
+                    if(study){
+                        heap.Path.AddRange([heap.Origin,heap.Origin,heap.Origin-SZ*.58f]);
+                        heap.PathAt.AddRange([0,sink-at+.06f,sink-at+.35f]);
+                    }
                 }
                 Brief(s.Floor($"Heave {n}",foot+SZ*.09f,2.2f,main,Surface.Wave,.85f),at-.04f,.4f,.2f);
                 var wound=new Vector3(0,side*.1f,tall*.62f);
                 Brief(s.Light($"Wound {n}",wound,2.3f,light,Surface.Starburst,.95f),at-.02f,.22f,.3f);
-                Brief(s.Streak($"Gash {n}",wound+new Vector3(-.1f,side*.5f,-.35f),wound+new Vector3(.1f,-side*.5f,.35f),.5f,venom,.9f),at,.55f,.5f);
+                Brief(s.Streak($"Gash {n}",wound+new Vector3(-.1f,side*.5f,-.35f),wound+new Vector3(.1f,-side*.5f,.35f),.5f,study&&n==0?glacier:venom,.9f),at,.55f,.5f);
                 var rime=s.Floor($"Rime {n}",new(0,side*.2f,.08f+.01f*n),3,light.Lerp(Colors.White,.3f),Surface.Fracture,.8f);
                 rime.StartAt=at+.05f;rime.FadeIn=.1f;rime.GrowFrom=.2f;rime.Duration=.5f;
                 var taint=s.Light($"Taint {n}",wound,1.6f,venom,Surface.Smoke,.45f);
                 Brief(taint,at+.05f,.6f,.5f);taint.Travel=SZ*.6f;taint.Lavish=true;
+                if(study)taint.StartAt=second+.05f;
                 for(int i=0;i<3;i++){
                     float a=i*2.1f+n;
                     var chip=s.Add($"Shard {n}/{i}",Shape.FacetedBlade,default,.12f,.36f,glacier,Surface.Plasma,new(i*50,30,i*80));

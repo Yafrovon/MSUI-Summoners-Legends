@@ -1,0 +1,151 @@
+family|element|member|style|motion|candidate
+Human Wizard|Fire|Ysabel|=|Thundercloud discharges over the field|kind:1
+Human Wizard|Water|Maud|s|A crest races out then folds back uphill|
+Human Wizard|Wind|Elowen|h|Molten silica blows into hollow cells around enemies|
+Human Wizard|Light|Sabine|s|Falling constellations connect into luminous craters|
+Human Wizard|Dark|Heloise|s|A rejected spell doubles back as inverted script|
+Troll Magi|Fire|Jin'ra|=|Mask blots out daylight|kind:2
+Troll Magi|Water|Sekuba|=|Offering bowl overflows into red tributaries|kind:2:2:DrainLife
+Troll Magi|Wind|Volani|s|A painted spirit breath snakes out through clenched teeth|
+Troll Magi|Light|Zanjal|s|Layered throat vibrations collapse into dead air|
+Troll Magi|Dark|Kaz'lek|=|Stakes close on the opposing line|kind:2:2:Snare
+Felhound Keeper|Fire|Korgul|h|Broken tethers race through an open kennel gate|
+Felhound Keeper|Water|Vezran|o|A leather noseband clamps shut|
+Felhound Keeper|Wind|Durmak|p|A restraint snaps under sudden forward pressure|
+Felhound Keeper|Light|Agreth|s|Several soul trails braid into one feeding current|
+Felhound Keeper|Dark|Xorath|p|A leash goes rigid then reels a target short|
+Dreadlord|Fire|Sathrion|s|A memory unravels from the hairline|
+Dreadlord|Water|Malveth|h|A stolen reflection stands before its owner|
+Dreadlord|Wind|Orbazul|s|Blind nocturnal shapes tear out of each shadow|
+Dreadlord|Light|Valtheris|o|A contract opens to a blank signature line|
+Dreadlord|Dark|Nerazoth|h|Vacant thrones sink through their own reflections|
+Dragon Guardian|Fire|Velastrasz|h|Radial tumblers lock in a shower of sparks|
+Dragon Guardian|Water|Orygos|s|Gold fissures split the enemy footing|
+Dragon Guardian|Wind|Theralis|o|A counting tray tips under stolen treasure|
+Dragon Guardian|Light|Caladormu|h|Molten manacles set as the captive pulls|
+Dragon Guardian|Dark|Zerythia|s|Black coin shadows cascade into a bottomless seam|
+Naga Siren|Fire|Sarissa|o|Singing coral tubes bloom along a reef|
+Naga Siren|Water|Lyriss|s|Tidal harmonics wash each ally in advancing stripes|
+Naga Siren|Wind|Vashira|h|A living reef pumps luminous brine into allies|
+Naga Siren|Light|Ashalyn|s|A submerged silhouette inhales its first air|
+Naga Siren|Dark|Sythren|s|Opposing harmonics shear apart before contact|
+Wind Spirit|Fire|Scirocco|s|A collapsed lung of air fills and lifts the body|
+Wind Spirit|Water|Mistral|s|A breathing cavity opens around one ally|
+Wind Spirit|Wind|Chinook|s|Tangled vapour combs away in parallel gusts|
+Wind Spirit|Light|Etesia|s|Reversing exhaust runs back into its source|
+Wind Spirit|Dark|Buran|=|Storm ring leaves the center still|kind:13:2:Haven
+Storm Harpy|Fire|Kestia|s|Opposed squalls cross at ankle height|
+Storm Harpy|Water|Ivara|s|A long tapering slipstream drives a single enemy back|
+Storm Harpy|Wind|Shrike|p|A mantle shakes loose a flurry of vanes|
+Storm Harpy|Light|Aella|h|Conductive plumage calls answering sky flares|
+Storm Harpy|Dark|Veskra|o|A copper resonator springs apart under thunder|
+Ogre Brute|Fire|Grok|p|Two fists drop together beneath rising earth|
+Ogre Brute|Water|Umbo|p|A belly bounce rebounds off a single victim|
+Ogre Brute|Wind|Kragg|h|A ledge of scree peels away in widening slabs|
+Ogre Brute|Light|Lug|p|Two palms converge from the flanks|
+Ogre Brute|Dark|Ogg|o|A patchwork cuirass unfolds to cover the line|
+Thorn Satyr|Fire|Xevrik|=|Living briars trace a maze|kind:20:2:Snare
+Thorn Satyr|Water|Nyras|o|Hooked vine knots tighten from both ends|
+Thorn Satyr|Wind|Pheron|s|Windborne pollen stains open wounds|
+Thorn Satyr|Light|Ilthar|s|Flower heads shrivel in a passing drought|
+Thorn Satyr|Dark|Zathris|p|A hooked pull tears fruit from a parasitic stalk|
+Stone Basilisk|Fire|Varkos|=|A stone likeness hardens at contact|kind:26
+Stone Basilisk|Water|Selkir|s|A heavy mineral film clouds each line of sight|
+Stone Basilisk|Wind|Drazzi|h|A mirrored scale flips to return the gaze|
+Stone Basilisk|Light|Ithis|s|One focused ray fractures in successive branches|
+Stone Basilisk|Dark|Nesh|s|Rock spreads in creeping footholds|
+Centaur Skirmisher|Fire|Temur|=|Horn answers the rally|kind:28:2:WarSong
+Centaur Skirmisher|Water|Borchu|p|A rising canter leaves three hoofprints|
+Centaur Skirmisher|Wind|Altai|p|A running release trails bent rushes|
+Centaur Skirmisher|Light|Yesun|s|A pale path reveals a safe lane|
+Centaur Skirmisher|Dark|Khasar|p|A looping gallop closes on its origin|
+Grove Dryad|Fire|Calanthe|s|Clear resin wicks impurities out of one body|
+Grove Dryad|Water|Nymira|s|Condensing beads run from leaf tips to allies|
+Grove Dryad|Wind|Thessa|p|A skipping stride leaves opening shoots|
+Grove Dryad|Light|Liora|h|A dead seedling flowers backward into life|
+Grove Dryad|Dark|Bryony|o|Closed sepals take the weight of a strike|
+Timbermaw|Fire|Orok|s|A travelling drumbeat corrugates loose soil|
+Timbermaw|Water|Nenuk|s|Exhaled warmth travels between chests|
+Timbermaw|Wind|Hamu|o|A carved palisade fits peg to socket|
+Timbermaw|Light|Pala|h|Taut skin ripples in answer to a blow|
+Timbermaw|Dark|Grumm|s|Guardian fur ripples beneath a ward’s skin|
+Lost Banshee|Fire|Leonora|s|Brittle harmonies fracture into falling chords|
+Lost Banshee|Water|Edith|s|A written name unwrites from right to left|
+Lost Banshee|Wind|Odette|s|A shriek widens into a screaming negative space|
+Lost Banshee|Light|Rosamund|h|Pale fingers haul stolen warmth into a veil|
+Lost Banshee|Dark|Sybil|s|A trailing consonant lashes back from silence|
+Jungle Silverback|Fire|Bondo|p|Alternating fists bounce the enemy line|
+Jungle Silverback|Water|Uba|p|Chest blows dislodge a pulse of canopy dust|
+Jungle Silverback|Wind|Kemba|o|Palm fronds fold into a protective roof|
+Jungle Silverback|Light|Nuru|h|A vine bridge collapses across the formation|
+Jungle Silverback|Dark|Goro|p|Arms extend to meet a threat to the troop|
+Brine Hydra|Fire|Krathos|s|Evaporating seawater locks feet in salt crust|
+Brine Hydra|Water|Pelagos|h|A tightening whirlpool closes like a throat|
+Brine Hydra|Wind|Vissara|s|An undertow drags pebbles against the current|
+Brine Hydra|Light|Echara|s|An impossible waterline swallows every shout|
+Brine Hydra|Dark|Kuul|p|A plunging bite draws up a column of black water|
+Treant|Fire|Oakley|h|Sapwood veins graft a living bridge|
+Treant|Water|Osier|s|A pulse of green sap spreads under bark|
+Treant|Wind|Wendel|o|Knotted taproots buckle the earth|
+Treant|Light|Hawthorn|h|Thorny hedging springs up at a trespass|
+Treant|Dark|Grumble|s|A siphon tendril pulses back toward its trunk|
+Grave Ghoul|Fire|Gnaw|s|Trapped grave vapours escape from below|
+Grave Ghoul|Water|Fletcher|o|A burial urn spills stolen offerings|
+Grave Ghoul|Wind|Giblet|p|Teeth hook through a rotten joint|
+Grave Ghoul|Light|Grin|h|A rotten banquet shrinks down to an empty platter|
+Grave Ghoul|Dark|Morsel|s|Putrid liquid bursts from a ruptured pustule|
+Highland Wyvern|Fire|Aska|=|Shock cone folds around the dive|kind:38:2:Execute
+Highland Wyvern|Water|Toruk|p|A double tail jab marks two punctures|
+Highland Wyvern|Wind|Keela|s|A column of air presses the victim flat|
+Highland Wyvern|Light|Azra|s|A high cry draws converging flight lines|
+Highland Wyvern|Dark|Drask|p|A banking silhouette dives a second time|
+Harvest Reaper|Fire|Thresher|=|Threshing paddles grind one victim|kind:39
+Harvest Reaper|Water|Bushel|p|A low scissor cut parts stalks|
+Harvest Reaper|Wind|Chaff|h|A last sheaf whips tight around the waist|
+Harvest Reaper|Light|Gleaner|s|A threshing wind carries chaff across the formation|
+Harvest Reaper|Dark|Scythe|p|Reversing vanes kick debris back|
+Clockwork Walker|Fire|Hotshot|s|A burst steam line whips over the field|
+Clockwork Walker|Water|Bilge|h|Pistons punch out a widening drill wake|
+Clockwork Walker|Wind|Cogsworth|o|A bent shaft turns a heavy eccentric|
+Clockwork Walker|Light|Sparky|o|A pressure plug pops free under load|
+Clockwork Walker|Dark|Rivnut|h|Rust blooms between interlocking teeth|
+Granite Watcher|Fire|Ulmos|s|A cold front rolls in under the knees|
+Granite Watcher|Water|Kelrun|h|A frost coat plates over the back|
+Granite Watcher|Wind|Varro|o|Keyed blocks assemble an arch in compression|
+Granite Watcher|Light|Amon|o|A quarry gate rolls tight around its charge|
+Granite Watcher|Dark|Thulgar|p|A granite palm presses out the final breath|
+Cliff Giant|Fire|Rorik|h|A cornice cracks and drops a shelf of snow|
+Cliff Giant|Water|Haldur|s|Thin shale rains edge first|
+Cliff Giant|Wind|Sten|p|A sliding heel kicks the footing away|
+Cliff Giant|Light|Einar|o|A climbing escarpment heaves the opposing row upward|
+Cliff Giant|Dark|Vigdar|s|A loose scree fan follows the return blow|
+Cloud Serpent|Fire|Arashi|s|A wind arc snakes down the rank|
+Cloud Serpent|Water|Isumi|s|Knotted thunder twists into a point|
+Cloud Serpent|Wind|Hayate|p|A slipstream carries the answering tail|
+Cloud Serpent|Light|Kohaku|s|A divided squall folds around allies|
+Cloud Serpent|Dark|Renmei|s|The sky drops in a collapsing pressure well|
+Reef Turtle|Fire|Biscuit|h|Red algae flash along a branching coral wound|
+Reef Turtle|Water|Tolu|o|A floating ice floe overturns beneath the line|
+Reef Turtle|Wind|Kappa|p|A shoulder ram sheds shell flakes|
+Reef Turtle|Light|Sunny|h|A breakwater funnels a tide safely home|
+Reef Turtle|Dark|Dredge|p|A sudden withdrawal leaves a widening backwash|
+Forest Grell|Fire|Fizbit|o|Two knotted laces catch the forward foot|
+Forest Grell|Water|Glib|h|A stopper bursts from a bottled hex|
+Forest Grell|Wind|Noggle|s|Bent footprints redirect the enemy march|
+Forest Grell|Light|Puck|p|A quick snatch trails honey|
+Forest Grell|Dark|Skritch|s|A shadow tally reverses a stolen benefit|
+Stone Gargoyle|Fire|Ashspire|h|Vault ribs peal across open ground|
+Stone Gargoyle|Water|Tidespire|s|Rain jets out of a sculpted throat|
+Stone Gargoyle|Wind|Galespire|p|Folded wings cut a near vertical descent|
+Stone Gargoyle|Light|Dawnspire|o|A small belfry lowers its canopy onto the protected|
+Stone Gargoyle|Dark|Duskspire|h|Nightstone flakes away to expose a moving core|
+Glade Keeper|Fire|Lethan|o|A clearing opens beneath an interlocking canopy|
+Glade Keeper|Water|Olyndor|h|Curled bark peels off to hide an ally|
+Glade Keeper|Wind|Orestan|s|Amber sap drips in a slow restoring round|
+Glade Keeper|Light|Sylvar|h|A heart seed cracks open from within|
+Glade Keeper|Dark|Belthir|=|Moth shelters the dreamers|kind:47:2:Haven
+Hive Wasp|Fire|Zik|p|A red-hot lancet darts between plates|
+Hive Wasp|Water|Viri|p|A barbed sting breaks off on the exit|
+Hive Wasp|Wind|Skree|s|Wing haze skims all enemy heads|
+Hive Wasp|Light|Kizzi|h|Wax cells light in answer to a distress pulse|
+Hive Wasp|Dark|Tzara|s|A royal pheromone stamp spreads over one foe|

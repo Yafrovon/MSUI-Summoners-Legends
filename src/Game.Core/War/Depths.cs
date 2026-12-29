@@ -58,16 +58,14 @@ public sealed partial class Profile
     public HashSet<int> Chests=[];
     public int StarsFor(Trip t)=>!t.Scenario?0:Medals.GetValueOrDefault(t.Key,Wins.Contains(t.Key)?1:0);
     public int RegionStars(int area,int tier)=>Enumerable.Range(1,7).Sum(i=>StarsFor(new Trip(Mode.Campaign,area,i,tier)));
-    public bool Collected(int area,int tier,int rank)=>Chests.Contains((area*3+tier)*2+rank);
-    public static string Prize(int tier,int rank)=>rank==0?$"{(tier+1)*3000:N0} gold":tier switch{
-        0=>"2 scrolls",1=>"1 lunar scroll",_=>"1 trainer"};
+    public bool Collected(int area,int tier,int rank)=>Chests.Contains((Book.SourceArea(area)*3+tier)*2+rank);
+    public static Reward RegionPrize(int tier,int rank)=>rank==0?new(RewardKind.Gold,3000*(tier+1)):tier switch{
+        0=>new(RewardKind.Arcane,2),1=>new(RewardKind.Lunar),_=>new(RewardKind.Trainer)};
+    public static string Prize(int tier,int rank)=>RegionPrize(tier,rank).Label;
     public bool ClaimRegion(int area,int tier,int rank){
         if(area<0||area>=Book.Regions.Length||tier is <0 or >2||rank is <0 or >1||
-            RegionStars(area,tier)<14+7*rank||!Chests.Add((area*3+tier)*2+rank))return false;
-        if(rank==0)Gold+=3000*(tier+1);
-        else if(tier==0)Scrolls+=2;
-        else if(tier==1)Moon++;
-        else Trainers++;
+            RegionStars(area,tier)<14+7*rank||!Chests.Add((Book.SourceArea(area)*3+tier)*2+rank))return false;
+        Grant(RegionPrize(tier,rank));
         return true;
     }
     public Dictionary<int,Tactic> Orders=[];

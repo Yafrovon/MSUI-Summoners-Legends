@@ -9,6 +9,7 @@ public partial class WarGame
     // Short precomputed mono voices avoid loading and decoding samples on a hit.
     void PrepareSound()
     {
+        if(Pilot){PrepareScore();return;}
         if(tour!="showcase"&&(qa||AudioServer.GetDriverName()=="Dummy"))return;
         const int rate=22050;
         var noise=new Random(384);

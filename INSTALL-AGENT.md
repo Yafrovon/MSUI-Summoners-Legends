@@ -79,7 +79,8 @@ For more parallelism, add `-Jobs 4`. Use `-Jobs 1` on a memory-constrained machi
 | Extract | Local archives and [selectors](tools/extractor/recipes) | `_work/extracted/logs` contains successful stages for interface, gear, 487 displays, maps and 28 worlds. |
 | Assemble | Compiled packs and map tiles | `_work/war-media/manifest.sha256` lists actor models, gear, textures, UI, sound, floor and scenery data. |
 | Check maps | Local terrain and placements | `MAP SOURCE PASS` after twelve home comparisons. |
-| Import and render | Godot .NET and a graphics viewport | `PORTRAITS PASS 100` and a local `family-portraits.png` in the media manifest. |
+| Reward symbols | The Release pack builder reads `content/war/reward-icons.txt` and extracts 51 client images via `war-icons`. Media assembly indexes `mark-*.png`. To refresh only these files in an existing pack, rebuild the Release extractor and run `python tools/reward_icons.py --client-data "<Vanilla Data folder>"`. |
+| Import and render | Godot .NET and a graphics viewport | `PORTRAITS PASS 100 families, 1000 elemental portraits` and ten local sheets in the media manifest. Water uses `family-portraits.png` for awakened forms and `recruit-portraits.png` for recruits. Other sheets add `-fire`, `-wind`, `-light` or `-dark`. For an existing pack run `./tools/verify-war.ps1 -Tours portraits` to render and install both forms before testing menus. |
 | Export and playtest | Windows templates and the prepared media | `builds/windows/MSUI-Summoners-Legends.exe`, its PCK and data directory, then `LIBRARY PASS` in `_work/review/release-library.log`. |
 
 For broader verification, run the following from the same shell. These tests use isolated profiles.

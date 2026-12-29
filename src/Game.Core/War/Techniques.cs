@@ -71,8 +71,8 @@ public static class Techniques {
         Technique.Dazzle=>"One foe • blind for 2 turns • pass it one of your debuffs",
         Technique.Brand=>"One foe • brand it to take 25% more damage",
         Technique.Hush=>"Hit all • block their buffs • their debuffs last a turn longer",
-        Technique.StandFast=>"Party cannot fall below 1 HP for a turn • shield",
-        Technique.SoulWard=>"Ward the weakest ally: it rises at 30% HP if it falls • heal it",
+        Technique.StandFast=>"Cleanse • 15% bar • shield and Endure for one turn",
+        Technique.SoulWard=>"Cleanse • heal • 30% bar • ward revives at 30% HP",
         Technique.WarSong=>"Raise party attack and speed • foes must aim at the singer",
         Technique.Sanctum=>"Party takes no damage for a turn • cleanse and heal",
         Technique.TimeBomb=>"Hit all • plant a bomb that bursts in 2 turns and stuns",
@@ -135,11 +135,70 @@ public sealed partial class Fighter {
     // A move with a cast of its own is described by that cast. The rest share a description by rule or by family.
     public string Motion(int slot)=>slot==3?Fourth?.Effect??"":!IndependentBoss&&Book.Casts.TryGetValue((Family.Name,slot,slot==0?"basic":(slot==1?Second:Signature).ToString()),out var own)?own.Cast:
         Alternate(slot)?(slot==1?Second:Signature).Cast():Book.Motion(Kind,slot,IndependentBoss?Model:0);
+    // Encounter power stays fixed. Player and arena kits use the same coefficients
+    // as the design catalog. Power is a percentage per hit, before mitigation.
+    public (int Hits,int Power) SignaturePower(bool wounded=false)=>Signature switch{
+        _ when Helps(2)=>(0,0),
+        Technique.Break=>(2,92),Technique.Frenzy=>(3,Encounter?108:127),Technique.Ambush=>(2,152),
+        Technique.Execute=>(1,Encounter?(wounded?440:290):(wounded?480:345)),
+        Technique.Meteor=>(1,209),Technique.Bastion=>(1,Encounter?160:189),
+        Technique.TimeBomb=>(1,100),Technique.Forget=>(1,Encounter?240:315),
+        Technique.Thieve=>(1,Encounter?120:145),
+        Technique.Seal or Technique.Storm or Technique.Snare or Technique.Prison=>(1,Encounter?175:149),
+        Technique.Freeze=>(1,Encounter?175:158),
+        Technique.Venom or Technique.DrainLife=>(1,Encounter?175:190),
+        _=>(1,175)};
+    public (int Hits,int Power) SecondPower(){
+        if(Helps(1))return (0,0);
+        if(!Alternate(1)){
+            int form=Awakened?Style:-1;
+            if(Second==Technique.Pounce)return (1,form==3?260:220);
+            return (1,form==16?140:form==19?145:115);
+        }
+        return Second switch{
+            Technique.Rip=>(2,110),Technique.Volley=>(2,65),Technique.Hush=>(1,90),
+            Technique.Dazzle or Technique.Brand=>(1,180),
+            Technique.Mark or Technique.Plague=>(1,115),_=>(1,205)};
+    }
+    // A second drain from the family rider is worth 20 points on its own.
+    public int StormDrain=>Encounter?400:Variant?.Effect=="Stagger"?100:250;
+    public int SetupRefund=>!Encounter&&Second is Technique.Howl or Technique.Rally or Technique.Embolden?350:0;
+    string SecondDescription()=>!Encounter&&Second==Technique.Howl?
+        "Raise party critical rate • allies already focused also gain critical damage":
+        !ImprovedSecond?Second.Effect():Second switch{
+        Technique.Bash=>"One foe • 100% stun attempt and drain 25% bar",
+        Technique.Drain=>"Steal up to 55% attack bar from one foe",
+        Technique.Volley=>"Two hits on all • 75% slow",
+        Technique.Roar=>"Team haste • advance bars by 20%",
+        Technique.Pulse=>"Heal team • boost bars by 25%",
+        Technique.Quicken=>"Allies' skills ready a turn sooner • advance bars by 20%",
+        Technique.Embolden=>"Raise party critical damage for 3 turns",
+        Technique.Dazzle=>"One foe • blind for 3 turns • pass it one of your debuffs",
+        _=>Second.Effect()+" • "+SecondUpgrade()
+    };
     public (int Slot,string Change) Gift{
         get{
             var gift=Book.Awakenings[Family.Name];
             if(gift.Slot!=1||!Alternate(1))return gift;
-            return (1,Skill(1)+" also grants 15% attack bar.");
+            return (1,Skill(1)+" • "+SecondUpgrade()+".");
         }
     }
+    string SecondUpgrade()=>Second switch{
+                Technique.Rip or Technique.Plague=>"poison lasts 3 turns",
+                Technique.Bash=>"100% stun attempt",
+                Technique.Strip=>"100% DEF break attempt",
+                Technique.Drain=>"steal up to 55% attack bar",
+                Technique.Volley=>"75% slow attempt",
+                Technique.Hush=>"95% buff block attempt",
+                Technique.Mark=>"95% provoke attempt",
+                Technique.Brand=>"brand lasts 3 turns",
+                Technique.Dazzle=>"blind lasts 3 turns",
+                Technique.Shield or Technique.Aegis=>"shield rises to 16% of support power",
+                Technique.Purify=>"heal rises to 45% of healing power",
+                Technique.Pulse=>"team gains 25% attack bar",
+                Technique.Roar or Technique.Quicken=>"team gains 20% attack bar",
+                Technique.Embolden=>"crit damage lasts 3 turns",
+                Technique.Prolong=>Family.Role=="Healer"?"heal rises to 25% of healing power":"heal rises to 15% of support power",
+                _=>throw new InvalidDataException("Missing alternate upgrade for "+Second)
+            };
 }

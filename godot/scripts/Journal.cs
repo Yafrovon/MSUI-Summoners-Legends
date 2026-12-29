@@ -4,11 +4,14 @@ namespace ScrollsAndSlots;
 
 public partial class WarGame
 {
-    int journalForm=1;
+    const int JournalStride=94;
+    int journalForm=1,journalScroll;
     bool comparing,turning;
     float facing;
-    void OpenJournal(){
-        journalForm=1;comparing=false;facing=0;Journal();
+    void OpenJournal()=>OpenJournal(0);
+    void OpenJournal(int form){
+        journalScroll=Math.Max(0,Array.IndexOf(CollectionIndex.Families,journalKind)/3-2)*JournalStride;
+        journalForm=form;comparing=false;facing=0;Journal();EventSound("page",-7);
     }
     void TurnJournalModel(InputEvent input){
         // Touch taps and drags already generate these mouse events.
@@ -65,9 +68,9 @@ public partial class WarGame
                     FogDensity=1,FogLightColor=new("152541")};
             }else valley.Camera.Environment=null;
         }
-        Box(0,0,1280,78,"132332","91754d",0);
-        Button("‹  Camp",14,13,111,52,Home,size:19);
-        Text("Collection",145,6,176,38,27,Gold);
+        MenuBar();
+        Button("‹  Allies",14,13,111,52,()=>{if(fromCollection)Collection();else OpenCollection(false);},size:18);
+        Text("Journal",145,6,176,38,27,Gold);
         Text($"{p.Units.DistinctBy(a=>(a.Kind,a.School)).Count()} / {Book.Families.Length*5} owned",146,41,178,29,17,Dim);
         for(int i=0;i<5;i++){
             var e=(School)i;
@@ -100,38 +103,38 @@ public partial class WarGame
         JournalSkills(actor);
     }
     void FamilyGrid(){
-        const int size=18;
-        int start=journalKind/size*size,count=Book.Families.Length;
+        var order=CollectionIndex.Families;
         Box(0,77,310,643,"0a1522","856c45",0);
-        var sheet=media.Texture("family-portraits");
+        var sheet=PortraitAtlas((School)schoolIndex,journalForm!=0);
         if(tour is "library" or "models" or "skins" && (sheet==null||sheet.GetSize()!=new Vector2(1280,1280)))
             throw new InvalidDataException("Render the local sheet with verify-war.ps1 -Tours portraits");
-        for(int i=0;i<Math.Min(size,count-start);i++){
-            int k=i+start,x=13+i%3*97,y=87+i/3*93;
-            bool selected=k==journalKind;
-            string title=Book.Families[k].Name;
-            var button=Button(sheet==null?title:"",x,y,89,88,()=>{journalKind=k;facing=0;Journal();},selected,true,13);
-            button.TooltipText=title;
-            if(sheet!=null){
-                var tile=new AtlasTexture{Atlas=sheet,FilterClip=true,Region=new Rect2(
-                    k%PortraitColumns*PortraitSize+1,k/PortraitColumns*PortraitSize+1,PortraitSize-2,PortraitSize-2)};
-                Put(new TextureRect{Texture=tile,ExpandMode=TextureRect.ExpandModeEnum.IgnoreSize,
-                    TextureFilter=CanvasItem.TextureFilterEnum.LinearWithMipmaps,MouseFilter=MouseFilterEnum.Ignore},x+4,y+4,81,80);
+        BrowseCards(new(9,86,297,624),order.Length,3,JournalStride,journalScroll,px=>journalScroll=px,first=>{
+            for(int i=first;i<Math.Min(first+3,order.Length);i++){
+                int k=order[i],x=i%3*94,y=3;
+                bool selected=k==journalKind;
+                string title=Book.Families[k].Name;
+                var button=Button(sheet==null?title:"",x,y,89,88,()=>{journalKind=k;facing=0;Journal();},selected,true,13);
+                button.TooltipText=title;
+                if(sheet!=null){
+                    var tile=new AtlasTexture{Atlas=sheet,FilterClip=true,Region=new Rect2(
+                        k%PortraitColumns*PortraitSize+1,k/PortraitColumns*PortraitSize+1,PortraitSize-2,PortraitSize-2)};
+                    Put(new TextureRect{Texture=tile,ExpandMode=TextureRect.ExpandModeEnum.IgnoreSize,
+                        TextureFilter=CanvasItem.TextureFilterEnum.LinearWithMipmaps,MouseFilter=MouseFilterEnum.Ignore},x+4,y+4,81,80);
+                }
+                if(selected){
+                    var frame=Put(new Panel{MouseFilter=MouseFilterEnum.Ignore},x,y,89,88);
+                    var border=Style(Colors.Transparent,Gold,4,5);border.ShadowSize=0;
+                    frame.AddThemeStyleboxOverride("panel",border);
+                }
+                Fill(x+3,y+56,83,16,new("081421da"));
+                StarRow(x+44-(Book.Families[k].Stars-1)*6,y+64,Book.Families[k].Stars,4.5f);
+                foreach(var e in p.Units.Where(u=>u.Kind==k).Select(u=>u.School).Distinct()){
+                    int dot=x+6+16*(int)e;
+                    Fill(dot,y+73,13,10,new("081421"));
+                    Fill(dot+1,y+74,11,8,Tint(e));
+                }
             }
-            if(selected){
-                var frame=Put(new Panel{MouseFilter=MouseFilterEnum.Ignore},x,y,89,88);
-                var border=Style(Colors.Transparent,Gold,4,5);border.ShadowSize=0;
-                frame.AddThemeStyleboxOverride("panel",border);
-            }
-            foreach(var e in p.Units.Where(u=>u.Kind==k).Select(u=>u.School).Distinct()){
-                int dot=x+6+16*(int)e;
-                Fill(dot,y+73,13,10,new("081421"));
-                Fill(dot+1,y+74,11,8,Tint(e));
-            }
-        }
-        Button("‹",14,654,76,52,()=>{journalKind=start-size;facing=0;Journal();},false,start>0,29);
-        Text($"{start/size+1}  /  {(count+size-1)/size}",90,654,128,52,21,Gold,true);
-        Button("›",219,654,76,52,()=>{journalKind=start+size;facing=0;Journal();},false,start+size<count,29);
+        });
     }
     void JournalSkills(Fighter actor){
         Box(810,77,470,643,"0b1826","856c45",0);
@@ -158,12 +161,14 @@ public partial class WarGame
         Text((actor.Awakened?"Awakened   •   ":"Upon awakening   •   ")+actor.Gift.Change,831,giftY,428,63,16,Gold,true)
             .AutowrapMode=TextServer.AutowrapMode.WordSmart;
         var member=p.Units.FirstOrDefault(u=>u.Kind==journalKind&&u.School==actor.School);
-        int source=Array.FindIndex(Book.Regions,r=>r.Native==journalKind&&Array.IndexOf(Book.Regions,r)%3==schoolIndex);
-        var where=source>=0?Book.Regions[source].Name:actor.Family.Stars==1?actor.School+" Sanctuary":schoolIndex>=3?"Lunar scroll":"Standard scroll";
+        int source=Array.FindIndex(Book.Regions,r=>r.Native==journalKind&&(int)Book.NativeSchool(Array.IndexOf(Book.Regions,r))==schoolIndex);
+        bool sanctuary=Book.SanctuaryPool(actor.School).Contains(journalKind);
+        var where=source>=0?Book.Regions[source].Name:sanctuary?actor.School+" Sanctuary":
+            schoolIndex>=3?"Lunar scroll":actor.Family.Stars==2?"Normal scroll":"Arcane scroll";
         Button(member==null?"Find   •   "+where:"Roster   •   "+member.Name,826,648,437,55,()=>{
             if(member!=null){unit=member.Id;Roster();}
             else if(source>=0){area=source;tier=0;Map();}
-            else if(actor.Family.Stars==1)Choose(new Trip(Mode.Sanctuary,schoolIndex));
+            else if(sanctuary)Choose(new Trip(Mode.Sanctuary,schoolIndex));
             else Summon();
         },member!=null,true,19);
     }
@@ -179,8 +184,9 @@ public partial class WarGame
             int y=187+i*104;
             Button("",328,y,934,94,()=>{schoolIndex=(int)e;comparing=false;journalForm=1;Journal();});
             if(i==schoolIndex)Fill(329,y+5,4,84,Tint(e));
-            Text(f.Name,344,y+10,216,35,22,Tint(e));
-            Text($"{e}   •   {f.Job}",344,y+45,222,35,16,Dim);
+            Portrait(journalKind,341,y+21,48,e);
+            Text(f.Name,398,y+10,167,35,19,Tint(e));
+            Text($"{e}   •   {f.Job}",398,y+45,170,35,14,Dim);
             for(int slot=0;slot<3;slot++){
                 int x=573+slot*229;
                 Ability(f,slot,x,y+20,54);

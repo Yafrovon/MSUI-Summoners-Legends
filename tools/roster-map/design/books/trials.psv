@@ -1,0 +1,51 @@
+family|trial
+Corsair|Give Tobias a shielded opponent and an injured teammate. Compare the stolen protection with Barlow's three hits. Repeat on a bare foe with allied ATK up.
+Sun Priest|Use Amelith and Veloria on a party at 40% HP with two removable poisons each. Repeat without poison. Count who has immunity before the next hit.
+Farstrider|Race Dathen against Arannis on a full-health armored target and a wounded low-DEF one. Interrupt the wind-up once and record the next available shot.
+Spellbinder|Use Miriel before Yvaine against a frozen victim, then one who only slowed. Compare lost enemy actions with keeping the freeze intact.
+Spellbreaker|Offer Ithalas two buffs, then one. Compare the stun opportunity with Vaelor reacting to the next harmless buff cast.
+Faerie Dragon|Send a damaging curse into Fira and Lumei's mirror. Only Fira dodges her share of the damage. Repeat with an ally as the sole target.
+Chimaera|Aim Syrak and Rivra at a lone boss. Count two hits versus one, then add a second wounded foe and switch the order.
+Goblin Shredder|Compare Sprock and Brass against a thin barrier and a fresh thick barrier. Track destroyed value separately from absorbed damage.
+Tauren Shaman|Destroy Hokan's drum before its second pulse, then let it expire. Only destruction retaliates. Compare Sela's expiry heal.
+Felhunter|Give a defender a self buff, then one from a fragile support. Compare Ulro's bar theft with Vrak's chase and repeat with no buff.
+Anubisath Sentinel|Let a donor with a valid passive fall before Khepra, then swap to a revival-only donor. Check the fallback shield and compare Rahel against a poison death.
+Night Elf Druid|Cast Anara at 49% and 50% health. Compare a small hit followed by a large hit against the same sequence protected by Eluneir.
+Devilsaur|Give the victim one, two and three turns. Compare Gorak's recovery to Noxis's armor bypass on the second track.
+Obsidian Destroyer|Resist one, two and three curses before Atrax or Nefri acts. Check anchor delay at two and immunity at three. Recast without recharging.
+Water Elemental|Heal a healthy anchor with Liria or Rill while another ally is injured. Compare team barriers to direct recovery. Repeat under Heal Block.
+Human Paladin|Alden guards A, renews A, then switches to B. Charge HP only on the switch. Compare Mera's renewal bonus and the cost after a dispel.
+Orc Warlock|Compare Kroth's imp return with and without buff block still present. Compare Graz at low HP and check that imp accuracy is absent for both turns.
+Troll Headhunter|Zek basics twice into the same host, then sweeps a fresh host with S2. Expect two spear hits on recall and zero on an immediate forced repeat. Compare Maza's barrier.
+Night Elf Sentinel|Let the second foe counter Shara, then Orae. Check that one return is lost and only Orae can replace it with a riposte.
+Forsaken Apothecary|Compare Corbitt and Doss with three poisons on one patient. Repeat with three different non-poison curses. Count transferred doses and survivability.
+Gryphon|Lift a target with Crest or Glintwing. Attack it, attack a teammate, then leave the gryphon alone. Count counters, shields and avoided hits.
+Voidwalker|Break Thol's shield by damage, dispel it, then let it expire. Check HP refund and who gains bar each time. Repeat with both Kesh shields breaking together.
+Ogre Magus|Compare Groll and Ulga against a lone target. Neither gets an echo. Add a second foe and resist Ulga's initial stun to test the awakening.
+Infernal|Start Pyre at one plate, then two. Compare damage into high DEF with Brakk's choice to spend both on shields.
+Sea Giant|Queue two bonus turns under Balmar and Montero. Only one converts. Confirm the normal action still occurs and an assist spends no anchor.
+Gnome Tinker|Give Fizz and Brix the same multi-hit bearer. Compare one trigger against a branded target and an unmarked one. Strip the device before the basic.
+Ethereal|Bank a short buff with Miraj. Break the shield before release, then dispel it instead. Compare the recipients against Zahir with a wounded donor.
+Magnataur|Send two assists into one ally, then one into each of two allies. Check Hroth's recovery count and the single delayed strike against Rogn's immediate answer.
+Frost Wyrm|Against one slow and one clean target, compare Rime and Tharn. Check whether the new slow can affect the same cast and whether skipped ticks stack.
+Doomguard|Cleanse Dravok's sentence, allow it to expire, then let the victim kill first. Test revival after each. Compare Kraz's healing on the same events.
+Great Stag|Use three heals on one ally versus three different allies. Compare Russet's barrier after healing with Hart's team bar. Overhealing alone earns no count.
+Wisp|Apply stun then sleep to one orbit. Compare Dew's shield and Wick's silence. Repeat with the first stun resisted. Only landed control consumes light.
+Goblin Sapper|Run Fuze and Snip through natural expiry, disarm and early cleanse. Count one payoff, one payoff and none. Check that a resisted charge cannot be disarmed.
+Troll Witch Doctor|Strike a masked ally with a damaging curse followed by a stun. Compare Senji's heal against Zulra's retaliation. The first hit still deals damage.
+Centaur Windcaller|Swap 70 and 40 bar with Mereh, then 69 and 40. Compare the number of targets slowed against Arukh's single haste recipient.
+Tuskarr|Haul one and two debuffs onto Otok, then cleanse him before his basic. Compare his lost bonus to Paku's immediate bar grant.
+Nether Ray|Grant party haste in a fixed order, then grant only bar. Compare Ixi's victim and Aven's team protection. One action offers one theft.
+Dragonhawk|Take two extra turns before the hawk acts again, then another after. Check Ember's first crossing and Vaela's bar cap against ordinary assists.
+Pterrordax|Open with no prey. Have a wounded striker act last, then interpose a durable ally. Compare Krax's execution with Yarro's armor bypass.
+Mountain Ram|Send a minor hit before a large one. Compare Bryn's counter and Rusk's recovery. Lead with a sweep instead and verify the single-target trigger is still ready.
+Skeletal Mage|Break a barrier with a strike, then remove it with a dispel. Compare Venn's anchor damage and Arel's party protection before and after each caster acts.
+Bone Golem|Compare three hits in one action with three actions of one hit each. Knell retaliates once only in the first case. Compare Rook's party shield on a fourth hit.
+Necromancer|Record Velis and Morten with a living team, a fallen ally and a revived ally. Count borrowed basics, check the corpse stays dead and forbid chained assists.
+Void Terror|Both watched enemies attack the same ally, then different allies. Compare Vorr's stun with Khar's pre-hit barrier. Repeat against one enemy.
+Arcane Devourer|Reduce rest on three allies in one action. Compare Rune's single hit with Vint's single party push. Advance ordinary turns without triggering either.
+Sporeling|Apply Cap or Sprig to a cursed ally. Compare a basic into a counter with a secondary into the same counter. Record which heal arrives first.
+Tauren Spiritwalker|Heal one linked partner for 100 actual HP. Compare Ahro's 30 and conditional 45 with Huran's rescue after a lethal split. No healing loops.
+Dwarf Shieldbreaker|Give the victim a small shield, a large shield and no shield. Compare Doran's capped damage and Hadrik's recovery. Check the bare strike separately.
+Mammoth|Provoke Karok before a sweep, then after a sweep. Compare interceptions and counters with Morru's bar grants. Repeat with only one eligible ward.
+Silithid Drone|Use zero, two and three basic actions before spending. Compare Tik's penetration, Rix's pre-hit order and Skit's anchor stun. Verify a second spend starts empty.

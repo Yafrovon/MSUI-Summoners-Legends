@@ -344,7 +344,7 @@ public partial class Valley
     // stripes, that widen over the party. As the last one passes, three
     // black stripes with pointed ends slap onto the side of every ally and
     // lie there like a tiger's own.
-    float F88HcHowl(Casting c)
+    float F88HcHowl(Casting c,bool study=false)
     {
         Color gold=Rgb(1,.72f,.2f),black=Rgb(.06f,.05f,.04f),pale=Rgb(1,.92f,.6f),amber=Rgb(.9f,.45f,.1f),dust=Rgb(.45f,.34f,.2f);
         float hit=c.Contact,born=Math.Max(.05f,hit-.98f),last=hit-born;
@@ -352,6 +352,14 @@ public partial class Valley
         var f=c.Stage(born,c.Centre);
         var (hand,ahead,left)=HcFrame(c);var cam=HcCam(c);var across=HcAcross(cam);
         var mouth=SpMouth(c);var self=W(c.Source-c.Centre);var heart=self+SZ*1.1f;
+        if(study){
+            Brief(f.Light("Inhale",mouth,1.97f,gold,Surface.Smoke,.78f),0,.57f,.19f);
+            for(int i=0;i<5;i++){
+                var ray=across.Rotated(SZ,i*1.2566f);
+                Brief(f.Streak("Air",mouth+ray*1.53f,mouth+ray*.72f,.23f,pale,.79f),.04f*i,.33f).Travel=-ray*.78f;
+            }
+            Brief(f.Floor("Recovery",self+SZ*.1f,3.1f,pale,Surface.Wave,.95f),last+.28f,.59f,.11f);
+        }
         float[] beats=[last-.52f,last-.27f,last];
         HcLamp(f.Hub("Roar lamp",mouth),c,gold,6.5f,3,beats[0]-.05f,last+.3f);
         for(int b=0;b<3;b++){
@@ -385,6 +393,12 @@ public partial class Valley
             Brief(f.Light($"Striped {m}",chest,2.4f,Colors.White.Lerp(gold,.4f),Surface.Starburst,.9f),land-.02f,.24f,.3f);
             var kick=f.Light($"Raised dust {m}",foot+SZ*.25f,1.2f,dust,Surface.Smoke,.5f);Brief(kick,land,.6f,.5f);kick.Travel=SZ*.4f;kick.GrowTo=1.8f;kick.Blend=Blend.Alpha;
             var fierce=f.Light($"Fierce {m}",foot+SZ*1,1.8f,gold,Surface.Corona,.55f);Brief(fierce,land+.12f,.6f,.6f);fierce.Travel=SZ*.6f;fierce.Sparks=(pale,30,.9f,1.1f);
+            if(study){
+                if(JungleStudy?.Focused.Contains(m)==true)
+                    Brief(f.Light("Second focus",chest+SZ*.98f,2.41f,pale,Surface.Starburst,.93f),land+.26f,.48f,.19f);
+                if(JungleStudy?.Awakened==true)
+                    Brief(f.Floor("Extra bar",foot+SZ*.13f,2.84f,amber,Surface.Wave,.95f),land+.36f,.47f,.19f);
+            }
             Brief(f.Floor($"Roared {m}",foot+SZ*.1f,2.2f,amber,Surface.Sundial,.7f),land,.8f,.3f).SpinDegreesPerSecond=60;
         }
         f.Lasts(last+1.05f);

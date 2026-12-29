@@ -1,0 +1,51 @@
+family|element|name|intent|job|target|rest|signature|effect|play|awakening
+Human Wizard|Fire|Ysabel|A spell circle closes over a formation. Let opponents choose between cleansing and racing it.|Setup|All foes|3|Stormfront|155% P. DEF break for 2 turns at 80%.||
+Human Wizard|Water|Maud|A spell circle closes over a formation. Let opponents choose between cleansing and racing it.|Tempo|All foes|3|Ebb and Flow|145% P. Steal 15 bar each, capped at 40 gained.||
+Human Wizard|Wind|Elowen|A spell circle closes over a formation. Let opponents choose between cleansing and racing it.|Control|All foes|4|Glass Prison|135% P. Stun at 70% and extend the selected skill three cooldown by 1 turn.||
+Human Wizard|Light|Sabine|A spell circle closes over a formation. Let opponents choose between cleansing and racing it.|Burst|All foes|3|Starfall|210% P. Add 50% P to the chosen foe if unbuffed.||
+Human Wizard|Dark|Heloise|A spell circle closes over a formation. Let opponents choose between cleansing and racing it.|Disrupt|Passive|3|Rebuttal|After a foe uses a non-damaging skill, attempt to silence it for 1 turn and strike it for 165% P.||
+Troll Magi|Fire|Jin'ra|A mask cracks as magic changes hands. Test three wards against no buffs.|Denial|All foes|4|Eclipse|Strip one buff then attempt to block buffs for 2 turns on each target.||
+Troll Magi|Water|Sekuba|A mask cracks as magic changes hands. Test three wards against no buffs.|Breaker|All foes|3|Blood Rite|Strip one buff before 180% P and heal self for 20% max HP. Only if the chosen foe lost a buff, block its buffs for 1 turn.||
+Troll Magi|Wind|Volani|A mask cracks as magic changes hands. Test three wards against no buffs.|Tempo|One foe|3|Spirit Siphon|295% P. Steal 40 bar and restore 12% S to self.||
+Troll Magi|Light|Zanjal|A mask cracks as magic changes hands. Test three wards against no buffs.|Control|All foes|4|Mute Chorus|Silence all for 1 turn. Delay the chosen foe's S3 by 2 turns.||
+Troll Magi|Dark|Kaz'lek|A mask cracks as magic changes hands. Test three wards against no buffs.|Disrupt|All foes|3|Spirit Cage|130% P. Slow for 2 turns and remove 25 bar.||
+Felhound Keeper|Fire|Korgul|The leash tightens on stolen magic. Let a buffless team starve the hound.|Breaker|All foes|3|Kennel Raid|Steal one buff per foe before 150% P. If none stolen gain 25 bar.||
+Felhound Keeper|Water|Vezran|The leash tightens on stolen magic. Let a buffless team starve the hound.|Denial|One foe|3|Muzzle|Strip two buffs and silence for 2 turns. Strike for 205% P.||
+Felhound Keeper|Wind|Durmak|The leash tightens on stolen magic. Let a buffless team starve the hound.|Tempo|Passive|3|Unleashed|When a foe gains immunity strip that immunity at 85% and give self 35 bar.||
+Felhound Keeper|Light|Agreth|The leash tightens on stolen magic. Let a buffless team starve the hound.|Sustain|All foes|3|Soul Feed|170% P. Heal self for 20% max HP and the weakest ally for 12% S.||
+Felhound Keeper|Dark|Xorath|The leash tightens on stolen magic. Let a buffless team starve the hound.|Control|One foe|3|Iron Leash|260% P. Stun for 1 turn. Increase S2 rest by 1 turn.||
+Dreadlord|Fire|Sathrion|A seal fixes on one victim. Contrast killing passive defenses with punishing an active spell.|Denial|One foe|3|Forget|Strip one buff then hit for 275% P. Oblivion for 2 turns.||
+Dreadlord|Water|Malveth|A seal fixes on one victim. Contrast killing passive defenses with punishing an active spell.|Disrupt|Passive|4|Stolen Will|When a foe first counters, inflict Oblivion for 2 turns after its blow and gain 40 bar.||
+Dreadlord|Wind|Orbazul|A seal fixes on one victim. Contrast killing passive defenses with punishing an active spell.|Tempo|All foes|3|Night Terrors|150% P. Slow for 2 turns and remove 30 bar.||
+Dreadlord|Light|Valtheris|A seal fixes on one victim. Contrast killing passive defenses with punishing an active spell.|Guard|Party|4|Pale Covenant|Shield for 20% S and grant DEF up for 2 turns. Cleanse the lowest ally.||
+Dreadlord|Dark|Nerazoth|A seal fixes on one victim. Contrast killing passive defenses with punishing an active spell.|Control|All foes|4|Empty Court|Strip one buff per foe. Silence for 1 turn. Oblivion on the chosen target for 1 turn.||
+Dragon Guardian|Fire|Velastrasz|A wing beats over the hoard. Give the defender a chance to use basics while magic recovers.|Disrupt|All foes|5|Vault Seal|165% P. Increase the rest of enemy S2 and S3 by 2 turns at 80% per foe.||
+Dragon Guardian|Water|Orygos|A wing beats over the hoard. Give the defender a chance to use basics while magic recovers.|Setup|All foes|3|Fractured Vault|Two hits of 95% P. DEF break for 2 turns after hit one.||
+Dragon Guardian|Wind|Theralis|A wing beats over the hoard. Give the defender a chance to use basics while magic recovers.|Bruiser|Passive|3|Hoardkeeper|When an ally loses a buff to an enemy, strike the thief for 225% P and heal self for 12% S.||
+Dragon Guardian|Light|Caladormu|A wing beats over the hoard. Give the defender a chance to use basics while magic recovers.|Control|One foe|4|Golden Chains|295% P. Stun for 1 turn and delay S3 by 2 turns.||
+Dragon Guardian|Dark|Zerythia|A wing beats over the hoard. Give the defender a chance to use basics while magic recovers.|Burst|All foes|4|Black Treasury|190% P plus 40% P per enemy active skill on cooldown on that target, capped at two.||
+Naga Siren|Fire|Sarissa|A shell carries a sustained note. Protection ends if the enemy breaks it.|Sustain|Party|3|Coral Chorus|Heal for 28% S and grant regeneration for 2 turns.||
+Naga Siren|Water|Lyriss|A shell carries a sustained note. Protection ends if the enemy breaks it.|Cleanse|Party|3|Saltwater Hymn|Cleanse two effects each. Heal each ally for 16% S per effect removed.||
+Naga Siren|Wind|Vashira|A shell carries a sustained note. Protection ends if the enemy breaks it.|Guard|Party|4|Singing Reef|Shield for 21% S for 2 turns. Grant immunity only while the shield remains.||
+Naga Siren|Light|Ashalyn|A shell carries a sustained note. Protection ends if the enemy breaks it.|Revival|Fallen ally|5|Breath Below|Return at 40% HP with a 12% S shield for 2 turns.||
+Naga Siren|Dark|Sythren|A shell carries a sustained note. Protection ends if the enemy breaks it.|Counter|Passive|3|Dissonance|When an allied shield breaks from damage, silence the source for 1 turn and heal its victim for 18% S.||
+Wind Spirit|Fire|Scirocco|A ribbon of air lifts a burden. Reward the right moment to rescue.|Revival|Fallen ally|5|Second Wind|Return at 25% HP with 50 bar.||
+Wind Spirit|Water|Mistral|A ribbon of air lifts a burden. Reward the right moment to rescue.|Rescue|One ally|4|Air Pocket|Cleanse and heal for 25% S. Endure for 1 turn.||
+Wind Spirit|Wind|Chinook|A ribbon of air lifts a burden. Reward the right moment to rescue.|Cleanse|Party|3|Cleansing Breeze|Remove two effects and heal for 27% S. Gain 10 bar per cleansed ally up to 30.||
+Wind Spirit|Light|Etesia|A ribbon of air lifts a burden. Reward the right moment to rescue.|Tempo|Passive|4|Backdraft|When another ally is stunned or frozen, cleanse that ally and advance it 40 bar.||
+Wind Spirit|Dark|Buran|A ribbon of air lifts a burden. Reward the right moment to rescue.|Guard|Party|4|Quiet Eye|Heal for 30% S and shield for 14% S for 2 turns. Immunity lasts only 1 turn.||
+Storm Harpy|Fire|Kestia|A diving wing cuts the next enemy turn. Resist the opener to preserve speed.|Tempo|All foes|3|Cross Gale|145% P. Remove 30 bar each at 85%.||
+Storm Harpy|Water|Ivara|A diving wing cuts the next enemy turn. Resist the opener to preserve speed.|Pursuit|One foe|3|Jetstream|290% P. Steal 35 bar and gain haste for 2 turns.||
+Storm Harpy|Wind|Shrike|A diving wing cuts the next enemy turn. Resist the opener to preserve speed.|Breaker|All foes|3|Featherstorm|Strip one buff from each enemy before 135% P. Slow for 2 turns at 75%.||
+Storm Harpy|Light|Aella|A diving wing cuts the next enemy turn. Resist the opener to preserve speed.|Setup|All foes|3|Storm Signal|120% P. Advance the next allied attacker 30 bar and grant crit up for 2 turns.||
+Storm Harpy|Dark|Veskra|A diving wing cuts the next enemy turn. Resist the opener to preserve speed.|Control|One foe|3|Caged Thunder|240% P. Stun and extend S3 rest by 1 turn.||
+Ogre Brute|Fire|Grok|The club leaves a crater. A second attacker can punish the slow recovery.|Setup|All foes|3|Ground Pound|2 hits of 85% P. DEF break for 2 turns at 80%.||
+Ogre Brute|Water|Umbo|The club leaves a crater. A second attacker can punish the slow recovery.|Bruiser|One foe|3|Belly Flop|310% P plus 75% P below half caster HP. Gain 10% S shield for 2 turns.||
+Ogre Brute|Wind|Kragg|The club leaves a crater. A second attacker can punish the slow recovery.|Tempo|All foes|3|Rockslide|165% P. Remove 50 bar from the chosen target.||
+Ogre Brute|Light|Lug|The club leaves a crater. A second attacker can punish the slow recovery.|Burst|One foe|3|Both Hands|380% P. Apply slow to self for 1 turn after the swing.||
+Ogre Brute|Dark|Ogg|The club leaves a crater. A second attacker can punish the slow recovery.|Guard|Party|3|Big Brother|Grant DEF up for 2 turns and guard the lowest other ally for 2 turns.||
+Thorn Satyr|Fire|Xevrik|A thorn follows a fleeing target. Compare early detonation with waiting for poison.|Tempo|All foes|3|Tangled Path|125% P. Slow for 2 turns. Slowed targets instead lose 40 bar.||
+Thorn Satyr|Water|Nyras|A thorn follows a fleeing target. Compare early detonation with waiting for poison.|Control|One foe|3|Briar Snare|220% P. Stun if slowed, otherwise slow for 2 turns.||
+Thorn Satyr|Wind|Pheron|A thorn follows a fleeing target. Compare early detonation with waiting for poison.|Poison|All foes|3|Bitter Pollen|120% P. Two poisons for 2 turns at 75% each.||
+Thorn Satyr|Light|Ilthar|A thorn follows a fleeing target. Compare early detonation with waiting for poison.|Denial|All foes|3|Wilt|135% P. Heal Block for 2 turns. Poison the chosen foe for 3 turns.||
+Thorn Satyr|Dark|Zathris|A thorn follows a fleeing target. Compare early detonation with waiting for poison.|Sustain|One foe|3|Sour Harvest|260% P. Consume up to two poisons for 65% P and 10% S self healing each.||

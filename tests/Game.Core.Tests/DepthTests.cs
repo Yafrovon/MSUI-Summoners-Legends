@@ -136,7 +136,7 @@ public class DepthTests
         Assert.True(Strike(4,School.Water,a=>a.Buff(Aura.Haste))>Strike(4,School.Water));
     }
     [Theory]
-    [InlineData(6,School.Fire,10000)]
+    [InlineData(6,School.Fire,6280)]
     [InlineData(13,School.Fire,5000)]
     [InlineData(13,School.Wind,3800)]
     public void SupportHealingUsesTheCorrectHealthPool(int kind,School school,int expected){
@@ -198,11 +198,11 @@ public class DepthTests
             var t=new Trip(Mode.Campaign,0,i);var b=p.Begin(t,[1,2]);Clear(b);p.Settle(b);
             Assert.Equal(3,p.StarsFor(t));
         }
-        int wallet=p.Gold,scrolls=p.Scrolls;
+        int wallet=p.Gold,scrolls=p.ArcaneScrolls;
         Assert.True(p.ClaimRegion(0,0,0));Assert.True(p.ClaimRegion(0,0,1));
         p=Profiles.Decode(Profiles.Encode(p));
         Assert.False(p.ClaimRegion(0,0,1));Assert.False(p.ClaimRegion(0,1,0));
-        Assert.Equal(wallet+3000,p.Gold);Assert.Equal(scrolls+2,p.Scrolls);
+        Assert.Equal(wallet+3000,p.Gold);Assert.Equal(scrolls+2,p.ArcaneScrolls);
         var lost=p.Begin(new(),[1]);lost.Fighters[0].Hp=0;p.Settle(lost);
         Assert.Equal(21,p.RegionStars(0,0));
     }

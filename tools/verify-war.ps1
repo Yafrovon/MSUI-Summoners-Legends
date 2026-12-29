@@ -1,5 +1,5 @@
 param(
-    [ValidateSet('full','batch','spells','clearance','performance','farm','rooms','infusion','spellkits','frontier','village','library','homes','depths','colors','portraits','models','pace','sculpt','skins')]
+    [ValidateSet('full','batch','spells','clearance','performance','farm','rooms','infusion','spellkits','frontier','village','library','homes','depths','colors','portraits','models','pace','sculpt','skins','vineyard','sound','combat','rewards','menus','adventure','opening')]
     [string[]]$Tours = @('full','batch','spells','clearance'),
     [switch]$Release
 )
@@ -41,6 +41,13 @@ foreach ($tour in $Tours) {
     if ($LASTEXITCODE) { throw "Client failed. Inspect $log" }
     $expect = switch ($tour) {
         'full' { 'QA JOURNEY complete True' }
+        'menus' { 'MENUS PASS' }
+        'adventure' { 'ADVENTURE PASS' }
+        'opening' { 'OPENING PASS' }
+        'rewards' { 'REWARDS PASS' }
+        'combat' { 'COMBAT PASS' }
+        'sound' { 'SOUND PASS casts=712 slots=1520' }
+        'vineyard' { 'VINEYARD PASS mode=play .*win=True actions=11 drops=1 gold=856' }
         'batch' { 'BATCH True wins=20 drops=20' }
         'spells' { 'SPELL PASS' }
         'spellkits' { 'KITS PASS 708' }
@@ -54,7 +61,7 @@ foreach ($tour in $Tours) {
         'depths' { 'DEPTHS PASS' }
         'library' { 'LIBRARY PASS' }
         'models' { 'MODELS PASS 300' }
-        'portraits' { 'PORTRAITS PASS 100' }
+        'portraits' { 'PORTRAITS PASS 100 families, 1000 elemental portraits' }
         'pace' { 'PACE PASS' }
         'sculpt' { 'SCULPT PASS \d+ of \d+' }
         'skins' { 'SKINS PASS \d+' }

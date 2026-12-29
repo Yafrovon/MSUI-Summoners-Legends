@@ -88,10 +88,26 @@ public sealed class VanillaCreaturePackCompiler(PackCompiler? packCompiler = nul
             if (mount.ArchiveCount == 0)
                 throw new InvalidDataException($"No MPQ archives could be mounted from '{fullDataPath}'.");
 
+            // Some local 2.4.3 clients keep the creature tables only in the locale archives.
+            // Keep single-directory mounts authoritative for original vanilla installations.
+            string? locale = null;
+            if (mount.ReadFile(CreatureDisplayInfoTable.MpqPath) is null)
+            {
+                var candidates = Directory.EnumerateDirectories(fullDataPath, "????")
+                    .Where(path => File.Exists(Path.Combine(path, $"locale-{Path.GetFileName(path)}.MPQ")))
+                    .OrderBy(path => path, StringComparer.Ordinal).ToArray();
+                if (candidates.Length > 0)
+                {
+                    locale = candidates[0];
+                    PathSafety.EnsureNoReparsePoints(locale, "Client locale");
+                }
+            }
+            using var tables = locale is null ? null : new MpqMount(locale);
             var consumed = new SortedDictionary<string, string>(StringComparer.Ordinal);
             byte[] Read(string path, string what)
             {
                 byte[] bytes = mount.ReadFile(path)
+                    ?? (path.EndsWith(".dbc", StringComparison.OrdinalIgnoreCase) ? tables?.ReadFile(path) : null)
                     ?? throw new InvalidDataException($"The vanilla client has no {what} at '{path}'.");
                 consumed[path] = ContentHash.Sha256Hex(bytes);
                 return bytes;
@@ -100,7 +116,7 @@ public sealed class VanillaCreaturePackCompiler(PackCompiler? packCompiler = nul
             var displays = CreatureDisplayInfoTable.Parse(Read(CreatureDisplayInfoTable.MpqPath, "CreatureDisplayInfo table"));
             var models = CreatureModelDataTable.Parse(Read(CreatureModelDataTable.MpqPath, "CreatureModelData table"));
             CreatureDisplayExtraTable? extras = null;
-            byte[]? extraBytes = mount.ReadFile(CreatureDisplayExtraTable.MpqPath);
+            byte[]? extraBytes = mount.ReadFile(CreatureDisplayExtraTable.MpqPath) ?? tables?.ReadFile(CreatureDisplayExtraTable.MpqPath);
             if (extraBytes is not null)
             {
                 extras = CreatureDisplayExtraTable.Parse(extraBytes);
@@ -146,7 +162,17 @@ public sealed class VanillaCreaturePackCompiler(PackCompiler? packCompiler = nul
                     appearance ??= LoadCharacterAppearanceSources(Read);
                     humanoid = BindHumanoid(mount, model, modelPath, info.Extra, appearance, consumed, out unbound);
                     textures = humanoid.Textures;
-                    animations = CharacterModelBinding.CharacterAnimationsToBake
+                    // Keep dramatic gestures out of the combat and collectible rigs.
+                    int[] clips = packId == "story-cast"
+                        ? [0, 4, 5, 60, 62, 63, 64, 65, 66, 67, 70, 75, 84, 113, 114, 115, 116, 185, 186]
+                        // A marksman also needs the shouldered stance and the shot.
+                        : packId == "book-riflemen"
+                        ? [.. CharacterModelBinding.CharacterAnimationsToBake, 48, 49]
+                        // Two-handed fighters: swings, ready stance, special and spin.
+                        : packId == "book-greatarms"
+                        ? [.. CharacterModelBinding.CharacterAnimationsToBake, 18, 19, 27, 28, 58, 95, 126]
+                        : CharacterModelBinding.CharacterAnimationsToBake;
+                    animations = clips
                         .Where(id => HasBakeableAnimation(model, id))
                         .ToArray();
                 }
@@ -460,7 +486,7 @@ public sealed class VanillaCreaturePackCompiler(PackCompiler? packCompiler = nul
             textures, visibleGeosets, equipment, bodyTextureSlot, bakedSkinPath, bald, summary, failure);
     }
 
-    private static IEnumerable<string> BakedNpcTextureCandidates(string bakeName)
+    internal static IEnumerable<string> BakedNpcTextureCandidates(string bakeName)
     {
         string name = bakeName.Replace('/', '\\').TrimStart('\\');
         yield return $@"{BakedNpcTextureDirectory}\{name}";

@@ -1,0 +1,153 @@
+family|proposed_identity|source|body_keys|display_ids|first_source|evidence|review
+Human Warrior|Human Warrior|Existing|humanmale humanmale humanmale|10151 10291 10324|Vanilla|motion set, motion set, motion set|Compare both forms against same-race families using humanoid-gear.psv. Verify attachment fit and motion.
+Human Wizard|Human Wizard|Existing|humanfemale humanfemale humanfemale|10129 10211 10232|Vanilla|motion set, motion set, motion set|
+Troll Magi|Troll Magi|Existing|trollmale trollmale trollmale|10171 10357 10434|Vanilla|motion set, motion set, motion set|Compare both forms against same-race families using humanoid-gear.psv. Verify attachment fit and motion.
+Riverpaw Gnoll|Riverpaw Gnoll|Existing|gnoll gnollcaster gnoll|10642 10789 10791|Vanilla|motion set, motion set, motion set|
+Dire Wolf|Dire Wolf|Existing|direwolf direwolf direwolf|10209 11412 11414|Vanilla|motion set, motion set, motion set|
+Kobold Miner|Kobold Miner|Existing|kobold kobold kobold|10911 10912 139|Vanilla|motion set, motion set, motion set|
+Murloc Tidecaller|Murloc Tidecaller|Existing|murloc murloc murloc|1079 1773 1005|Vanilla|motion set, motion set, motion set|
+Forest Bear|Forest Bear|Existing|bear bear bear|1006 1007 1082|Vanilla|motion set, motion set, motion set|
+Mine Spider|Mine Spider|Existing|minespider minespider minespider|1087 1088 1157|Vanilla|motion set, motion set, motion set|
+Orc Raider|Orc Raider|Existing|orcmale orcmale orcmale|6033 10038 10186|Vanilla|motion set, motion set, motion set|Compare both forms against same-race families using humanoid-gear.psv. Verify attachment fit and motion.
+Storm Harpy|Storm Harpy|Existing|harpy harpy harpy|10282 10869 10870|Vanilla|motion set, motion set, motion set|
+Bone Guard|Bone Guard|Existing|skeleton skeleton skeleton|1019 5231 7847|Vanilla|motion set, motion set, motion set|Keep armor through all forms. Reserve the bare skeleton for Risen Watchman.
+Feral Worgen|Feral Worgen|Existing|worgen worgen worgen|1098 11179 11181|Vanilla|motion set, motion set, motion set|
+Wind Spirit|Wind Spirit|Existing|airelemental airelemental airelemental|10315 11373 14515|Vanilla|motion set, motion set, motion set|Keep the same air identity through awakening. Release the earth and fire bodies.
+Felhound Keeper|Felhound Keeper|Existing|felguard felguard felguard|14255 5047 5048|Vanilla|motion set, motion set, motion set|
+Dreadlord|Dreadlord|Existing|dreadlord dreadlord dreadlord|10543 10691 10543|Vanilla|motion set, motion set, motion set|
+Dragon Guardian|Dragon Guardian|Existing|dragon dragonazurgoz dragonnefarian|2719 11460 11380|Vanilla|motion set, motion set, motion set|Start as an adult. Inspect wings at summon and battle distance. No whelp fallback.
+Naga Siren|Naga Siren|Existing|siren siren siren|11259 11260 11261|Vanilla|motion set, motion set, motion set|
+Jungle Stalker|Savannah Lion|Existing|lion lion lion|1973 1977 4424|Vanilla|motion set, motion set, motion set|Keep the ambush kit. Require a recognizable mane and different stance beside Jungle Tiger.
+Ogre Brute|Ogre Brute|Existing|ogre ogre ogrewarlord|1045 1051 10169|Vanilla|motion set, motion set, motion set|
+Thorn Satyr|Thorn Satyr|Existing|satyr satyr satyr|10032 10035 1013|Vanilla|motion set, motion set, motion set|
+Sunscale Raptor|Sunscale Raptor|Existing|raptor raptor raptor|11315 11316 11317|Vanilla|motion set, motion set, motion set|
+Defias Bandit|Defias Bandit|Existing|humanmale humanmale humanmale|5035 2357 2342|Vanilla|motion set, motion set, motion set|Compare both forms against same-race families using humanoid-gear.psv. Verify attachment fit and motion.
+Scarlet Inquisitor|Scarlet Inquisitor|Existing|humanmale humanmale humanmale|2471 2338 2361|Vanilla|motion set, motion set, motion set|Historical survey only. Armor plan now proposes a female human fit based on Whitemane 2043. Verify both forms before replacing the live caster.
+Bristleback|Bristleback|Existing|boar boar boar|193 3026 8869|Vanilla|motion set, motion set, motion set|
+Reef Crab|Reef Crab|Existing|crab crab crab|342 981 1307|Vanilla|motion set, motion set, motion set|
+Stone Basilisk|Stone Basilisk|Existing|basilisk basilisk basilisk|141 4906 11713|Vanilla|motion set, motion set, motion set|
+Carrion Kite|Carrion Kite|Existing|carrionbird carrionbird carrionbird|388 490 507|Vanilla|motion set, motion set, motion set|
+Centaur Skirmisher|Centaur Skirmisher|Existing|centaur centaur centaur|172 9419 9435|Vanilla|motion set, motion set, motion set|
+Marsh Crocolisk|Marsh Crocolisk|Existing|crocodile crocodile crocodile|807 925 2850|Vanilla|motion set, motion set, motion set|
+Grove Dryad|Grove Dryad|Existing|dryad dryad dryad|876 2722 11714|Vanilla|motion set, motion set, motion set|
+Timbermaw|Timbermaw|Existing|furbolg furbolg furbolg|897 2000 6798|Vanilla|motion set, motion set, motion set|
+Lost Banshee|Lost Banshee|Existing|banshee banshee banshee|915 10690 10698|Vanilla|motion set, motion set, motion set|
+Jungle Silverback|Jungle Silverback|Existing|gorilla gorilla gorilla|838 3186 8841|Vanilla|motion set, motion set, motion set|
+Brine Hydra|Brine Hydra|Existing|hydra hydra hydra|1092 4872 10897|Vanilla|motion set, motion set, motion set|
+Treant|Treant|Existing|ent ent ent|1988 2078 10621|Vanilla|motion set, motion set, motion set|
+Grave Ghoul|Grave Ghoul|Existing|ghoul ghoul ghoul|137 519 569|Vanilla|motion set, motion set, motion set|
+Quillboar Scout|Quillboar Scout|Existing|quillboar quillboar quillboar|1218 6078 6124|Vanilla|motion set, motion set, motion set|
+Highland Wyvern|Highland Wyvern|Existing|wyvern wyvern wyvern|295 11011 11012|Vanilla|motion set, motion set, motion set|
+Harvest Reaper|Harvest Reaper|Existing|golemharvest golemharvest golemharvest|367 378 548|Vanilla|motion set, motion set, motion set|
+Clockwork Walker|Clockwork Walker|Existing|gnomespidertank gnomespidertank gnomespidertank|5926 6891 6915|Vanilla|motion set, motion set, motion set|
+Granite Watcher|Granite Watcher|Existing|golemstone golemstone golemstone|473 2695 8395|Vanilla|motion set, motion set, motion set|
+Cliff Giant|Cliff Giant|Existing|mountaingiant mountaingiant mountaingiant|1918 8269 12309|Vanilla|motion set, motion set, motion set|
+Cloud Serpent|Cloud Serpent|Existing|windserpent windserpent windserpent|1336 2702 3006|Vanilla|motion set, motion set, motion set|
+Reef Turtle|Reef Turtle|Existing|seaturtle seaturtle seaturtle|1244 4829 5126|Vanilla|motion set, motion set, motion set|
+Forest Grell|Forest Grell|Existing|grell grell grell|568 2452 7554|Vanilla|motion set, motion set, motion set|
+Stone Gargoyle|Stone Gargoyle|Existing|gargoyle gargoyle gargoyle|7533 7534 7854|Vanilla|motion set, motion set, motion set|
+Glade Keeper|Glade Keeper|Existing|keeperofthegrove keeperofthegrove keeperofthegrove|150 2725 12350|Vanilla|motion set, motion set, motion set|
+Hive Wasp|Hive Wasp|Existing|silithidwasp silithidwasp silithidwasp|92 11088 15335|Vanilla|motion set, motion set, motion set|
+Hive Sentinel|Hive Sentinel|Existing|silithidtank silithidtank silithidtank|3195 11084 11099|Vanilla|motion set, motion set, motion set|
+Sand Scarab|Sand Scarab|Existing|silithidscarab silithidscarab silithidscarab|7470 11093 15464|Vanilla|motion set, motion set, motion set|
+Swarm Gladiator|Swarm Gladiator|Existing|quirajgladiator quirajgladiator quirajgladiator|15340 15376 15738|Vanilla|motion set, motion set, motion set|
+Hive Oracle|Hive Oracle|Existing|quirajprophet quirajprophet quirajprophet|15345 15360 15740|Vanilla|motion set, motion set, motion set|
+Winged Battleguard|Winged Battleguard|Existing|battleguard battleguard battleguard|15354 15465 15583|Vanilla|motion set, motion set, motion set|
+Dune Scorpid|Dune Scorpid|Existing|scorpion scorpion scorpion|2414 2729 10983|Vanilla|motion set, motion set, motion set|
+Plains Kodo|Plains Kodo|Existing|kodobeast kodobeast kodobeast|1230 1232 10914|Vanilla|motion set, motion set, motion set|
+Thunder Lizard|Thunder Lizard|Existing|thunderlizard thunderlizard thunderlizard|1532 2179 5289|Vanilla|motion set, motion set, motion set|
+Spineback|Spineback|Existing|diemetradon diemetradon diemetradon|8509 8510 13209|Vanilla|motion set, motion set, motion set|
+Alchemist Slime|Alchemist Slime|Existing|slime slime slime|358 470 681|Vanilla|motion set, motion set, motion set|
+Hive Grub|Hive Grub|Existing|larva larva larva|7571 7898 12346|Vanilla|motion set, motion set, motion set|
+Tunnel Worm|Tunnel Worm|Existing|worm worm worm|7549 12335 15386|Vanilla|motion set, motion set, motion set|
+Deep Snapper|Deep Snapper|Existing|lobstrok lobstrok lobstrok|1246 1818 11371|Vanilla|motion set, motion set, motion set|
+Grove Hippogryph|Grove Hippogryph|Existing|hippogryph hippogryph hippogryph|3210 6756 10891|Vanilla|motion set, motion set, motion set|
+Cave Bat|Cave Bat|Existing|felbat felbat felbat|1954 4735 7894|Vanilla|motion set, motion set, motion set|
+Cinder Imp|Cinder Imp|Existing|imp imp imp|4449 7552 10815|Vanilla|motion set, motion set, motion set|
+Briar Champion|Briar Champion|Existing|quillboarwarrior quillboarwarrior quillboarwarrior|4644 6104 11383|Vanilla|motion set, motion set, motion set|
+Veil Dancer|Veil Dancer|Existing|succubus succubus succubus|159 2737 10925|Vanilla|motion set, motion set, motion set|
+Plague Hound|Plague Hound|Existing|darkhound darkhound darkhound|3916 8180 15964|Vanilla|motion set, motion set, motion set|
+Wandering Shade|Wandering Shade|Existing|shade shade shade|4629 4870 10553|Vanilla|motion set, motion set, motion set|
+Restless Spirit|Restless Spirit|Existing|ghost ghost ghost|146 10701 10771|Vanilla|motion set, motion set, motion set|
+Stitched Horror|Stitched Horror|Existing|fleshgolem fleshgolem fleshgolem|1061 10006 15961|Vanilla|motion set, motion set, motion set|
+Crypt Weaver|Crypt Weaver|Existing|cryptfiend cryptfiend cryptfiend|3004 6841 7845|Vanilla|motion set, motion set, motion set|
+Plague Walker|Plague Walker|Existing|zombie zombie zombie|1200 1201 1202|Vanilla|motion set, motion set, motion set|
+Risen Watchman|Risen Watchman|Existing|skeletonnaked skeletonnaked skeletonnaked|7550 9784 9789|Vanilla|motion set, motion set, motion set|
+Hatchling|Dragon Whelp|Existing|dragonwhelp dragonwhelp dragonwhelp|387 621 14720|Vanilla|motion set, motion set, motion set|Whelp and hatchling are aliases. One juvenile family at proposed 3 stars.
+Peak Drake|Peak Drake|Existing|drake drake drake|6369 6373 9806|Vanilla|motion set, motion set, motion set|
+Scale Warden|Scale Warden|Existing|dragonspawnarmored dragonspawnarmored dragonspawnarmored|6760 8310 10116|Vanilla|motion set, motion set, motion set|
+Flame Channeler|Flame Channeler|Existing|dragonspawncaster dragonspawncaster dragonspawncaster|6761 7863 8249|Vanilla|motion set, motion set, motion set|
+Tempest|Storm Revenant|Existing|revenantair|26379|Wrath|client only|Test an armored storm revenant. Requires Wrath import and motion review.
+Earth Warden|Earth Warden|Existing|elementalearth elementalearth elementalearth|171 8550 11712|Vanilla|motion set, motion set, motion set|
+Sapling|Sapling|Existing|forceofnature forceofnature forceofnature|5927 12236 12238|Vanilla|motion set, motion set, motion set|
+Ancient Protector|Ancient Protector|Existing|ancientprotector ancientprotector ancientprotector|2429 12929 13489|Vanilla|motion set, motion set, motion set|
+Thorn Lasher|Thorn Lasher|Existing|lasher lasher lasher|8172 12348 13172|Vanilla|motion set, motion set, motion set|
+Bog Giant|Bog Giant|Existing|bogbeast bogbeast bogbeast|168 1084 3386|Vanilla|motion set, motion set, motion set|
+Plainstrider|Plainstrider|Existing|tallstrider tallstrider tallstrider|38 1220 1961|Vanilla|motion set, motion set, motion set|
+Moon Owl|Moon Owl|Existing|owl owl owl|4615 6212 6299|Vanilla|motion set, motion set, motion set|
+Frostsaber|Frostsaber|Existing|frostsabre frostsabre frostsabre|9954 9956 10054|Vanilla|motion set, motion set, motion set|
+Laughing Hyena|Laughing Hyena|Existing|hyena hyena hyena|1534 2710 2726|Vanilla|motion set, motion set, motion set|
+Jungle Tiger|Jungle Tiger|Existing|tiger tiger tiger|320 748 11448|Vanilla|motion set, motion set, motion set|
+Sea Serpent|Sea Serpent|Existing|serpent serpent serpent|4305 4317 15182|Vanilla|motion set, motion set, motion set|
+Reef Myrmidon|Reef Myrmidon|Existing|nagamale nagamale nagamale|4036 4763 4922|Vanilla|motion set, motion set, motion set|
+Flamewalker|Flamewalker|Existing|salamandermale salamandermale salamandermale|8329 13030 13032|Vanilla|motion set, motion set, motion set|
+Alpine Wendigo|Alpine Wendigo|Existing|wendigo wendigo wendigo|929 3206 3208|Vanilla|motion set, motion set, motion set|
+Cave Trogg|Cave Trogg|Existing|troglodyte troglodyte troglodyte|160 976 11609|Vanilla|motion set, motion set, motion set|
+Berserker|Berserker|Existing|trolldire trolldire trolldire|7709 8390 14832|Vanilla|motion set, motion set, motion set|
+Corsair|Corsair|Existing|humanmalepiratecaptain humanmalepiratecaptain humanmalepiratecaptain|797 1279 4429|Vanilla|motion set, motion set, motion set|
+Sun Priest|Sun Priest|Existing|highelffemale_priest highelffemale_priest highelffemale_priest|7922 10199 11164|Vanilla|motion set, motion set, motion set|
+Farstrider|Farstrider|Existing|highelfmale_hunter highelfmale_hunter highelfmale_hunter|4244 6630 10379|Vanilla|motion set, motion set, motion set|
+Spellbinder|Spellbinder|Existing|highelffemale_mage highelffemale_mage highelffemale_mage|2240 11069 11163|Vanilla|motion set, motion set, motion set|
+Spellbreaker|Spellbreaker|Existing|highelfmale_warrior highelfmale_warrior highelfmale_warrior|4245 9752 14394|Vanilla|motion set, motion set, motion set|
+Faerie Dragon|Faerie Dragon|Design|faeriedragon|2158|Vanilla|motion set|
+Core Hound|Core Hound|Design|felbeast|12168|Vanilla|motion set|
+Dwarf Rifleman|Dwarf Rifleman|Design|dwarfmale|3761|Vanilla|motion set|Compare both forms against same-race families using humanoid-gear.psv. Verify attachment fit and motion.
+Chimaera|Chimaera|Design|chimera|10810|Vanilla|motion set|
+Goblin Shredder|Goblin Shredder|Design|goblinshredder|1303|Vanilla|motion set|
+Tauren Shaman|Tauren Shaman|Design|taurenfemale|6833|Vanilla|motion set|Compare both forms against same-race families using humanoid-gear.psv. Verify attachment fit and motion.
+Felhunter|Felhunter|Design|felhound|7949|Vanilla|motion set|
+Anubisath Sentinel|Anubisath Sentinel|Design|anubisath|15696|Vanilla|motion set|
+Night Elf Druid|Night Elf Druid|Design|nightelfmale|4211|Vanilla|motion set|
+Devilsaur|Devilsaur|Design|trex|5238|Vanilla|motion set|
+Obsidian Destroyer|Obsidian Destroyer|Design|obsidiandestroyer|15343|Vanilla|motion set|
+Water Elemental|Water Elemental|Design|waterelemental|5562|Vanilla|motion set|
+Human Paladin|Human Paladin|Design|humanmale|16229|Vanilla|motion set|Compare both forms against same-race families using humanoid-gear.psv. Verify attachment fit and motion.
+Orc Warlock|Orc Warlock|Design|orcmale|6405|Vanilla|motion set|Compare both forms against same-race families using humanoid-gear.psv. Verify attachment fit and motion.
+Troll Headhunter|Troll Headhunter|Design|trollmale|4580|Vanilla|motion set|Compare both forms against same-race families using humanoid-gear.psv. Verify attachment fit and motion.
+Night Elf Sentinel|Night Elf Sentinel|Design|nightelffemale|2306|Vanilla|motion set|
+Forsaken Apothecary|Forsaken Apothecary|Design|scourgemale|4156|Vanilla|motion set|
+Gryphon|Gryphon|Design|gryphon|1149|Vanilla|motion set|
+Voidwalker|Voidwalker|Design|voidwalker|1131|Vanilla|motion set|
+Ogre Magus|Ogre Magus|Design|ogremage|12472|Vanilla|motion set|
+Infernal|Infernal|Design|infernal|10905|Vanilla|motion set|
+Sea Giant|Sea Giant|Design|seagiant|4945|Vanilla|motion set|
+Gnome Tinker|Gnome Tinker|Design|gnomemale|6711|Vanilla|motion set|
+Warp Stalker|Warp Stalker|Design|warpstalker|18719|TBC|client only|
+Arakkoa|Arakkoa|Design|arakkoa|17006|TBC|client only|
+Phoenix|Phoenix|Design|phoenix|17765|TBC|client only|
+Ethereal|Ethereal|Design|etherial|17191|TBC|client only|
+Magnataur|Magnataur|Design|magnataur|24835|Wrath|client only|
+Frost Wyrm|Frost Wyrm|Design|frostwurm|16033|Vanilla|motion set|
+Doomguard|Doomguard|Design|doomguard|4426|Vanilla|motion set|
+Great Stag|Great Stag|Design|stag|10957|Vanilla|motion set|
+Wisp|Wisp|Design|wisp|10045|Vanilla|partial|
+Goblin Sapper|Goblin Sapper|Design|goblinmale|7227|Vanilla|motion set|
+Troll Witch Doctor|Troll Witch Doctor|Design|trollmale|4581|Vanilla|motion set|Compare both forms against same-race families using humanoid-gear.psv. Verify attachment fit and motion.
+Centaur Windcaller|Centaur Windcaller|Design|centaurcaster|9412|Vanilla|motion set|
+Tuskarr|Tuskarr|Design|tuskarrmale|21688|Wrath|client only|
+Nether Ray|Nether Ray|Design|netherray|19400|TBC|client only|
+Dragonhawk|Dragonhawk|Design|dragonhawk|17545|TBC|client only|
+Pterrordax|Pterrordax|Design|pterrordax|8412|Vanilla|motion set|
+Mountain Ram|Mountain Ram|Design|ram|10000|Vanilla|motion set|
+Skeletal Mage|Skeletal Mage|Design|skeletonmage|11396|Vanilla|motion set|
+Bone Golem|Bone Golem|Design|bonegolem|12074|Vanilla|motion set|
+Necromancer|Necromancer|Design|necromancer|16279|Vanilla|motion set|
+Void Terror|Void Terror|Design|voidterror|14173|Vanilla|motion set|
+Arcane Devourer|Arcane Devourer|Design|manafiend|14272|Vanilla|motion set|
+Sporeling|Sporeling|Design|sporeling|17544|TBC|client only|
+Tauren Spiritwalker|Tauren Spiritwalker|Design|taurenmale|3824|Vanilla|motion set|Compare both forms against same-race families using humanoid-gear.psv. Verify attachment fit and motion.
+Dwarf Shieldbreaker|Dwarf Shieldbreaker|Design|dwarfmale|8758|Vanilla|motion set|Compare both forms against same-race families using humanoid-gear.psv. Verify attachment fit and motion.
+Mammoth|Mammoth|Design|mammoth|23445|Wrath|client only|
+Silithid Drone|Silithid Drone|Design|silithid|15362|Vanilla|motion set|
+Scarlet Champion|Scarlet Champion|Design|humanmale|2041|Vanilla|motion set|Named in armor-plan.psv. Two-handed clips and the weapon come from the local book-greatarms pack.
+Scarlet Commander|Scarlet Commander|Design|humanmale|2042|Vanilla|motion set|Named in armor-plan.psv. Two-handed clips and the weapon come from the local book-greatarms pack.

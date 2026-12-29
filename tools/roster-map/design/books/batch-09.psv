@@ -1,0 +1,51 @@
+family|element|name|intent|job|target|rest|signature|effect|play|awakening
+Hatchling|Fire|Piri|A tiny breath interrupts one spell. Leave the adult dragon its full battlefield.|Control|One foe|3|First Flame|215% P. Stun at 85%.||
+Hatchling|Water|Mizu|A tiny breath interrupts one spell. Leave the adult dragon its full battlefield.|Setup|One foe|3|Brittle Shell|230% P. DEF break for 2 turns.||
+Hatchling|Wind|Tavi|A tiny breath interrupts one spell. Leave the adult dragon its full battlefield.|Tempo|All foes|3|Wing Dust|125% P. Remove 20 bar per foe at 80%.||
+Hatchling|Light|Lumi|A tiny breath interrupts one spell. Leave the adult dragon its full battlefield.|Guard|Passive|3|Nest Spark|After an ally resists a debuff, shield it for 16% S for 2 turns.||
+Hatchling|Dark|Oxi|A tiny breath interrupts one spell. Leave the adult dragon its full battlefield.|Burst|One foe|3|Little Roar|280% P plus 75% P against a disabled foe.||
+Peak Drake|Fire|Tharax|A diving attack ends in a wing sweep. Bait the second hit away from the carry.|Burst|One foe|3|Summit Dive|315% P then splash other enemies for 55% P.||
+Peak Drake|Water|Vaeros|A diving attack ends in a wing sweep. Bait the second hit away from the carry.|Setup|All foes|3|Glacial Teeth|Two hits of 88% P. DEF break for 2 turns on the highest HP foe after hit one.||
+Peak Drake|Wind|Kyranna|A diving attack ends in a wing sweep. Bait the second hit away from the carry.|Bruiser|All foes|3|Ridge Flight|155% P. Gain a 16% S shield for 2 turns if any foe is debuffed.||
+Peak Drake|Light|Solonar|A diving attack ends in a wing sweep. Bait the second hit away from the carry.|Peel|One foe|3|Rising Crest|260% P. Provoke for 2 turns and gain DEF up for 2 turns.||
+Peak Drake|Dark|Drazel|A diving attack ends in a wing sweep. Bait the second hit away from the carry.|Pursuit|Passive|3|Cliff Hunter|When a foe gains haste strike for 190% P and attempt to steal it.||
+Scale Warden|Fire|Skarven|Pikes cross to form a gate. A strip opens a path before the next hit.|Rescue|One ally|4|Molten Ward|Heal for 20% S. For 2 turns the first death revives the ally at 30% HP.||
+Scale Warden|Water|Kalthos|Pikes cross to form a gate. A strip opens a path before the next hit.|Setup|All foes|3|Spear Line|2 hits of 80% P. DEF break for 2 turns at 80% after the first.||
+Scale Warden|Wind|Oranth|Pikes cross to form a gate. A strip opens a path before the next hit.|Guard|Party|3|Closed Ranks|DEF up for 2 turns and shield for 16% S for 2 turns.||
+Scale Warden|Light|Dorvian|Pikes cross to form a gate. A strip opens a path before the next hit.|Peel|Passive|3|Sunscale Brace|Before another ally below half HP is struck directly, take half the damage and provoke its source for 1 turn.||
+Scale Warden|Dark|Belrak|Pikes cross to form a gate. A strip opens a path before the next hit.|Finisher|One foe|3|Pike Thrust|300% P or 430% P under DEF up against a wounded enemy below half HP.||
+Flame Channeler|Fire|Razhel|A channel narrows into a single piercing bolt. Control the caster while it forms.|Burst|One foe|4|Piercing Ray|Wind up. Hit for 235% P ignoring DEF.||
+Flame Channeler|Water|Ithrys|A channel narrows into a single piercing bolt. Control the caster while it forms.|Setup|All foes|3|Searing Line|Two hits of 81% P. Break DEF for 2 turns at 80% after hit one.||
+Flame Channeler|Wind|Syrion|A channel narrows into a single piercing bolt. Control the caster while it forms.|Tempo|All foes|3|Heat Wave|160% P. Grant haste to the party for 1 turn.||
+Flame Channeler|Light|Auron|A channel narrows into a single piercing bolt. Control the caster while it forms.|Breaker|One foe|3|White Heat|Destroy one shield, then hit for 280% P. Ignore 40% DEF if destroyed.||
+Flame Channeler|Dark|Vezara|A channel narrows into a single piercing bolt. Control the caster while it forms.|Counter|Passive|3|Fire Mirror|When self loses a buff to a foe, hit the thief for 165% P ignoring 50% DEF.||
+Tempest|Fire|Cinderwake|Thunder rolls from the fastest enemy across the line. Stop one opening without locking every turn.|Tempo|All foes|3|Thunder Roll|155% P. Remove 25 bar from each foe. Gain haste for 2 turns.||
+Tempest|Water|Cloudburst|Thunder rolls from the fastest enemy across the line. Stop one opening without locking every turn.|Disrupt|One foe|3|Thunderhead|270% P. Empty the target's bar. This cannot stun.||
+Tempest|Wind|Galeheart|Thunder rolls from the fastest enemy across the line. Stop one opening without locking every turn.|Pursuit|Passive|3|Wind Runner|When an enemy gains bar outside a normal tick gain 35 bar and hit that enemy for 155% P.||
+Tempest|Light|Sunshower|Thunder rolls from the fastest enemy across the line. Stop one opening without locking every turn.|Burst|All foes|4|Solar Squall|190% P plus a second hit of 70% P on the enemy with highest bar.||
+Tempest|Dark|Duskfall|Thunder rolls from the fastest enemy across the line. Stop one opening without locking every turn.|Control|All foes|4|Black Sky|140% P. Stun at 75%. Remove 20 bar only from foes who resisted stun.||
+Earth Warden|Fire|Ashrock|Earth forms a rampart. Breaking armor opens a route past it.|Setup|All foes|3|Fault Rupture|2 hits of 88% P. Apply DEF break for 2 turns at 85% after hit one.||
+Earth Warden|Water|Tiderock|Earth forms a rampart. Breaking armor opens a route past it.|Guard|Party|3|Stone Circle|DEF up for 2 turns. Shield each ally for 17% S for 2 turns.||
+Earth Warden|Wind|Galerock|Earth forms a rampart. Breaking armor opens a route past it.|Counter|Passive|3|Rolling Stone|After an ally's DEF is reduced cleanse that effect and roll into the source for 210% P.||
+Earth Warden|Light|Dawnrock|Earth forms a rampart. Breaking armor opens a route past it.|Rescue|One ally|4|Earth Shelter|Guard for 2 turns and give Endure for 1 turn. No healing.||
+Earth Warden|Dark|Duskrock|Earth forms a rampart. Breaking armor opens a route past it.|Bruiser|One foe|3|Black Granite|315% P. Steal DEF up before damage and gain 20 bar if stolen.||
+Sapling|Fire|Piproot|Leaves open one at a time. A cheap healer can specialize without answering every attack.|Guard|One ally|3|Seed Coat|Shield for 22% S for 2 turns. Grant immunity for 1 turn.||
+Sapling|Water|Willow|Leaves open one at a time. A cheap healer can specialize without answering every attack.|Cleanse|Party|3|Spring Rain|Remove one debuff and heal each ally for 17% S.||
+Sapling|Wind|Hazel|Leaves open one at a time. A cheap healer can specialize without answering every attack.|Tempo|One ally|3|Fresh Shoot|Heal for 22% S and advance one ally 30 bar.||
+Sapling|Light|Birch|Leaves open one at a time. A cheap healer can specialize without answering every attack.|Revival|Fallen ally|6|New Growth|Return one ally at 20% HP and empty bar.||
+Sapling|Dark|Yew|Leaves open one at a time. A cheap healer can specialize without answering every attack.|Sustain|Passive|4|Shade Leaf|After an ally drops below 30% HP alive restore 15% S once and give regeneration for 1 turn.||
+Ancient Protector|Fire|Granthir|Roots tie an enemy to a single tree. Hit the unprotected flank instead.|Guard|Party|4|Barkskin|Shield for 19% S and grant DEF up for 2 turns.||
+Ancient Protector|Water|Orroth|Roots tie an enemy to a single tree. Hit the unprotected flank instead.|Rescue|One ally|3|Deep Canopy|Guard for 2 turns. Self recovers 15% S when the guard expires naturally.||
+Ancient Protector|Wind|Melandor|Roots tie an enemy to a single tree. Hit the unprotected flank instead.|Tempo|All foes|3|Root Tide|145% P. Remove 30 bar. If a foe had haste, strip it first.||
+Ancient Protector|Light|Aurelon|Roots tie an enemy to a single tree. Hit the unprotected flank instead.|Setup|All foes|3|Sunlit Grove|155% P. Grant ATK up for 2 turns to allies with a shield.||
+Ancient Protector|Dark|Tharnok|Roots tie an enemy to a single tree. Hit the unprotected flank instead.|Revival|One ally|5|Last Acorn|Cleanse one ally. For 3 turns its next death returns it at 35% HP once.||
+Thorn Lasher|Fire|Briar|Thorns take hold when the enemy slows. Let haste counter the setup.|Poison|All foes|3|Thorn Rain|125% P. One poison for 2 turns, two if slowed.||
+Thorn Lasher|Water|Nettles|Thorns take hold when the enemy slows. Let haste counter the setup.|Bruiser|One foe|3|Vinesnap|270% P. Remove 25 bar and shield self for 15% S for 2 turns.||
+Thorn Lasher|Wind|Thistle|Thorns take hold when the enemy slows. Let haste counter the setup.|Setup|All foes|3|Bindweed|115% P. Slow for 2 turns and apply Heal Block for 2 turns to the chosen target.||
+Thorn Lasher|Light|Blossom|Thorns take hold when the enemy slows. Let haste counter the setup.|Sustain|One foe|3|Nectar|245% P. Heal the lowest ally for 40% of damage dealt.||
+Thorn Lasher|Dark|Hemlock|Thorns take hold when the enemy slows. Let haste counter the setup.|Counter|Passive|3|Catchweed|When a foe gains haste attempt to steal it, then poison that foe for 3 turns.||
+Bog Giant|Fire|Boggart|A foot sinks into the mire. Clear slow before the second step.|Control|One foe|3|Pitch Pit|245% P. Freeze for 2 turns if slowed, otherwise freeze for 1.||
+Bog Giant|Water|Sedge|A foot sinks into the mire. Clear slow before the second step.|Peel|All foes|3|Mire|145% P. Provoke slowed enemies for 1 turn. Slow the rest for 2 turns.||
+Bog Giant|Wind|Wicker|A foot sinks into the mire. Clear slow before the second step.|Disrupt|All foes|4|Sinking Ground|130% P. Delay S3 by 1 turn and remove 15 bar.||
+Bog Giant|Light|Burr|A foot sinks into the mire. Clear slow before the second step.|Guard|Passive|3|Mud Wall|Before a slowed ally takes a direct hit cleanse slow and shield it for 20% S for 2 turns.||
+Bog Giant|Dark|Peat|A foot sinks into the mire. Clear slow before the second step.|Bruiser|One foe|3|Drowning Blow|305% P. Heal self for 12% S per slowed foe, up to two.||

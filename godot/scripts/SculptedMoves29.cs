@@ -361,22 +361,46 @@ public partial class Valley
     // ── Jungle Tiger · Tiger Bite · amber fangs ──────────────────────────────
     // Two curved amber fangs swing down from above the bite, punch into the
     // target and lift away. Two black punctures smoke.
-    float F88TigerBite(Casting c)
+    float F88TigerBite(Casting c,bool study=false)
     {
+        if(study)c.Beats(.37f,.58f,.91f,1.51f);
         Color main=c.Main,light=c.Light;
         Color amber=Rgb(.86f,.55f,.12f),black=Rgb(.06f,.05f,.05f),fern=Rgb(.22f,.5f,.2f);
         float hit=c.Contact,born=Math.Max(.05f,hit-.22f),bite=hit-born;
+        if(study){born=.42f;bite=hit-born;}
         foreach(int m in c.Marks){
             var s=c.Stage(born,Places[m],Heading(c.Line));
             float chest=F87Chest(m);
             F87Stain(s,"Shadow",new(0,0,.05f),2.2f,Rgb(.03f,.03f,.02f),.5f);
             var gum=new Vector3(-.5f,0,chest+1.3f);
+            if(study){
+                s.Scale=Vector3.One/BasicScale;
+                s.Tone=null;
+                gum=new(-1.09f,0,1.21f);
+                var glow=Brief(s.Light("Breath",-SX*1.21f+SZ*.92f,2.32f,amber,Surface.Smoke,.93f),0,.51f,.24f);
+                glow.Travel=SZ*.28f;
+                var mouth=Brief(s.Add("Resin",Shape.Sphere,gum,.91f,.86f,amber,Surface.Plasma,glow:.73f),.023f,.52f,.26f);
+                mouth.Sparks=(amber,19,.61f,.55f);
+            }
             // Raised they point forward over the target. The hinge brings them straight down into it.
             var jaw=s.Hub("Fangs",gum);
             jaw.Hinge=SY;jaw.Turn.AddRange([(0,-65),(bite-.07f,-65),(bite,0),(bite+.1f,0),(bite+.25f,-50)]);
+            if(study){
+                jaw.StartAt=.086f;
+                jaw.Turn.Clear();
+                jaw.Turn.AddRange([(0,-68),(.12f,-65),(.27f,0),(.37f,0)]);
+                jaw.Path.AddRange([gum-SZ*.28f,gum,gum+SX*.37f+SZ*.26f]);
+                jaw.PathAt.AddRange([0,.15f,.27f]);
+                jaw.EndAtDuration=true;jaw.FadeOut=0;
+                for(int i=-1;i<=1;i+=2){
+                    Slivers(s,gum+SY*.31f*i-SZ*.34f,SX+SY*i,.77f,5,amber,bite+.063f,.12f);
+                    Brief(s.Streak("Recoil",gum+SY*.21f*i,gum+SY*.61f*i-SX*2.41f,.37f,light,.89f),bite+.11f,.36f).Travel=-SX*.8f;
+                }
+            }
             jaw.GrowFrom=.3f;jaw.Duration=.1f;
+            if(study){jaw.Duration=.34f;jaw.Sizes.AddRange([(0,.55f),(.15f,1.55f),(.27f,1.04f),(.34f,1)]);}
             for(int side=-1;side<=1;side+=2){
-                float y=side*.22f;
+                float y=side*(study?.39f:.22f);
                 Vector3[] curve=[gum+new Vector3(0,y,0),gum+new Vector3(.24f,y,-.5f),gum+new Vector3(.42f,y,-.95f),gum+new Vector3(.52f,y,-1.32f)];
                 for(int k=1;k<curve.Length;k++){
                     var seg=On(s.Limb($"Fang {side}/{k}",curve[k-1],curve[k],.3f-.07f*k,amber,Surface.Ivory,kind:k==3?Shape.Cone:Shape.Cylinder),jaw);
@@ -467,8 +491,44 @@ public partial class Valley
     // Three black stripes fly in as blades with burning orange edges. Two cross
     // the target in an X, the third follows across it, and they stand in the
     // floor as black thorns that weep green.
-    float F88StripeSlash(Casting c)
+    float F88StripeSlash(Casting c,bool study=false)
     {
+        if(study){
+            c.Beats(.39f,.73f,1.31f,1.96f);
+            var f=c.Stage(0,c.Centre);
+            var front=HcCam(c);var x=SZ.Cross(front);
+            var spot=HcChest(c,c.Marks[0])+front*.39f;
+            var fire=new Color("ffac35");var ink=new Color("301c18");var poison=new Color("cbff67");
+            var paw=-W(K9Dir(c))*1.23f+SZ*.62f;
+            Brief(f.Light("Claws",paw,1.64f,fire,Surface.Smoke,.87f),.41f,.47f,.14f);
+            Brief(f.Streak("Swipe source",paw,spot-x*1.69f+SZ*.66f,.53f,fire,.95f),.61f,.38f,.14f);
+            for(int i=0;i<2;i++){
+                float h=i==0?.98f:1.21f;
+                Vector3 Swipe(float u)=>spot+front*.83f*Crest(u)+(i==0
+                    ?x*(u-.5f)*3.47f+SZ*(.67f-.69f*Crest(u))
+                    :x*(.97f-u*1.93f)+SZ*(1.76f-3.22f*u));
+                var curve=Enumerable.Range(0,15).Select(j=>Swipe(j/14f)).ToArray();
+                for(int j=0;j<14;j++){
+                    float width=.23f*(.26f+.74f*Crest((j+.5f)/14));
+                    var mid=Brief(f.Limb("Stripe core",curve[j],curve[j+1],width,ink,Surface.Plain,.94f),h-.14f+.019f*j,.37f);
+                    mid.Blend=Blend.Alpha;mid.Natural=true;
+                }
+                Scored(f,"Hot lip",curve.Select(a=>a+SZ*.114f+front*.073f).ToArray(),.104f,fire,h-.14f,.27f,.2f,Surface.Mint);
+                for(int j=0;j<13;j++){
+                    float t=h-.14f+.021f*j;
+                    var a=Swipe(j/14f);var b=Swipe((j+2)/14f);
+                    var edge=Brief(f.Streak("Edge",a,b,.66f,fire,.94f),t,.29f,.14f);
+                    edge.Natural=true;
+                    var dark=Brief(f.Streak("Stripe",a+front*.08f,b+front*.08f,.28f,ink,.93f),t+.02f,.28f,.38f);
+                    dark.Natural=true;dark.Blend=Blend.Alpha;
+                }
+                HcBurst(c,HcWorld(c.Marks[0]),h,.98f,5);
+            }
+            Brief(f.Light("Venom",spot,2.21f,poison,Surface.Smoke,.88f),1.24f,.66f,.32f).Travel=SZ*.63f;
+            Brief(f.Floor("Seep",SZ*.11f,2.38f,poison,Surface.Fracture,.85f),1.29f,.62f,.21f);
+            Quake(c,1.21f,.064f,.19f);
+            return .73f;
+        }
         Color main=c.Main,light=c.Light;
         Color black=Rgb(.05f,.05f,.06f),orange=Rgb(.95f,.5f,.1f),venom=Rgb(.45f,.9f,.2f);
         float hit=c.Contact,born=Math.Max(.05f,hit-.16f),cut=hit-born;

@@ -1,0 +1,58 @@
+{
+ "axe-strike": [
+  1.2,
+  "One massive iron axe striking bedrock, immediate sharp iron bite over a crushing low stone thump, short gritty decay, close and dry."
+ ],
+ "axe-raise": [
+  1.6,
+  "Deep groan of a huge slab of wrought iron flexing under increasing strain, rough metallic resonance swelling, close, no impact."
+ ],
+ "axe-swing": [
+  0.7,
+  "One heavy broad axe swinging down extremely fast, thick low air displacement, a whipping rush accelerating to a sudden stop, no hit."
+ ],
+ "axe-fault": [
+  1.5,
+  "Granite splitting open with a violent deep crack, dense crumbling rocks and small loose stones tumbling to rest outdoors."
+ ],
+ "wolf-call": [
+  2.5,
+  "Single large grey wolf howling close by, a rough throaty onset climbing to a full natural sustained howl, falling away in open air."
+ ],
+ "wolf-answer": [
+  1.8,
+  "Distant wolves answering in a short wavering chorus across a forest valley, soft natural outdoor reflections."
+ ],
+ "spark-cast": [
+  0.8,
+  "A compact whirling ball of water hissing past very fast, rising fizz and tiny wet electrical crackles."
+ ],
+ "spark-hit": [
+  0.8,
+  "Single high voltage arc snapping through a splash of water, a hard close explosive wet crack with a short sizzling tail."
+ ],
+ "tide-rise": [
+  2,
+  "A column of water surging upwards from a deep spring, hollow bubbling growing into a full smooth upward rush."
+ ],
+ "tide-release": [
+  1.8,
+  "An airy resonant bronze temple bell struck once very softly, warm low shimmering overtones dissolving into long open air reverb."
+ ],
+ "tide-splash": [
+  1.4,
+  "Clear water bursting into a wide soft spray, delicate droplets pattering down in a fast cascade, close and detailed."
+ ],
+ "rush-snarl": [
+  1.8,
+  "A huge attacking wolf snarling with a deep rumbling chest growl which turns into one vicious short bark, very close."
+ ],
+ "rush-charge": [
+  1.6,
+  "Rapid heavy four-pawed gallop pounding on packed earth, quickening and getting much louder as the animal charges past."
+ ],
+ "rush-hit": [
+  1.1,
+  "A massive animal slamming into a leather clad body, single heavy blunt impact with a tearing scrape of claws, short and brutal."
+ ]
+}

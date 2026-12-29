@@ -1,0 +1,520 @@
+# Intended asset|recorded layer|articulation|subject. A matching dedicated take takes priority.
+c161|c073|roll|travertine terraces
+c162|c056|twin|gaze beams
+c163|c093|air|turning wing
+c164|c102|low|gibbet
+c165|c003|quick|hook beak
+c166|c078|quick|wishbone
+c167|c022|twin|scaled legs
+c168|c106|air|vulture kettle
+c169|c122|rain|falling barbed arrows
+c170|rush-charge|low|hooves
+c171|c024|quick|broad spearhead
+c172|c015|air|horsetail standard
+c173|c125|roll|scythed axle
+c174|c049|low|obsidian lance
+c175|rush-charge|roll|hoof wheel
+c176|c134|low|spiral war horn
+c177|c026|tiny|firefly
+c178|c034|quick|trellis
+c179|c057|tiny|dew leaf
+c180|c036|roll|bark husks
+c185|c107|quick|brass snuffer
+c186|c692|rain|stained glass
+c187|c053|low|pale clasping hands
+c188|c123|roll|beaded veil
+c189|c184|long|wail
+c190|c058|quick|water lance
+c191|c117|low|brine globe
+c192|c104|three|three streams of acid
+c193|c057|rain|lobbed drops
+c194|c081|three|hydra
+c195|c036|low|coil-wrapped mast
+c196|c144|quick|acid glob
+c197|c093|long|wing of pale light
+c198|c096|quick|stinger
+c199|c049|twin|sabre fangs
+c200|c075|rain|venom caltrops
+c201|c054|low|diving shock cone
+c202|c050|low|obsidian heart
+c203|c076|long|lightning serpent
+c204|c054|long|roll cloud
+c205|c095|long|storm pagoda
+c206|c056|rain|lightning rods
+c207|c063|low|serpent coil
+c208|c016|twin|kite net
+c209|c112|air|mist coil
+c210|c136|quick|puffball
+c211|c072|tiny|leaping frog
+c212|c007|tiny|swelling mosquito
+c213|c008|quick|trap
+c214|c035|long|leaf hammock
+c215|c031|quick|thorn spring
+c216|c115|rain|thrown glitter
+c217|c693|air|moonlit window
+c218|c100|three|pinnacles
+c219|c087|roll|spout head
+c220|c002|low|drowned claws
+c221|c023|low|bell clapper
+c222|c071|rain|slate gable
+c223|c113|quick|antlered spark
+c224|c182|tiny|leaf bud
+c225|c124|rain|stream of leaves
+c226|c134|long|stag
+c227|c077|tiny|night moth
+c228|c154|long|stone circle
+c229|c025|twin|laurel crowns
+c230|c027|twin|mantis arms
+c231|c694|quick|clasp blade
+c232|c047|twin|glass sickles
+c233|c692|quick|glass saber
+c234|c142|rain|mirage cut-outs
+c235|c115|roll|swarm of facets
+c236|c157|air|amber hourglass
+c237|c064|twin|omen tablets
+c238|c156|three|eyes
+c239|c050|quick|gold glass pane
+c240|c055|low|trance wheel
+c241|c693|quick|comb coffer
+c242|c096|tiny|flung sting
+c243|c059|low|barrel cactus
+c244|c003|twin|scorpion
+c245|c102|quick|plaited straw rope
+c246|c030|rain|winnowing basket
+c247|c008|low|trapdoor lid
+c248|c074|quick|stinger tail
+c249|rush-charge|air|spirit herd
+c250|c088|low|bull
+c251|c097|low|yoke beam
+c252|c706|low|pillar foot
+c253|c132|three|barding rank
+c254|c158|low|stone kodo head
+c255|c118|low|kodo horn
+c256|drum|twin|twin hide drums
+c257|c083|quick|opened frill
+c258|c015|low|spined sail
+c259|c055|quick|weathervane
+c260|c076|twin|horn spark gap
+c261|c131|low|banded tail club
+c262|c095|quick|storm globe
+c263|c056|tiny|static bolt
+c264|c144|twin|bounding slimelet
+c265|c698|low|melting portcullis
+c266|c692|low|flask
+c267|c135|tiny|corked vial
+c268|c059|quick|bulb atomizer
+c269|c144|long|jelly mould
+c270|c692|three|fused flasks
+c271|c147|rain|gnawing ring
+c272|c137|roll|brood eggs
+c273|c059|tiny|wormy windfall
+c274|c069|tiny|bitten leaf
+c275|c016|air|silk maypole
+c276|c018|tiny|hanging chrysalis
+c277|c017|three|bloated grubs
+c278|c096|one|gold-tipped quill
+c279|c093|long|soaring wings
+c280|c123|long|dreamcatcher
+c281|c077|air|down nest
+c282|c070|air|pinion dome
+c283|c026|long|halo perch
+c284|c081|low|hippogryph head
+c285|c093|quick|wing clap
+c286|c001|three|stalactites
+c287|c003|tiny|needle fangs
+c288|c115|long|tuning fork
+c289|c143|tiny|fever candle
+c290|c702|tiny|burning coal
+c291|c702|rain|string of firecrackers
+c292|c700|quick|swallowed fire-soul
+c293|c030|three|popping chestnuts
+c294|c703|low|bonfire
+c295|c157|roll|coal scuttle
+c296|c152|quick|fire handprint
+c297|c016|long|winding silk
+c298|c183|three|music box
+c299|c077|roll|spiral parasol
+c300|c138|air|ribbon wand
+c301|c094|twin|silk hoops
+c302|foot|twin|ballroom floor
+c303|c705|air|silk veil
+c304|c707|long|fume column and cloud cap
+c305|c004|low|breath full of bones
+c306|c029|rain|rats
+c307|c101|low|iron muzzle
+c308|c135|quick|gold-rind fruit
+c309|c148|roll|bone hounds
+c310|c105|quick|hand with an eye
+c311|c029|quick|thieving magpie
+c312|c084|low|cage
+c313|c063|roll|chain curtain
+c314|c693|low|wardrobe
+c315|c055|long|longcase clock
+c316|c105|air|peeled shadow
+c317|c053|long|plaited orb
+c318|c089|air|circling wisps
+c319|foot|roll|walking footprints
+c320|c109|low|ferry
+c321|c063|tiny|skeleton key
+c322|c102|tiny|fingerpost
+c323|c107|long|grave lantern
+c324|c695|low|rolling head
+c325|c147|quick|unfolding bone arm
+c326|c004|quick|skull
+c327|c030|three|leper's clapper
+c328|c017|low|smudge pots
+c329|c158|three|marble headstones
+c330|c144|roll|rot wave
+c331|c081|tiny|flame dragonet
+c332|c702|three|bouncing flames
+c333|c707|quick|fire balloon
+c334|c007|quick|whelp
+c335|c078|tiny|speckled egg
+c336|c160|low|black shell vault
+c337|c046|quick|soot ball
+c338|c054|quick|thrown thunderbolt
+c339|c143|low|bell jar
+c340|c046|tiny|burst snowball
+c341|c090|quick|ram of air
+c342|c100|low|peak
+c343|c133|roll|scree drake
+c344|c093|low|downdraft
+c345|c086|air|caged flame
+c346|c689|rain|fan of burning knives
+c347|c108|tiny|struck match
+c348|c142|roll|pinwheel
+c349|c083|air|vellum scroll
+c350|c023|quick|brass sun
+c351|c086|long|fire trail
+c352|c055|air|storm top
+c353|c090|low|cyclone seen from above
+c354|c140|air|blown dandelion
+c355|c077|twin|windmill
+c356|c095|low|squall ring
+c357|c057|low|great raindrop
+c358|c112|low|storm eye
+c359|c030|rain|sproutlings
+c360|c114|rain|watering can
+c361|c030|quick|pea pod
+c362|c182|roll|seedlings
+c363|c035|air|leaf bower
+c364|c001|long|seed-split rock
+c365|c011|low|growth-ring stump
+c366|c137|air|drifting spore jellies
+c367|c068|three|dead trees
+c368|c069|low|bogwood claws
+c369|c012|low|turf bank
+c370|c059|low|mud fist
+c371|c034|low|bog-log crib
+c372|c077|air|rolling plume wheel
+c373|c136|roll|tumbleweeds
+c374|c079|tiny|quill ruff
+c375|c074|low|two-toed foot
+c376|c080|quick|stick nest
+c377|c092|low|giant flight feather
+c378|c026|twin|crescent and star
+c379|c077|long|falling white feathers
+c380|c120|low|owl
+c381|c020|quick|jade egg
+c382|c094|air|feather mobile
+c383|c093|twin|pinion screens
+c384|c120|long|moonlit owl mask
+c385|c127|quick|cackle and thrown spots
+c386|c115|tiny|fool's cap
+c387|c145|quick|bone
+c388|c031|three|acacia thornbranch
+c389|c097|twin|bleached gazelle horns
+c390|c109|quick|meat-drying rack
+c391|c101|quick|snapping muzzle
+c392|wolf-answer|three|three howling heads
+c393|rush-snarl|low|roared stripes
+c394|c078|roll|bamboo
+c395|c049|quick|amber fangs
+c396|c027|air|stripe crescents
+c397|c182|long|fiddlehead ferns
+c398|c154|low|obsidian altar
+c399|c058|air|fin in a bow wave
+c400|c058|three|wedge of water spears
+c401|c062|low|foam horse
+c402|c036|long|wreck
+c403|c116|roll|kelp windlass
+c404|c160|quick|scaled coils
+c405|c072|air|brine fan
+c406|c143|long|lava eye amulet
+c407|c699|low|magma dome
+c408|c707|air|fumarole
+c409|c155|low|crucible in tongs
+c410|c707|three|vents
+c411|c012|long|sunken crater
+c412|c702|roll|ember stones
+c413|c046|air|snowflakes and fur ruffs
+c414|c044|roll|igloo
+c415|c045|three|ice-hook claws
+c416|c064|low|horned cairn
+c417|c051|long|frozen cascade
+c418|c048|low|black crevasse
+c419|c702|twin|thrown firebrands
+c420|c130|low|anvil
+c421|c085|low|saw-tooth chopper
+c422|c024|twin|corded hatchets
+c423|c005|low|chopping block
+c424|c025|quick|torc post
+c425|c091|low|sun and pillar
+c426|c026|twin|suns carried in two hands
+c427|c140|long|sunflower
+c428|c023|air|temple
+c429|page|low|lectern book
+c430|c112|long|eclipsed sun ring
+c431|c025|air|sun disc
+c432|c064|rain|sentence of rune stones
+c433|c021|low|split geode
+c434|c050|rain|mirrors
+c435|c047|low|ward-breaker ring
+c436|c055|roll|turning labyrinth
+c437|c020|low|black-glass cupola
+c438|c063|three|padlocks
+c439|c135|tiny|bursting blackberry
+c440|c119|quick|flytrap
+c441|c137|long|drooping bud
+c442|c138|quick|barbed vine whip
+c443|c006|roll|thorn runners
+c444|c099|low|ivory pitcher plant
+c445|c140|quick|pollen bud
+c446|c063|twin|horseshoe lodestone
+c447|c115|quick|prism
+c448|c125|twin|twin-blade glaive
+c449|c134|quick|herald's clarion
+c450|c039|air|bladed winged shield
+c451|c018|roll|hex-plate barrier
+c452|c041|quick|mirror buckler
+c453|c024|low|planted glaive
+c454|c157|air|sand bellows
+c455|c012|air|sand pit
+c456|c686|quick|shovel plate
+c457|c046|low|sand ball
+c458|c145|twin|forked ram horn
+c459|c160|air|amber casing
+c460|c141|low|bagpipe of skin
+c461|c693|long|coffin
+c462|c686|low|gravedigger's spade
+c463|c071|low|grave slab
+c464|c041|low|great coffin nail
+c465|c089|low|slate bullroarer
+c466|c133|long|cliff
+c467|c706|long|boulder maul
+c468|c014|low|cupped stone hand
+c469|c706|quick|boulder fist
+c470|c064|long|capstone hoodoo
+c471|c023|quick|clashing cymbals
+c472|rush-hit|tiny|palm
+c473|c066|three|stone knuckles
+c474|c012|quick|termite mound
+c475|c071|twin|vine-bound temple block
+c476|rush-snarl|long|obsidian guardian ape
+c477|drum|roll|pounding forearms
+c478|c126|low|ape on a bough
+c479|c690|low|flung haunches
+c480|c102|three|bolas
+c481|c085|quick|flint claw glove
+c482|c102|long|pegged hide
+c483|c038|quick|rusty hand axe
+c484|c147|low|jawbone clamp
+c485|c017|quick|venom puffer
+c486|c149|low|mask
+c487|c024|air|tusk hatchet
+c488|c696|long|offering bowl
+c489|c034|roll|stake ring
+c490|c004|tiny|voodoo doll
+c491|c122|rain|emptying quiver
+c492|c081|air|falcon
+c493|c024|tiny|silver broadhead
+c494|c096|long|whistling arrow
+c495|c020|tiny|obsidian ring-sight
+c496|c052|quick|ruby seeker arrow
+c497|c029|air|perched eye
+c498|c134|twin|horn on crossed arrows
+c499|c012|low|mineshaft
+c500|c001|quick|splitting wedge
+c501|c126|long|timber adit
+c502|c157|roll|ore cart
+c503|c107|air|tallow candle
+c504|c009|low|powder keg
+c505|c100|roll|quarry blocks
+c506|c079|roll|spider
+c507|c099|quick|venom sling
+c508|c017|air|hanging egg sac
+c509|c123|air|beaded dragline
+c510|c016|three|silk coils
+c511|c045|twin|widow fangs
+c512|c016|quick|silk shot
+c513|c034|low|barricade
+c514|c689|twin|fang daggers
+c515|c135|low|war-paint pot
+c516|c005|quick|hooked cleaver
+c517|c118|long|siege horn
+c518|c086|low|wolf-head ram
+c519|c040|low|tusked fist
+c520|c015|long|warlord's standard
+c521|c073|long|dolmen
+c522|c072|three|river cobble
+c523|c145|tiny|antler pick
+c524|c131|quick|flint-spiked club
+c525|c158|air|cave-painting slab
+c526|c071|rain|dripstone mass
+c527|c009|roll|ship
+c528|c138|tiny|cut rigging
+c529|c033|low|swinging boom
+c530|c009|quick|brass blunderbuss
+c531|c693|quick|gilded sea chest
+c532|c109|low|boarding ramp
+c533|c023|twin|ship's bell and helm
+c534|c141|roll|squeezebox
+c535|c097|quick|tusks
+c536|c132|quick|studded pauldron
+c537|c036|quick|boar-head ram
+c538|c102|air|hide rack
+c539|c024|low|lugged boar spear
+c540|c006|low|thorn tunnel
+c541|c703|air|wave
+c542|c027|quick|scallop shears
+c543|c018|twin|scallop screens
+c544|c119|low|crusher claw
+c545|c103|low|barnacle ridge
+c546|c084|roll|mooring bollards
+c547|c072|low|tail
+c548|c116|air|duckweed wake
+c549|c013|long|giant lily pad
+c550|c049|rain|jade tooth row
+c551|c099|air|whirlpool float
+c552|c120|low|throat sac
+c553|c082|long|idol
+c554|c033|quick|knotwood club
+c555|c070|low|round paw shield
+c556|c068|quick|deadfall log
+c557|c102|low|clan signpost
+c558|c034|twin|lodge-pole frame
+c559|c088|air|spirit paw
+c560|c082|low|bear totem
+c561|c028|long|roots
+c562|c033|low|burl-knuckled bough
+c563|c070|quick|knothole shield
+c564|c028|roll|ivy runners
+c565|c084|low|ironbound bole
+c566|c057|three|sap-tapping stump
+c567|c079|low|quill ball
+c568|c096|quick|long back quill
+c569|c031|low|thorn hoop
+c570|c079|rain|quill crest rack
+c571|c145|low|bone snout plate
+c572|c083|air|hide hunting blind
+c573|c069|rain|thresher
+c574|c694|air|folding scythe
+c575|c055|quick|toothed cog
+c576|c040|long|steam piston fist
+c577|c084|long|hooked flywheel
+c578|c085|roll|rising buzz saw
+c579|c009|long|cannon
+c580|c132|low|piston ram
+c581|c128|roll|auger drill
+c582|c038|low|bench vice
+c583|c009|three|rocket rack
+c584|c707|roll|boiler engine
+c585|c100|air|henge
+c586|c071|quick|ashlar block
+c587|c158|long|boundary pillar
+c588|c156|low|lidded watch-stone
+c589|c687|low|chained sarcophagus
+c590|c087|low|anchor
+c591|c003|low|horn beak
+c592|c018|low|shell scutes
+c593|c129|low|drift log
+c594|c061|long|shell lighthouse
+c595|c106|quick|hive
+c596|c085|three|saw mandibles
+c597|c122|low|banded javelin
+c598|c099|tiny|needle sac
+c599|c007|three|drone trio
+c600|c106|low|queen wasp
+c601|c018|long|beetle
+c602|c031|quick|hooked foreleg
+c603|c022|air|wing cases
+c604|c085|tiny|rasp board
+c605|c034|air|comb wall
+c606|c700|long|eclipse orb
+c607|c160|three|chitin palisade
+c608|c156|air|skep with an eye
+c609|c057|low|amber drop
+c610|c024|three|segmented lance
+c611|c134|three|herald trumpets
+c612|c093|quick|forewing paddle
+c613|c022|roll|lamellar curtain
+c614|c041|air|jeweled estoc
+c615|c094|long|amber wing
+c616|c020|roll|amber spear ring
+c617|c079|three|spines
+c618|c131|low|thagomizer
+c619|c128|low|bone ploughshare
+c620|c077|quick|quill crest
+c621|c018|quick|red scute
+c622|c039|low|spiked mantlet
+c623|c012|roll|worm
+c624|c147|roll|tooth ring
+c625|c160|low|chitin ram cap
+c626|c096|tiny|angler lure spike
+c627|c001|low|sinkhole
+c628|c119|twin|pincers
+c629|c087|quick|barnacle stone
+c630|c038|long|moulted armour
+c631|c104|rain|sea urchin
+c632|c073|air|shell breakwater
+c633|c063|low|abyssal vise
+c634|c006|quick|hedge
+c635|c031|air|thornwood hatchet
+c636|c139|air|briar wreath
+c637|c040|quick|thorn gauntlet
+c638|c146|quick|billhook
+c639|c034|twin|spiked bark slabs
+c640|c070|long|thorn cuirass
+c641|c015|air|rose standard
+c642|c150|long|hook and chain
+c643|c005|one|notched cleaver
+c644|c135|low|offal pail
+c645|c063|rain|meat rail
+c646|c102|twin|tanning frames
+c647|c003|long|stitched maw
+c648|c016|low|cocoon
+c649|c055|quick|silk spindle
+c650|c016|air|silk hammocks
+c651|c685|quick|burial urn
+c652|c085|air|obsidian carding comb
+c653|c687|roll|crypt niches
+c654|c137|three|hanging egg sacs
+c655|c010|long|watchtower
+c656|c694|low|rusted falchion
+c657|c041|twin|crossed halberds
+c658|c111|quick|pot helm
+c659|c158|roll|tomb lids
+c660|c024|rain|pike rank
+c661|c022|low|scales
+c662|c145|low|wyrmtooth war pick
+c663|c023|long|scale gong
+c664|c134|low|dragonbone horn
+c665|c018|rain|dorsal ridge
+c666|c024|air|winged pike
+c667|c018|three|scale screen
+c668|c067|long|cradled egg
+c669|c100|three|columns
+c670|c128|quick|stone ploughshare
+c671|c155|three|rune chisel
+c672|c706|low|obsidian maul
+c673|c010|low|granite gatehouse
+c674|c113|roll|coral
+c675|c058|quick|barbed trident
+c676|c145|roll|whalebone arms rack
+c677|c119|long|giant limpet shell
+c678|c073|long|breakwater
+c679|c122|long|barbed harpoon
+c680|c039|twin|parrying trident
+c681|c018|roll|scallop shield wall
+c682|c150|low|spine flail
+c684|c158|quick|grave marker

@@ -1,0 +1,51 @@
+family|element|name|intent|job|target|rest|signature|effect|play|awakening
+Kobold Miner|Fire|Nibs|A candle sputters as the pick swings. Teach one cheap interruption.|Control|One foe|3|Cave In|195% P. Stun at 50%.||
+Kobold Miner|Water|Dipper|A candle sputters as the pick swings. Teach one cheap interruption.|Setup|One foe|3|Fault Line|180% P. DEF break for 2 turns.||
+Kobold Miner|Wind|Pickles|A candle sputters as the pick swings. Teach one cheap interruption.|Tempo|One foe|3|Runaway Cart|210% P. Remove 25 bar.||
+Kobold Miner|Light|Tupp|A candle sputters as the pick swings. Teach one cheap interruption.|Guard|One ally|3|Spare Candle|Shield for 16% S for 2 turns.||
+Kobold Miner|Dark|Soot|A candle sputters as the pick swings. Teach one cheap interruption.|Counter|Passive|3|Claim Jumper|When attacked below half HP, strike back for 140% P.||
+Mine Spider|Fire|Crimp|A thread catches one limb. Leave a route for an ally to cut it.|Control|One foe|3|Web Cradle|Sleep for 1 turn without damage.||
+Mine Spider|Water|Purl|A thread catches one limb. Leave a route for an ally to cut it.|Poison|One foe|3|Venom Sac|170% P. Apply two poisons for 2 turns.||
+Mine Spider|Wind|Skein|A thread catches one limb. Leave a route for an ally to cut it.|Tempo|One foe|3|Tripwire|160% P. Slow for 2 turns and remove 15 bar.||
+Mine Spider|Light|Bobbin|A thread catches one limb. Leave a route for an ally to cut it.|Peel|Passive|3|Safety Line|When another ally is hit below half HP shield it for 14% S for 2 turns.||
+Mine Spider|Dark|Spindle|A thread catches one limb. Leave a route for an ally to cut it.|Finisher|One foe|3|Wrapped Prey|235% P. Add 90% P against a slowed target.||
+Hive Grub|Fire|Grubbin|A soft shell splits. Spending the shell exposes the grub.|Poison|One foe|3|Blister|160% P. Poison for 3 turns.||
+Hive Grub|Water|Bloop|A soft shell splits. Spending the shell exposes the grub.|Burst|One foe|3|Belly Pop|Plant a bomb for 160% P in 2 turns.||
+Hive Grub|Wind|Niblet|A soft shell splits. Spending the shell exposes the grub.|Setup|One foe|3|Sour Bite|170% P. Heal Block for 2 turns.||
+Hive Grub|Light|Pudding|A soft shell splits. Spending the shell exposes the grub.|Guard|Passive|3|Molt|When first hit shield self for 22% S for 2 turns.||
+Hive Grub|Dark|Muck|A soft shell splits. Spending the shell exposes the grub.|Control|One foe|3|Earwig|150% P. Silence for 1 turn.||
+Plague Walker|Fire|Clive|Footprints leave a single infectious trail. Keep an inexpensive answer to recovery.|Poison|All foes|3|Sickly Fog|105% P. Poison for 2 turns at 65%.||
+Plague Walker|Water|Otis|Footprints leave a single infectious trail. Keep an inexpensive answer to recovery.|Tempo|One foe|3|Lead Feet|160% P. Remove 35 bar.||
+Plague Walker|Wind|Wilf|Footprints leave a single infectious trail. Keep an inexpensive answer to recovery.|Setup|All foes|3|Stale Air|90% P. Slow for 2 turns at 70%.||
+Plague Walker|Light|Merry|Footprints leave a single infectious trail. Keep an inexpensive answer to recovery.|Sustain|One foe|3|Last Meal|230% P. Heal for half of actual damage.||
+Plague Walker|Dark|Barnaby|Footprints leave a single infectious trail. Keep an inexpensive answer to recovery.|Denial|Passive|3|Blight Carrier|After a direct hit inflict Heal Block on its source for 2 turns.||
+Risen Watchman|Fire|Vance|A cracked breastplate still serves as cover. Teach the difference between guard and armor break.|Guard|Party|3|Rally Bones|DEF up for 2 turns.||
+Risen Watchman|Water|Bertram|A cracked breastplate still serves as cover. Teach the difference between guard and armor break.|Setup|One foe|3|Rusted Pike|215% P. DEF break for 2 turns.||
+Risen Watchman|Wind|Emmett|A cracked breastplate still serves as cover. Teach the difference between guard and armor break.|Tempo|One foe|3|Sweep Aside|210% P. Remove 20 bar and gain 20 bar.||
+Risen Watchman|Light|Aldric|A cracked breastplate still serves as cover. Teach the difference between guard and armor break.|Peel|One foe|3|Halt|180% P. Provoke for 1 turn.||
+Risen Watchman|Dark|Wulfric|A cracked breastplate still serves as cover. Teach the difference between guard and armor break.|Counter|Passive|3|Defiant Remains|When a shield on you breaks from damage strike its attacker for 190% P.||
+Plainstrider|Fire|Pogo|One long stride crosses the gap. Make the opening sprint useful without perpetual haste.|Burst|One foe|3|Flying Kick|255% P. Gain haste for 1 turn.||
+Plainstrider|Water|Wally|One long stride crosses the gap. Make the opening sprint useful without perpetual haste.|Control|One foe|3|Buck|190% P. Stun at 60%.||
+Plainstrider|Wind|Dash|One long stride crosses the gap. Make the opening sprint useful without perpetual haste.|Tempo|One foe|3|Dust Run|175% P. Remove 30 bar. No refund.||
+Plainstrider|Light|Peep|One long stride crosses the gap. Make the opening sprint useful without perpetual haste.|Finisher|One foe|3|Long Reach|225% P or 320% P below half HP.||
+Plainstrider|Dark|Scruff|One long stride crosses the gap. Make the opening sprint useful without perpetual haste.|Breaker|One foe|3|Feather Flick|Strip one buff then hit for 195% P.||
+Riverpaw Gnoll|Fire|Gnasher|A stolen club passes between packmates. Reward attacking a target the team softened.|Burst|One foe|3|Scrap Fight|3 hits of 95% P. Third hit gains 40% crit chance.||
+Riverpaw Gnoll|Water|Brugg|A stolen club passes between packmates. Reward attacking a target the team softened.|Finisher|One foe|3|Soft Throat|255% P or 375% P below half HP.||
+Riverpaw Gnoll|Wind|Riff|A stolen club passes between packmates. Reward attacking a target the team softened.|Pursuit|Passive|3|Scavenger|After an ally kills a foe strike the lowest survivor for 180% P.||
+Riverpaw Gnoll|Light|Lops|A stolen club passes between packmates. Reward attacking a target the team softened.|Control|One foe|3|Jawbreaker|2 hits of 105% P. Attempt stun once at 75% after hit two.||
+Riverpaw Gnoll|Dark|Grizzik|A stolen club passes between packmates. Reward attacking a target the team softened.|Setup|One foe|3|Weak Spot|220% P. Brand for 2 turns if the target is debuffed.||
+Defias Bandit|Fire|Redmond|A hidden knife appears after the guard drops. Punish exposure without free kills.|Burst|One foe|3|Red Sash|3 hits of 104% P. Final hit ignores 40% DEF.||
+Defias Bandit|Water|Hobbes|A hidden knife appears after the guard drops. Punish exposure without free kills.|Breaker|One foe|3|Loose Purse|Steal one buff before two hits of 125% P.||
+Defias Bandit|Wind|Kit|A hidden knife appears after the guard drops. Punish exposure without free kills.|Tempo|One foe|3|Roadblock|220% P. Steal 25 bar.||
+Defias Bandit|Light|Larkin|A hidden knife appears after the guard drops. Punish exposure without free kills.|Setup|One foe|3|Chalk Mark|2 hits of 109% P. Brand for 2 turns before the second.||
+Defias Bandit|Dark|Sly|A hidden knife appears after the guard drops. Punish exposure without free kills.|Finisher|One foe|3|Open Vein|260% P or 390% P if unshielded and below half HP.||
+Reef Crab|Fire|Clack|A claw locks in place. Force a choice between cracking a shell and ignoring it.|Guard|Party|3|Shell Wall|Shield party for 13% S for 2 turns.||
+Reef Crab|Water|Otto|A claw locks in place. Force a choice between cracking a shell and ignoring it.|Control|One foe|3|Cold Clamp|200% P. Freeze at 80%.||
+Reef Crab|Wind|Skipper|A claw locks in place. Force a choice between cracking a shell and ignoring it.|Peel|One foe|3|Hooked Claw|195% P. Provoke for 2 turns at 70%.||
+Reef Crab|Light|Pearl|A claw locks in place. Force a choice between cracking a shell and ignoring it.|Counter|Passive|3|Hard Carapace|When a critical hit lands on self gain DEF up for 2 turns and hit its source for 140% P.||
+Reef Crab|Dark|Midge|A claw locks in place. Force a choice between cracking a shell and ignoring it.|Finisher|One foe|3|Nutcracker|250% P or 355% P on a DEF-broken foe.||
+Cave Bat|Fire|Squeak|A pulse travels out and returns. Drain one target without stealing a whole team's turn.|Sustain|One foe|3|Blood Sip|250% P. Heal for 50% of damage dealt.||
+Cave Bat|Water|Echo|A pulse travels out and returns. Drain one target without stealing a whole team's turn.|Rescue|One foe|3|Donor|225% P. Heal the lowest other ally for 45% of damage dealt.||
+Cave Bat|Wind|Ziggy|A pulse travels out and returns. Drain one target without stealing a whole team's turn.|Tempo|All foes|3|Flutter|110% P. Remove 15 bar per foe at 80%. No self boost.||
+Cave Bat|Light|Pipistrel|A pulse travels out and returns. Drain one target without stealing a whole team's turn.|Setup|All foes|3|Echo Map|105% P. Brand the selected enemy for 2 turns.||
+Cave Bat|Dark|Murk|A pulse travels out and returns. Drain one target without stealing a whole team's turn.|Disrupt|Passive|3|After Sound|After a foe gains haste attempt to steal it and remove 15 bar from that foe.||

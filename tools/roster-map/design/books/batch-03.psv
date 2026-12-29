@@ -1,0 +1,51 @@
+family|element|name|intent|job|target|rest|signature|effect|play|awakening
+Murloc Tidecaller|Fire|Gribbit|Bubbles burst over wounded allies. Decide between healing now and saving a cleanse.|Cleanse|Party|3|Rain Song|Cleanse one debuff then heal for 30% S each.||
+Murloc Tidecaller|Water|Murlo|Bubbles burst over wounded allies. Decide between healing now and saving a cleanse.|Sustain|Party|3|Shoal Song|Heal for 18% S and grant regeneration for 2 turns.||
+Murloc Tidecaller|Wind|Brrgl|Bubbles burst over wounded allies. Decide between healing now and saving a cleanse.|Tempo|Party|3|School of Fish|Heal for 22% S and add 15 bar each.||
+Murloc Tidecaller|Light|Glippa|Bubbles burst over wounded allies. Decide between healing now and saving a cleanse.|Revival|Fallen ally|5|Pearl Diver|Return one ally at 25% HP and empty bar.||
+Murloc Tidecaller|Dark|Oggle|Bubbles burst over wounded allies. Decide between healing now and saving a cleanse.|Guard|Passive|3|Mud Bubble|Shield the first ally hit below half HP for 18% S for 2 turns.||
+Forest Bear|Fire|Hobb|One bear rises on hind legs. Test baiting a counter against ignoring a wounded tank.|Setup|All foes|3|Log Splitter|2 hits of 75% P. DEF break for 2 turns after hit one at 75%.||
+Forest Bear|Water|Ursa|One bear rises on hind legs. Test baiting a counter against ignoring a wounded tank.|Sustain|Self|3|Winter Den|Heal self for 32% S then sleep for 1 turn.||
+Forest Bear|Wind|Barley|One bear rises on hind legs. Test baiting a counter against ignoring a wounded tank.|Bruiser|One foe|3|River Maul|310% P. Recover 30% of damage dealt.||
+Forest Bear|Light|Mellor|One bear rises on hind legs. Test baiting a counter against ignoring a wounded tank.|Guard|One ally|3|Den Mother|Guard for 2 turns and grant DEF up for 2 turns.||
+Forest Bear|Dark|Orso|One bear rises on hind legs. Test baiting a counter against ignoring a wounded tank.|Counter|Passive|3|Wounded Pride|When hit below half HP retaliate for 185% P and attempt ATK down for 2 turns.||
+Orc Raider|Fire|Gorvak|A battle cry cues another rider. Limit the charge to one assist.|Setup|Party|3|War Song|Party ATK up and haste for 2 turns. Provoke the fastest enemy for 1 turn.||
+Orc Raider|Water|Drekul|A battle cry cues another rider. Limit the charge to one assist.|Burst|One foe|3|Axe Relay|2 hits of 116% P then the highest ATK ally assists with a basic.||
+Orc Raider|Wind|Hargan|A battle cry cues another rider. Limit the charge to one assist.|Breaker|One foe|3|Raid the Stores|Steal one buff then hit twice for 130% P.||
+Orc Raider|Light|Moktar|A battle cry cues another rider. Limit the charge to one assist.|Tempo|Party|3|Ride Together|Advance each ally 20 bar. The slowest gets haste for 2 turns.||
+Orc Raider|Dark|Zurgash|A battle cry cues another rider. Limit the charge to one assist.|Finisher|One foe|3|No Quarter|310% P or 445% P below half HP.||
+Bone Guard|Fire|Torren|A hooked blade pulls one enemy from the line. Test a second attacker outside its reach.|Peel|One foe|3|Hook of the Fallen|220% P. Provoke for 2 turns.||
+Bone Guard|Water|Osric|A hooked blade pulls one enemy from the line. Test a second attacker outside its reach.|Control|All foes|3|Grave Chill|130% P. Freeze at 65%.||
+Bone Guard|Wind|Halvard|A hooked blade pulls one enemy from the line. Test a second attacker outside its reach.|Finisher|One foe|3|Rattletrap|275% P or 390% P if provoked.||
+Bone Guard|Light|Edrin|A hooked blade pulls one enemy from the line. Test a second attacker outside its reach.|Guard|Party|3|Ossuary|Party DEF up and shield for 12% S for 2 turns.||
+Bone Guard|Dark|Morcant|A hooked blade pulls one enemy from the line. Test a second attacker outside its reach.|Counter|Passive|3|Dead Man's Grip|After an ally falls strike its killer for 275% P and provoke for 1 turn.||
+Jungle Stalker|Fire|Kadjo|A mane rises in the grass. Compare the first pounce with a patient counter.|Breaker|One foe|3|Brush Ambush|Strip one buff then hit twice for 135% P.||
+Jungle Stalker|Water|Mosi|A mane rises in the grass. Compare the first pounce with a patient counter.|Burst|One foe|3|Claw Flurry|3 hits of 111% P. Third hit heals for damage dealt.||
+Jungle Stalker|Wind|Ruma|A mane rises in the grass. Compare the first pounce with a patient counter.|Pursuit|One foe|3|Flying Pounce|290% P. Gain 30 bar on a kill.||
+Jungle Stalker|Light|Taji|A mane rises in the grass. Compare the first pounce with a patient counter.|Counter|Passive|3|Still as Grass|If not hit since your last turn, counter the first hit on another ally for 160% P.||
+Jungle Stalker|Dark|Baku|A mane rises in the grass. Compare the first pounce with a patient counter.|Bruiser|All foes|3|Feed the Pride|150% P. Restore 8% S to self per target hit, up to three.||
+Sunscale Raptor|Fire|Kiri|A crest flares over marked prey. Reward different hunting partners.|Burst|One foe|3|Ripping Talons|3 hits of 98% P plus 10% P each per debuff, up to three.||
+Sunscale Raptor|Water|Tavo|A crest flares over marked prey. Reward different hunting partners.|Control|One foe|3|Pinned Wing|2 hits of 120% P. Stun if already slowed.||
+Sunscale Raptor|Wind|Zeka|A crest flares over marked prey. Reward different hunting partners.|Finisher|One foe|3|Fatal Stride|290% P or 415% P below half HP.||
+Sunscale Raptor|Light|Iksu|A crest flares over marked prey. Reward different hunting partners.|Pursuit|Passive|3|Scent of Blood|When another ally puts a foe below 30% HP strike that foe for 145% P.||
+Sunscale Raptor|Dark|Szik|A crest flares over marked prey. Reward different hunting partners.|Disrupt|One foe|3|Stolen Heat|Steal haste and crit up then strike for 265% P.||
+Bristleback|Fire|Grunter|Tusks catch a defender's shield. Try exposing a flank before charging.|Burst|One foe|3|Tusk Barrage|3 hits of 100% P. First critical hit applies poison for 2 turns.||
+Bristleback|Water|Bolo|Tusks catch a defender's shield. Try exposing a flank before charging.|Bruiser|One foe|3|Furrow|240% P plus 85% P if caster is below half HP. Heal for 10% S.||
+Bristleback|Wind|Nutter|Tusks catch a defender's shield. Try exposing a flank before charging.|Breaker|One foe|3|Uproot|Destroy a shield and hit for 250% P. Gain 25 bar if broken.||
+Bristleback|Light|Oats|Tusks catch a defender's shield. Try exposing a flank before charging.|Peel|All foes|3|Herd Rush|120% P. Provoke for 1 turn at 75%.||
+Bristleback|Dark|Tusk|Tusks catch a defender's shield. Try exposing a flank before charging.|Counter|Passive|3|Tusk Trap|When hit by a foe above half HP return 180% P and attempt DEF break for 1 turn.||
+Carrion Kite|Fire|Rufus|The kite dives as soon as a healer turns away. Deny a rescue or exploit a death.|Denial|One foe|3|Pick Clean|240% P. Heal Block for 2 turns.||
+Carrion Kite|Water|Croak|The kite dives as soon as a healer turns away. Deny a rescue or exploit a death.|Breaker|One foe|3|Snatch|Steal one buff and strike for 235% P.||
+Carrion Kite|Wind|Quaver|The kite dives as soon as a healer turns away. Deny a rescue or exploit a death.|Tempo|All foes|3|Draft|110% P. Fastest foe loses 30 bar.||
+Carrion Kite|Light|Lark|The kite dives as soon as a healer turns away. Deny a rescue or exploit a death.|Pursuit|Passive|3|Second Helpings|After an ally kills, give that ally 35 bar once.||
+Carrion Kite|Dark|Ragwing|The kite dives as soon as a healer turns away. Deny a rescue or exploit a death.|Sustain|One foe|3|Spoils of War|270% P. On a kill restore 28% S to self.||
+Marsh Crocolisk|Fire|Gorger|A death roll pulls a victim under. Keep single-target pressure distinct from wave control.|Bruiser|One foe|3|Death Roll|3 hits of 99% P. Heal self for 33% of damage dealt.||
+Marsh Crocolisk|Water|Latch|A death roll pulls a victim under. Keep single-target pressure distinct from wave control.|Control|One foe|3|Cold Blood|240% P. Freeze for 1 turn.||
+Marsh Crocolisk|Wind|Mako|A death roll pulls a victim under. Keep single-target pressure distinct from wave control.|Tempo|All foes|3|Drag Under|125% P. Attempt slow for 2 turns per target. Only the selected foe loses 20 bar.||
+Marsh Crocolisk|Light|Oldsnap|A death roll pulls a victim under. Keep single-target pressure distinct from wave control.|Guard|Passive|3|Bank Watch|When the lowest ally takes a direct hit bite the attacker for 150% P and heal that ally for 12% S.||
+Marsh Crocolisk|Dark|Gulch|A death roll pulls a victim under. Keep single-target pressure distinct from wave control.|Denial|One foe|3|Mired|250% P. Block buffs for 2 turns. Freeze only if the target already has haste.||
+Quillboar Scout|Fire|Ruzka|Quills fly in volleys. Track the enemy's next action before choosing a shot.|Burst|One foe|3|Triple Barb|3 hits of 108% P. Last hit adds 55% P against weakened ATK.||
+Quillboar Scout|Water|Tukka|Quills fly in volleys. Track the enemy's next action before choosing a shot.|Setup|One foe|3|Scout Ahead|210% P. ATK down and DEF break for 2 turns at 80% each.||
+Quillboar Scout|Wind|Krik|Quills fly in volleys. Track the enemy's next action before choosing a shot.|Tempo|One foe|3|Pinning Quill|235% P. Remove 40 bar.||
+Quillboar Scout|Light|Pokka|Quills fly in volleys. Track the enemy's next action before choosing a shot.|Counter|Passive|3|Prickly Hide|On a direct hit retaliate for 155% P and apply ATK down for 2 turns.||
+Quillboar Scout|Dark|Zurg|Quills fly in volleys. Track the enemy's next action before choosing a shot.|Denial|One foe|3|Barbed Tip|220% P. Silence for 1 turn and block healing for 2 turns.||

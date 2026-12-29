@@ -7,7 +7,7 @@ internal static class Expedition
     public static int Play()
     {
         var p=Profile.Start(534);
-        for(int i=0;i<6;i++)p.Summon(false);
+        for(int i=0;i<6;i++)p.Summon(ScrollKind.Arcane);
         int[] team=[1,2,3,..p.Units.Skip(3).OrderByDescending(u=>u.Stars).Take(2).Select(u=>u.Id)];
         int losses=0,total=0,farms=0;
         void Grow()

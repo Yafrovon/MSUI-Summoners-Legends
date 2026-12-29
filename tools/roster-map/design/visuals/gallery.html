@@ -1,0 +1,169 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spellcraft · Summoner’s Legends</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10161c;color:#eae9e0;font:15px/1.45 system-ui;color-scheme:dark;--a:#e5bc79;--line:#34404a}body,aside,main{min-width:0}h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 31px/1.1 Georgia,serif;color:#fff3d9}h1{font-size:38px}h2{font-size:24px}h3{font-size:21px}b,small,summary{color:var(--a)}small{display:block;letter-spacing:1.7px;font-size:11px;text-transform:uppercase;font-weight:700}a{color:#efca8d}p{margin:9px 0}input,select,button{font:inherit;background:#17222c;color:inherit;border:1px solid var(--line);border-radius:6px;padding:9px 11px;min-height:42px;max-width:100%}button,summary{cursor:pointer}button:hover,button.selected{background:#293746;border-color:var(--a)}header,.bar,.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{padding:17px 2vw;border-bottom:1px solid var(--line);background:#151e26;gap:14px}.push{flex:1}header h2{margin-right:16px}header a{font-size:13px}section{display:grid;grid-template-columns:247px 1fr}aside{padding:18px 14px;border-right:1px solid var(--line);height:calc(100vh - 78px);top:0;position:sticky;display:flex;flex-direction:column;gap:10px}nav{overflow:auto;padding-right:6px}nav button{font-size:14px;width:100%;display:flex;text-align:left;align-items:center;background:none;border-color:transparent;gap:10px}nav button span{color:#96a8bc;font-size:11px;font-variant-numeric:tabular-nums}main{padding:26px 2vw 80px;max-width:2050px}main small{margin-bottom:7px}.muted,code{color:#a4b4c1;font-size:13px}code{overflow-wrap:anywhere}article{background:#19222c;border:1px solid var(--line);border-radius:9px;overflow:hidden;min-width:0;border-top:2px solid var(--el)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,232px),1fr));gap:13px;margin:15px 0 30px;align-items:start}.grid article{max-width:560px}.pad{padding:14px}article small{color:var(--el);font-size:10px}article p{font-size:14px}article img,dialog img,video{width:100%;display:block;aspect-ratio:16/9;background:#0c1116}.shot{padding:0;border:0;display:block;width:100%;border-radius:0}.shot:hover{outline:2px solid var(--a);outline-offset:-2px}.bar{margin-top:20px;padding-top:15px;border-top:1px solid var(--line)}.bar button{font-size:13px}.block{padding:15px 0;border-bottom:1px solid var(--line)}.block p{max-width:840px}summary{font-size:14px;padding:12px 0}details{border-top:1px solid var(--line);margin-top:14px}article b{font-size:12px;display:block;margin-top:11px}dialog{width:min(900px,96vw);background:#111a22;color:inherit;border:1px solid #846b47;border-radius:10px}dialog::backdrop{background:#05080bcc}dialog .row{margin-bottom:14px}dialog p{color:#c9d6dc}#tools select{width:100%}#tools{display:grid;gap:9px}.clip{color:#ffe1aa;margin:6px 4px 2px 0;font-size:13px}.hint{max-width:870px}.none{padding:22px 0;color:#bcd}#jump{display:none}
+@media(min-width:1260px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:780px){section{display:block}aside{position:static;height:auto;border:0;padding-bottom:3px}nav{max-height:172px}#tools{grid-template-columns:1fr 1fr}main{padding:15px}header{padding:13px;gap:7px}header h2{width:100%}h1{font-size:32px}#jump{display:inline-block}}
+dialog.compare{width:min(1490px,97vw)}
+dialog.compare #media{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#media figure{min-width:0;margin:0}figcaption{color:#ecbd7f;margin:5px 0 10px}
+dialog button{min-width:46px}.pair{margin:9px 0}
+@media(max-width:740px){dialog.compare #media{grid-template-columns:1fr}dialog{max-height:96vh;overflow:auto}}
+.checks{border-top:1px solid var(--line);margin-top:10px;padding:8px 0;font-size:14px}
+.checks summary{line-height:1.55;padding:6px 0}
+.checks section{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
+.checks b{display:block}.checks .Pass,.Ready summary{color:#98dfb0}.checks .Fail,.Fix summary{color:#ff9980}
+.checks p{margin:5px 0}.checks .note{color:#9ac5dc}
+#review{grid-column:1/-1}
+</style>
+<header><h2>Spellcraft</h2><button data-tab="families">Families</button><button data-tab="films">Films</button><button data-tab="shelf">Shelf</button><button data-tab="pairs">Similar motifs</button><div class="push"></div><a href="Legends-Spellbooks.html">Spellbooks</a><a href="Spellcraft.csv">CSV</a><a href="Spellcraft.sqlite">SQLite</a></header>
+<section><aside><input type="search" aria-label="Find a spell or family" placeholder="Family, spell, effect…" id="q">
+<div id="tools"><select id="tier" aria-label="Natural grade"><option value="">All grades</option></select>
+<select id="slot" aria-label="Spell slot"><option value="">All slots</option><option value="3">Signatures</option><option value="1">First skill</option><option value="2">Second skill</option><option value="4">Fourth skill</option></select><select id="style" aria-label="Treatment"><option value="">All treatments</option></select><select id="fit" aria-label="Fit"><option value="">All decisions</option></select></div>
+<label><input type="checkbox" id="sound"> With sound only</label><small id="count"></small><nav></nav></aside><main id="main"></main></section>
+<dialog><div class="row"><h2></h2><div class="push"></div><button id="prev">Approach</button><button id="next">Contact</button><button id="back" aria-label="Previous cast">‹</button><button id="speed">1×</button><button id="forward" aria-label="Next cast">›</button><button id="close">Close</button></div><div id="media"></div><p></p></dialog>
+<script>
+const {rows,shelf,pairs,clips,tests,reports}=/*REGISTER*/;
+const $=s=>document.querySelector(s), main=$('main'), nav=$('nav'), dialog=$('dialog');
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const color={Fire:'#f99475',Water:'#84c4ff',Wind:'#acd990',Light:'#f6d076',Dark:'#c2a1fd'};
+const unique=a=>[...new Set(a)],keys=new Map(rows.map(r=>[r.proposed_key,r]));
+const review=document.createElement('select');
+review.id='review';review.setAttribute('aria-label','Internal review');
+$('#tools').append(review);
+for(const [val,txt] of [['','All review states'],['Ready','Ready for player review'],['Fix','Failed a check'],['Blocked','Incomplete'],['Planned','Has a written brief']])review.add(new Option(txt,val));
+for(const k in tests)review.add(new Option(k+' · needs work',k));
+function meets(r){
+ const a=reports[r.proposed_key],v=review.value;
+ if(!v)return true;
+ if(v==='Planned')return !!a.revision;
+ return v in tests?a.parts[v][0]!=='Pass':a.state===v
+}
+function checklist(r){
+ const a=reports[r.proposed_key];
+ const lead=a.state==='Ready'?'Ready for player review':a.state==='Fix'?'Needs correction':'Incomplete';
+ return '<details class="checks '+a.state+'"><summary>'+lead+' · '+a.passed+' / '+Object.keys(tests).length+'</summary>'+
+ a.blockers.map(issue=>'<p class="muted">'+esc(issue)+'</p>').join('')+
+ Object.entries(a.parts).map(([part,[result,goal,note]])=>'<section><b class="'+result+'">'+part+' · '+result+'</b><p>'+esc(tests[part])+'</p>'+
+ (goal?'<p class="muted">Plan · '+esc(goal)+'</p>':'')+(note?'<p class="note">Observed · '+esc(note)+'</p>':'')+'</section>').join('')+
+ '<a href="Spellcraft-checklist.csv">All checks (CSV)</a></details>'
+}
+const grades=group=>unique(group.map(x=>x.stars)).sort().map(n=>n+'★').join(' / ');
+for(let i=5;i>0;i--)$('#tier').add(new Option(i+'★ natural',String(i)));
+const label=r=>r.title+' · '+r.family+(r.slot===3?' · '+r.member+' '+r.stars+'★':'');
+let rate=1;let tab='families',family='Scarlet Inquisitor',frame=0,focusRow;
+for(const [selector,key] of [['#style','style'],['#fit','decision']])for(const text of unique(rows.map(r=>r[key])).sort())$(selector).add(new Option(text,text));
+const photo=(r,f)=>'Spellcraft-frames/'+r.image+'-'+f+'.jpg';
+function inspect(r,f,film){
+ dialog.classList.remove('compare');
+ for(const id of ['#back','#forward','#speed'])$(id).hidden=!film;
+ focusRow=r; dialog.querySelector('h2').textContent=label(r);
+ $('#prev').hidden=$('#next').hidden=!!film;
+ $('#media').innerHTML=film?'<video controls muted playsinline autoplay loop src="Spellcraft-frames/'+esc(film)+'"></video>':'<img alt="Captured preview" src="'+photo(r,f)+'">';
+ if(film){
+  const video=$('#media video');
+  video.playbackRate=rate;
+  video.muted=!film.endsWith('-sound.mp4');
+  video.play().catch(()=>{})
+ }
+ dialog.querySelector(':scope>p').textContent=(film?'':(f?'Contact':'Approach')+'   /   ')+r.motion+(r.proxy?'   ·   Temporary casting model':'');
+ if(!dialog.open)dialog.showModal()
+}
+$('#prev').onclick=()=>inspect(focusRow,0);$('#next').onclick=()=>inspect(focusRow,1);$('#close').onclick=()=>dialog.close();dialog.onclose=()=>$('#media').replaceChildren();
+function stepFilm(dir){
+ const visible=new Map([...main.querySelectorAll('[data-clip]')].map(b=>{const r=rows[b.dataset.index];return [r.proposed_key,r]}));
+ const choices=[...visible.keys()];
+ const j=choices.indexOf(focusRow.proposed_key), key=choices[(j+dir+choices.length)%choices.length];
+ if(key)inspect(visible.get(key),frame,clips[key][0])
+}
+$('#back').onclick=()=>stepFilm(-1);$('#forward').onclick=()=>stepFilm(1);
+$('#speed').onclick=()=>{
+ rate=rate===1?.5:1;
+ $('#speed').textContent=rate+'×';
+ for(const video of dialog.querySelectorAll('video'))video.playbackRate=rate
+};
+dialog.onkeydown=e=>{
+ if(!dialog.classList.contains('compare')&&$('#media video')&&e.target.tagName!=='VIDEO'&&['ArrowLeft','ArrowRight'].includes(e.key)){
+  e.preventDefault();stepFilm(e.key==='ArrowLeft'?-1:1)
+ }
+};
+async function sync(index){
+ const set=pairs[index].slice(0,2).map(key=>keys.get(key));
+ dialog.classList.add('compare');dialog.querySelector('h2').textContent='Compare motion';
+ for(const id of ['#prev','#next','#forward','#back'])$(id).hidden=true;
+ $('#speed').hidden=false;
+ $('#media').innerHTML=set.map(r=>'<figure><figcaption>'+esc(label(r))+'</figcaption><video playsinline muted preload="auto" src="Spellcraft-frames/'+esc(clips[r.proposed_key][0])+'"></video><p>'+esc(r.motion)+'</p></figure>').join('');
+ dialog.querySelector(':scope>p').innerHTML='<button id="restart">Replay both</button> <button id="pause">Pause</button>';
+ dialog.showModal();
+ const videos=[...dialog.querySelectorAll('video')];
+ const together=()=>{for(const v of videos){v.currentTime=0;v.playbackRate=rate;v.play().catch(()=>{})}$('#pause').textContent='Pause'};
+ $('#restart').onclick=together;
+ $('#pause').onclick=()=>{
+ const play=videos[0].paused;
+ for(const v of videos)play?v.play().catch(()=>{}):v.pause();
+ $('#pause').textContent=play?'Pause':'Resume'
+ };
+ videos[0].onended=()=>{if(dialog.open&&videos[0].isConnected)together()};
+ await Promise.all(videos.map(v=>new Promise(ok=>{if(v.readyState>=2)ok();else v.onloadeddata=ok})));
+ if(dialog.open&&videos[0].isConnected)together()
+}
+function card(r,group=[r]){
+ const idx=rows.indexOf(r),films=clips[r.proposed_key]||[];
+ const title=r.slot===3?(tab==='families'?'':r.family+' · ')+r.element+' · '+r.member:(tab==='families'?'':r.family+' · ')+'S'+r.slot+' · '+group.map(x=>x.element).join(' / ');
+ return '<article style="--el:'+color[r.element]+'"><div class="pad"><small>'+grades(group)+' · '+esc(title)+'</small><h3>'+esc(r.title)+'</h3></div>'+
+ '<button class="shot" data-index="'+idx+'"><img loading="lazy" alt="Enlarge '+esc(r.title)+'" src="'+photo(r,frame)+'"></button><div class="pad"><div class="muted">'+esc(r.style)+' · '+esc(r.target)+'</div><p>'+esc(r.motion)+'</p><small>'+esc(r.decision)+' · '+esc(r.execution)+'</small>'+
+ films.map(file=>'<button class="clip" data-index="'+idx+'" data-clip="'+file+'">▶ '+(file.includes('Interrupted')?'Interrupted':file.endsWith('-sound.mp4')?'Play with sound':'Play cast')+'</button>').join('')+
+ checklist(r)+
+ '<details><summary>Rules &amp; staging</summary>'+group.map(x=>'<b>'+esc(x.member)+' · '+x.stars+'★ · '+esc(x.element)+'</b><p>'+esc(x.base)+'</p><b>Awakened</b><p>'+esc(x.awakened===x.base?'Same effect':x.awakened)+'</p><p class="muted">'+esc(x.play)+' '+esc(x.answer)+'</p><b>Previous cast</b>'+esc(x.previous?x.previous+' · '+x.old_target+' · '+x.old_key:'New placement')).join('')+
+ '<b>Preview</b><p>'+esc([r.castAs,r.proxy?'Proxy rig':'',r.path,r.material].filter(Boolean).join(' · '))+'</p><code>--tour sculpt --key &quot;'+esc(r.tour_key)+'&quot;<br>'+esc(r.source)+'</code></details></div></article>'
+}
+function grid(data,group=false){
+ const buckets=new Map();
+ for(const r of data){let k=group?r.proposed_key:r.member+'#'+r.slot;if(!buckets.has(k))buckets.set(k,[]);buckets.get(k).push(r)}
+ return '<div class="grid">'+[...buckets.values()].map(a=>card(a[0],a)).join('')+'</div>'
+}
+function draw(){
+ const term=$('#q').value.trim().toLowerCase(), match=r=>Object.values(r).join(' ').toLowerCase().includes(term);
+ document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('selected',b.dataset.tab===tab));
+ $('#tools').style.display=['families','films'].includes(tab)?'grid':'none';
+ $('#sound').parentElement.hidden=tab==='pairs'||tab==='shelf';
+ const filtered=r=>meets(r)&&(!$('#sound').checked||r.sound)&&[['#tier','stars'],['#slot','slot'],['#style','style'],['#fit','decision']].every(([id,key])=>!$(id).value||String(r[key])===$(id).value)&&match(r);
+ nav.replaceChildren();
+ if(tab==='shelf'){
+  const data=shelf.filter(match);$('#count').textContent=data.length+' parked';
+  main.innerHTML='<h1>The shelf</h1><p>Older and displaced work stays recoverable. Casts parked for the proposed books can still be active in current battles.</p>'+data.map(x=>'<div class="block"><small>'+esc(x.plan)+'</small><h3>'+esc(x.subject)+'</h3><code>'+esc(x.key)+' · '+esc(x.file)+':'+x.line+' · '+esc(x.method)+'</code></div>').join('');return
+ }
+ if(tab==='pairs'){
+  const data=pairs.filter(([a,b,w])=>match(keys.get(a)||{})||match(keys.get(b)||{})||match({w}));$('#count').textContent=data.length+' pairs';
+  main.innerHTML='<h1>Similar motifs</h1><p>Motion scores compare seven intervals against each cast’s opening. Frame scores include shared caster poses. Word matches flag two or more uncommon terms. Compare the action itself before deciding whether the spells clash.</p>'+data.map(([a,b,w])=>'<div class="block"><small>'+esc(w)+'</small>'+(clips[a]&&clips[b]?'<button class="pair" data-pair="'+pairs.findIndex(pair=>pair[0]===a&&pair[1]===b)+'">▶ Compare together</button>':'')+grid([keys.get(a),keys.get(b)].filter(Boolean))+'</div>').join('');return
+ }
+ if(tab==='films'){
+  const data=rows.filter(r=>clips[r.proposed_key]&&filtered(r));$('#count').textContent=unique(data.map(r=>r.proposed_key)).length+' casts';
+  main.innerHTML='<h1>Field recordings</h1><p>Battlefield recordings · 3.6 seconds each. Use the arrows to browse and switch to half speed for detail. Grades belong to each member. A shared recording shows one representative element.</p><button data-clear>Reset filters</button>'+grid(data,true);return
+ }
+ const data=rows.filter(filtered);
+ const names=unique(data.map(r=>r.family));$('#count').textContent=names.length+' families · '+data.length+' matches';
+ if(!names.length){main.innerHTML='<h2>No matches</h2><button data-clear>Reset filters</button>';return}
+ if(!names.includes(family))family=names[0];
+ nav.innerHTML=names.map(f=>'<button class="'+(f===family?'selected':'')+'" data-family="'+esc(f)+'"><span>'+String(data.find(r=>r.family===f).batch).padStart(2,'0')+'</span>'+esc(f)+'</button>').join('');
+ const set=data.filter(r=>r.family===family),sig=set.filter(r=>r.slot===3),rest=set.filter(r=>r.slot!==3).sort((a,b)=>a.slot-b.slot);
+ main.innerHTML='<small>Batch '+set[0].batch+'   /   Visual studies</small><h1>'+esc(family)+'</h1><p class="muted hint">Staged in Godot'+(set[0].proxy?' with a temporary casting model':'')+'. Each shared cast has one representative element. Open a frame to compare both beats. Use Play cast for motion and half speed. Combat rules are proposals.</p><div class="bar"><h2>'+(sig.length?'Signatures':'Other skills')+'</h2><div class="push"></div><button data-frame="0" class="'+(!frame?'selected':'')+'">Approach</button><button data-frame="1" class="'+(frame?'selected':'')+'">Contact</button><button data-clear>Reset filters</button></div>'+grid(sig)+(rest.length?(sig.length?'<h2>Other skills</h2>':'')+grid(rest,true):'')
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.pair!==undefined)return sync(+d.pair);
+ if(d.index!==undefined)return inspect(rows[d.index],frame,d.clip);
+ let scroll=nav.scrollTop;
+ if(d.tab||d.clear!==undefined){tab=d.tab||tab;$('#sound').checked=false;review.value=$('#q').value=$('#tier').value=$('#slot').value=$('#style').value=$('#fit').value='';scroll=0}
+ else if(d.family)family=d.family;
+ else if(d.frame!==undefined)frame=+d.frame;
+ else return;
+ draw();nav.scrollTop=scroll;if(d.family)main.scrollIntoView({block:'start'})
+});
+for(const s of ['#tier','#slot','#style','#fit','#q','#sound','#review'])$(s).oninput=draw;
+if(location.hash==='#ready'){tab='films';review.value='Ready'}
+if(location.hash==='#sound'){tab='films';$('#sound').checked=true}
+else if(location.hash==='#five-star'){tab='films';$('#tier').value='5';$('#slot').value='3'}
+else if(location.hash==='#sea-giant')family='Sea Giant';
+draw();
+</script></html>

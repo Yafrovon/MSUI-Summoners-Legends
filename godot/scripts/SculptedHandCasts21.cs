@@ -292,12 +292,13 @@ public partial class Valley
     // ally bolts out of its crown, a walnut in its paws and its tail arched
     // over its back, and bounds down the air to that ally's shoulder. It sits
     // up, pushes the nut into the ally's keeping and is gone.
-    float F81HcSquirrels(Casting c)
+    float F81HcSquirrels(Casting c,bool rally=false)
     {
         Color russet=Rgb(.72f,.36f,.14f),darkr=Rgb(.45f,.2f,.08f),cream=Rgb(.6f,.55f,.42f),nut=Rgb(.55f,.36f,.16f),cup=Rgb(.36f,.42f,.18f),leaf=Rgb(.35f,.6f,.2f),pale=Rgb(.9f,1,.7f),dusk=Rgb(.14f,.26f,.1f),eye=Rgb(.06f,.05f,.05f);
         float hit=c.Contact,born=Math.Max(.05f,hit-.98f),last=hit-born,cry=last-.58f,done=last+.6f;
         c.Beats(formed:born+.3f,act:hit-.58f,settle:hit+.12f,end:hit+1);
         var f=c.Stage(born,c.Centre);
+        if(rally)f.Tone=null;
         var (hand,ahead,left)=HcFrame(c);var cam=HcCam(c);
         var self=W(c.Source-c.Centre);float tall=Math.Clamp(HeadHeight.GetValueOrDefault(c.Who.Id,1.9f),1.6f,2.6f);var crownAt=self+SZ*(tall+.2f)+cam*.3f;
         HcCharge(f,c,hand,leaf,pale,cry);
@@ -310,7 +311,15 @@ public partial class Valley
         }
         foreach(int m in c.Marks){
             int k=Array.IndexOf(c.Marks,m);var foot=HcFoot(c,m);var chest=HcChest(c,m);float land=last+.03f*k-.03f*(c.Marks.Length-1),appear=cry+.04f*k,run=land-appear-.08f,span=done-appear;
-            var perch=chest+cam*.45f+SZ*.2f;var heading=perch-crownAt;heading.Z=0;heading=heading.Length()>.2f?heading.Normalized():ahead;
+            var perch=chest+cam*.45f+SZ*.2f;
+            if(rally){
+                perch+=cam*.534f+SZ*(m==c.Who.Id?.649f:.293f);
+                if(m==c.Who.Id)perch+=HcAcross(cam)*.913f;
+                var seed=Brief(f.Light("Seed",crownAt+HcAcross(cam)*.352f*(k-1),1.728f,SapGold,Surface.Spark,.921f),appear-.171f,.338f);
+                seed.Sparks=(leaf,12,.843f,.262f);
+                ForestRally(f,c,m,cam,perch,land,done);
+            }
+            var heading=perch-crownAt;heading.Z=0;heading=heading.Length()>.2f?heading.Normalized():ahead;
             Vector3 Road(float u)=>crownAt.Lerp(perch,u)+SZ*(.5f*MathF.Sin(u*MathF.PI)+.3f*MathF.Abs(MathF.Sin(u*MathF.PI*3)));
             Vector3 Where(float t)=>t<.08f?crownAt:t<.08f+run?Road((t-.08f)/run):t<span-.12f?perch:perch+SZ*(4*(t-span+.12f));
             var critter=HcTour(f,$"Squirrel {m}",Where,appear,done);
@@ -322,7 +331,8 @@ public partial class Valley
                 else p.Node.Basis=t<.08f?level:sat;
                 p.Node.Scale=size;
             };
-            critter.Sizes.AddRange([(0,.2f),(.08f,1.25f),(span-.12f,1.25f),(span,.3f)]);
+            var sizeAtPerch=rally?1.828f:1.25f;
+            critter.Sizes.AddRange([(0,.2f),(.08f,sizeAtPerch),(span-.12f,sizeAtPerch),(span,.3f)]);
             if(k==0)HcLamp(critter,c,leaf,5,2.6f,.05f,span);
             var o=crownAt;
             Piece Sq(Piece p,float from=0)=>HcSpan(On(p,critter),appear+from,done,.1f);

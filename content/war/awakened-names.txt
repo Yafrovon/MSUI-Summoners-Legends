@@ -1,0 +1,101 @@
+# Family|Fire|Water|Wind|Light|Dark
+Human Warrior|Garrick|Oswin|Cedric|Roland|Rourke
+Human Wizard|Ysabel|Maud|Elowen|Sabine|Heloise
+Troll Magi|Jin'ra|Sekuba|Volani|Zanjal|Kaz'lek
+Riverpaw Gnoll|Gnasher|Brugg|Riff|Lops|Grizzik
+Dire Wolf|Fenric|Oona|Kest|Bracken|Varg
+Kobold Miner|Nibs|Dipper|Pickles|Tupp|Soot
+Murloc Tidecaller|Gribbit|Murlo|Brrgl|Glippa|Oggle
+Forest Bear|Hobb|Ursa|Barley|Mellor|Orso
+Mine Spider|Crimp|Purl|Skein|Bobbin|Spindle
+Orc Raider|Gorvak|Drekul|Hargan|Moktar|Zurgash
+Storm Harpy|Kestia|Ivara|Shrike|Aella|Veskra
+Bone Guard|Torren|Osric|Halvard|Edrin|Morcant
+Feral Worgen|Rafe|Lowell|Merrick|Barrett|Silas
+Wind Spirit|Scirocco|Mistral|Chinook|Etesia|Buran
+Felhound Keeper|Korgul|Vezran|Durmak|Agreth|Xorath
+Dreadlord|Sathrion|Malveth|Orbazul|Valtheris|Nerazoth
+Dragon Guardian|Velastrasz|Orygos|Theralis|Caladormu|Zerythia
+Naga Siren|Sarissa|Lyriss|Vashira|Ashalyn|Sythren
+Jungle Stalker|Kadjo|Mosi|Ruma|Taji|Baku
+Ogre Brute|Grok|Umbo|Kragg|Lug|Ogg
+Thorn Satyr|Xevrik|Nyras|Pheron|Ilthar|Zathris
+Sunscale Raptor|Kiri|Tavo|Zeka|Iksu|Szik
+Defias Bandit|Redmond|Hobbes|Kit|Larkin|Sly
+Scarlet Inquisitor|Isolde|Beatrice|Agatha|Lucienne|Severine
+Bristleback|Grunter|Bolo|Nutter|Oats|Tusk
+Reef Crab|Clack|Otto|Skipper|Pearl|Midge
+Stone Basilisk|Varkos|Selkir|Drazzi|Ithis|Nesh
+Carrion Kite|Rufus|Croak|Quaver|Lark|Ragwing
+Centaur Skirmisher|Temur|Borchu|Altai|Yesun|Khasar
+Marsh Crocolisk|Gorger|Latch|Mako|Oldsnap|Gulch
+Grove Dryad|Calanthe|Nymira|Thessa|Liora|Bryony
+Timbermaw|Orok|Nenuk|Hamu|Pala|Grumm
+Lost Banshee|Leonora|Edith|Odette|Rosamund|Sybil
+Jungle Silverback|Bondo|Uba|Kemba|Nuru|Goro
+Brine Hydra|Krathos|Pelagos|Vissara|Echara|Kuul
+Treant|Oakley|Osier|Wendel|Hawthorn|Grumble
+Grave Ghoul|Gnaw|Fletcher|Giblet|Grin|Morsel
+Quillboar Scout|Ruzka|Tukka|Krik|Pokka|Zurg
+Highland Wyvern|Aska|Toruk|Keela|Azra|Drask
+Harvest Reaper|Thresher|Bushel|Chaff|Gleaner|Scythe
+Clockwork Walker|Hotshot|Bilge|Cogsworth|Sparky|Rivnut
+Granite Watcher|Ulmos|Kelrun|Varro|Amon|Thulgar
+Cliff Giant|Rorik|Haldur|Sten|Einar|Vigdar
+Cloud Serpent|Arashi|Isumi|Hayate|Kohaku|Renmei
+Reef Turtle|Biscuit|Tolu|Kappa|Sunny|Dredge
+Forest Grell|Fizbit|Glib|Noggle|Puck|Skritch
+Stone Gargoyle|Ashspire|Tidespire|Galespire|Dawnspire|Duskspire
+Glade Keeper|Lethan|Olyndor|Orestan|Sylvar|Belthir
+Hive Wasp|Zik|Viri|Skree|Kizzi|Tzara
+Hive Sentinel|Khezz|Othik|Rekkis|Anukhet|Vurz
+Sand Scarab|Djet|Kheti|Sefu|Aton|Nebet
+Swarm Gladiator|Qar'zul|Vekris|Krixan|Tal'qir|Xoth
+Hive Oracle|Zareth|Ishara|Khuun|Aseth|Yl'qar
+Winged Battleguard|Razix|Nekara|Tishet|Qirasha|Vel'keth
+Dune Scorpid|Pinch|Koro|Skex|Azzi|Viper
+Plains Kodo|Rumble|Noma|Tamka|Torob|Dun
+Thunder Lizard|Gorum|Unka|Banto|Kovu|Drumm
+Spineback|Garra|Ozu|Rekk|Chako|Kraal
+Alchemist Slime|Tonic|Brine|Pesto|Honey|Tar
+Hive Grub|Grubbin|Bloop|Niblet|Pudding|Muck
+Tunnel Worm|Auger|Gullet|Jib|Corkscrew|Molar
+Deep Snapper|Krazik|Ullo|Drozz|Basha|Orlok
+Grove Hippogryph|Sorrel|Isarn|Taliesin|Aster|Caelum
+Cave Bat|Squeak|Echo|Ziggy|Pipistrel|Murk
+Cinder Imp|Zippik|Fizzle|Nix|Greeble|Zob
+Briar Champion|Rhokkar|Burga|Tazok|Oggra|Kazrun
+Veil Dancer|Sathia|Merise|Lilika|Estelle|Vesper
+Plague Hound|Brutus|Ripper|Scab|Bones|Mottle
+Wandering Shade|Ellis|Lorne|Hush|Perrin|Veil
+Restless Spirit|Edwyn|Elspeth|Ansel|Blythe|Marion
+Stitched Horror|Guts|Tallow|Hitches|Buttons|Thread
+Crypt Weaver|Azjerek|Nerubi|Thrix|Akhen|Zol'tek
+Plague Walker|Clive|Otis|Wilf|Merry|Barnaby
+Risen Watchman|Vance|Bertram|Emmett|Aldric|Wulfric
+Hatchling|Piri|Mizu|Tavi|Lumi|Oxi
+Peak Drake|Tharax|Vaeros|Kyranna|Solonar|Drazel
+Scale Warden|Skarven|Kalthos|Oranth|Dorvian|Belrak
+Flame Channeler|Razhel|Ithrys|Syrion|Auron|Vezara
+Tempest|Cinderwake|Cloudburst|Galeheart|Sunshower|Duskfall
+Earth Warden|Ashrock|Tiderock|Galerock|Dawnrock|Duskrock
+Sapling|Piproot|Willow|Hazel|Birch|Yew
+Ancient Protector|Granthir|Orroth|Melandor|Aurelon|Tharnok
+Thorn Lasher|Briar|Nettles|Thistle|Blossom|Hemlock
+Bog Giant|Boggart|Sedge|Wicker|Burr|Peat
+Plainstrider|Pogo|Wally|Dash|Peep|Scruff
+Moon Owl|Ketta|Ondine|Tulla|Selene|Noctua
+Frostsaber|Kaori|Kiska|Sirael|Aluna|Vasha
+Laughing Hyena|Cackle|Zizi|Yip|Jinx|Snicker
+Jungle Tiger|Rajesh|Devi|Shani|Ravi|Balin
+Sea Serpent|Thalos|Nymor|Rassik|Illyra|Ulmar
+Reef Myrmidon|Narzesh|Vashrek|Ssarun|Thassar|Krazeth
+Flamewalker|Kharzul|Morvax|Zarek|Ormaz|Valthok
+Alpine Wendigo|Knut|Ulf|Ygvar|Hrundi|Grendel
+Cave Trogg|Grubnak|Drog|Bork|Tugg|Murg
+Berserker|Zul'rok|Tazjin|Jamba|Akil|Jinzak
+Corsair|Barlow|Tobias|Quinn|Ambrose|Crowe
+Sun Priest|Serelis|Amelith|Elaria|Solenne|Veloria
+Farstrider|Dathen|Caelis|Talior|Arannis|Voren
+Spellbinder|Lyssara|Miriel|Elysse|Aveline|Yvaine
+Spellbreaker|Daeron|Ithalas|Vaelor|Calion|Serath

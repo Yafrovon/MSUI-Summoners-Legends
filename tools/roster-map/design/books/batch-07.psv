@@ -1,0 +1,51 @@
+family|element|name|intent|job|target|rest|signature|effect|play|awakening
+Hive Sentinel|Fire|Khezz|Chitin folds over the brood. Decide whether to weather the hit or punish it.|Setup|All foes|3|Shell Fracture|2 hits of 80% P. Break DEF for 2 turns after hit one at 75%.||
+Hive Sentinel|Water|Othik|Chitin folds over the brood. Decide whether to weather the hit or punish it.|Counter|Passive|4|Brood Reflex|When another ally drops below 30% HP, give it Endure for 1 turn after damage if alive.||
+Hive Sentinel|Wind|Rekkis|Chitin folds over the brood. Decide whether to weather the hit or punish it.|Guard|Party|4|Stand Fast|Cleanse one effect. Give Endure for 1 turn and 12% S shield for 2 turns.||
+Hive Sentinel|Light|Anukhet|Chitin folds over the brood. Decide whether to weather the hit or punish it.|Rescue|One ally|3|Shelter Egg|Guard for 2 turns and heal for 20% S. Gain 20 bar if the ward was wounded.||
+Hive Sentinel|Dark|Vurz|Chitin folds over the brood. Decide whether to weather the hit or punish it.|Bruiser|One foe|3|Chitin Spear|305% P. Ignore 50% DEF while under Endure.||
+Sand Scarab|Fire|Djet|Sand hides the beetle. A clean hit ends the trick.|Tempo|One foe|3|Dune Slide|205% P. Steal 25 bar.||
+Sand Scarab|Water|Kheti|Sand hides the beetle. A clean hit ends the trick.|Control|One foe|3|Sand Tomb|180% P. Stun at 80%.||
+Sand Scarab|Wind|Sefu|Sand hides the beetle. A clean hit ends the trick.|Setup|All foes|3|Scatter Sand|100% P. Blind for 2 turns at 70%.||
+Sand Scarab|Light|Aton|Sand hides the beetle. A clean hit ends the trick.|Guard|One ally|3|Gilded Husk|Shield for 18% S for 2 turns. Cleanse blind and stun.||
+Sand Scarab|Dark|Nebet|Sand hides the beetle. A clean hit ends the trick.|Counter|Passive|3|Buried Trap|When a blow glances on self, hit the source for 180% P and stun at 75%.||
+Swarm Gladiator|Fire|Qar'zul|The pit rewards a dangerous duel. Attack the exposed gladiator before the last blow.|Finisher|One foe|3|Pit Verdict|300% P or 435% P below half HP.||
+Swarm Gladiator|Water|Vekris|The pit rewards a dangerous duel. Attack the exposed gladiator before the last blow.|Burst|One foe|3|Pincer Dance|3 hits of 102% P. While DEF is raised, final hit ignores 50% DEF.||
+Swarm Gladiator|Wind|Krixan|The pit rewards a dangerous duel. Attack the exposed gladiator before the last blow.|Bruiser|One foe|3|Bloodsport|3 hits of 110% P. Heal for 20% damage or 40% when outnumbered.||
+Swarm Gladiator|Light|Tal'qir|The pit rewards a dangerous duel. Attack the exposed gladiator before the last blow.|Breaker|One foe|3|Split the Guard|Strip one buff and hit twice for 137% P. A stolen defense window grants DEF up for 2 turns if a buff came off.||
+Swarm Gladiator|Dark|Xoth|The pit rewards a dangerous duel. Attack the exposed gladiator before the last blow.|Pursuit|Passive|3|Crowd Favorite|After another ally hits a foe below 35% HP, strike that foe for 195% P and gain 25 bar on kill.||
+Hive Oracle|Fire|Zareth|A lens focuses on enemy blessings. Sacrifice a lesser buff to keep the key ward.|Control|All foes|4|Blinding Eye|Strip one buff. Deal 125% P and stun at 75% only if stripped.||
+Hive Oracle|Water|Ishara|A lens focuses on enemy blessings. Sacrifice a lesser buff to keep the key ward.|Disrupt|One foe|3|Foresight|Steal two buffs and delay S3 by 2 turns. No damage.||
+Hive Oracle|Wind|Khuun|A lens focuses on enemy blessings. Sacrifice a lesser buff to keep the key ward.|Breaker|All foes|4|Royal Decree|145% P after stealing one buff per enemy. Brand the chosen foe if robbed for 2 turns.||
+Hive Oracle|Light|Aseth|A lens focuses on enemy blessings. Sacrifice a lesser buff to keep the key ward.|Denial|All foes|4|Severed Choir|Strip immunity at 85% and silence all for 1 turn.||
+Hive Oracle|Dark|Yl'qar|A lens focuses on enemy blessings. Sacrifice a lesser buff to keep the key ward.|Counter|Passive|3|Covet|On enemy party buff, steal one buff from its caster and give a copy to the lowest ally for 1 turn.||
+Winged Battleguard|Fire|Razix|Fold a wing around the chosen ally. A second enemy can wait out the cover.|Guard|Party|4|Wing Wall|Shield for 18% S for 2 turns and Endure for 1 turn.||
+Winged Battleguard|Water|Nekara|Fold a wing around the chosen ally. A second enemy can wait out the cover.|Rescue|One ally|4|Safe Passage|Cleanse one ally and grant invincibility for 1 turn. Give 20 bar.||
+Winged Battleguard|Wind|Tishet|Fold a wing around the chosen ally. A second enemy can wait out the cover.|Setup|All foes|3|Spear Rain|2 hits of 87% P. DEF break for 2 turns after the first at 80%.||
+Winged Battleguard|Light|Qirasha|Fold a wing around the chosen ally. A second enemy can wait out the cover.|Peel|Passive|4|Royal Escort|Before another ally below half HP takes a direct attack, give it invincibility for 1 turn.||
+Winged Battleguard|Dark|Vel'keth|Fold a wing around the chosen ally. A second enemy can wait out the cover.|Finisher|One foe|3|Broken Oath|320% P or 460% P versus a foe who killed an ally this wave.||
+Dune Scorpid|Fire|Pinch|A tail injects venom. Cure now or risk a delayed payoff.|Poison|One foe|3|Red Venom|225% P and two poisons for 3 turns each at 80%.||
+Dune Scorpid|Water|Koro|A tail injects venom. Cure now or risk a delayed payoff.|Denial|One foe|3|Cold Venom|235% P. Block healing for 2 turns. Extend one poison by 1 turn.||
+Dune Scorpid|Wind|Skex|A tail injects venom. Cure now or risk a delayed payoff.|Setup|All foes|3|Sand Needles|125% P. Poison for 2 turns and slow the chosen target for 2 turns.||
+Dune Scorpid|Light|Azzi|A tail injects venom. Cure now or risk a delayed payoff.|Counter|Passive|3|Pale Stinger|When a foe cleanses poison, strike the cleanser for 165% P and blind it for 1 turn.||
+Dune Scorpid|Dark|Viper|A tail injects venom. Cure now or risk a delayed payoff.|Burst|One foe|3|Black Venom|245% P. Consume poisons for 70% P each, up to three.||
+Plains Kodo|Fire|Rumble|The herd gathers behind its heaviest member. Provoke breaks the formation.|Guard|Party|3|Close Ranks|Grant DEF up for 2 turns and shield for 12% S for 2 turns.||
+Plains Kodo|Water|Noma|The herd gathers behind its heaviest member. Provoke breaks the formation.|Peel|All foes|3|Stampede|130% P. Provoke for 1 turn and gain a 17% S shield for 2 turns.||
+Plains Kodo|Wind|Tamka|The herd gathers behind its heaviest member. Provoke breaks the formation.|Tempo|All foes|3|Trample|145% P. Remove 25 bar on each foe at 80%.||
+Plains Kodo|Light|Torob|The herd gathers behind its heaviest member. Provoke breaks the formation.|Rescue|One ally|3|Carry Home|Guard for 2 turns. Cleanse one debuff and advance the ward 20 bar.||
+Plains Kodo|Dark|Dun|The herd gathers behind its heaviest member. Provoke breaks the formation.|Bruiser|Passive|3|Thunder Hoof|When an ally is provoked, strike the source for 205% P and remove the provoke.||
+Thunder Lizard|Fire|Gorum|Charge crackles between horns. Let an opponent ground the next strike by slowing the lizard.|Bruiser|All foes|3|Chain Bolt|165% P. Strike the highest bar target again for 80% P unless slowed.||
+Thunder Lizard|Water|Unka|Charge crackles between horns. Let an opponent ground the next strike by slowing the lizard.|Control|One foe|3|Arc Flash|245% P. Stun and remove 25 bar.||
+Thunder Lizard|Wind|Banto|Charge crackles between horns. Let an opponent ground the next strike by slowing the lizard.|Tempo|All foes|3|Static Wave|145% P. Gain haste for 2 turns and remove 20 bar per foe.||
+Thunder Lizard|Light|Kovu|Charge crackles between horns. Let an opponent ground the next strike by slowing the lizard.|Setup|Party|3|Charged Air|Give haste and crit up for 2 turns.||
+Thunder Lizard|Dark|Drumm|Charge crackles between horns. Let an opponent ground the next strike by slowing the lizard.|Counter|Passive|3|Discharge|After a foe pushes back allied bars, strike the source for 185% P and remove 25 bar.||
+Spineback|Fire|Garra|Spines angle toward the first attacker. Exploit an armor gap before it closes.|Setup|All foes|3|Spine Volley|2 hits of 75% P. DEF break for 2 turns at 70% after hit one.||
+Spineback|Water|Ozu|Spines angle toward the first attacker. Exploit an armor gap before it closes.|Bruiser|One foe|3|Spine Roll|280% P and heal for 18% S if DEF is broken.||
+Spineback|Wind|Rekk|Spines angle toward the first attacker. Exploit an armor gap before it closes.|Breaker|One foe|3|Ridge Strike|Strip DEF up. Hit for 290% P and prevent buffs for 1 turn if stripped.||
+Spineback|Light|Chako|Spines angle toward the first attacker. Exploit an armor gap before it closes.|Control|One foe|3|Pin Down|230% P. Stun at 80%. Apply ATK down for 2 turns.||
+Spineback|Dark|Kraal|Spines angle toward the first attacker. Exploit an armor gap before it closes.|Guard|Passive|3|Raised Spines|On a direct hit grant all allies DEF up for 2 turns and return 105% P.||
+Alchemist Slime|Fire|Tonic|The bottle bubbles before detonation. Allow cleansing or controlled dilution.|Burst|One foe|3|Volatile Mixture|Plant a 2-turn bomb for 205% P. Apply poison for 2 turns.||
+Alchemist Slime|Water|Brine|The bottle bubbles before detonation. Allow cleansing or controlled dilution.|Sustain|One foe|3|Dilution|185% P. Consume one poison for 22% S self healing.||
+Alchemist Slime|Wind|Pesto|The bottle bubbles before detonation. Allow cleansing or controlled dilution.|Bruiser|One foe|3|Caustic Splash|215% P and restore 10% S to self. Poison for 2 turns.||
+Alchemist Slime|Light|Honey|The bottle bubbles before detonation. Allow cleansing or controlled dilution.|Counter|Passive|4|Unstable Cork|When defeated attempt a 1-turn bomb on the killer for 155% P once per wave.||
+Alchemist Slime|Dark|Tar|The bottle bubbles before detonation. Allow cleansing or controlled dilution.|Poison|All foes|3|Black Bile|105% P. Poison all for 2 turns at 80% and block healing on the chosen enemy for 2 turns.||

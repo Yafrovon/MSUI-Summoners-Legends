@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Legends · Awakened names</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101b20;color:#f1ecd9;font:15px/1.5 system-ui,sans-serif}
+main{max-width:1210px;margin:auto;padding:30px 4%}header,form{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+small,label,output{color:#b6c6c9;font-size:13px}strong{font-size:11px;letter-spacing:2px;color:#ebc781;text-transform:uppercase}
+h1{font:normal 39px/1.1 Georgia,serif;margin:8px 0}p{color:#b6c6c9;max-width:420px;margin:0}
+form{margin:22px 0 10px;align-items:end}label{flex:auto}label:first-child{flex:4}
+input,button,select{display:block;width:100%;padding:10px 12px;min-height:44px;font:15px system-ui;color:#fff7e2;background:#192c32;border:1px solid #476066;border-radius:5px;margin-top:4px}
+button{width:auto;cursor:pointer}output{display:block;margin:16px 0}
+table{width:100%;border-spacing:0;table-layout:fixed}
+th,td{text-align:left;padding:12px;border-bottom:1px solid #2a4047;overflow-wrap:anywhere}
+thead th{position:sticky;top:0;color:var(--ink,#edc989);background:#21363e;z-index:1}
+th:first-child{width:25%}tbody th{font-weight:500}tbody th small{display:block;font-weight:400;font-size:12px}
+tbody tr:nth-child(even){background:#142329}tbody tr:hover{background:#23373a}
+td{font:19px Georgia,serif}a{color:inherit;text-decoration:none}a:hover,a:focus-visible{text-decoration:underline;color:#ffdd96}
+td small{margin-left:6px;white-space:nowrap;font:12px system-ui;color:#bcac88}
+.hit{color:#ffdb8a;background:#3b382d}td:before{display:none}
+@media(max-width:830px){
+main{padding:18px 4%}h1{font-size:32px}label:first-child{flex:1 0 100%}
+thead{display:none}table,tbody{display:block}tbody tr{display:grid;grid-template-columns:1fr 1fr;margin-bottom:14px;border:1px solid #3e565b;border-radius:6px}
+tbody th:first-child{grid-column:span 2;width:100%;background:#23383e}
+td{font-size:18px;padding:9px}td:before{display:block;content:attr(data-color);font:12px system-ui;color:var(--ink);margin-bottom:3px}
+}
+</style>
+<main>
+<header><div><strong>Summoner’s Legends &nbsp; / &nbsp; Family register</strong><h1>Awakened names</h1></div>
+<p>Each row shows the five siblings together. Select any name for its spell comparison. Stars show proposed natural grades.</p></header>
+<form><label>Family or awakened name<input type="search" id="q" placeholder="Try Scarlet, Agatha or Dire Wolf"></label>
+<label>Roster<select id="pool"><option value="">All families</option><option>Playable</option><option>Proposed</option></select></label>
+<label>Sort by<select id="order"><option>Family</option><option>Natural grade</option></select></label>
+<button type="reset">Reset</button></form>
+<output aria-live="polite"></output>
+<table><thead><tr><th>Family</th></tr></thead><tbody></tbody></table>
+</main>
+<script>
+const families=/*NAMES*/;
+const aliases={'Scarlet Inquisitor':'Whitemane','Scarlet Commander':'Mograine','Scarlet Champion':'Herod'};
+for(const f of families)f.alias=aliases[f.family]||'';
+const colors=['Fire','Water','Wind','Light','Dark'],inks=['#ffab8f','#92ceff','#9adaaa','#f9d885','#cfb8ff'];
+const el=s=>document.querySelector(s),fold=s=>s.toLowerCase().replaceAll("'","").replaceAll("’","");
+const add=(parent,tag,value)=>{const node=document.createElement(tag);node.textContent=value;parent.append(node);return node};
+colors.forEach((color,i)=>add(el('thead tr'),'th',color).style.setProperty('--ink',inks[i]));
+function render(){
+ const q=fold(el('#q').value.trim()),scope=el('#pool').value,grade=el('#order').value==='Natural grade';
+ const rows=families.filter(f=>(!scope||scope===f.pool)&&[f.family,f.alias,...f.members.map(m=>m[0])].some(v=>fold(v).includes(q)));
+ rows.sort((a,b)=>(grade?a.grade-b.grade:0)||a.family.localeCompare(b.family));
+ el('output').textContent=rows.length+' families · '+rows.length*5+' names shown';
+ const body=el('tbody');body.replaceChildren();
+ for(const f of rows){
+  const tr=add(body,'tr',''),th=add(tr,'th',f.family);th.scope='row';
+  add(th,'small',[f.pool,f.alias].filter(Boolean).join(' · '));
+  f.members.forEach(([name,stars],i)=>{
+   const td=add(tr,'td','');td.dataset.color=colors[i];td.style.setProperty('--ink',inks[i]);
+   if(q&&fold(name).includes(q))td.className='hit';
+   const a=add(td,'a',name);a.href='Legends-Cousins.html#'+encodeURIComponent(name);
+   a.setAttribute('aria-label',name+', '+colors[i]+' '+f.family);
+   add(td,'small',stars+'★');
+  });
+ }
+}
+el('form').oninput=render;el('form').onreset=()=>setTimeout(render,0);el('form').onsubmit=e=>e.preventDefault();render();
+</script></html>

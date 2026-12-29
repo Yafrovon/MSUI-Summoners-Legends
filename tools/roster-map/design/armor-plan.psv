@@ -1,0 +1,21 @@
+family|fit|base|base_pieces|awakening|awakened_pieces|intent
+Human Warrior|HuM|Embossed Plate|9966 9967 9968 9970 9971 9972 9973|Might|@209|Keep the shield and low sword. The new shoulder line frames the shield instead of covering it.
+Orc Raider|OrM|Warbringer|14939 14940 14941 14942 14943 14945 14946|Wrath|@218|Axe swings and forward lean must clear the helm. Compare with the warrior on the same camera.
+Dwarf Shieldbreaker|DwM|Green Iron|3844 3840 3842 3484 3485 3835|Conqueror|@496|Keep the short hammer and hooked shield visible. This consumes the entire AQ plate look.
+Human Paladin|HuM|Imperial Plate|12422 12424 12425 12426 12427 12429|Judgement|@217|The armored skirt and two-handed hammer stay legible even without gold trim.
+Dwarf Rifleman|DwM|Banded|9836 9837 9839 9840 9841 10409|Bloodmail marksman|@123 7727|Bloodmail supplies all five core pieces. Watchman Pauldrons frame the rifle. Leave the sighting eye free.
+Troll Headhunter|TrM|Tough Scorpid|8203 8204 8205 8206 8209|Giantstalker|@206|Check the shoulder and ammunition rack against the full spear throw.
+Night Elf Sentinel|NiF|Huntsman|9885 9886 9887 9891 9892 9893 9894|Dragonstalker|@215|The armor must leave room for the silhouette of a returning crescent.
+Tauren Shaman|TaF|Ravager|14768 14769 14770 14772 14773 14775 14776|Earthfury|@207|The carved back totem must fit between horns and shoulder caps.
+Tauren Spiritwalker|TaM|Ritual|14122 14124 14125 14126 14127 14129 14131|The Ten Storms|@216|Twin effigies frame the hand motion. Keep the horns visible beside the headdress.
+Troll Witch Doctor|TrM|Big Voodoo|8200 8201 8202|The Earthshatterer|@527|Keep the carved ritual identity. Check mask fit against tusks and the medicine belt.
+Human Wizard|HuF|Hibernal|8107 8108 8110 8112 8113 8114|Arcanist|@201|Keep the staff vertical and both hands readable beside the cuffs.
+Troll Magi|TrM|Mystical|10172 10173 10176 10177 10178 10179 10180|Netherwind|@210|Compare the crest against the Witch Doctor mask and open casting pose.
+Night Elf Druid|NiM|Ironfeather|@144|Stormrage|@214|Use the feather line as the bridge to the antlers. Test bear form transitions.
+Orc Warlock|OrM|Shadoweave|10002 10004 10023 10031|Nemesis|@212|Keep the imp tether clear of the shoulders and the raised casting hand.
+Forsaken Apothecary|ScM|Necropile|@122|Plagueheart|@529|Keep the vials and throwing arm visible at party scale.
+Defias Bandit|HuM|Dark Leather|2315 2317 4248 4249 5961|Blackened Defias|@161 7997|The red mask belongs to this family. Two knives and a crouch carry the silhouette without color.
+Gnome Tinker|GnM|Dusky workshop|7373 7374 7378 7387 7390 4385|Wicked Leather engineer|15083 15084 15085 15087 15088 10726|Keep the distinctive control cap and turret together. Check cap height against the face.
+Scarlet Inquisitor|HuF|Monastery robes|7711 7712|Inquisitor vestments|npc:3977|Study Whitemane's staff, high chapeau and paired shoulders. Light channels a rescue. Wind sweeps the staff and Dark singles out one foe. Test on a female human rig.
+Scarlet Champion|HuM|Scarlet training mail|10328 10329 10330 10332|Armory champion|npc:3975|Reserve only. Herod's two-handed axe, horned helm and single right shoulder. Telegraph the sweep before it lands.
+Scarlet Commander|HuM|Scarlet officer mail|@163 23192|Cathedral commander|npc:3976|Reserve only. Mograine's two-handed mace, broad pauldrons and tabard. Protect an ally while it channels.

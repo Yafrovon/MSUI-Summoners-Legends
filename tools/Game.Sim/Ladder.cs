@@ -27,7 +27,7 @@ internal static class Ladder
         Parallel.For(0,accounts,new ParallelOptions{MaxDegreeOfParallelism=4},index=>{
             ulong seed=534UL+(ulong)index*1543;
             var p=Profile.Start(seed);
-            for(int n=0;n<6;n++)p.Summon(false);
+            for(int n=0;n<6;n++)p.Summon(ScrollKind.Arcane);
             int[] team=[1,2,3,..p.Units.Skip(3).OrderByDescending(u=>u.Family.Role is "Mage" or "Hex")
                 .ThenByDescending(u=>u.Stars).Take(2).Select(u=>u.Id)];
             void Grow(){
@@ -192,7 +192,7 @@ internal static class Ladder
             // Build two more squads through regular scrolls, training stages
             // and shard runs. Keep distinct unit and glyph IDs for every seat.
             int[] main=team.ToArray();
-            for(int n=0;n<36&&p.Scrolls>0;n++)p.Summon(false);
+            for(int n=0;n<36&&p.ArcaneScrolls>0;n++)p.Summon(ScrollKind.Arcane);
             int[] recruits=p.Units.Where(u=>!main.Contains(u.Id)).OrderByDescending(a=>a.Family.Role=="Healer")
                 .ThenByDescending(a=>a.Stars).Select(a=>a.Id).Take(2).Concat(
                 p.Units.Where(a=>!main.Contains(a.Id)&&a.Family.Role is "Mage" or "Hex")

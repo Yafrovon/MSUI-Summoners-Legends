@@ -30,7 +30,7 @@ try {
     if (-not (Test-Path -LiteralPath $resolvedOutput -PathType Leaf)) { throw "Godot did not create $resolvedOutput" }
     $zip = [IO.Compression.ZipFile]::OpenRead($resolvedOutput)
     try {
-        foreach ($part in 'scenes/Game.tscn.remap','shaders/ability.gdshader','shaders/skill_halo.gdshader','shaders/sculpt_glow.gdshader','shaders/sculpt_solid.gdshader','shaders/sculpt_mask.gdshader','shaders/vfx/fx_surface.gdshaderinc','shaders/vfx/fx_common.gdshaderinc','shaders/infuse.gdshader','shaders/spell_trail.gdshader','.godot/mono/publish/arm64/ScrollsAndSlots.Game.Core.dll') {
+        foreach ($part in 'scenes/Game.tscn.remap','shaders/ability.gdshader','shaders/circle_seal.gdshader','shaders/circle_scroll.gdshader','shaders/circle_light.gdshader','shaders/circle_orb.gdshader','shaders/muster.gdshader','shaders/circle_stream.gdshader','shaders/growth_spirit.gdshader','shaders/skill_halo.gdshader','shaders/sculpt_glow.gdshader','shaders/sculpt_solid.gdshader','shaders/sculpt_mask.gdshader','shaders/vfx/fx_surface.gdshaderinc','shaders/vfx/fx_common.gdshaderinc','shaders/infuse.gdshader','shaders/spell_trail.gdshader','.godot/mono/publish/arm64/ScrollsAndSlots.Game.Core.dll') {
             if (-not $zip.GetEntry("assets/$part")) { throw "Missing APK entry $part" }
         }
         foreach ($n in 0..22) {

@@ -464,17 +464,22 @@ public partial class Valley
     // One great dragon scale hangs in a bronze frame that rises upstage of the
     // warden. A tail-bone beater swings into it three times and each ring
     // passes over the party.
-    float F76ScaleGong(Casting c)
+    float F76ScaleGong(Casting c,bool study=false)
     {
         Color main=c.Main,light=c.Light;
         Color green=Rgb(.14f,.45f,.28f),keel=Rgb(.3f,.6f,.34f),bronze=Rgb(.66f,.45f,.18f),crimson=Rgb(.72f,.08f,.1f),bone=Rgb(.6f,.57f,.46f);
         float hit=c.Contact,born=Math.Max(.05f,hit-.95f),land=hit-born;
         float[] beats=[land-.5f,land-.25f,land];
         c.Beats(formed:born+.3f,act:born+beats[0]-.1f,settle:hit+.1f,end:hit+1.1f);
-        var seat=F75Upstage(c.Source+c.Facing*.5f,2.4f,1.1f);
+        var seat=study?c.Source+c.Facing*2.644f+new Vector3(.777f,0,-1.109f):
+            F75Upstage(c.Source+c.Facing*.5f,2.4f,1.1f);
         var s=c.Stage(born,seat);
-        Ground(s,Vector3.Zero,2.8f,main,light,false,land+1.05f);
-        var rise=K9Rise(s,"Rise",Vector3.Zero,3,.02f,.26f,land+.6f,.35f);
+        Ground(s,Vector3.Zero,study?5.21f:2.8f,main,light,false,land+1.05f);
+        if(study){
+            var glow=c.Stage(0,c.Centre);
+            HcWake(glow,"Fire starter",HcBend(HcFrame(c).Hand,W(seat-c.Centre),SZ*.454f),.009f,.138f,8,.921f,light,crimson);
+        }
+        var rise=K9Rise(s,"Rise",Vector3.Zero,3,study?.096f:.02f,study?.231f:.26f,study?land+.371f:land+.6f,.35f);
         Piece R(Piece p)=>On(p,rise);
         const float bar=2.35f;
         for(int side=-1;side<=1;side+=2){
@@ -520,6 +525,13 @@ public partial class Valley
         party.Lasts(land+.7f);
         foreach(int m in c.Marks){
             var ally=c.Stage(born,Places[m]);
+            if(study){
+                var x=SZ.Cross(HcCam(c));
+                for(int i=-1;i<=1;i+=2){
+                    var edge=SZ*1.21f+HcCam(c)*.696f;
+                    Brief(ally.Limb("Power",edge-x*.441f*i-SZ*.438f,edge+x*.517f*i+SZ*.55f,.208f,light,Surface.Mint,kind:Shape.Cone),land,.719f);
+                }
+            }
             for(int i=0;i<3;i++){
                 var pulse=ally.Light($"Pulse {i}",new(0,0,1.1f),1.6f+.4f*i,i==2?light:main,Surface.Corona,.6f);
                 Brief(pulse,beats[i]+.12f,.3f,.5f);pulse.Lavish=i<2;
@@ -535,18 +547,22 @@ public partial class Valley
     // A long curved horn of dragonbone on a forked bronze rest rises upstage of
     // the warden, tips up on its pivot and sounds. A toothed ring opens under
     // each foe.
-    float F76BroodCall(Casting c)
+    float F76BroodCall(Casting c,bool study=false)
     {
         Color main=c.Main,light=c.Light;
         Color bone=Rgb(.6f,.57f,.45f),aged=Rgb(.46f,.42f,.3f),bronze=Rgb(.66f,.45f,.18f),ember=Rgb(.9f,.16f,.08f);
         float hit=c.Contact,born=Math.Max(.05f,hit-.9f),land=hit-born,sound=land-.14f;
         c.Beats(formed:born+.4f,act:born+sound-.1f,settle:hit+.1f,end:hit+1);
         var dir=K9Dir(c);
-        var seat=F75Upstage(c.Source+dir*.9f,2.2f,1.1f);
+        var seat=study?c.Source+new Vector3(3.627f,0,-1.229f):F75Upstage(c.Source+dir*.9f,2.2f,1.1f);
         var aim=c.Centre-seat;aim.Y=0;
-        var s=c.Stage(born,seat,Heading(aim.Length()>.3f?aim:dir));
-        Ground(s,Vector3.Zero,2.3f,main,light,false,sound+1.05f);
-        var rise=K9Rise(s,"Rise",Vector3.Zero,3,.02f,.28f,sound+.75f,.3f);
+        var s=c.Stage(born,seat,Heading(study?Vector3.Right:aim.Length()>.3f?aim:dir),study?1.22f:1);
+        Ground(s,Vector3.Zero,study?4.473f:2.3f,main,light,false,sound+1.05f);
+        if(study){
+            var glow=c.Stage(0,c.Centre);
+            HcWake(glow,"Breath",HcBend(HcFrame(c).Hand,W(seat-c.Centre),SZ*.513f),.024f,.188f,8,1.27f,light,ember);
+        }
+        var rise=K9Rise(s,"Rise",Vector3.Zero,study?3.52f:3,study?.091f:.02f,.28f,study?sound+.43f:sound+.75f,.3f);
         Piece R(Piece p)=>On(p,rise);
         R(s.Add("Rest foot",Shape.Cylinder,new(0,0,.08f),1,.16f,bronze,Surface.Bronze)).Segments=10;
         R(s.Limb("Rest post",new(0,0,.1f),new(0,0,1.15f),.2f,bronze,Surface.Bronze));
@@ -585,6 +601,16 @@ public partial class Valley
         Brief(s.Light("Blast",lips,2.8f,light,Surface.Starburst,.9f),sound,.3f,.3f);
         s.Lasts(sound+1.1f);
         foreach(int m in c.Marks){
+            if(study){
+                var air=c.Stage(0,c.Centre);
+                var breath=W(seat-c.Centre)+(W(Vector3.Right)*lips.X+SZ*lips.Z)*1.22f;
+                HcWake(air,"Pressure",HcBend(breath,HcChest(c,m),SZ*.275f),.895f,.155f,11,1.278f,light,ember);
+                HcBurst(c,HcWorld(m),hit,1.021f,5);
+                if(WardenStudy is not {Success:true} roll)continue;
+                if(m!=roll.Attacker){
+                    continue;
+                }
+            }
             var maw=c.Stage(hit-.08f,Places[m]);
             var stain=maw.Floor("Brand",new(0,0,.05f),2.8f,Rgb(.05f,.01f,.01f),Surface.Veil,.65f);
             stain.Blend=Blend.Alpha;stain.FadeIn=.1f;
@@ -596,6 +622,9 @@ public partial class Valley
                 var foot=new Vector3(1.05f*MathF.Cos(a),1.05f*MathF.Sin(a),0);
                 var fang=maw.Limb($"Fang {i}",foot,foot*.72f+SZ*.62f,.26f,bone,Surface.Ivory,kind:Shape.Cone);
                 fang.Path.AddRange([foot-SZ*.8f,foot]);fang.PathAt.AddRange([.04f+.02f*i,.14f+.02f*i]);
+                if(study){
+                    fang.Path.AddRange([foot,foot-SZ*.973f]);fang.PathAt.AddRange([.442f,.672f]);
+                }
                 fang.Lavish=i%2==1;
             }
             Brief(maw.Light("Snarl",new(0,0,1),2.2f,light,Surface.Starburst,.9f),.07f,.24f,.3f);

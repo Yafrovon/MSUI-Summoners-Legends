@@ -20,6 +20,10 @@ RETIRED_SCREENSHOTS={'docs/screenshots/collection.png'}
 APPROVED=json.loads((ROOT/'scripts/approved-art.json').read_bytes())
 ALLOWED={'.cs','.csproj','.sln','.json','.jsonl','.md','.py','.ps1','.mjs','.js','.css','.html',
          '.uid','.godot','.tscn','.gdshader','.gdshaderinc','.cfg','.config','.svg','.yml','.yaml','.txt','.sh','.csv','.tsv'}
+# Authored roster and sound tables, plus the offline colour study renderer.
+TABLE_DIRS = {'tools/roster-map/design', 'tools/roster-map/design/books',
+              'tools/roster-map/design/visuals', 'tools/sound'}
+STUDY_SCRIPTS = {'tools/colour-studies/ink.cjs', 'tools/colour-studies/studio.cjs'}
 NAMES={'LICENSE','.gitignore','.gitattributes','.editorconfig','pre-commit','pre-push'}
 PRIVATE_PARTS={'.venv','venv','outputs','gamedata','_work','builds','bin','obj','node_modules','.godot','.mono','.vs','.claude','.codex','.agents','profiles','saves'}
 MAGIC=(b'MPQ\x1a',b'MPQ\x1b',b'BLP1',b'BLP2',b'WDBC',b'WDB2',b'MD20',b'MD21',b'glTF',b'RIFF',b'OggS',b'ID3',
@@ -39,7 +43,11 @@ def violations(name, data, mode='100644', *, historical=False):
             reasons.append('unreviewed image in a project artwork slot')
         return reasons
     importer=name.endswith('.import') and name[:-7] in ART_PATHS | {'godot/icon.svg'}
-    if not importer and path.name not in NAMES and path.suffix.lower() not in ALLOWED: reasons.append('non-source file type')
+    table = path.suffix == '.psv' and str(path.parent) in TABLE_DIRS
+    if table and b'|' not in data.partition(b'\n')[0]:
+        reasons.append('missing pipe-delimited header')
+    if not (importer or table or name in STUDY_SCRIPTS or path.name in NAMES or path.suffix.lower() in ALLOWED):
+        reasons.append('non-source file type')
     if path.name.lower().startswith('chronicle-v') or path.name.lower() in {'machine.json','export_credentials.cfg'}:
         reasons.append('save or machine-specific configuration')
     if path.name.startswith('.env') or any(x in path.name.lower() for x in ['credentials','keystore','id_rsa','id_ed25519']): reasons.append('credential filename')

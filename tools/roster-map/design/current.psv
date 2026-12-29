@@ -1,0 +1,101 @@
+family|group|sw_family|design_goal
+Human Warrior|Humanoid|Living Armor|Turn the front line’s DEF investment into a real cleave.
+Human Wizard|Humanoid|Mage|Control the opening, then punish a slowed target.
+Troll Magi|Humanoid|Mystic Witch|Combine curses with a payoff for poison already on the target.
+Riverpaw Gnoll|Humanoid|Beast Hunter|Finish wounded prey with a cheap basic.
+Dire Wolf|Beast|Hellhound|Trade a personal attack for a pack-wide critical window.
+Kobold Miner|Humanoid|Vagabond|Give a common protector a reason to stack armor.
+Murloc Tidecaller|Humanoid|Howl|Keep the early healer useful even beside much larger allies.
+Forest Bear|Beast|Warbear|Let raw HP drive the maul while a defensive sibling uses armor.
+Mine Spider|Insect|Pixie|Set up a slow team through inexpensive control.
+Orc Raider|Humanoid|Barbaric King|Blend a melee opener with a team attack window.
+Storm Harpy|Humanoid|Harpy|Use an aerial pass to manage enemy tempo.
+Bone Guard|Undead|Death Knight|Hold a defensive line while recovering between attacks.
+Feral Worgen|Humanoid|Werewolf|Hunt through attack reduction and a timed leap.
+Wind Spirit|Elemental|Sylphid|Reset a damaged team through a wind-driven recovery turn.
+Felhound Keeper|Demon|Demon|Break protective magic before the curse takes hold.
+Dreadlord|Demon|Desert Queen|Disable a protected enemy lineup through sleep and removal.
+Dragon Guardian|Dragonkin|Dragon|Make the late area cast worth saving for the next wave.
+Naga Siren|Humanoid|Mermaid|Keep one recovery window safe from fresh debuffs.
+Jungle Stalker|Beast|Martial Cat|Build momentum on single-target actions.
+Ogre Brute|Humanoid|Giant Warrior|Scale a heavy front-line strike on the body that delivers it.
+Thorn Satyr|Demon|Dryad|Reward sustained damage through longer poison.
+Sunscale Raptor|Beast|Lizardman|Strike quickly before slower prey can stabilize.
+Defias Bandit|Humanoid|Assassin|Steal tempo when pouncing on a key target.
+Scarlet Inquisitor|Humanoid|Hell Lady|Pair punishment with denial of the enemy heal.
+Bristleback|Beast|Minotauros|Turn a headlong charge into a bruiser opening.
+Reef Crab|Beast|Beetle Guardian|Provide protection from a shell built around defense.
+Stone Basilisk|Beast|Onmyouji|Force a priority choice with a petrifying gaze.
+Carrion Kite|Beast|Grim Reaper|Dive when a fragile target is exposed.
+Centaur Skirmisher|Humanoid|Centaur Knight|Give the mounted archer a second firing window.
+Marsh Crocolisk|Beast|Charger Shark|Threaten a wounded target before it is healed.
+Grove Dryad|Humanoid|Dryad|Use living growth to recover the whole team.
+Timbermaw|Humanoid|Bearman|Take pressure off the team by staying in melee.
+Lost Banshee|Undead|Specter Princess|A ghostly area curse ruins a carefully prepared turn.
+Jungle Silverback|Beast|Monkey King|Keep a disruptive bruiser alive through sustained focus.
+Brine Hydra|Beast|Sea Emperor|Pressure multiple enemies in a single tidal cast.
+Treant|Plant|Living Armor|Convert a rooted defense into protection for other units.
+Grave Ghoul|Undead|Vampire|Let the hunter keep fighting through attrition.
+Quillboar Scout|Humanoid|Bounty Hunter|Pick out prey and exploit an interrupted turn.
+Highland Wyvern|Beast|Griffon|Let a flying hunter set the pace for its team.
+Harvest Reaper|Construct|Weapon Master|Time a spinning attack against several exposed targets.
+Clockwork Walker|Construct|ROBO|Give a small machine a durable area-control turn.
+Granite Watcher|Construct|Golem|Turn a high-defense chassis into a viable attacker.
+Cliff Giant|Giant|Giant Warrior|Deliver a heavy rock attack from an HP build.
+Cloud Serpent|Beast|Sylph|Disrupt a tightly grouped wave with rushing wind.
+Reef Turtle|Beast|Beetle Guardian|Create a safe recovery window behind a shell.
+Forest Grell|Demon|Brownie Magician|A small trickster can interfere with faster teams.
+Stone Gargoyle|Undead|Gargoyle|Cash in a defensive silhouette for a sudden dive.
+Glade Keeper|Humanoid|Druid|Combine natural magic and team recovery.
+Hive Wasp|Insect|Blade Dancer|Reward attacking in quick succession.
+Hive Sentinel|Insect|Beetle Guardian|Turn a thick carapace into a purpose-built barrier.
+Sand Scarab|Insect|Golem|Keep a small low-star body relevant through defense.
+Swarm Gladiator|Insect|Gladiatrix|Give a duelist a clear finishing sequence.
+Hive Oracle|Insect|Oracle|Disrupt enemy timing before allied finishers act.
+Winged Battleguard|Insect|Valkyrja|Give an armored flier a place beside fragile casters.
+Dune Scorpid|Beast|Poison Master|Use venom to shut down prolonged recovery.
+Plains Kodo|Beast|Battle Mammoth|Break momentum with an enormous front-line body.
+Thunder Lizard|Beast|Lightning Emperor|Deliver an area burst from a storm-themed kit.
+Spineback|Beast|Lizardman|Make retaliation costly through high durability.
+Alchemist Slime|Elemental|Poison Master|Turn repeated chemical exposure into attrition.
+Hive Grub|Insect|Cosmic Worm|Let a small body set up a dangerous delayed turn.
+Tunnel Worm|Beast|Cosmic Worm|Protect allies while threatening an underground breach.
+Deep Snapper|Beast|Charger Shark|Combine hard shell defense with focused claw damage.
+Grove Hippogryph|Beast|Garuda|Bring a team back into the fight with a winged healer.
+Cave Bat|Beast|Vampire|Force a race against a swift night hunter.
+Cinder Imp|Demon|Imp|Keep an accessible attacker dangerous on a prepared target.
+Briar Champion|Humanoid|Minotauros|Build an axe-wielding protector around sturdy scaling.
+Veil Dancer|Demon|Succubus|Create opportunities by denying an enemy action.
+Plague Hound|Undead|Hellhound|Pressure a single target with a diseased bite.
+Wandering Shade|Spirit|Shadowcaster|Lock down a target before it can respond.
+Restless Spirit|Spirit|Fairy|Heal through affordable spirit magic.
+Stitched Horror|Undead|Frankenstein|Give a constructed body a disruptive defensive kit.
+Crypt Weaver|Undead|Tomb Warden|Cage a threat while its allies lose momentum.
+Plague Walker|Undead|Mummy|Favor attrition over an opening kill.
+Risen Watchman|Undead|Living Armor|Use the fallen watchman as a low-cost defensive answer.
+Hatchling|Dragonkin|Salamander|Deliver accessible fire damage on a small frame.
+Peak Drake|Dragonkin|Dragon|Create a flying wave-clearing mage.
+Scale Warden|Dragonkin|Dragon Knight|Anchor a dragon line with a defensive counterweight.
+Flame Channeler|Dragonkin|Magic Knight|Mix weapon pressure with a sweeping magical release.
+Tempest|Elemental|Sylph|Take the initiative away from massed opponents.
+Earth Warden|Elemental|Golem|Make the weight of a stone body matter offensively.
+Sapling|Plant|Fairy|Support a young team without requiring high natural stars.
+Ancient Protector|Plant|Totemist|Use a long-cycle protective action to stabilize allies.
+Thorn Lasher|Plant|Dryad|Spread disabling growth before poison resolves.
+Bog Giant|Giant|Battle Mammoth|Protect smaller allies while slowing the front line.
+Plainstrider|Beast|Penguin Knight|Use a fast inexpensive turn to disrupt the enemy.
+Moon Owl|Beast|Garuda|Turn flight into an emergency support action.
+Frostsaber|Beast|Martial Cat|Exploit a kill with an immediate gain in tempo.
+Laughing Hyena|Beast|Inugami|Pick off prey already under pressure from allies.
+Jungle Tiger|Beast|Beast Rider|Deliver a mobile feline finisher.
+Sea Serpent|Beast|Serpent|Use an aquatic area strike to threaten back-line units.
+Reef Myrmidon|Humanoid|Paladin|Guard a vulnerable ally while contesting the front.
+Flamewalker|Elemental|Ifrit|Pair destructive elemental magic with debuff pressure.
+Alpine Wendigo|Giant|Yeti|Use an ice-themed bruiser to absorb pressure.
+Cave Trogg|Humanoid|Vagabond|Give a common defender a simple disruptive turn.
+Berserker|Humanoid|Onimusha|Let a committed attacker exploit a brief damage window.
+Corsair|Humanoid|Pirate Captain|Time a broadside to set up follow-up attacks.
+Sun Priest|Humanoid|Epikion Priest|Provide a healing window protected by faith magic.
+Farstrider|Humanoid|Elven Ranger|Choose between a focused bow strike and a volley.
+Spellbinder|Humanoid|Magic Order Enchantress|Trap a wave with a deliberate control spell.
+Spellbreaker|Humanoid|Magic Order Guardian|Defend the team against hostile spells.

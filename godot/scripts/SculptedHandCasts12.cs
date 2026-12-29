@@ -88,7 +88,7 @@ public partial class Valley
     // the foe and the orb goes out in a white flash.
     float F69HcPlait(Casting c)
     {
-        Color orbc=Rgb(.64f,.66f,.7f),tailA=Rgb(.6f,.85f,1),tailB=Rgb(.85f,.75f,1),tailC=Rgb(.7f,1,.9f),glow=Rgb(.95f,.97f,1),deep=Rgb(.14f,.2f,.34f);
+        Color orbc=Rgb(.64f,.66f,.7f),tailA=Rgb(.2f,.62f,1),tailB=Rgb(1,.72f,.2f),tailC=Rgb(.3f,1,.75f),glow=Rgb(.2f,.62f,1),deep=Rgb(.14f,.2f,.34f);
         float hit=c.Contact,born=Math.Max(.05f,hit-.66f),last=hit-born,fly=.26f,go=last-fly;
         c.Beats(formed:born+.3f,act:hit-fly,settle:hit+.1f,end:hit+.9f);
         var f=c.Stage(born,c.Centre);

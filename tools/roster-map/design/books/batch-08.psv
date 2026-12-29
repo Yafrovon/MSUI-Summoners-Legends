@@ -1,0 +1,51 @@
+family|element|name|intent|job|target|rest|signature|effect|play|awakening
+Tunnel Worm|Fire|Auger|A moving ridge telegraphs the breach. Target the cast that matters.|Control|One foe|3|Breach|255% P. Stun for 1 turn.||
+Tunnel Worm|Water|Gullet|A moving ridge telegraphs the breach. Target the cast that matters.|Bruiser|All foes|3|Cave Flood|155% P. Shield self for 7% S per hit, capped at 21% S for 2 turns.||
+Tunnel Worm|Wind|Jib|A moving ridge telegraphs the breach. Target the cast that matters.|Setup|All foes|3|Buried Splinters|Two hits of 76% P. DEF break after the first for 2 turns at 75%.||
+Tunnel Worm|Light|Corkscrew|A moving ridge telegraphs the breach. Target the cast that matters.|Peel|One foe|3|Swallow|210% P. Provoke for 2 turns at 85%.||
+Tunnel Worm|Dark|Molar|A moving ridge telegraphs the breach. Target the cast that matters.|Counter|Passive|3|Sinkhole|When a foe gains an extra turn hit it for 145% P and attempt stun at 70% before that turn.||
+Deep Snapper|Fire|Krazik|A claw draws the attacker into a duel. Do not stop a second attacker.|Peel|One foe|3|Hook and Drag|230% P. Provoke for 2 turns. Shield self for 12% S for 2 turns.||
+Deep Snapper|Water|Ullo|A claw draws the attacker into a duel. Do not stop a second attacker.|Control|One foe|3|Ice Tongs|240% P. Freeze for 1 turn and remove 20 bar.||
+Deep Snapper|Wind|Drozz|A claw draws the attacker into a duel. Do not stop a second attacker.|Guard|Party|3|Shell Formation|DEF up for 2 turns. Advance the lowest HP ally 25 bar.||
+Deep Snapper|Light|Basha|A claw draws the attacker into a duel. Do not stop a second attacker.|Counter|Passive|3|Pearl Trap|When a foe hits a shield on self freeze it and heal self for 10% S.||
+Deep Snapper|Dark|Orlok|A claw draws the attacker into a duel. Do not stop a second attacker.|Finisher|One foe|3|Crack the Shell|280% P or 400% P against a provoked foe.||
+Cinder Imp|Fire|Zippik|An ember lands in the wrong pocket. Control the imp before it spreads fire.|Poison|All foes|3|Brush Fire|125% P. Poison each foe for 2 turns at 80%.||
+Cinder Imp|Water|Fizzle|An ember lands in the wrong pocket. Control the imp before it spreads fire.|Setup|One foe|3|Hot Coals|230% P. DEF break for 2 turns. Poison once for 2 turns if already broken.||
+Cinder Imp|Wind|Nix|An ember lands in the wrong pocket. Control the imp before it spreads fire.|Tempo|One foe|3|Flash Paper|245% P. Gain 25 bar per poison on the victim, capped at 50.||
+Cinder Imp|Light|Greeble|An ember lands in the wrong pocket. Control the imp before it spreads fire.|Burst|One foe|3|Firecracker|255% P plus 95% P if the target has poison.||
+Cinder Imp|Dark|Zob|An ember lands in the wrong pocket. Control the imp before it spreads fire.|Sustain|Passive|3|Lamp Oil|When poison damages a foe, heal the lowest ally for 14% S and gain 20 bar.||
+Briar Champion|Fire|Rhokkar|A thorn standard marks the line. Focus its bearer or remove the mark.|Setup|One foe|3|Briar Banner|230% P. Brand for 2 turns and raise party ATK for 2 turns.||
+Briar Champion|Water|Burga|A thorn standard marks the line. Focus its bearer or remove the mark.|Guard|One ally|3|Thorn Shield|Shield for 25% S for 2 turns. First direct attacker is branded for 1 turn.||
+Briar Champion|Wind|Tazok|A thorn standard marks the line. Focus its bearer or remove the mark.|Peel|All foes|3|Thorn Circle|125% P. Provoke for 1 turn. Gain haste for 2 turns.||
+Briar Champion|Light|Oggra|A thorn standard marks the line. Focus its bearer or remove the mark.|Breaker|All foes|3|Split Branch|Two hits of 84% P. Strip a shield before the second hit.||
+Briar Champion|Dark|Kazrun|A thorn standard marks the line. Focus its bearer or remove the mark.|Counter|Passive|3|Blood Price|After a branded foe acts, strike it for 205% P and grant self DEF up for 2 turns.||
+Veil Dancer|Fire|Sathia|A veil drops without a hit. Friendly damage can ruin the whole plan.|Denial|One foe|3|Sealed Lips|Strip one buff then silence for 2 turns.||
+Veil Dancer|Water|Merise|A veil drops without a hit. Friendly damage can ruin the whole plan.|Tempo|All foes|4|Slow Dance|Slow for 2 turns and remove 25 bar. No damage.||
+Veil Dancer|Wind|Lilika|A veil drops without a hit. Friendly damage can ruin the whole plan.|Control|All foes|4|Lullaby|Sleep for 1 turn at 85% without damage. Give self 10 bar per sleeper.||
+Veil Dancer|Light|Estelle|A veil drops without a hit. Friendly damage can ruin the whole plan.|Disrupt|One foe|3|Curtain Call|Sleep for 2 turns without damage. If resisted set S3 rest to 1.||
+Veil Dancer|Dark|Vesper|A veil drops without a hit. Friendly damage can ruin the whole plan.|Burst|One foe|3|Midnight Kiss|270% P or 425% P if asleep before impact. Wake on hit.||
+Plague Hound|Fire|Brutus|The pack follows the scent of recovery. Choose a hunter before the enemy healer moves.|Denial|One foe|3|Infected Bite|Two hits of 132% P. Heal Block for 2 turns before hit one.||
+Plague Hound|Water|Ripper|The pack follows the scent of recovery. Choose a hunter before the enemy healer moves.|Breaker|One foe|3|Strip Flesh|Remove regeneration and shields then hit for 270% P.||
+Plague Hound|Wind|Scab|The pack follows the scent of recovery. Choose a hunter before the enemy healer moves.|Bruiser|All foes|3|Fever Run|150% P. Poison each foe for 2 turns. Recover 6% S per poison applied.||
+Plague Hound|Light|Bones|The pack follows the scent of recovery. Choose a hunter before the enemy healer moves.|Pursuit|Passive|3|Sickbed|After a foe casts a heal bite the caster for 180% P and apply Heal Block for 2 turns.||
+Plague Hound|Dark|Mottle|The pack follows the scent of recovery. Choose a hunter before the enemy healer moves.|Poison|One foe|3|Rabid Maw|225% P. Three poisons for 2 turns at 75% each.||
+Wandering Shade|Fire|Ellis|A shadow binds a single talent. An active skill can still answer passive suppression.|Control|One foe|3|Phantom Chain|245% P. Stun and delay S2 by 1 turn.||
+Wandering Shade|Water|Lorne|A shadow binds a single talent. An active skill can still answer passive suppression.|Disrupt|All foes|4|Haunting|140% P. Delay S3 by 1 turn. If already resting, remove 25 bar instead.||
+Wandering Shade|Wind|Hush|A shadow binds a single talent. An active skill can still answer passive suppression.|Denial|All foes|4|Muffled Voices|Silence for 1 turn. Apply Oblivion for 2 turns only to the chosen target.||
+Wandering Shade|Light|Perrin|A shadow binds a single talent. An active skill can still answer passive suppression.|Sustain|One foe|3|Soul Siphon|285% P. Heal the lowest ally for 45% of damage dealt.||
+Wandering Shade|Dark|Veil|A shadow binds a single talent. An active skill can still answer passive suppression.|Counter|Passive|4|Stolen Shadow|After a foe's passive triggers apply Oblivion to it for 2 turns and gain 35 bar.||
+Restless Spirit|Fire|Edwyn|A lantern waits beside the fallen. Force the enemy to choose which soul to save.|Revival|Fallen ally|5|Last Lantern|Return one ally at 35% HP. Cleanse one effect from each living ally.||
+Restless Spirit|Water|Elspeth|A lantern waits beside the fallen. Force the enemy to choose which soul to save.|Cleanse|Party|3|Clear Passage|Remove two debuffs each and restore 25% S.||
+Restless Spirit|Wind|Ansel|A lantern waits beside the fallen. Force the enemy to choose which soul to save.|Sustain|Party|3|Lingering Song|Heal for 18% S and grant regeneration for 3 turns.||
+Restless Spirit|Light|Blythe|A lantern waits beside the fallen. Force the enemy to choose which soul to save.|Rescue|One ally|4|Soul Ward|Cleanse. For 2 turns the next death returns the ward at 30% HP once.||
+Restless Spirit|Dark|Marion|A lantern waits beside the fallen. Force the enemy to choose which soul to save.|Guard|Passive|4|Vigil|Before another ally below half HP takes a direct hit, shield it for 23% S for 2 turns.||
+Stitched Horror|Fire|Guts|Seams carry a share of incoming damage. Exploit the exposed stitch after a rescue.|Setup|All foes|3|Meat Hook|Two hits of 82% P. DEF break for 2 turns after the first at 75%.||
+Stitched Horror|Water|Tallow|Seams carry a share of incoming damage. Exploit the exposed stitch after a rescue.|Bruiser|One foe|3|Butcher's Knot|295% P. Restore 20% S if an ally lost HP since your last turn.||
+Stitched Horror|Wind|Hitches|Seams carry a share of incoming damage. Exploit the exposed stitch after a rescue.|Guard|One ally|3|Spare Skin|Guard for 2 turns and give the ward DEF up for 2 turns.||
+Stitched Horror|Light|Buttons|Seams carry a share of incoming damage. Exploit the exposed stitch after a rescue.|Peel|All foes|3|Gruesome Display|135% P. Provoke for 1 turn and shield self for 20% S for 2 turns.||
+Stitched Horror|Dark|Thread|Seams carry a share of incoming damage. Exploit the exposed stitch after a rescue.|Sustain|Passive|3|Mend the Seam|After losing HP to a critical hit, strike its source for 175% P and recover half the damage as HP.||
+Crypt Weaver|Fire|Azjerek|Egg cases cling to armor. A cleanse must beat the hatch timer.|Burst|All foes|4|Brood Bomb|Plant a 2-turn bomb per enemy for 165% P at 85%.||
+Crypt Weaver|Water|Nerubi|Egg cases cling to armor. A cleanse must beat the hatch timer.|Poison|All foes|3|Nursery|115% P. Apply poison for 3 turns and block healing for 1 turn.||
+Crypt Weaver|Wind|Thrix|Egg cases cling to armor. A cleanse must beat the hatch timer.|Tempo|One foe|3|Early Hatch|235% P. Detonate one existing bomb immediately or plant one for 175% P due in 2 turns.||
+Crypt Weaver|Light|Akhen|Egg cases cling to armor. A cleanse must beat the hatch timer.|Control|One foe|3|Silk Coffin|230% P. Stun for 1 turn and block buffs for 2 turns.||
+Crypt Weaver|Dark|Zol'tek|Egg cases cling to armor. A cleanse must beat the hatch timer.|Counter|Passive|3|Final Clutch|When a foe cleanses a bomb from its side, poison the cleanser twice for 2 turns.||
