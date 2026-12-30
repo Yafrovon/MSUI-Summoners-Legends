@@ -67,7 +67,8 @@
   ],
   "docs/screenshots/senjin-village.png": [
     "36be64e3ce07aad0a6608f365a00ab21e13ddbea37ddfcbc73ea485685c05003",
-    "f49a092f6a214ff00066bf2138b9e844192661d95b78d3da860b3953675020da"
+    "f49a092f6a214ff00066bf2138b9e844192661d95b78d3da860b3953675020da",
+    "28bc43ec4cc266282a0c96674419835a8fc09284ed268f9f1b0f8d917a4112af"
   ],
   "docs/screenshots/collection.png": [
     "7c45b9b78f42baed6604753705414355a18ac3a70a76945e68cc16c068801b68"
@@ -78,13 +79,16 @@
   ],
   "docs/screenshots/molten-core.png": [
     "d99fae4b5a78f5401ab26d05be483935c48005d9213c0bd16e716f2226bf6ed5",
-    "3dad09c6103585265172b6d4cc20ce53943ae0d974ef3c1ba446747674d9387e"
+    "3dad09c6103585265172b6d4cc20ce53943ae0d974ef3c1ba446747674d9387e",
+    "99195ac35a4246ca3095b397f60a0ff0fbbd5eec0acccfeec05ced9882afcbb0"
   ],
   "docs/screenshots/northshire.png": [
-    "ccf9b32032449a075121c1a75baa54e169e70680a42447511cca8027de8c9bfc"
+    "ccf9b32032449a075121c1a75baa54e169e70680a42447511cca8027de8c9bfc",
+    "6de01bccfd897fe326cdd7a45ddff129104c88750d50babf9e212824372e4f33"
   ],
   "docs/screenshots/warrior-water.png": [
-    "2b3e54b4bff257148f5f860bd803041fc8c0012d8c623b49946af8db4fce8dd5"
+    "2b3e54b4bff257148f5f860bd803041fc8c0012d8c623b49946af8db4fce8dd5",
+    "5e2a6189b3a2c4d860f9b330f51c72905d04c88cb0801f8e065ee26e35240373"
   ],
   "docs/screenshots/warrior-dark.png": [
     "1736d6ccffd5ac836e3f9159448fc9c3dcadfe864b24b71fb928272df1acf722"
@@ -94,5 +98,11 @@
   ],
   "godot/art/abilities/abilities-22.png": [
     "7d3be19b9b641dd9ac82dae0c21d7c8b5186bff56efa1da9f576d95ce175c49c"
+  ],
+  "docs/screenshots/dragon-guardian.png": [
+    "58cb683f9a26b7152ba80bdfc937b531224455dcf98255cc0af818bb789c9de3"
+  ],
+  "docs/screenshots/elwynn-forest.png": [
+    "4ea669c6c36a56c883018efff8fcdf54231e25320cbd7389cc05f47ac8bb8fe4"
   ]
 }

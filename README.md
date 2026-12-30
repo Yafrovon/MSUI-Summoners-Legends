@@ -2,13 +2,29 @@
 
 # MSUI: Summoner's Legends
 
-**MSUI: Summoner's Legends** is a turn-based collector RPG for Windows and Android. Build a party from 100 families across five elements, equip six glyphs and take on 40 campaign regions, 20 dungeons and seven raids.
+Summon your first three allies at Northshire Abbey and fight alongside Mara in a turn-based RPG for **Windows and Android**. Follow her story through 40 regions, from Elwynn Forest to the Eastern Plaguelands.
+
+Choose from **100 families across five elements**. A Water Human Warrior can stun a foe with Shield Bash, while the Dark version can draw attacks with Challenge. Awaken your allies, equip glyph sets and build squads for 20 dungeons and seven raids.
+
+[Start here](#start-here) · [Manual Windows setup](#manual-windows-setup) · [Android setup](#android) · [Play](#play) · [Troubleshooting](INSTALL-AGENT.md#troubleshooting)
+
+## Screenshots
+
+These Windows captures show the game on 30 December 2026. Select an image to open it at full size.
+
+| Five-star summon · Dragon Guardian | Northshire Vineyards · Worldsplitter |
+| :---: | :---: |
+| [![A Water Dragon Guardian appears under five gold stars in the summoning circle](docs/screenshots/dragon-guardian.png)](docs/screenshots/dragon-guardian.png) | [![The Fire Human Warrior lands a critical hit and a glancing blow against two Defias Bandits](docs/screenshots/northshire.png)](docs/screenshots/northshire.png) |
+| **Elwynn Forest · Campaign route** | **Sen’jin Village · Camp** |
+| [![Seven stages lead to Hogger, with star rewards and the local recruit shown below the map](docs/screenshots/elwynn-forest.png)](docs/screenshots/elwynn-forest.png) | [![Allies roam between the summoning circle, roster and glyph stations in Sen’jin Village](docs/screenshots/senjin-village.png)](docs/screenshots/senjin-village.png) |
+| **Journal · Oswin, the Water Human Warrior** | **Molten Core · The Firelord’s pool** |
+| [![Oswin in his awakened form with Shield Bash and Worldsplitter in the Journal](docs/screenshots/warrior-water.png)](docs/screenshots/warrior-water.png) | [![A Forest Bear, Murloc Tidecaller and Mine Spider face Ragnaros in the last wave of Molten Core](docs/screenshots/molten-core.png)](docs/screenshots/molten-core.png) |
 
 ## Start here
 
-Use a **Windows PC** to build either version. You'll need your own **World of Warcraft Vanilla 1.12.1** `Data` folder containing files like `base.MPQ` and `model.MPQ`. The included extractor reads them locally.
+Build either version on a Windows PC with your own **World of Warcraft Vanilla 1.12.1** `Data` folder. The extractor reads the MPQ archives locally. You can play without a server.
 
-[Screenshots](#screenshots) · [Manual Windows setup](#manual-windows-setup) · [Android setup](#android) · [Play](#play) · [Troubleshooting](INSTALL-AGENT.md#troubleshooting)
+**Do I need The Burning Crusade?** Only for five optional [Spellcraft model previews](tools/roster-map/design/visuals/README.md#optional-preview-models). Keep the **TBC 2.4.3** archives separate. Use the Vanilla folder for the game build on both platforms.
 
 > [!TIP]
 > **Using Codex or another AI coding assistant? [Go straight to the AI install guide →](INSTALL-AGENT.md)**
@@ -26,18 +42,6 @@ Keep my client data local and preserve existing saves.
 
 For Android, add “Also build and verify the Android debug APK.” The [Android instructions](#android) cover installing the APK and its game data on your phone.
 
-## Screenshots
-
-The Collection Journal shows the awakened Human Warrior in two elements. Compare the armor, shield and skill icons side by side. These captures predate the awakened name update. Select any screenshot to open the full-size Windows capture.
-
-| Water · Oswin | Dark · Rourke |
-| :---: | :---: |
-| [![Awakened Water Human Warrior in blue armor with Shield Bash](docs/screenshots/warrior-water.png)](docs/screenshots/warrior-water.png) | [![Awakened Dark Human Warrior in violet armor with Challenge](docs/screenshots/warrior-dark.png)](docs/screenshots/warrior-dark.png) |
-| **Sen’jin Village · Camp** | **Northshire Vineyards · Worldsplitter** |
-| [![Allies roaming between the summoning fountain, roster and glyph stations](docs/screenshots/senjin-village.png)](docs/screenshots/senjin-village.png) | [![The Fire Warrior’s axe splits the ground between two Defias Bandits](docs/screenshots/northshire.png)](docs/screenshots/northshire.png) |
-| **Shadowfang Keep · Arugal’s Curse** | **Molten Core · Sulfuras** |
-| [![Archmage Arugal summons a dark red moon over the party](docs/screenshots/shadowfang-keep.png)](docs/screenshots/shadowfang-keep.png) | [![Ragnaros raises an erupting volcano in front of the party](docs/screenshots/molten-core.png)](docs/screenshots/molten-core.png) |
-
 ## Manual Windows setup
 
 ### 1. Install the tools
@@ -48,7 +52,7 @@ The Collection Journal shows the awakened Human Warrior in two elements. Compare
 | .NET | .NET 9 SDK, including the build tools |
 | Python | 64-bit Python 3.12 recommended, with pip and venv |
 | Godot | Godot 4.6.3 **.NET** for Windows x64 and matching .NET export templates |
-| Local game data | A separate, complete Vanilla 1.12.1 `Data` directory containing the MPQ files |
+| Local game data | Your Vanilla 1.12.1 `Data` directory with `base.MPQ`, `dbc.MPQ`, `model.MPQ`, `terrain.MPQ` and the remaining client archives |
 
 Open the .NET editor once and install its matching export templates through **Editor → Manage Export Templates**. Use a short writable checkout path and keep the client outside it. Allow several GB for private intermediate files, imports and exports. The first restore needs access to NuGet and PyPI, or populated local package caches.
 
@@ -89,9 +93,11 @@ Keep the EXE, PCK and data directory together under `builds/windows`. The client
 
 **Upgrading an existing installation?** Update your Windows shortcut to the new EXE. Your current save stays in its original folder. On Android, use the same signing key and install over the existing app to keep your progress.
 
-Start in Northshire. **Summon** opens a scroll and **Adventure** takes you into the campaign. Tap an enemy to focus it. Choose your skills or enable **Auto**. Equip a drop through **Glyphs** and claim milestones at the **Chronicle**.
+Your first three summons are guaranteed and cost no scrolls. In battle, select a skill and tap a target, or turn on **Auto**. After a win, inspect the glyph on the results screen and equip it directly.
 
-In **Journal**, select a portrait and element, then drag the 3D model to turn it. Tap a skill to replay its cast or **Compare all** to see how every element shares and changes moves. Recruit, awakened and raid appearances are available for inspection before you own them.
+From camp, open **Adventure** to choose a campaign stage, dungeon or raid. **Journal** lets you browse every family, while **Allies** shows the copies you own. Visit the **Chronicle** to claim milestones.
+
+In the Journal, choose an element and a portrait, then drag the 3D model to turn it. Tap a skill to replay its cast or **Compare all** to see how every element shares and changes moves. Recruit, awakened and raid appearances are available for inspection before you own them.
 
 ## Android
 

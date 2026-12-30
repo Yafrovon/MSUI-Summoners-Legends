@@ -184,20 +184,35 @@ A leading * reflects the path on the other side. + repeats by quarter turns and 
 
 The tooling lives in [SculptLoft.cs](../../../../godot/scripts/SculptLoft.cs). A profile cannot replace a special event such as a falling wheel, an interrupted revival, a second attack from a stored charge or a collapsing stack of logs. Write that movement explicitly. Compare early assembly, held shape, contact and residue against siblings and nearest matches before approval. Preserve every superseded study. Keep live rules distinct from scripted outcomes.
 
-## Local 1.12 accents
+<a id="local-112-accents"></a>
 
-The [body study list](study_bodies.py) joins 38 vanilla and five expansion silhouettes to the local model plan. Prepare these before the tour. The last command below is for refreshing just those films after a complete capture. Run the motion and gallery comparisons again after replacing films. A missing file leaves the stand-in visible in the ordinary tour. The selective refresh checks that the intended display was loaded.
+## Optional preview models
 
-Each body keeps only the hair, gloves, sleeves and robe its display selects. Packs built before that change can be corrected in place without the client. The packs named book-riflemen and book-greatarms also bake the long gun and two-handed clips. The gear command builds the held weapons, helms and shoulders, which the client keeps as separate models.
+The game build uses **Vanilla 1.12.1**. The [study tool](study_bodies.py) prepares extra models for the Spellcraft review tour under `_work/packs`. These models stay separate from `_work/war-media` and the playable roster. A tour can show a stand-in when a model is missing.
+
+| Source | Models used by the preview tools |
+| --- | --- |
+| Vanilla 1.12.1 | 25 creatures and 15 humanoids |
+| The Burning Crusade 2.4.3 | Phoenix, Dragonhawk, Ethereal, Sporeling and Nether Ray |
+| Wrath 3.3.5 | Magnataur, Tuskarr and Mammoth use the separate [three-bodies tool](../../../three-bodies/Program.cs) |
+
+Run this from the repository root in PowerShell with your own client folders. For the 40 Vanilla models alone, omit `$tbc` from the final command. Keep the MPQs in their respective directories.
+
+```powershell
+$vanilla = 'D:\Games\Vanilla\Data'
+$tbc = 'D:\Games\World of Warcraft 2.4.3\Data'
+$builder = 'tools/extractor/Arpg.PackBuilder/bin/Release/net9.0/Arpg.PackBuilder.exe'
+dotnet build tools/extractor/Arpg.PackBuilder -c Release
+python tools/roster-map/design/visuals/study_bodies.py $builder $vanilla $tbc
+```
+
+With both clients, check for five entries in `_work/packs/book-tbc/manifest.json` and 45 numbered model files in `_work/packs/book-fauna`. The rifle and two-handed packs update three of those models with additional clips.
+
+For existing packs, `--dress` reapplies the hair, gloves, sleeves and robes selected by the display. Use `--gear` to prepare separate weapons, helmets and shoulders. If you have a completed review in `$out`, refresh the affected films, then repeat the motion and gallery comparisons.
 
 ```powershell
 python tools/roster-map/design/visuals/study_bodies.py --dress
-python tools/roster-map/design/visuals/study_bodies.py --gear tools/extractor/Arpg.PackBuilder/bin/Release/net9.0/Arpg.PackBuilder.exe '../WoW Vanilla/Data'
-```
-
-
-```powershell
-python tools/roster-map/design/visuals/study_bodies.py tools/extractor/Arpg.PackBuilder/bin/Release/net9.0/Arpg.PackBuilder.exe '../WoW Vanilla/Data' '../World of Warcraft 2.4.3/Data'
+python tools/roster-map/design/visuals/study_bodies.py --gear $builder $vanilla
 python tools/roster-map/design/visuals/reel.py $out $g $ff --missing-rigs --workers 4
 ```
 

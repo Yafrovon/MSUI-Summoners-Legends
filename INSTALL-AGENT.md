@@ -23,7 +23,9 @@ Set-Location MSUI-Summoners-Legends
 
 - Keep existing checkout folders in place. The executable is now `MSUI-Summoners-Legends.exe`. The Windows save folder remains `%APPDATA%\Godot\app_userdata\Scrolls & Slots`, and the Android package remains `com.yafrovon.superuiwar`. Leave these identifiers and the internal `ScrollsAndSlots` project names intact when updating an installation.
 - Verify that `tools/build-game.ps1`, `tools/extract.py` and `godot/art/abilities/abilities-22.png` exist. The current build is on `main`. If the checkout predates these files, preserve local work and use a separate checkout of `main`.
-- Get the user's own **Vanilla 1.12.1** Data directory outside the checkout. Use the directory that directly contains `base.MPQ`, `dbc.MPQ`, `model.MPQ`, `texture.MPQ`, `terrain.MPQ`, `wmo.MPQ`, sound and patch archives. Use a consistent client set. The tested local client included patches through `patch-6.MPQ`. Different patches can change appearances or omit assets.
+- Get the user's own **Vanilla 1.12.1** Data directory outside the checkout. Use the directory that directly contains `base.MPQ`, `dbc.MPQ`, `model.MPQ`, `texture.MPQ`, `terrain.MPQ`, `wmo.MPQ`, sound and patch archives. Use a consistent client set. The 30 December 2026 extraction used build 5875 with `patch.MPQ` and `patch-2.MPQ`. An earlier test used patches through `patch-6.MPQ`. Patch sets can change appearances or omit assets.
+- For Windows and Android, pass only the Vanilla directory to `-ClientData`. If you find `common.MPQ` and `expansion.MPQ` but no `base.MPQ`, switch to your Vanilla installation. Keep expansion clients in separate directories.
+- **Optional development work.** [Spellcraft model previews](tools/roster-map/design/visuals/README.md#optional-preview-models) use five models from **The Burning Crusade 2.4.3**. Ask for it only when preparing those previews. The separate Wrath model tool is also outside the game build.
 - Do not obtain client archives from Git, a previous pack, a private server or a download mirror. No sibling source repository, SQL import or remote service is required for this build.
 - Install Git, the .NET **9 SDK**, Python 3.12 x64, Godot **4.6.3 .NET** and its matching export templates. Keep the full Godot distribution, including the GodotSharp directory. A graphical Windows session is needed for the off-screen render tests. Use a short path such as `C:\src\MSUI-Summoners-Legends`.
 - If user data is unavailable, run the source checks below and report that playable media still needs the Data folder. Leave any existing working media intact.
@@ -76,10 +78,10 @@ For more parallelism, add `-Jobs 4`. Use `-Jobs 1` on a memory-constrained machi
 
 | Phase | Input | Success check |
 | --- | --- | --- |
-| Extract | Local archives and [selectors](tools/extractor/recipes) | `_work/extracted/logs` contains successful stages for interface, gear, 487 displays, maps and 28 worlds. |
+| Extract | Local archives and [selectors](tools/extractor/recipes) | `_work/extracted/logs` contains successful stages for interface, gear, 488 creature displays, maps and 28 worlds. The story cast is built separately during media assembly. |
 | Assemble | Compiled packs and map tiles | `_work/war-media/manifest.sha256` lists actor models, gear, textures, UI, sound, floor and scenery data. |
 | Check maps | Local terrain and placements | `MAP SOURCE PASS` after twelve home comparisons. |
-| Reward symbols | The Release pack builder reads `content/war/reward-icons.txt` and extracts 51 client images via `war-icons`. Media assembly indexes `mark-*.png`. To refresh only these files in an existing pack, rebuild the Release extractor and run `python tools/reward_icons.py --client-data "<Vanilla Data folder>"`. |
+| Reward symbols | `content/war/reward-icons.txt` and the Release pack builder | `war-icons` extracts 51 images. Media assembly indexes them as `mark-*.png`. To refresh only these files in an existing pack, rebuild the Release extractor and run `python tools/reward_icons.py --client-data "<Vanilla Data folder>"`. |
 | Import and render | Godot .NET and a graphics viewport | `PORTRAITS PASS 100 families, 1000 elemental portraits` and ten local sheets in the media manifest. Water uses `family-portraits.png` for awakened forms and `recruit-portraits.png` for recruits. Other sheets add `-fire`, `-wind`, `-light` or `-dark`. For an existing pack run `./tools/verify-war.ps1 -Tours portraits` to render and install both forms before testing menus. |
 | Export and playtest | Windows templates and the prepared media | `builds/windows/MSUI-Summoners-Legends.exe`, its PCK and data directory, then `LIBRARY PASS` in `_work/review/release-library.log`. |
 
@@ -91,6 +93,8 @@ For broader verification, run the following from the same shell. These tests use
 ```
 
 Use `./builds/windows/MSUI-Summoners-Legends.exe` for normal play. The editor and release client use `WAR_MEDIA` when it is set. Remove that variable from the current shell if it points at another checkout. Keep `user://chronicle-v2.json` and its backup out of Git. Verification must never use the player's profile as a test fixture.
+
+The public build uses a title card when the private opening paintings are absent. Optional voice recordings and custom effects come from separate local files. Neither client supplies them.
 
 ## 5. Optional Android build
 
@@ -120,6 +124,12 @@ Report the checks that passed and give the player the full path to `builds\windo
 | The game reports a missing art pack | Check the executable location, `WAR_MEDIA`, `friz.ttf` and the manifest. On Android deploy the private files alongside the APK. |
 | A model lacks a weapon | Inspect `_work/npc-recipes/audit.json` for a missing mesh or socket before changing its recipe. |
 | Previous build tools reference another checkout | Use this branch's `tools/build-game.ps1`. The icon catalog and older Asset Lab are optional tools. |
+
+## Verified client versions
+
+On 30 December 2026, a clean source export of `5c47874` used Vanilla **1.12.1 (5875)** alone. The Windows release passed the Journal check after rendering 1,000 portraits. The Android debug export passed its package checks and `-CheckOnly` verified all 3,490 files in that build's media manifest. This check did not run the game on a phone.
+
+A separate run of `study_bodies.py` added **TBC 2.4.3 (8606)** to the Vanilla input. It produced 40 Vanilla models and all five TBC models for Spellcraft. Both game builds ran without those preview packs.
 
 ## Publishing boundary
 

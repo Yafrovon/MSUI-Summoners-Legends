@@ -15,8 +15,9 @@ import sys
 ROOT=Path(__file__).resolve().parents[1]
 ART_PATHS={'godot/icon.png',*(f'godot/art/abilities/abilities-{i:02}.png' for i in range(23))}
 SCREENSHOTS={f'docs/screenshots/{name}.png' for name in (
-    'warrior-water','warrior-dark','senjin-village','northshire','shadowfang-keep','molten-core')}
-RETIRED_SCREENSHOTS={'docs/screenshots/collection.png'}
+    'dragon-guardian','northshire','elwynn-forest','senjin-village','warrior-water','molten-core')}
+RETIRED_SCREENSHOTS={f'docs/screenshots/{name}.png' for name in (
+    'collection','warrior-dark','shadowfang-keep')}
 APPROVED=json.loads((ROOT/'scripts/approved-art.json').read_bytes())
 ALLOWED={'.cs','.csproj','.sln','.json','.jsonl','.md','.py','.ps1','.mjs','.js','.css','.html',
          '.uid','.godot','.tscn','.gdshader','.gdshaderinc','.cfg','.config','.svg','.yml','.yaml','.txt','.sh','.csv','.tsv'}
