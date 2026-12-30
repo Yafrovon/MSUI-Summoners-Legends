@@ -257,7 +257,10 @@ public partial class WarGame
         }
         if(lethal){
             delay=Math.Max(delay,1.92f/strikeSpeed+fallDelay);
+            bool last=fight.Finished&&fight.Won&&!fight.Practice&&p.Repeat==null;
+            int speed=strikeSpeed;
             ui.CreateTween().TweenCallback(Callable.From(()=>{
+                if(last&&EventSound($"finish{speed}",-3))return;
                 if(!EventSound("fall",-6))SoundAt("fall");
             })).SetDelay(.86/strikeSpeed+fallDelay);
         }

@@ -997,7 +997,7 @@ public partial class WarGame
             shownActor=actor;BattleUI();MarkSkill(actor,slot);
             // A passive is not an action: its cast plays at its owner with no swing and nobody is struck.
             if(slot==3&&actor.Fourth!.Kind!=Book.FourthKind.Active){
-                valley.Proc(actor,1/speed);Sample(study.Key+":hit",-6);sculptHit=-1;sculptCast=null;return;
+                valley.Proc(actor,1/speed);ImpactSound(study.Key,(int)speed,-6);sculptHit=-1;sculptCast=null;return;
             }
             CastSound(actor,cast,Math.Clamp(Mathf.RoundToInt(speed),1,3),false,lead:beat.Contact/speed);
             valley.Strike(actor,cast,beat.Length/speed,false);

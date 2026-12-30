@@ -277,15 +277,27 @@ def main():
 
     stereo_circle = all((raw / f"ritual-{name}-1.wav").exists() for name in ("rift", "undertow"))
 
+    import battle
+    new_mix = (raw/"battle-kettle-1.wav").is_file()
+    if new_mix and not battle.FANFARE.is_file():
+        # A missing score must never silently downgrade the whole battle bank.
+        raise FileNotFoundError(battle.FANFARE)
+    retained = {name:(take,key) for name,take,key in rows("retained.txt")}
+
     def stereo_clips():
         yield from originals()
         if stereo_circle:
             for name, data in ritual.render(raw):
                 yield "event:" + name, data
+        if new_mix:
+            yield from battle.events()
+            yield from battle.casts(recipes, retained, pick, selected, pending, arrangements, args.dedicated)
 
     footstep = pick("foot")
     def clips():
         for name in WORLD:
+            if new_mix and name in battle.REPLACE:
+                continue
             src = pick(name)
             y = np.zeros(len(src), dtype=np.float32)
             place(y,src,0,-13 if name in ("boss","fall","defeat") else -15,
@@ -298,6 +310,8 @@ def main():
             for layer, at, level, speed in layers:
                 place(y, pick(layer), at, level, speed, release=.14)
             yield "event:"+name, finish(y)
+        if new_mix:
+            return
         uses = {}
         for name, seconds, prompt, key, lead, accent, subject in recipes:
             source, motion = name, "one"

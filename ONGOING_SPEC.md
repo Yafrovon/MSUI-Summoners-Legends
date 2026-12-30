@@ -132,6 +132,9 @@ The names and prizes are examples for tuning. Keep direct guide glyphs at Rare (
 
 ## Current evidence and review boundary
 
+- **Stage-clear theme in review · 29 December.** F4, C4, R3, R4, R8 and W10 in part. A short brass tune with a stronger drum beat now plays over the title. Repeats keep the melody at a lower level. [Windows playback and regression checks](docs/VERIFICATION.md#stage-clear-theme) cover earned stars, drops, level-up, repeat, raid, skip, defeat, independent audio settings and batch runs. One- and two-star films, Android listening and player approval remain open.
+- **Live battle sound in review · 29 December.** W5, W6, W10 and parts of C4, F4, R3, R4, R7 and R8. Nico likes Worldsplitter’s depth and called out flat attacks and a weak stage finish. [Windows checks, listening sample and open reviews](docs/VERIFICATION.md#live-battle-sound) cover the live bank, clear, stars, drops, defeat and repeat. All 712 live keys have dedicated sources. The 1,309 Spellcraft studies keep their existing review status. Individual listening across the full roster, player acceptance and Android playback remain open.
+
 - **Source checks on 29 December.** [Build and test results](docs/VERIFICATION.md#source-checks-for-29-december-2026) cover the source distribution and the spell review tools. U7b through U7d and W6 stay open.
 
 - **The Long Way Home in review · 25 December.** D1, D2, D4, D7, D8, F6, F7, C1–C5, C7, G3, W8 and W11 in part. [Plans](docs/LONG-WAY-HOME.md) and [Windows evidence](docs/VERIFICATION.md#the-long-way-home) cover the 30-region continuation, four oil passages, voices, optional notes, replay, route migration and the existing opening through Westfall. Approval covers the outcome for Voss. Audience review, ordinary progression, full physical staging and Android remain open.

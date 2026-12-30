@@ -151,7 +151,9 @@ public partial class WarGame
                 if(!animate)continue;
                 star.Scale=Vector2.Zero;
                 var t=star.CreateTween();
+                int earned=i+1;
                 t.TweenInterval(.25+i*.18);
+                t.TweenCallback(Callable.From(()=>ResultCue($"star{earned}",-3)));
                 t.TweenProperty(star,"scale",Vector2.One,.32).SetTrans(Tween.TransitionType.Back).SetEase(Tween.EaseType.Out);
             }
         }else JewelLine(center,143,207);

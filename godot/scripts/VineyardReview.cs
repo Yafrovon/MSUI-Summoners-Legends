@@ -49,7 +49,7 @@ public partial class WarGame
     void RewardReveal()
     {
         if(Pilot)OutdoorSound(false);
-        if(!EventSound(p.Last!.Win?"victory":"defeat",-8)&&p.Last.Win&&Pilot)SoundAt("victory");
+        if(!StartResultAudio(p.Last!)&&p.Last!.Win&&Pilot)SoundAt("victory");
         foreach(var node in ui.GetChildren().OfType<Control>()){
             double wait=node.Position.Y switch{>=410 and <525=>.55,>=250 and <410=>.31,_=>0};
             node.Modulate=new(1,1,1,0);
@@ -61,6 +61,7 @@ public partial class WarGame
 
     int reviewTick,resultsFrames,turnBeforeSelection;
     bool checkedInput;
+    float combatMusicLevel;
     bool measurePreview;
     void MeasurePreview()
     {
@@ -90,6 +91,11 @@ public partial class WarGame
         if(frames==1){
             p.Speed=Math.Clamp(int.Parse(Arg("speed","1")),1,3);
             p.Cinema=Arg("cuts")!="off";
+            p.Sound=Arg("sound")!="off";
+            p.Music=Arg("music")=="on";
+            // Silent tours have no music stream and use the player default volume.
+            combatMusicLevel=music.VolumeDb;
+            if(p.Music&&music.Stream!=null)music.Play();
             trip=route switch{
                 "opening"=>new(),
                 "boss"=>new(Stage:7),
@@ -106,6 +112,7 @@ public partial class WarGame
                     ally.Stars=6;ally.Level=60;ally.Awakened=true;
                 }
             }
+            if(Arg("clear")=="repeat")p.Wins.Add(trip.Key);
             StartFight();
             if(route=="raid"){
                 foreach(var ally in fight!.Party){ally.Speed+=250;ally.Atk*=12;ally.Max*=8;ally.Hp=ally.Max;}
@@ -113,7 +120,12 @@ public partial class WarGame
             return;
         }
         if(page=="results"){
-            if(++resultsFrames==55){
+            if(Arg("clear")=="skip"&&resultsFrames==4){
+                Tap("results",924,226);
+                if(revealing||resultMusicLevel!=null||Math.Abs(music.VolumeDb-combatMusicLevel)>.1f)
+                    throw new InvalidDataException("Result audio survived skip");
+            }
+            if(++resultsFrames==(Engine.GetWriteMoviePath()==""?55:130)){
                 if(!checkedInput||!p.Last!.Win||p.Battles!=1)throw new InvalidDataException($"Failed {route} after {lastTurns} actions");
                 GD.Print($"COMBAT PASS {route} waves={trip.Waves} actions={lastTurns} frames={frames}");
                 CloseGame();

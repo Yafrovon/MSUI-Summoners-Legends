@@ -12,6 +12,14 @@ The mixer works offline. Keep the generated media, private source records and re
 - The five approved mixes keep their [layer prompts](../vineyard/prompts.json) and [stereo edits](../vineyard/mix.py).
 - Put the local 16-bit stereo 48 kHz PCM takes in `_work/vineyard-sfx/raw`, named by asset and variation, starting at `c001-1.wav` or `steel-1.wav`. Each set starts at 1 and can have up to four variations.
 
+## Live battle sound
+
+Use the [listening plan](BATTLE-REVIEW.md) and [verification record](../../docs/VERIFICATION.md#live-battle-sound), including the [revised stage-clear theme](../../docs/VERIFICATION.md#stage-clear-theme). The first battle kettle recording selects the stereo mixer in [battle.py](battle.py). A missing victory theme then stops the render. Keep two recordings per [battle stem](battle.txt) as `battle-<stem>-1.wav` and `battle-<stem>-2.wav` in the raw folder. Keep the four-second Sound recording at `_work/vineyard-sfx/clear/victory/music-4s-86d6e62e00d5.wav`. The mixer also needs the four existing Vineyard takes per material. [retained.txt](retained.txt) maps 128 previously recorded dry subjects back to the exact same actions. A dedicated numbered cast file takes precedence. The retained table contains no provider IDs or media. The older source set still builds the original mono arrangements.
+
+Use `python tools/sound/render.py --dedicated` to require every subject. Keep a private copy of the last good pack and pass its folder with `python tools/sound/check.py --baseline _work/vineyard-sfx/before-battle-pass --install` to compare all five pilot mixes. Check the installed ranges and normal and cinematic timings with `--tour sound`. The stereo bank retains the earlier unsuffixed 1× hit keys. Each other speed has a shorter release. The five pilot mixes keep their numbered 1× hits and 640 ms of overlap at normal speed.
+
+Use `--tour combat --route opening --speed 1 --music on --cuts off` for the score mix. Compare `--clear repeat`, `--clear skip`, `--music off` and `--sound off` on disposable progress. Ordinary play uses the saved Music and Effects preferences. Do not count a successful timing test as a listening review.
+
 ## Regional dialogue
 
 Follow the [cast and recording sheet](../../docs/CAST.md#regional-dialogue). Store one take per line in `_work/vineyard-sfx/raw/road-{region}-{line}.wav` as 48 kHz stereo PCM16. Regions run from 1 to 20 and lines from 0 to 6. The eighth take is the existing `muster-road{region}.wav` ending. Match the caption whenever you change a take and check the performance before approving it. Never add provider receipts, audio or download links to the repository.

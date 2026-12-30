@@ -232,6 +232,7 @@ public partial class WarGame:Control
         if(page=="chapter"){StopFilm(screen);finishScene=null;bank?.Stop();}
         if(page=="opening"){StopFilm(screen);if(beat>=3||screen!="opening")bank?.Stop();}
         if(page=="ritual"){bank?.Stop();music.VolumeDb=-17;}
+        if(page=="results")EndResultAudio();
         storyMotion=null;cardScroll=null;
         if(page=="workshop"||screen=="low")bank?.Stop();
         LeaveCamp();homeLabels.Clear();panning=false;works=null;
@@ -303,7 +304,7 @@ public partial class WarGame:Control
         var scrollOwner=cardRow!=null?cardScroll:null;
         button.Pressed+=()=>{
             if(scrollOwner?.SuppressTap==true)return;
-            if(p?.Sound==true&&page!="audition"&&!EventSound("select",-12)){
+            if(p?.Sound==true&&page!="audition"&&!EventSound("select",page=="battle"?-19:-12)){
                 if(Pilot)SoundAt("select");
                 else if(click.Stream!=null)click.Play();
             }

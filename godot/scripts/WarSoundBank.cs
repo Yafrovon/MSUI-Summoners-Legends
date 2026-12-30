@@ -116,14 +116,15 @@ public partial class WarGame
         if(move.Name is "Poison" or "Controlled")
             return !impact||EventSound(move.Name=="Poison"?"poison":"held");
         var key=Valley.CastKey(caster,move.Skill);
-        bool originalFive=bank.Has(key+":hit1");
-        if(impact)
-            return Sample(key+(originalFive?$":hit{speed}":":hit"),gain);
-        if(originalFive){
-            var part=wide&&bank.Has(key+":wide1")?"wide":"rise";
-            return Sample($"{key}:{part}{speed}",gain);
-        }
-        return Sample($"{key}:rise{speed}",gain,lead);
+        if(impact)return ImpactSound(key,speed,gain);
+        var part=wide&&bank.Has(key+":wide1")?"wide":"rise";
+        return Sample($"{key}:{part}{speed}",gain,bank.Has(key+":hit1")?0:lead);
+    }
+    bool ImpactSound(string key,int speed,float gain)
+    {
+        // Keep the original unsuffixed 1x hit usable in older clients.
+        string timed=$"{key}:hit{speed}";
+        return Sample(bank?.Has(timed)==true?timed:key+":hit",gain);
     }
 
     void QuietEffects()
@@ -139,13 +140,33 @@ public partial class WarGame
     {
         if(frames!=1)return;
         if(bank==null)throw new InvalidDataException("Missing sound bank");
+        bool stereoBattle=bank.Has("event:triumph");
+        if(stereoBattle)
+            foreach(string id in new[]{"finish1","finish2","finish3","victory","encore","defeat",
+                                       "star1","star2","star3","spoils","prize"})
+                if(!bank.Has("event:"+id))throw new InvalidDataException("Missing battle cue "+id);
         var seen=new HashSet<string>();
-        int members=0;
+        int members=0,mismatches=0;
         void Check(Fighter f,int slot){
             string key=Valley.CastKey(f,slot);
+            if(stereoBattle){
+                var action=new ActionLog(f.Id,slot,"Check",[]);
+                foreach(bool wide in slot>=2?new[]{false,true}:new[]{false}){
+                    var timing=Valley.Timing(f,action,wide);
+                    string part=wide?"wide":"rise";
+                    for(int speed=1;speed<=3;speed++){
+                        string rise=$"{key}:{part}{speed}";
+                        // Five pilot edits let the anticipation ring across contact.
+                        float expected=(timing.Contact+(bank.Has(key+":hit1")?.64f:0))/speed;
+                        if(!bank.Has(rise)||Math.Abs(bank.Read(rise).GetLength()-expected)>.001){
+                            if(mismatches++<36)GD.Print($"Contact mismatch {rise} expected {expected}");
+                        }
+                    }
+                }
+            }
             if(!seen.Add(key))return;
             foreach(int speed in new[]{1,2,3}){
-                if(!bank.Has(key+":rise"+speed)||!(bank.Has(key+":hit")||bank.Has(key+":hit"+speed)))
+                if(!bank.Has(key+":rise"+speed)||!(bank.Has(key+":hit"+speed)||((!stereoBattle||speed==1)&&bank.Has(key+":hit"))))
                     throw new InvalidDataException("Missing sound for "+key);
             }
         }
@@ -162,6 +183,7 @@ public partial class WarGame
             var f=new Fighter{Id=-1,Model=model,Boss=model is 2353 or 11121,MidBoss=model is 3222 or 12110};
             for(int slot=0;slot<3;slot++)Check(f,slot);
         }
+        if(mismatches!=0)throw new InvalidDataException($"{mismatches} contact mismatches");
         foreach(string key in bank.Keys)
             if(bank.Read(key).GetLength()<=0)throw new InvalidDataException("Empty "+key);
         if(seen.Count!=712||members!=1520)throw new InvalidDataException($"Coverage {seen.Count}/{members}");

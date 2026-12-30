@@ -1,0 +1,24 @@
+# Private raw filenames use battle-<stem>-<take>.wav. ElevenLabs SFX v3, no loop.
+# stem|seconds|source direction
+muster|2.5|A company of jubilant fighters bursts into a triumphant wordless cheer in a castle courtyard, one roar fading quickly into the distance, no music.
+standard|1.25|A huge battle standard unfurls overhead, sudden rushing cloth, one hard canvas snap and a short flutter.
+kettle|1.75|One massive leather war drum struck with a heavy mallet, a firm woody attack and warm powerful bass ringing out into open air, no rhythm.
+seal|1.25|A heavy brass heraldic shield slams into its iron mount with a thick clack and deep ringing metal resonance.
+medal|0.8|Single gold medal stamped hard on an iron anvil, crisp metallic ping above a solid clunk, rich short bright ring.
+laurel|1.5|A shower of little bronze leaves chiming and scattering across a marble floor, sparkling decay.
+breach|1.4|Close heavy stone gate explodes inward in one concussive whump, rolling rubble and fine grit settling.
+punch|0.75|A single heavy impact on a thick leather boxing bag, tight deep whomp and a sharp slap at the same instant, close and dry.
+socket|0.65|Massive oak mallet cracks a dense block of hardwood in one stroke, hard close snap with a punchy low woody knock.
+draw|0.9|A two-handed blade scythes very quickly through air with a sharply accelerating whistling rasp, abruptly cut off.
+pressure|1.1|Dense air being sucked into one point with a low swelling pitched resonance, accelerates and cuts off sharply.
+discharge|1.1|An explosive thunderclap, instant dry electrical crack and a deep short rolling thunder tail.
+splinter|0.85|Thick bone splinters under sudden weight with a crisp crunchy snap and tiny fragments falling away.
+surge|1.0|A heavy mass of water detonates against stone with a deep hollow slap then a bright spray of droplets.
+brand|1.1|A furnace backdraft ignites in a fast forceful fiery whoomph and trails off in crackling embers.
+cold|0.95|A single thick sheet of ice snaps in half under pressure, deep hard crack with crystalline fragments scattering.
+curse|1.1|A dense implosion of dark magic, short tearing vacuum snap and resonant hollow growl with a low shivering tail, no voice.
+grace|1.25|A single luminous bell blooms in a rush of breathy air, warm glass resonance, gentle airy fade.
+chime|0.75|One struck silver badge clicks into a socket with a clean tiny bell ring, close and detailed.
+grave|2.4|An enormous low cracked iron bell struck once, heavy dull attack, long mournful uneven diminishing vibration.
+rivet|0.85|A sharp steel spike punches through a heavy iron plate, metallic crack and tumbling rivets, close dry sound.
+bite|0.8|A massive animal jaw snapping shut with a throaty grunt and thick wet crunch, close and abrupt.

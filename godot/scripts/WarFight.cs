@@ -324,7 +324,7 @@ public partial class WarGame
             if(fight.Fighters.FirstOrDefault(f=>f.Id==hit.Target) is not {Fourth:{} fourth} owner||hit.Message!=fourth.Name)continue;
             valley.Proc(owner,1f/strikeSpeed);
             if(owner.Fourth!.Kind!=Book.FourthKind.Active&&
-                !Sample(Valley.CastKey(owner,3)+":hit",-6)&&Pilot&&owner.Kind==0)SoundAt("bastion");
+                !ImpactSound(Valley.CastKey(owner,3),strikeSpeed,-6)&&Pilot&&owner.Kind==0)SoundAt("bastion");
             if(owner==caster&&owner.Fourth!.Kind!=Book.FourthKind.Active)MarkSkill(owner,3);
         }
         ResolveContact(caster,pending);

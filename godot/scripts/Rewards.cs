@@ -22,7 +22,7 @@ public partial class WarGame
             levelStats[ally.Id]=(Fighter.Create(ally.AtLevel(step.FromLevel),worn),Fighter.Create(ally,worn));
         }
         valley.CurtainCall(scorecard,r.Win,p.Cinema);
-        EventSound(r.Win?"victory":"defeat",-8);
+        StartResultAudio(r);
         ShowRewards(true);
     }
     bool RewardBack()
@@ -173,11 +173,15 @@ public partial class WarGame
                 flash.Modulate=new(1,1,1,0);
                 var gleam=flash.CreateTween();
                 gleam.TweenProperty(flash,"modulate:a",.6,.12).SetDelay(at+.13);
+                gleam.TweenCallback(Callable.From(()=>ResultCue(g.Grade>=Grade.Rare?"prize":"spoils",-5)));
                 gleam.TweenProperty(flash,"modulate:a",0,.32);
                 gleam.TweenCallback(Callable.From(()=>flash.QueueFree()));
+            }else if(drops.Count>0){
+                string cue=drops.Any(d=>d.Kind==RewardKind.Recruit)?"prize":"spoils";
+                ui.CreateTween().TweenCallback(Callable.From(()=>ResultCue(cue,-5))).SetDelay(at+.21);
             }
             if(r.Progress.Any(a=>a.Level>a.FromLevel))
-                ui.CreateTween().TweenCallback(Callable.From(()=>EventSound("rank",-14))).SetDelay(.91);
+                ui.CreateTween().TweenCallback(Callable.From(()=>ResultCue("rank",-23))).SetDelay(.91);
         }
         at+=.24;
         int count=drops.Count;
