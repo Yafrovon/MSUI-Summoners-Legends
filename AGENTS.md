@@ -14,6 +14,9 @@ For a fresh checkout, packaging or a Git handoff, follow
 launcher icon and their import settings under version control. Run
 `python scripts/repository-guard.py --history` against the staged tree
 before publication. Never stage local MPQ data or generated media.
+Distribute reviewed original art and audio through GitHub Releases. Only
+the installer and checksums belong in Git. Exclude all client-derived
+assets, raw takes, provider records, saves and local overrides from releases.
 The September HTML concept and desktop prototype describe older rules.
 Keep decisions, provisional tuning and verified behavior distinct. Update
 the relevant rule and its verification evidence as the game changes.

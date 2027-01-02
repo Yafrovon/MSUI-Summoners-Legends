@@ -132,6 +132,8 @@ The names and prizes are examples for tuning. Keep direct guide glyphs at Rare (
 
 ## Current evidence and review boundary
 
+- **Original media distribution · 1 January 2027.** [Windows checks](docs/VERIFICATION.md#original-media-installation) cover the painted opening and the effects pack for F1, C2, C3 and S2 in part. Android installation and full listening review remain open.
+
 - **Opening skips · 1 January 2027.** C3, F6 and W11 in part. [Windows checks](docs/VERIFICATION.md#separate-opening-skips) cover separate skips for the illustrated intro and Northshire, the saved checkpoint and journal replay. Physical Android checks remain open.
 
 - **Title screen · 1 January 2027.** C3, F6 and W11 in part. Fresh and returning titles now play music when enabled. Windows audio checks cover mute and prologue handoff. [Windows verification](docs/VERIFICATION.md#title-screen-and-launcher) covers the root launcher, fresh start, return to camp, a resumed starter reveal, Exit and the fallback background. Full interruption testing, Android and player review remain open.

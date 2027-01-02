@@ -4,6 +4,12 @@
 
 > **Old films deleted, 23 December.** Nico had the old review videos and the superseded spell films, sounds and backups deleted to free 52 GB. That covers every `.avi`, the story, voice, region and combat recordings, and the `before-…`, `First…`, `Second…` and `Three…` spell versions under `_work/review`. This page still names some of them as the record of what was looked at. Still images, the current film of every cast at each speed and `before-merge/source` and `before-merge/last-versions` remain. See [what must stay](#capture-retention).
 
+## Original media installation
+
+**1 January 2027 · Windows, Godot 4.6.3 .NET.** Installed the two media-v1 ZIPs into an empty directory and verified all 408 files against the release inventory. The 43 paintings, 364 WAV files and effects index matched the current local manifest. The separate archive holds seven earlier paintings and 80 retired voice clips. The normal installer ignores it.
+
+With the clean files and the locally extracted font, the packaged client rendered the painted Southshore opening with captions and Skip intro. Its sound tour read 5,205 keys across 712 casts and 1,520 member slots. See `_work/media-release-v1/intro-full.png` and `sound.log`. These checks used dummy audio. They do not establish listening quality or Android performance. The release excludes the client-derived Mara texture, UI click, background track, other client data, test overrides and saves.
+
 ## Title screen and launcher
 
 ### Separate opening skips

@@ -24,6 +24,8 @@ These Windows captures show the game on 30 December 2026. Select an image to ope
 
 Build either version on a Windows PC with your own **World of Warcraft Vanilla 1.12.1** `Data` folder. The extractor reads the MPQ archives locally. You can play without a server.
 
+**Cinematics and sound** come with the standard build. It downloads about 1 GB from [GitHub Releases](https://github.com/Yafrovon/MSUI-Summoners-Legends/releases/tag/media-v1) for the painted prologue, voices across 40 regions, original score and 5,205 sound cues. It verifies the files and reuses them on later builds. [Offline setup and existing installs](INSTALL-AGENT.md#cinematics-and-sound) are also supported.
+
 **Do I need The Burning Crusade?** Only for five optional [Spellcraft model previews](tools/roster-map/design/visuals/README.md#optional-preview-models). Keep the **TBC 2.4.3** archives separate. Use the Vanilla folder for the game build on both platforms.
 
 > [!TIP]
@@ -121,9 +123,11 @@ For another build in a new PowerShell window, set `GODOT_CONSOLE`, `$client` and
 
 ### What belongs in Git
 
+The original media ZIPs are GitHub release assets. Git tracks the [installer](tools/game_media.py) and [checksums](tools/game-media.json). Keep the combined local game folder private because it also contains extracted client data.
+
 | Included | Generated or kept locally |
 | --- | --- |
-| [Rules and combat](src/Game.Core/War), [content tables](content/war), [effects](godot/scripts) and [shaders](godot/shaders) | MPQs, raw DBCs, extracted textures, models, sounds, fonts and terrain |
+| [Rules and combat](src/Game.Core/War), [content tables](content/war), [effects](godot/scripts) and [shaders](godot/shaders) | MPQs, raw DBCs, extracted client textures, models, sounds, fonts and terrain |
 | [23 original ability sheets](godot/art/abilities), [application icon](godot/icon.png), icon assignments and import settings | Original client UI and item icons, character portraits and the optional private icon catalog |
 | [Extractor code and recipes](tools/extractor), [tests](tests), build tools and [reviewed README screenshots](docs/screenshots) | `_work/`, `builds/`, `outputs/`, saves, other captures, videos, signing material and local configuration |
 

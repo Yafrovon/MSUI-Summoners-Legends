@@ -79,6 +79,7 @@ For more parallelism, add `-Jobs 4`. Use `-Jobs 1` on a memory-constrained machi
 | Phase | Input | Success check |
 | --- | --- | --- |
 | Extract | Local archives and [selectors](tools/extractor/recipes) | `_work/extracted/logs` contains successful stages for interface, gear, 488 creature displays, maps and 28 worlds. The story cast is built separately during media assembly. |
+| Game media | GitHub release or cached ZIPs | The installer verifies the original media unless `-SkipGameMedia` is set. |
 | Assemble | Compiled packs and map tiles | `_work/war-media/manifest.sha256` lists actor models, gear, textures, UI, sound, floor and scenery data. |
 | Check maps | Local terrain and placements | `MAP SOURCE PASS` after twelve home comparisons. |
 | Reward symbols | `content/war/reward-icons.txt` and the Release pack builder | `war-icons` extracts 51 images. Media assembly indexes them as `mark-*.png`. To refresh only these files in an existing pack, rebuild the Release extractor and run `python tools/reward_icons.py --client-data "<Vanilla Data folder>"`. |
@@ -94,7 +95,14 @@ For broader verification, run the following from the same shell. These tests use
 
 Double-click `.play.cmd` in the project root for normal play. It starts `./builds/windows/Summoners-Legend.exe`. The editor and release client use `WAR_MEDIA` when it is set. Remove that variable from the current shell if it points at another checkout. Keep `user://chronicle-v2.json` and its backup out of Git. Verification must never use the player's profile as a test fixture.
 
-The public build uses a title card when the private opening paintings are absent. Optional voice recordings and custom effects come from separate local files. Neither client supplies them.
+### Cinematics and sound
+
+The standard build installs [media-v1](https://github.com/Yafrovon/MSUI-Summoners-Legends/releases/tag/media-v1) before assembling the game data. Allow about 1 GB for downloads and 1.2 GB for installed files. The game plays offline. The original packs contain no Vanilla client data.
+
+- **Existing Windows install** — Close the game, update the source and run `python tools/game_media.py` from the project root. Check with `python tools/game_media.py --check`. No re-export is needed for a compatible Windows build. For Android, run the normal build and deployment to refresh the media manifest.
+- **Offline media install** — Put `summoners-legend-cinematics.zip` and `summoners-legend-effects.zip` into `_work/media-cache/media-v1/`. Run `python tools/game_media.py --offline` or use the normal build with these ZIPs cached. The separate archive contains earlier artwork and retired dialogue. Leave it out of the game directory.
+- **Custom mixes** — The installer stops if local files differ from the published versions. Back up and move aside the files you want replaced, or pass `-SkipGameMedia` to `tools/build-game.ps1` to keep local versions and skip downloads. Without the packs, the opening can fall back to a title card and custom voices and effects may be absent.
+- **Verification** — The [manifest](tools/game-media.json) pins the size and SHA-256 of both ZIPs and the SHA-256 of each installed file. If a cached ZIP fails verification, move it aside before retrying. Never upload the combined `_work/war-media` directory.
 
 ## 5. Optional Android build
 

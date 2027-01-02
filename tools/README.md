@@ -1,5 +1,6 @@
 # Summoner's Legend · Game tools
 
+- `python tools/game_media.py` installs the original cinematics and audio. Use `--check` for a read-only verification or `--offline` with the [cached releases](../INSTALL-AGENT.md#cinematics-and-sound).
 - `doctor.ps1 -RequireAndroid` checks .NET, Godot, SDK, JDK and ADB.
 - `./tools/build-game.ps1 -ClientData 'D:\Games\Vanilla\Data'` builds both the private media and Windows client. See [installation](../INSTALL-AGENT.md) for options and troubleshooting.
 - `python tools/extract.py --client-data <Data>` reads MPQs with the Release build of `tools/extractor/Arpg.PackBuilder`. `python tools/prepare-media.py --client-data <Data>` assembles the prepared outputs. Run `./tools/verify-war.ps1 -Tours portraits` after assembly.

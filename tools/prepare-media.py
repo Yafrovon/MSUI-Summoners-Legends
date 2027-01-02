@@ -227,36 +227,14 @@ if (out / "family-portraits.png").is_file():
                 prepared.add(sheet)
 else:
     print("Finish the collection journal by running ./tools/verify-war.ps1 -Tours portraits")
-effects = [out/name for name in ("effects.wav", "effects-stereo.wav", "effects.json")]
-if all(path.is_file() for path in effects):
-    prepared.update(effects)
-# Locally authored opening art and stereo stems stay outside the checkout.
+# Shared with the Windows installer so Android gets the same artwork and sounds.
+from game_media import present_files
+prepared.update(present_files(out))
 # A private material override keeps the collectible Human Wizard unchanged.
 mara = out / "muster-mara.png"
 subprocess.run(["dotnet", root / "tools/extractor/Arpg.PackBuilder/bin/Release/net9.0/Arpg.PackBuilder.dll",
                 "war-mara", args.client_data.resolve(), mara], check=True)
 prepared.add(mara)
-for part in ("homecoming","threshold","watcher","price","silence","point", "skiff", "rescued", "invite", "waitpath", "shield", "braced", "bench",
-             "refugees", "plague", "ruin", "breach",
-             "depart", "solitude", "roam", "wolfpact", "winter", "reunion", "harbor", "meeting", "lesson", "friends", "flight", "legion", "farewell", "slide", "reply", "father",
-             "pass", "road", "bugler", "sky", "watch", "stand", "marshal", "ashes", "horn", "dawn"):
-    painting = out / f"muster-{part}.png"
-    if painting.is_file():
-        prepared.add(painting)
-for beat in ("memory", 1, 2):
-    for track in ("voice", "score", "foley"):
-        stem = out / f"muster-{beat}-{track}.wav"
-        if stem.is_file():
-            prepared.add(stem)
-for cue in out.glob("growth-*.wav"):
-    prepared.add(cue)
-dialogue = [f"{area}-{line}" for area in range(1,11) for line in range(7)]
-dialogue += [f"home-{area}-{line}" for area in range(11,41) for line in range(8)]
-for tag in ["call-3","call-4","call-5","call-6",*dialogue, *range(1, 11), "knock", "reply", "mail-1", "leaf-1", "cloth-1", "bow-2", "edge-3",
-            "heal-1", "foot-1", "foot-3", "muster-quay", "gust-1", "fire-3", "ward-2"]:
-    cue = out / f"road-{tag}.wav"
-    if cue.is_file():
-        prepared.add(cue)
 from reward_icons import prepare_icons
 prepared.update(prepare_icons(root,args.client_data.resolve(),out))
 required = {"friz.ttf", "kalimdor.png", "azeroth.png", "2523-0.mp3", "852-0.wav"}

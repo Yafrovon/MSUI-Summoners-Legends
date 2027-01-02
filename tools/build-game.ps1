@@ -4,6 +4,7 @@ param(
     [Parameter(Mandatory)][string]$ClientData,
     [ValidateRange(1,4)][int]$Jobs=2,
     [switch]$Rebuild,
+    [switch]$SkipGameMedia,
     [switch]$Android
 )
 $ErrorActionPreference = 'Stop'
@@ -42,6 +43,10 @@ try {
     if ($Rebuild) { $options += '--rebuild' }
     python tools/extract.py @options
     if ($LASTEXITCODE) { throw 'Extraction failed. Check _work/extracted/logs.' }
+    if (-not $SkipGameMedia) {
+        python tools/game_media.py
+        if ($LASTEXITCODE) { throw 'Original game media installation failed. See INSTALL-AGENT.md.' }
+    }
     $mediaArgs = @('--client-data',$client)
     if ($Rebuild) { $mediaArgs += '--rebuild' }
     python tools/prepare-media.py @mediaArgs

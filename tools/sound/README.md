@@ -1,5 +1,7 @@
 # Building the local effects pack
 
+For normal play, [install the released cinematics and sound](../../INSTALL-AGENT.md#cinematics-and-sound). The steps below are for producing new mixes from the original recordings.
+
 The mixer works offline. Keep the generated media, private source records and rendered packs under `_work`. A normal client without this optional pack can use its existing sounds. The game makes no ElevenLabs requests.
 
 ## Inputs
@@ -22,7 +24,7 @@ Use `--tour combat --route opening --speed 1 --music on --cuts off` for the scor
 
 ## Regional dialogue
 
-Follow the [cast and recording sheet](../../docs/CAST.md#regional-dialogue). Store one take per line in `_work/vineyard-sfx/raw/road-{region}-{line}.wav` as 48 kHz stereo PCM16. Regions run from 1 to 20 and lines from 0 to 6. The eighth take is the existing `muster-road{region}.wav` ending. Match the caption whenever you change a take and check the performance before approving it. Never add provider receipts, audio or download links to the repository.
+Follow the [cast and recording sheet](../../docs/CAST.md#regional-dialogue). Store one take per line in `_work/vineyard-sfx/raw/road-{region}-{line}.wav` as 48 kHz stereo PCM16. Regions run from 1 to 20 and lines from 0 to 6. The eighth take is the existing `muster-road{region}.wav` ending. Match the caption whenever you change a take and check the performance before approving it. Keep raw recordings, provider receipts and private links out of Git. Reviewed final mixes are distributed through release assets.
 
 Run `python tools/sound/roads.py` after mixing the prologue, then rebuild the media manifest through the normal media preparation step. The dialogue mixer preserves pauses and matches the active level of the existing endings. The seven new clips per region are 24 kHz mono PCM16. The endings, signal, whistle and foley remain stereo. The game reads the length and mouth movement from each file at scene entry. No additional timing file is required.
 
