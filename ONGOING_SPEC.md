@@ -132,6 +132,8 @@ The names and prizes are examples for tuning. Keep direct guide glyphs at Rare (
 
 ## Current evidence and review boundary
 
+- **Battle cooldowns · 1 January 2027.** F3, W6 and W11 in part. [Windows battle checks](docs/VERIFICATION.md#battle-cooldowns) cover the centered countdown on three- and four-skill bars, blocked taps, and returning to a ready spell. Physical Android and player review remain open.
+
 - **Original media distribution · 1 January 2027.** [Windows checks](docs/VERIFICATION.md#original-media-installation) cover the painted opening and the effects pack for F1, C2, C3 and S2 in part. Android installation and full listening review remain open.
 
 - **Opening skips · 1 January 2027.** C3, F6 and W11 in part. [Windows checks](docs/VERIFICATION.md#separate-opening-skips) cover separate skips for the illustrated intro and Northshire, the saved checkpoint and journal replay. Physical Android checks remain open.

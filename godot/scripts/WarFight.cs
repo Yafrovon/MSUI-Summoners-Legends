@@ -222,18 +222,26 @@ public partial class WarGame
             int k=i;
             var (x,w)=SkillBox(actor,i);
             Button("",x,608,w,87,()=>SelectMove(actor,k),selectedSlot==k,actor.Can(i)&&!actor.Enemy&&!actor.Disabled&&!Automatic&&!committing);
-            Box(x+9,618,64,64,"0a1422",Tint(actor.School).ToHtml(false),5);
+            int turns=actor.Cool[i];
+            bool passive=i==3&&actor.Fourth!.Kind!=Book.FourthKind.Active;
+            bool blocked=turns>0||(!passive&&!actor.Can(i));
+            Box(x+9,618,64,64,"0a1422",blocked?"546070":Tint(actor.School).ToHtml(false),5);
             if(i<3)Ability(actor,i,x+12,621,58);
             else if(media.Texture(actor.FourthIcon) is {} tile)
                 Put(new TextureRect{Texture=tile,TextureFilter=CanvasItem.TextureFilterEnum.LinearWithMipmaps,Material=media.SchoolArt(actor.School),
                     ExpandMode=TextureRect.ExpandModeEnum.IgnoreSize,MouseFilter=MouseFilterEnum.Ignore},x+12,621,58,58);
-            var title=Text(actor.Skill(i),x+80,617,w-88,40,w<200?15:17,Cream);
+            if(blocked)Fill(x+12,621,58,58,new("030711ae"));
+            if(turns>0){
+                var count=Text(turns.ToString(),x+12,621,58,58,36,Colors.White,true);
+                count.AddThemeColorOverride("font_outline_color",Colors.Black);
+                count.AddThemeConstantOverride("outline_size",5);
+            }
+            var title=Text(actor.Skill(i),x+80,617,w-88,40,w<200?15:17,blocked?Dim:Cream);
             if(w<200)title.AutowrapMode=TextServer.AutowrapMode.WordSmart;
-            // The fourth slot says what kind it is: a skill with its cooldown, a passive that is resting or ready,
-            // or one that is always on.
-            string state=i<3||actor.Fourth!.Kind==Book.FourthKind.Active?actor.Cool[i]==0?actor.StatLabel(i):$"{actor.Cool[i]} turns":
-                actor.Fourth.Kind==Book.FourthKind.Passive?"Always on":actor.Cool[3]==0?"Ready":$"Rests {actor.Cool[3]}";
-            Text(state,x+80,656,w-91,25,15,i==3&&actor.Fourth!.Kind!=Book.FourthKind.Active?Green:Gold);
+            string state=passive?(actor.Fourth!.Kind==Book.FourthKind.Passive?"Always on":turns==0?"Ready":$"Rests {turns}"):
+                turns>0?(turns==1?"1 turn left":$"{turns} turns left"):
+                blocked?(actor.Has(Aura.Silence)?"Silenced":"Provoked"):actor.StatLabel(i);
+            Text(state,x+80,656,w-91,25,15,passive?Green:Gold);
         }
         if(selectedSlot>=0){
             Button("Cancel",1094,609,162,84,()=>{selectedSlot=-1;BattleUI();});

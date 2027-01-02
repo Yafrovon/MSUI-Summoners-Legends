@@ -4,6 +4,12 @@
 
 > **Old films deleted, 23 December.** Nico had the old review videos and the superseded spell films, sounds and backups deleted to free 52 GB. That covers every `.avi`, the story, voice, region and combat recordings, and the `before-…`, `First…`, `Second…` and `Three…` spell versions under `_work/review`. This page still names some of them as the record of what was looked at. Still images, the current film of every cast at each speed and `before-merge/source` and `before-merge/last-versions` remain. See [what must stay](#capture-retention).
 
+## Battle cooldowns
+
+**1 January 2027 · F3, W6, W11 and combat C7.** Windows x64 client assembly `399E575DE0E2` on base `1764902`, Godot 4.6.3 .NET, Quadro RTX 4000, 1280 × 720, isolated seed 173, dummy audio, 3× combat at fixed 30 fps. The release build passed with warnings treated as errors. The installed client completed Northshire in 12 actions across three waves. The isolated release copy also cleared the boss route. The combat tour checked the visible number against each slot and tapped cooling icons without selecting a move or spending a turn. Manual aiming, cancel, Back and confirmation passed.
+
+Under `_work/review/kept/Cooldowns/`, compare `Cooldown-opening-6.png` and `Cooldown-opening-8.png` for Howl going from one turn left to ready and Moon rush dropping from three to two. The log `installed-opening.log` confirms Howl cast again. See `Cooldown-opening-7.png` for Rally and Worldsplitter at two beside a ready Last Bastion. Timed passive rests, silence, provoke, physical Android touch and player review remain unverified.
+
 ## Original media installation
 
 **1 January 2027 · Windows, Godot 4.6.3 .NET.** Installed the two media-v1 ZIPs into an empty directory and verified all 408 files against the release inventory. The 43 paintings, 364 WAV files and effects index matched the current local manifest. The separate archive holds seven earlier paintings and 80 retired voice clips. The normal installer ignores it.

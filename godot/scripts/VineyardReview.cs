@@ -194,6 +194,22 @@ public partial class WarGame
         if(previewMode=="solo"&&a.Actions==0)pick=1;
         int settle=p.Speed==1?16:5;
         if(++reviewTick<settle)return;
+        if(tour=="combat"&&reviewTick==settle){
+            for(int slot=0;slot<a.Slots;slot++){
+                var (left,_)=SkillBox(a,slot);
+                var count=ui.GetChildren().OfType<Label>().SingleOrDefault(l=>l.Position==new Vector2(left+12,621));
+                int turns=a.Cool[slot];
+                if(count?.Text!=(turns>0?turns.ToString():null))
+                    throw new InvalidDataException($"Wrong cooldown for {a.Name} slot {slot+1}");
+                if(turns==0)continue;
+                int beforeTap=b.Turns;
+                Tap("battle",left+41,650);
+                if(selectedSlot!=-1||pending!=null||b.Turns!=beforeTap)
+                    throw new InvalidDataException("Cooldown tap selected or cast a skill");
+            }
+            if(Arg("evidence")!=""&&a.Cool.Any(t=>t>0))
+                RewardCapture($"Cooldown-{Arg("route","opening")}-{b.Turns}");
+        }
         if(!checkedInput){
             if(reviewTick==settle){
                 turnBeforeSelection=b.Turns;
