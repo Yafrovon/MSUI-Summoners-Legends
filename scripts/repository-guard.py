@@ -47,7 +47,7 @@ def violations(name, data, mode='100644', *, historical=False):
     table = path.suffix == '.psv' and str(path.parent) in TABLE_DIRS
     if table and b'|' not in data.partition(b'\n')[0]:
         reasons.append('missing pipe-delimited header')
-    if not (importer or table or name in STUDY_SCRIPTS or path.name in NAMES or path.suffix.lower() in ALLOWED):
+    if not (importer or table or name == '.play.cmd' or name in STUDY_SCRIPTS or path.name in NAMES or path.suffix.lower() in ALLOWED):
         reasons.append('non-source file type')
     if path.name.lower().startswith('chronicle-v') or path.name.lower() in {'machine.json','export_credentials.cfg'}:
         reasons.append('save or machine-specific configuration')

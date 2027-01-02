@@ -72,4 +72,4 @@ Keep a dedicated cast recording on its original action. For a previously unused 
 
 ## Review
 
-Open `builds/phase1/MSUI-Summoners-Legends.exe` in place for ordinary play. For automated coverage use `./tools/verify-war.ps1 -Tours sound` with the installed pack. For a specific comparison append `-- --tour sculpt --playlist "kind:95,kind:40:1:Volley" --speed 1` to the executable command. The playlist uses exact animation keys in the supplied order. Compare individual casts with normal fights at 1×, 2× and 3×. Check that a loud hit still leaves room for falls, passive triggers and the next action.
+Open `builds/phase1/Summoners-Legend.exe` in place for ordinary play. For automated coverage use `./tools/verify-war.ps1 -Tours sound` with the installed pack. For a specific comparison append `-- --tour sculpt --playlist "kind:95,kind:40:1:Volley" --speed 1` to the executable command. The playlist uses exact animation keys in the supplied order. Compare individual casts with normal fights at 1×, 2× and 3×. Check that a loud hit still leaves room for falls, passive triggers and the next action.

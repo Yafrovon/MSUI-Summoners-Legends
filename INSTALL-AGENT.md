@@ -1,16 +1,16 @@
-# MSUI: Summoner's Legends · Installation guide for AI assistants
+# Summoner's Legend · Installation guide for AI assistants
 
 **For players** — Open the project folder in Codex or another AI coding assistant on your Windows PC. Paste this prompt with your own folder path. Keep the MPQ files on your PC.
 
 ```text
-Follow INSTALL-AGENT.md to install and verify MSUI: Summoner's Legends on Windows.
+Follow INSTALL-AGENT.md to install and verify Summoner's Legend on Windows.
 My Vanilla 1.12.1 Data folder is D:\Games\Vanilla\Data.
 Keep my files local, preserve my saves and show me how to launch the game.
 ```
 
 If you haven't downloaded the project yet, use the [prompt that includes the repository address](README.md#start-here). For a manual install, [follow the Windows instructions](README.md#manual-windows-setup).
 
-**For the assistant** — Build and verify MSUI: Summoner's Legends in **PowerShell 7.3+ on Windows x64**. Preserve the player's saves, installed game, MPQs and signing credentials. Build Android only when requested.
+**For the assistant** — Build and verify Summoner's Legend in **PowerShell 7.3+ on Windows x64**. Preserve the player's saves, installed game, MPQs and signing credentials. Build Android only when requested.
 
 If the project is already open, use its root directory and keep any local changes. For a new installation, run these commands from a writable parent folder using the player's existing GitHub access.
 
@@ -21,7 +21,7 @@ Set-Location MSUI-Summoners-Legends
 
 ## 1. Identify the checkout and inputs
 
-- Keep existing checkout folders in place. The executable is now `MSUI-Summoners-Legends.exe`. The Windows save folder remains `%APPDATA%\Godot\app_userdata\Scrolls & Slots`, and the Android package remains `com.yafrovon.superuiwar`. Leave these identifiers and the internal `ScrollsAndSlots` project names intact when updating an installation.
+- Keep existing checkout folders in place. The executable is now `Summoners-Legend.exe`. The Windows save folder remains `%APPDATA%\Godot\app_userdata\Scrolls & Slots`, and the Android package remains `com.yafrovon.superuiwar`. Leave these identifiers and the internal `ScrollsAndSlots` project names intact when updating an installation.
 - Verify that `tools/build-game.ps1`, `tools/extract.py` and `godot/art/abilities/abilities-22.png` exist. The current build is on `main`. If the checkout predates these files, preserve local work and use a separate checkout of `main`.
 - Get the user's own **Vanilla 1.12.1** Data directory outside the checkout. Use the directory that directly contains `base.MPQ`, `dbc.MPQ`, `model.MPQ`, `texture.MPQ`, `terrain.MPQ`, `wmo.MPQ`, sound and patch archives. Use a consistent client set. The 30 December 2026 extraction used build 5875 with `patch.MPQ` and `patch-2.MPQ`. An earlier test used patches through `patch-6.MPQ`. Patch sets can change appearances or omit assets.
 - For Windows and Android, pass only the Vanilla directory to `-ClientData`. If you find `common.MPQ` and `expansion.MPQ` but no `base.MPQ`, switch to your Vanilla installation. Keep expansion clients in separate directories.
@@ -83,7 +83,7 @@ For more parallelism, add `-Jobs 4`. Use `-Jobs 1` on a memory-constrained machi
 | Check maps | Local terrain and placements | `MAP SOURCE PASS` after twelve home comparisons. |
 | Reward symbols | `content/war/reward-icons.txt` and the Release pack builder | `war-icons` extracts 51 images. Media assembly indexes them as `mark-*.png`. To refresh only these files in an existing pack, rebuild the Release extractor and run `python tools/reward_icons.py --client-data "<Vanilla Data folder>"`. |
 | Import and render | Godot .NET and a graphics viewport | `PORTRAITS PASS 100 families, 1000 elemental portraits` and ten local sheets in the media manifest. Water uses `family-portraits.png` for awakened forms and `recruit-portraits.png` for recruits. Other sheets add `-fire`, `-wind`, `-light` or `-dark`. For an existing pack run `./tools/verify-war.ps1 -Tours portraits` to render and install both forms before testing menus. |
-| Export and playtest | Windows templates and the prepared media | `builds/windows/MSUI-Summoners-Legends.exe`, its PCK and data directory, then `LIBRARY PASS` in `_work/review/release-library.log`. |
+| Export and playtest | Windows templates and the prepared media | `builds/windows/Summoners-Legend.exe`, its PCK and data directory, then `LIBRARY PASS` in `_work/review/release-library.log`. |
 
 For broader verification, run the following from the same shell. These tests use isolated profiles.
 
@@ -92,7 +92,7 @@ For broader verification, run the following from the same shell. These tests use
 .\tools\verify-war.ps1 -Release -Tours models,colors,spellkits,depths
 ```
 
-Use `./builds/windows/MSUI-Summoners-Legends.exe` for normal play. The editor and release client use `WAR_MEDIA` when it is set. Remove that variable from the current shell if it points at another checkout. Keep `user://chronicle-v2.json` and its backup out of Git. Verification must never use the player's profile as a test fixture.
+Double-click `.play.cmd` in the project root for normal play. It starts `./builds/windows/Summoners-Legend.exe`. The editor and release client use `WAR_MEDIA` when it is set. Remove that variable from the current shell if it points at another checkout. Keep `user://chronicle-v2.json` and its backup out of Git. Verification must never use the player's profile as a test fixture.
 
 The public build uses a title card when the private opening paintings are absent. Optional voice recordings and custom effects come from separate local files. Neither client supplies them.
 
@@ -107,11 +107,11 @@ $env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk"
 .\tools\build-game.ps1 -ClientData $client -Android
 ```
 
-The signed arm64 debug APK is `builds/android/msui-summoners-legends-debug.apk`. The build validates the APK contents and runs `deploy-android.ps1 -CheckOnly` to check hashes and archive construction. It does not install anything on a phone. When deployment is requested, connect a single authorized device and run `.\tools\deploy-android.ps1`. The script streams only the listed private media to the app over USB. Keep the APK and client-derived files out of GitHub releases.
+The signed arm64 debug APK is `builds/android/summoners-legend-debug.apk`. The build validates the APK contents and runs `deploy-android.ps1 -CheckOnly` to check hashes and archive construction. It does not install anything on a phone. When deployment is requested, connect a single authorized device and run `.\tools\deploy-android.ps1`. The script streams only the listed private media to the app over USB. Keep the APK and client-derived files out of GitHub releases.
 
 ## Finish the installation
 
-Report the checks that passed and give the player the full path to `builds\windows\MSUI-Summoners-Legends.exe`. Confirm the launcher shows **MSUI: Summoner's Legends**. If the build failed, identify the failing step and log. For Android, distinguish a verified APK from a working install on a phone. Installation requires no commits or pushes.
+Report the checks that passed and give the player the full path to `builds\windows\Summoners-Legend.exe`. Confirm the launcher shows **Summoner's Legend**. If the build failed, identify the failing step and log. For Android, distinguish a verified APK from a working install on a phone. Installation requires no commits or pushes.
 
 ## Troubleshooting
 

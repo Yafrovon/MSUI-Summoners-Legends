@@ -1,4 +1,4 @@
-# Summoner’s Legends voice cast
+# Summoner’s Legend voice cast
 
 **Continuity for the rewrite.** Keep the approved voice IDs. The new sheet precedes the older cast directory and performance examples. Before recording, compare each role’s knowledge and motive with [campaign direction](CAMPAIGN-DIRECTION.md). Mara meets the player at Northshire. Preserve her uncertainty about what took Voss. Never use an old line to resolve a question the new story leaves open.
 

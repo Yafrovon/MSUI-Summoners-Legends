@@ -202,7 +202,7 @@ for(let [i,[domain,label,url]] of sources.entries()){
 }
 cell(method,'B43','Strengthen');cell(method,'C43','Reviewed gameplay changes for the 77 existing skills. The primary label is editorial. Chance is activation before resistance.');
 cell(method,'B44','Matched effects');cell(method,'C44','Based on each first-awakened member’s tags, weighted by our star and element mix. Treat gaps as prompts to check the skill.');
-cell(method,'B40','Game rules');cell(method,'C40','Summoner’s Legends collection rules U2, U3 and U7. Battle and ability definitions come from the game project.');
+cell(method,'B40','Game rules');cell(method,'C40','Summoner’s Legend collection rules U2, U3 and U7. Battle and ability definitions come from the game project.');
 cell(method,'B41','Refresh');cell(method,'C41','Regenerate the complete snapshot for a new balance patch. Precomputed profile statistics use data at the snapshot date.');
 wb.worksheets.setActiveWorksheet('Overview');
 console.log('calculating');

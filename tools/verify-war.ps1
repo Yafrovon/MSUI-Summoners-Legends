@@ -1,5 +1,5 @@
 param(
-    [ValidateSet('full','batch','spells','clearance','performance','farm','rooms','infusion','spellkits','frontier','village','library','homes','depths','colors','portraits','models','pace','sculpt','skins','vineyard','sound','combat','rewards','menus','adventure','opening')]
+    [ValidateSet('full','batch','spells','clearance','performance','farm','rooms','infusion','spellkits','frontier','village','library','homes','depths','colors','portraits','models','pace','sculpt','skins','vineyard','sound','combat','rewards','menus','adventure','opening','title')]
     [string[]]$Tours = @('full','batch','spells','clearance'),
     [switch]$Release
 )
@@ -14,7 +14,7 @@ if (-not (Test-Path (Join-Path $script:RepositoryRoot '_work/war-media/friz.ttf'
     throw 'Local media missing. Run tools/build-game.ps1 -ClientData <Vanilla Data folder>.'
 }
 if ($Release) {
-    $exe = Join-Path $script:RepositoryRoot 'builds/windows/MSUI-Summoners-Legends.exe'
+    $exe = Join-Path $script:RepositoryRoot 'builds/windows/Summoners-Legend.exe'
 } else {
     $exe = Resolve-GodotConsole
     Use-WorkspaceGodotUserDirectory
@@ -43,6 +43,7 @@ foreach ($tour in $Tours) {
         'full' { 'QA JOURNEY complete True' }
         'menus' { 'MENUS PASS' }
         'adventure' { 'ADVENTURE PASS' }
+        'title' { 'TITLE PASS' }
         'opening' { 'OPENING PASS' }
         'rewards' { 'REWARDS PASS' }
         'combat' { 'COMBAT PASS' }

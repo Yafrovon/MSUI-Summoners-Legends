@@ -37,7 +37,7 @@ For **each** opening and ending ask “Where in the existing world would this ha
 - **Adapted location.** Set the incident beside an existing road, gate or building. Add the work, wreckage, local traffic and evidence this moment requires. Returning to a place earns its screen time by showing what changed.
 - **Original location or interior.** When the story needs a space the map lacks, draw its entrance, exit, light sources, sightlines and connection to the neighboring landmark. Establish the outside before going in. Give a desk, hearth or workbench a job.
 
-Use the Azeroth Quest extraction path for selected sections only. Keep Summoner’s Legends lighting, color, actors and controls. Store selectors in source and generated meshes, textures, recordings and placement data in the private pack. Preserve a reproducible local build without a sibling checkout. Do not stream a continent for a conversation.
+Use the Azeroth Quest extraction path for selected sections only. Keep Summoner’s Legend lighting, color, actors and controls. Store selectors in source and generated meshes, textures, recordings and placement data in the private pack. Preserve a reproducible local build without a sibling checkout. Do not stream a continent for a conversation.
 
 Walk the camera path. Check the near ground, working middle distance, far silhouettes and the edges of **each** shot. Look behind both speakers. Reject flat map edges, ocean around inland locations, missing floors, buried feet, props through bodies, visible changes of detail and trees that reveal a void when the camera moves. Water needs a shoreline and a reason. Fog can convey distance. A thicker fog bank cannot repair a missing town.
 

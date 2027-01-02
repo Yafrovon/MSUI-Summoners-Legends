@@ -1,4 +1,4 @@
-# MSUI: Summoner's Legends
+# Summoner's Legend
 
 Every agent must read [the ongoing checklist](ONGOING_SPEC.md) before
 starting work and check the result against it again before handoff. Identify

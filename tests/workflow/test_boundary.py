@@ -8,6 +8,13 @@ violations = guard['violations']
 
 
 class BoundaryTests(unittest.TestCase):
+    def test_root_launcher_only(self):
+        launcher = (root/'.play.cmd').read_bytes()
+        self.assertEqual([], violations('.play.cmd',launcher))
+        self.assertTrue(violations('other.cmd',launcher))
+        self.assertTrue(violations('tools/.play.cmd',launcher))
+        self.assertTrue(violations('.play.cmd',b'MZbinary'))
+
     def test_approved_art_only(self):
         for name in guard['ART_PATHS']:
             self.assertEqual([], violations(name,(root/name).read_bytes()))

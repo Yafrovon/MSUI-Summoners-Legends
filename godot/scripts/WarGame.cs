@@ -70,15 +70,27 @@ public partial class WarGame:Control
             p=qa?Profile.Start(173):File.Exists(file)?Profiles.Load(file,out recovered):
                 legacy!=""?Profiles.Decode(File.ReadAllText(legacy)):Profile.Start((ulong)DateTime.UtcNow.Ticks);
             if(fresh)p.OpeningBeat=tour=="opening"?Arg("film") switch{"trio"=>2,"lane"=>1,_=>0}:0;
-            if(recovered)Toast("Recovered the previous save. The damaged copy was preserved.");
-            if((!qa||firstPreview||tour=="opening"&&Arg("film")=="trio")&&music.Stream!=null&&p.Music){
-                if(p.OpeningBeat is >=0 and <3)startMusicAfterFilm=true;
-                else music.Play();
-            }
             OpenBank();
             if(bank!=null)GetTree().AutoAcceptQuit=false;
             PrepareSound();
             if(tour=="sound"){Reset("sound");return;}
+            if(tour=="title"){p.Music=Arg("music")!="off";p.Sound=Arg("sound")!="off";}
+            var screen=Arg("screen","start");
+            if((!qa&&screen is "start" or "title")||tour=="title"||(capture!=""&&screen=="title")){
+                TitleScreen(fresh,recovered);
+                return;
+            }
+            // Only a direct jump into the opening needs to defer the background track.
+            if((!qa||firstPreview||tour=="opening"&&Arg("film")=="trio")&&music.Stream!=null&&p.Music){
+                if(p.OpeningBeat is >=0 and <3)startMusicAfterFilm=true;
+                else music.Play();
+            }
+            EnterGame(rewardPreview,recovered);
+        } catch(Exception ex){ProfileError(ex);}
+    }
+    void EnterGame(bool rewardPreview,bool recovered)
+    {
+        try {
             if(p.CampMinute==0){p.Accrue(Minute);Save();}
             else if(!qa&&!File.Exists(file))Save();
             unit=p.Units[0].Id;
@@ -145,13 +157,18 @@ public partial class WarGame:Control
                 default:Home();break;
             }
             GD.Print($"READY {page} {Time.GetTicksMsec()}ms  media={media.Root}");
-        } catch(Exception ex){
-            GD.PrintErr(ex);
-            Reset("error");
-            Text("Could not open this profile. Your save has been preserved.",90,230,1100,70,30);
-            Text(ex.Message,90,300,1100,130,21,Dim);
-            Button("Exit",500,520,280,58,()=>GetTree().Quit());
+        } catch(Exception ex){ProfileError(ex);}
+        finally {
+            if(recovered&&page!="error")Toast("Recovered the previous save. The damaged copy was preserved.");
         }
+    }
+    void ProfileError(Exception ex)
+    {
+        GD.PrintErr(ex);
+        Reset("error");
+        Text("Could not open this profile. Your save has been preserved.",90,230,1100,70,30);
+        Text(ex.Message,90,300,1100,130,21,Dim);
+        Button("Exit",500,520,280,58,()=>GetTree().Quit());
     }
     void Save(){if(!qa)Profiles.Save(p,file);}
     int closing;
@@ -183,19 +200,22 @@ public partial class WarGame:Control
     {
         if(what==NotificationWMCloseRequest&&(Pilot||bank!=null||closing!=0)){CloseGame();return;}
         if(what==NotificationWMGoBackRequest)Back();
-        if(what==NotificationApplicationPaused && p!=null && page!="error"){suspended=true;PauseFilm(true);cardScroll?.Stop();QuietEffects();Save();}
+        if(what==NotificationApplicationPaused && p!=null && page!="error"){suspended=true;PauseFilm(true);cardScroll?.Stop();QuietEffects();if(page!="title")Save();}
         if(what==NotificationApplicationResumed){suspended=false;PauseFilm(false);if(Pilot&&page is "battle" or "preview-menu")OutdoorSound(true);}
     }
     public override void _UnhandledInput(InputEvent input)
     {
         if(input.IsActionPressed("ui_cancel"))Back();
+        else if(page=="title"&&input.IsActionPressed("ui_accept"))
+            ui.GetNode<Button>("Play").EmitSignal(BaseButton.SignalName.Pressed);
     }
     void Back()
     {
+        if(page=="title"){CloseGame();return;}
         if(page=="chapter"){watchingRoad=false;finishScene?.Invoke();return;}
         if(page=="story-book"){Map();return;}
         if(page=="call-skills"){Opening(beat,replay);return;}
-        if(page=="opening"){if(beat<6)Opening(6,replay);else EndOpening(false);return;}
+        if(page=="opening"){if(beat<6)SkipOpening();else EndOpening(false);return;}
         if(Pilot&&page=="preview-menu"){CloseGame();return;}
         if(Pilot&&page is "results" or "audition"){ReviewMenu();return;}
         if(page=="battle"){

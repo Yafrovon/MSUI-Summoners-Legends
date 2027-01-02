@@ -1,4 +1,4 @@
-# Summoner’s Legends · Ongoing quality checklist
+# Summoner’s Legend · Ongoing quality checklist
 
 **25 December 2026 · Campaign rewrite**
 
@@ -131,6 +131,10 @@ The names and prizes are examples for tuning. Keep direct guide glyphs at Rare (
 | W13 | High | Hourly and weekly shops and fixed packs use earned gold only. Show full contents, cost, inventory effects, availability and refresh time before purchase. Keep progression viable without scheduled visits. Test restocks, stale orders, saves, storage limits and opportunity cost against upgrades. |
 
 ## Current evidence and review boundary
+
+- **Opening skips · 1 January 2027.** C3, F6 and W11 in part. [Windows checks](docs/VERIFICATION.md#separate-opening-skips) cover separate skips for the illustrated intro and Northshire, the saved checkpoint and journal replay. Physical Android checks remain open.
+
+- **Title screen · 1 January 2027.** C3, F6 and W11 in part. Fresh and returning titles now play music when enabled. Windows audio checks cover mute and prologue handoff. [Windows verification](docs/VERIFICATION.md#title-screen-and-launcher) covers the root launcher, fresh start, return to camp, a resumed starter reveal, Exit and the fallback background. Full interruption testing, Android and player review remain open.
 
 - **Stage-clear theme in review · 29 December.** F4, C4, R3, R4, R8 and W10 in part. A short brass tune with a stronger drum beat now plays over the title. Repeats keep the melody at a lower level. [Windows playback and regression checks](docs/VERIFICATION.md#stage-clear-theme) cover earned stars, drops, level-up, repeat, raid, skip, defeat, independent audio settings and batch runs. One- and two-star films, Android listening and player approval remain open.
 - **Live battle sound in review · 29 December.** W5, W6, W10 and parts of C4, F4, R3, R4, R7 and R8. Nico likes Worldsplitter’s depth and called out flat attacks and a weak stage finish. [Windows checks, listening sample and open reviews](docs/VERIFICATION.md#live-battle-sound) cover the live bank, clear, stars, drops, defeat and repeat. All 712 live keys have dedicated sources. The 1,309 Spellcraft studies keep their existing review status. Individual listening across the full roster, player acceptance and Android playback remain open.

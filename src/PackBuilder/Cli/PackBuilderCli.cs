@@ -167,7 +167,7 @@ public static class PackBuilderCli
     {
         output.WriteLine(
             """
-            MSUI: Summoner's Legends PackBuilder
+            Summoner's Legend PackBuilder
 
             Usage:
               packbuilder build --recipe <recipe.json> --output <pack-dir> [--input <dir>] [--force]

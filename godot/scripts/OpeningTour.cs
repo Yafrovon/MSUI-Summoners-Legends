@@ -76,8 +76,14 @@ public partial class WarGame
             case 11:Shot("journal");Tap("regional",385,661);break;
             case 12:Shot("path");Tap("path",204,645);break;
             case 13:replayBefore=Profiles.Encode(p);Tap("regional",141,658);break;
-            case 14:Check(replay);Tap("opening",1143,46);break;
-            case 15:Check(beat==6);Advance();break;
+            case 14:
+                Check(replay&&beat==0);Back();
+                Check(beat==1&&replay&&Profiles.Encode(p)==replayBefore);
+                break;
+            case 15:
+                if(beat==6){Advance();break;}
+                Check(beat==1&&replay);Back();
+                Check(beat==6&&replay);return;
             case 16:Check(page=="regional"&&Profiles.Encode(p)==replayBefore);Tap("regional",880,620);break;
             case 17:Check(page=="party");Tap("party",927,486);break;
             case 18:
@@ -113,9 +119,15 @@ public partial class WarGame
             case 25:Check(regionalPlaybacks==2&&p.SeenScenes.SetEquals([0]));Check(p.Claimed.Contains(4)&&p.Moon==1);Tap("regional",855,628);break;
             case 26:Check(page=="map"&&area==1&&p.Moon==1&&!p.Claim(4));Check(Book.Regions[area].Name=="Westfall");Shot("westfall");
                 p=Profile.Start(173);Opening(0,false);break;
-            case 27:Tap("opening",1150,58);break;
-            case 28:Tap("opening",1145,54);break;
-            case 29:Check(page=="home"&&p.OpeningBeat==-1);Intact();GD.Print("OPENING PASS resume, starters, inspect, skip, replay, battle, seven stages, Westfall and shared claims");CloseGame();break;
+            case 27:
+                Check(beat==0&&!replay);Tap("opening",1145,30);
+                Check(beat==1&&p.OpeningBeat==1);Intact();break;
+            case 28:
+                Check(beat==1&&Profiles.Decode(Profiles.Encode(p)).OpeningBeat==1);
+                Shot("skip-intro");Tap("opening",1145,30);
+                Check(beat==6&&p.OpeningBeat==6);Intact();break;
+            case 29:Tap("opening",1145,54);break;
+            case 30:Check(page=="home"&&p.OpeningBeat==-1);Intact();GD.Print("OPENING PASS resume, starters, inspect, separate skips, replay, battle, seven stages, Westfall and shared claims");CloseGame();break;
         }
         callStep++;
     }

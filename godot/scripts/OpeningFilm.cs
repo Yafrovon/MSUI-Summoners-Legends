@@ -146,7 +146,7 @@ public partial class WarGame
         var who=Text("",190,593,900,34,21,Gold,true);
         var words=Text("",130,633,1020,63,25,Cream,true);
         words.AutowrapMode=TextServer.AutowrapMode.WordSmart;
-        FilmButton("Skip   »",1098,0,158,()=>Opening(6,replay));
+        FilmButton(beat==0?"Skip intro   »":"Skip cinematic   »",1036,0,220,SkipOpening);
         var cont=FilmButton("Next  ›",1140,637,132,()=>{
             if(beat<2){AdvanceOpening();return;}
             foreach(var player in filmTracks)player.Stop();

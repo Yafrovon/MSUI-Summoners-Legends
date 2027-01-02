@@ -467,6 +467,7 @@ public partial class WarGame
     long checks;
     void Tour()
     {
+        if(tour=="title"){TitleTour();return;}
         if(tour=="chapters"){ChapterTour();return;}
         if(tour=="growth"){GrowthTour();return;}
         if(tour=="circle"){CircleTour();return;}

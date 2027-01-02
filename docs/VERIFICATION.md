@@ -1,8 +1,24 @@
-# MSUI: Summoner's Legends · Delivery and verification
+# Summoner's Legend · Delivery and verification
 
 [Product specification](PRODUCT-SPEC.md) · [Economy tests](#economy-tests) · [Visual and device tests](#visual-and-device-tests) · [Capture retention](#capture-retention)
 
 > **Old films deleted, 23 December.** Nico had the old review videos and the superseded spell films, sounds and backups deleted to free 52 GB. That covers every `.avi`, the story, voice, region and combat recordings, and the `before-…`, `First…`, `Second…` and `Three…` spell versions under `_work/review`. This page still names some of them as the record of what was looked at. Still images, the current film of every cast at each speed and `before-merge/source` and `before-merge/last-versions` remain. See [what must stay](#capture-retention).
+
+## Title screen and launcher
+
+### Separate opening skips
+
+**1 January 2027 · Windows · C3, F6 and W11 in part.** The packaged opening tour used disposable seed 173. Skip intro reached Northshire Abbey at beat 1, which survived a save round trip. Skip cinematic reached the assembled trio at beat 6. The three starters, six Arcane scrolls, summon count and summon seed stayed intact. Using Back twice on journal replay returned to the trio and left the serialized profile unchanged on return to the journal. The run also passed the seven Elwynn stages and entry to Westfall. Reviewed the buttons in Call-pass.png, Call-guard.png and Call-skip-intro.png beside opening.log in `_work/review/kept/OpeningSkips/`. The packaged title tour passed. Physical Android input and player review remain open.
+
+### Title music and startup
+
+**Title music · 1 January 2027 · C3, F6 and W11 in part.** A pending prologue used to defer the camp theme even while the title was visible. Repeated the same Windows fresh launch at 30 fps with an isolated empty profile. The first 100 frames went from digital silence to −48.42 dBFS RMS. The packaged title tour with effects off checked the player on Continue, in camp, on a fresh Begin, paused for the prologue and playing again after leaving it. With both settings off, all 99,200 stereo frames were silent. Use Godot movie output with `-- --tour title --sound off`, then add `--music off` for the muted check. Dummy output alone skips the player assertions. See `_work/review/kept/Title/audio/` for levels.txt and the before, after, transition and muted logs. Godot reported its Android shutdown diagnostic at export and an ObjectDB warning on the forced 100-frame exit. Both normal tour exits passed. These are offline mix checks. Speaker listening and physical Android testing remain open.
+
+**1 January 2027 · Windows · F6 and W11 in part.** Tested Godot 4.6.3 .NET, OpenGL compatibility on Quadro RTX 4000, working tree based on 406e4c1. The client built with warnings treated as errors. All 150 .NET tests passed. The Windows export completed with the known Android editor shutdown diagnostic. The packaged game passed the title and library checks.
+
+Run `./tools/verify-war.ps1 -Release -Tours title,library`. The title tour uses disposable seed 173. A click reached camp, Enter opened the prologue and a click resumed beat 4 with three starter units. Exit reached shutdown. See `_work/review/release-title.log` and `_work/review/release-library.log`. The ordinary launcher also reached Begin in an isolated empty user directory and quit without writing a profile.
+
+Local evidence in `_work/review/kept/Title/` includes `Fresh.log`, `export.log` and two captures launched via `.play.cmd` from another directory. Reviewed `Windows.png` at 1280×720 and `Fallback.png` at 960×540 with just the map and font. Removed the square around the crystal and checked both backgrounds. The game kept its existing save path. Full interruption and reload coverage, physical Android input and performance, and player review remain open.
 
 ## Stage-clear theme
 
@@ -1135,7 +1151,7 @@ Local evidence under `_work/review/kept/Menus` includes 33 menu frames and the a
 
 **20 December 2026 · Windows review, phases 1 and 2.** Checked against [F4, R1–R8, G2, W1, W2, W10 and W11](../ONGOING_SPEC.md). [The inventory and usage notes](FIRST-CHAPTER.md#replacement-inventory) cover phase 1. [Results behavior](PRODUCT-SPEC.md#combat) covers phase 2. See the menu review above for the player’s initial verdict.
 
-**Run the preview.** Refresh local artwork using [the install instructions](../INSTALL-AGENT.md), then run `./tools/export-windows.ps1 -Rewards`. From `builds/rewards`, open `Try Northshire.cmd` or run `./MSUI-Summoners-Legends.exe -- --reward-preview northshire`. This starts at party preparation with Auto at 2× and an in-memory profile. Exit to discard. A plain executable launch uses the normal profile. Existing v2 reports and unfinished repeats load with empty defaults for previously untracked data. Old binaries enforce strict JSON fields, so avoid switching back to an earlier build with a newer save. QA did not open the player's profile.
+**Run the preview.** Refresh local artwork using [the install instructions](../INSTALL-AGENT.md), then run `./tools/export-windows.ps1 -Rewards`. From `builds/rewards`, open `Try Northshire.cmd` or run `./Summoners-Legend.exe -- --reward-preview northshire`. This starts at party preparation with Auto at 2× and an in-memory profile. Exit to discard. A plain executable launch uses the normal profile. Existing v2 reports and unfinished repeats load with empty defaults for previously untracked data. Old binaries enforce strict JSON fields, so avoid switching back to an earlier build with a newer save. QA did not open the player's profile.
 
 **Artwork.** Extracted all 50 keys to an empty temporary directory from 14 local Vanilla archives using the Release pack builder. Verified 50 different decoded 64×64 RGBA images and all 50 SHA-256 entries in the existing media manifest. No missing reward artwork. The installed source and legacy skill PNG comparison covered 500 images. No source or aura matches remain. Two optional legacy skill PNGs share pixels with the coin and Coldridge pick. The current ability sheet renders Cutpurse and Deep Delver using independent paintings at tiles 334 and 317. No client files, generated images, packs or sound recordings belong in source control. This was a clean icon extraction and incremental media refresh. A full rebuild of the world from scratch was outside this pass.
 
@@ -1157,7 +1173,7 @@ For R1 and R2, 28 source IDs resolved to 27 distinct images by decoded RGBA pixe
 
 ### Combat rollout
 
-**20 December 2026 · Windows, main game.** Run `./tools/export-windows.ps1 -CombatPass` to keep this build separate from the previous reviews. Open `builds/combat/MSUI-Summoners-Legends.exe` with the existing local media. A regular launch uses the campaign profile. QA tours start with an in-memory profile. The managed release client SHA-256 begins with `BAB3A52FD425B689`. Godot again logged an EditorSettings error about Android debug services at editor shutdown, after writing the Windows package.
+**20 December 2026 · Windows, main game.** Run `./tools/export-windows.ps1 -CombatPass` to keep this build separate from the previous reviews. Open `builds/combat/Summoners-Legend.exe` with the existing local media. A regular launch uses the campaign profile. QA tours start with an in-memory profile. The managed release client SHA-256 begins with `BAB3A52FD425B689`. Godot again logged an EditorSettings error about Android debug services at editor shutdown, after writing the Windows package.
 
 **Manual checks.** Start with Auto off. Tap a body before selecting a move. Switch from an attack to Howl and try an enemy. Neither should spend the turn. Confirm Howl on any green ally. For Worldsplitter, choose either red target to hit both. Test Cancel, Back, the plate, the arrow, and the model. With Auto on, priority can be changed for the next action. Try switching Auto and speed during a cast. Check the health change against the first impact, the second Worldsplitter hit, the fall and the hold. Verify that the party runs through Northshire and that the camera settles before input resumes. In separate rooms look for the short fade at the midpoint of the run. Check boss framing and the return to ordinary play with cuts on and off. Inspect the reward, stats and next destination.
 
@@ -1175,7 +1191,7 @@ For R1 and R2, 28 source IDs resolved to 27 distinct images by decoded RGBA pixe
 
 ### Phase 1 game audio
 
-**20 December 2026 · Windows campaign.** Nico approved the five-spell sound direction for a full first pass. At this stage the other Vineyard experiments remained separate. Open `builds/phase1/MSUI-Summoners-Legends.exe` in place with the local media installed. This is an ordinary game launch with the normal profile. The [build notes](../tools/sound/README.md) explain the local sources and how to rebuild. The final managed client SHA-256 starts with `394AFC247D28EBE9`.
+**20 December 2026 · Windows campaign.** Nico approved the five-spell sound direction for a full first pass. At this stage the other Vineyard experiments remained separate. Open `builds/phase1/Summoners-Legend.exe` in place with the local media installed. This is an ordinary game launch with the normal profile. The [build notes](../tools/sound/README.md) explain the local sources and how to rebuild. The final managed client SHA-256 starts with `394AFC247D28EBE9`.
 
 **Recordings.** The new ElevenLabs SFX v3 batch returned 969 takes covering 188 dedicated cast prompts and 60 material or event prompts. Generation metadata sums to 1,937.223325 credits for this batch. The service returned `daily_generation_limit_reached`. Including the five approved mixes, 193 casts have dedicated source recordings. The other 519 have individual arrangements of shared takes, with their own prompts retained for later recording. The local `_work/vineyard-sfx/pack/pending.json` tracks those arrangements. `Coverage.csv` in the evidence folder links each move to its cast key, materials and source type.
 
@@ -1230,7 +1246,7 @@ For R1 and R2, 28 source IDs resolved to 27 distinct images by decoded RGBA pixe
 
 ### 20 December 2026 · Title and save compatibility
 
-On Windows, the exported client's window title matched **MSUI: Summoner's Legends**. In a temporary profile, Godot resolved `user://chronicle-v2.json` to the same path with the previous and current project settings. The release passed the journey, Journal and 4,085 icon render checks. All 110 .NET tests passed.
+On Windows, the exported client's window title matched **Summoner's Legend**. In a temporary profile, Godot resolved `user://chronicle-v2.json` to the same path with the previous and current project settings. The release passed the journey, Journal and 4,085 icon render checks. All 110 .NET tests passed.
 
 Android SDK inspection of the exported debug APK confirmed the same launcher label and the existing package ID `com.yafrovon.superuiwar`. Installation over a prior build on a physical phone remains untested.
 

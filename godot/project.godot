@@ -1,10 +1,10 @@
-; MSUI: Summoner's Legends. Proprietary assets stay in external packs.
+; Summoner's Legend. Proprietary assets stay in external packs.
 
 config_version=5
 
 [application]
 
-config/name="MSUI: Summoner's Legends"
+config/name="Summoner's Legend"
 ; Keep the existing Windows profile folder across the title change.
 config/use_custom_user_dir.windows=true
 config/custom_user_dir_name.windows="Godot/app_userdata/Scrolls & Slots"

@@ -5,7 +5,7 @@ $ErrorActionPreference = "Stop"
 & (Join-Path $PSScriptRoot "doctor.ps1") -RequireAndroid
 
 if (-not $OutputPath) {
-    $OutputPath = Join-Path $script:RepositoryRoot "builds\android\msui-summoners-legends-debug.apk"
+    $OutputPath = Join-Path $script:RepositoryRoot "builds\android\summoners-legend-debug.apk"
 }
 $resolvedOutput = [System.IO.Path]::GetFullPath($OutputPath)
 $outputDirectory = Split-Path -Parent $resolvedOutput

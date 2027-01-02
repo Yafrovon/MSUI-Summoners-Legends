@@ -44,7 +44,7 @@ public partial class WarGame
         Button(p.Sound?"Sound on":"Sound off",1044,590,196,62,()=>{p.Sound=!p.Sound;ReviewMenu();},size:19);
         Text("Preview only   •   Your save is unchanged",774,662,471,36,16,Dim,true);
         Box(36,559,657,124,"071523e9","bc975d");
-        Text("Summoner’s Legends",63,571,620,58,40,Gold);
+        Text("Summoner’s Legend",63,571,620,58,40,Gold);
         Text("Choose a skill, then tap a marked unit to cast.",65,633,600,34,21,Cream);
     }
 

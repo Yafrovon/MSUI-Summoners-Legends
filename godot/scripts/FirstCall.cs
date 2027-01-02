@@ -32,7 +32,7 @@ public partial class WarGame
         if(beat<6)CallCompanion();
         else Assemble();
         Text("N O R T H S H I R E     /     "+(beat==6?"THE VINEYARDS":"THE CIRCLE"),40,25,745,53,19,Gold);
-        if(beat<6)Button("Skip   ›",1101,28,142,53,()=>Opening(6,replay),size:19);
+        if(beat<6)Button("Skip   ›",1101,28,142,53,SkipOpening,size:19);
         for(int i=0;i<7;i++)Fill(35+i*174,686,166,3,i<=beat?Gold:new("35415b"));
         var response=Put(new Control{MouseFilter=MouseFilterEnum.Ignore},0,0,1280,720);
         int from=ui.GetChildCount();
@@ -61,6 +61,10 @@ public partial class WarGame
             animate?.Invoke(t);
         };
         storyMotion(0);
+    }
+    void SkipOpening(){
+        // The illustrated prologue and the live Northshire sequence are separate skips.
+        Opening(beat==0?1:6,replay);
     }
     void AdvanceOpening(){
         if(beat<6)Opening(beat+1,replay);

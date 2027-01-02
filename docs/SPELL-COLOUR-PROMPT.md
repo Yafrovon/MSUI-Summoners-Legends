@@ -2,7 +2,7 @@
 
 This is the original brief. See the [review record](SPELL-COLOUR.md) for the current status.
 
-You are fixing spell colours in MSUI: Summoner's Legends. Work only in the project checkout.
+You are fixing spell colours in Summoner's Legend. Work only in the project checkout.
 
 THE PROBLEM
 A spell must follow the element of whoever casts it. Nico decided this on 19 December. About 350 of 1,309 preview spells break it, for example a Fire caster throwing bright blue water. The rule was written down the whole time. The agents before you ignored it, none of their checks tested it, and they still reported every spell as passed. Nico had to find it. Your job is to fix the colours and to make that impossible to repeat.
